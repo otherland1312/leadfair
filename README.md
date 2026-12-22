@@ -1,6 +1,6 @@
 # leadfair
 
-**Trade-fair lead capture. Built in 10 days by a team of coding agents that I designed and directed.**
+**Trade-fair lead capture. Built in 10 days by a team of coding agents, designed and directed by one person.**
 
 Scan a business card at the booth, ask your questions, and the lead reaches your CRM once, even when the hall Wi-Fi fails. This page shows the product, the agent system that built it, and how both were checked.
 
@@ -14,7 +14,7 @@ Scan a business card at the booth, ask your questions, and the lead reaches your
 | Card reading | F1 0.95 on 50 held-out synthetic cards in 17 languages, $0.004 per card |
 | CRM sync | 0 duplicates in 10,000 fault-injected runs per connector |
 | Agent review | 41 review reports, at least 27 blockers and 172 major findings fixed before merge |
-| Build | 10 days, about 4 hours of my attention, about $1,900 of model use at API list prices |
+| Build | 10 days, about 4 hours of human attention, about $1,900 of model use at API list prices |
 
 ## What it does
 
@@ -42,7 +42,7 @@ Scan a business card at the booth, ask your questions, and the lead reaches your
 
 **Plan.** Three agents wrote the spec together: requirements and architecture on Claude Opus, delivery on Claude Sonnet, with an Opus coordinator. The result is 147 requirements, 132 user stories with acceptance criteria, 18 architecture decisions and 28 component specs, all linked by ID. A script fails the plan when any reference does not resolve.
 
-**Build.** I cut the work into packages by file ownership. Each package got its own paths, its own range of database migration numbers, its own git worktree, database and emulator port. That let several builder agents work at the same time without editing the same file. The sync contract between phone and server was frozen first, because every other package depends on it. A builder that needed a change outside its paths wrote a request into a shared notes file instead of making the change.
+**Build.** The work was cut into packages by file ownership. Each package got its own paths, its own range of database migration numbers, its own git worktree, database and emulator port. That let several builder agents work at the same time without editing the same file. The sync contract between phone and server was frozen first, because every other package depends on it. A builder that needed a change outside its paths wrote a request into a shared notes file instead of making the change.
 
 **Review.** Every package went through three reviewer agents before it could merge:
 - correctness: semantics, idempotency, whether the tests test the right thing
@@ -53,9 +53,9 @@ Findings were fixed test-first and checked again.
 
 **Gate.** Tests carry the story and acceptance criterion they prove. A script blocks the merge when a story in scope has an untested criterion, when a tagged test fails, or when a story leaves scope without a recorded decision. The list of known gaps may only shrink.
 
-**My part.** I set the goals and priorities, took 38 recorded product decisions, used the app on a real phone in a founder session (its findings went back to the agents as work), and approved every merge to master.
+**The human part.** One person set the goals and priorities, took 38 recorded product decisions, used the app on a real phone in a founder session (its findings went back to the agents as work), and approved every merge to master.
 
-**Cost.** About 4 hours of my attention, spread over the 10 days. The build session and its agents used 16 million output tokens and about 6 billion cached input tokens, almost all on Claude Opus. At API list prices that is about $1,900, two thirds of it cache reads. I ran it on a subscription, so the real cost was part of a monthly plan.
+**Cost.** About 4 hours of human attention, spread over the 10 days. The build session and its agents used 16 million output tokens and about 6 billion cached input tokens, almost all on Claude Opus. At API list prices that is about $1,900, two thirds of it cache reads. It ran on a subscription, so the real cost was part of a monthly plan.
 
 ## What went wrong
 
@@ -171,7 +171,7 @@ Last full run on 30 November 2026: 789 integration tests, 45 console end-to-end 
 
 ## Status
 
-Feature-complete MVP. The code is closed source. If you run a booth and want to try it, or you want to talk about how it was built, write to me.
+Feature-complete MVP. The code is closed source. If you run a booth and want to try it, or want to talk about how it was built, get in touch via LinkedIn.
 
 ---
 
