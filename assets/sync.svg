@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" height="600" role="img" aria-labelledby="title desc">
+<!-- figure-style:start v1 (managed: edit ~/.claude/skills/figure-style/style-block.svg, then run apply_style.py) -->
+<style>
+  /* Roles: blue = AI agents, amber = humans, green = automatic or passed, neutral = code and infrastructure, grey dashed = planned or optional */
+  .bg { fill: #ffffff; }
+  .grp { fill: #f4f6fb; stroke: #c9d1e3; stroke-width: 1.5; }
+  .box { fill: #ffffff; stroke: #c9d1e3; stroke-width: 1.5; }
+  .gate { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .store { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .agent { fill: #e6edff; stroke: #2f62e8; stroke-width: 1.5; }
+  .agent-in { fill: #ffffff; stroke: #2f62e8; stroke-width: 1.2; }
+  .human { fill: #fff1d9; stroke: #b86a00; stroke-width: 1.5; }
+  .ok { fill: #dcf7ea; stroke: #0b8f55; stroke-width: 1.5; }
+  .plan { fill: none; stroke: #8a93ab; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #0d1b4a; }
+  .t { font-size: 13px; }
+  .b { font-size: 14px; font-weight: 600; }
+  .h1 { font-size: 16px; font-weight: 700; }
+  .s { font-size: 11.5px; fill: #566180; }
+  .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #566180; }
+  .c-agent { fill: #2f62e8; } .c-human { fill: #b86a00; } .c-ok { fill: #0b8f55; } .c-plan { fill: #8a93ab; }
+  .a { stroke: #0d1b4a; stroke-width: 1.5; fill: none; }
+  .a-agent { stroke: #2f62e8; stroke-width: 1.8; fill: none; }
+  .a-human { stroke: #b86a00; stroke-width: 1.8; fill: none; }
+  .a-ok { stroke: #0b8f55; stroke-width: 1.8; fill: none; }
+  .a-plan { stroke: #8a93ab; stroke-width: 1.5; fill: none; }
+  .dash { stroke-dasharray: 5 4; }
+  .hd { fill: #0d1b4a; } .hd-agent { fill: #2f62e8; } .hd-human { fill: #b86a00; } .hd-ok { fill: #0b8f55; } .hd-plan { fill: #8a93ab; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; }
+    .grp { fill: #151b2e; stroke: #30363d; }
+    .box, .gate, .store, .agent-in { fill: #0d1117; }
+    .box { stroke: #30363d; }
+    .gate, .store { stroke: #e6edf3; }
+    .agent { fill: #172554; stroke: #82a6ff; } .agent-in { stroke: #82a6ff; }
+    .human { fill: #3a2a0c; stroke: #ffbf55; }
+    .ok { fill: #0f3a2a; stroke: #3ee39a; }
+    .plan { stroke: #7480a3; }
+    text { fill: #e6edf3; }
+    .s, .m { fill: #9ba7c0; }
+    .c-agent { fill: #82a6ff; } .c-human { fill: #ffbf55; } .c-ok { fill: #3ee39a; } .c-plan { fill: #7480a3; }
+    .a { stroke: #e6edf3; } .a-agent { stroke: #82a6ff; } .a-human { stroke: #ffbf55; } .a-ok { stroke: #3ee39a; } .a-plan { stroke: #7480a3; }
+    .hd { fill: #e6edf3; } .hd-agent { fill: #82a6ff; } .hd-human { fill: #ffbf55; } .hd-ok { fill: #3ee39a; } .hd-plan { fill: #7480a3; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker>
+  <marker id="ah-agent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-agent"/></marker>
+  <marker id="ah-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-human"/></marker>
+  <marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-ok"/></marker>
+  <marker id="ah-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-plan"/></marker>
+</defs>
+<!-- figure-style:end -->
+<title id="title">Offline sync</title>
+<desc id="desc">Nothing is lost offline, and concurrent edits merge per field in the same way on every replica. Writes go up as per-field patches with hybrid logical clocks. Reads come back through projections, a separate sync database and PowerSync.</desc>
+<rect class="bg" x="0" y="0" width="980" height="600" rx="12"/>
+
+<!-- phone -->
+<rect class="box" x="20" y="40" width="190" height="110" rx="12"/>
+<text class="b" x="36" y="66">Phone</text>
+<text class="s" x="36" y="85">SQLite with SQLCipher</text>
+<text class="s" x="36" y="102">upload queue entries stay</text>
+<text class="s" x="36" y="119">until the server accepts</text>
+
+<!-- write path -->
+<line class="a" x1="210" y1="95" x2="278" y2="95" marker-end="url(#ah)"/>
+<text class="s" x="244" y="87" text-anchor="middle">patches</text>
+
+<rect class="box" x="280" y="40" width="290" height="110" rx="12"/>
+<text class="m" x="296" y="66">POST /api/sync/mutations</text>
+<text class="s" x="296" y="87">per-field patches, up to 500 a batch</text>
+<text class="s" x="296" y="104">idempotent per mutation id</text>
+<text class="s" x="296" y="121">auth and RLS checked again</text>
+
+<line class="a" x1="570" y1="95" x2="678" y2="95" marker-end="url(#ah)"/>
+<text class="s" x="624" y="87" text-anchor="middle">one transaction</text>
+
+<ellipse class="store" cx="780" cy="52" rx="100" ry="10"/>
+<path class="store" d="M680,52 V140 A100,10 0 0 0 880,140 V52"/>
+<text class="b" x="780" y="86" text-anchor="middle">Postgres</text>
+<text class="s" x="780" y="105" text-anchor="middle">rows, field clocks</text>
+<text class="s" x="780" y="122" text-anchor="middle">conflict log keeps losing writes</text>
+
+<!-- read path, right to left -->
+<line class="a" x1="780" y1="150" x2="780" y2="198" marker-end="url(#ah)"/>
+<text class="s" x="790" y="178">triggers</text>
+
+<rect class="box" x="680" y="200" width="200" height="90" rx="12"/>
+<text class="b" x="696" y="226">Projections</text>
+<text class="s" x="696" y="245">device columns only</text>
+<text class="s" x="696" y="262">deleted rows leave</text>
+
+<line class="a" x1="680" y1="245" x2="562" y2="245" marker-end="url(#ah)"/>
+<text class="s" x="621" y="237" text-anchor="middle">logical</text>
+<text class="s" x="621" y="263" text-anchor="middle">replication</text>
+
+<ellipse class="store" cx="480" cy="210" rx="80" ry="10"/>
+<path class="store" d="M400,210 V280 A80,10 0 0 0 560,280 V210"/>
+<text class="b" x="480" y="242" text-anchor="middle">Sync database</text>
+<text class="s" x="480" y="260" text-anchor="middle">projections only</text>
+
+<line class="a" x1="400" y1="245" x2="372" y2="245" marker-end="url(#ah)"/>
+
+<rect class="box" x="250" y="200" width="120" height="90" rx="12"/>
+<text class="b" x="266" y="226">PowerSync</text>
+<text class="s" x="266" y="245">buckets from</text>
+<text class="s" x="266" y="262">token claims</text>
+
+<path class="a" d="M250,245 H115 V152" marker-end="url(#ah)"/>
+<text class="s" x="125" y="200">reads</text>
+
+<!-- merge rules -->
+<rect class="grp" x="10" y="320" width="960" height="264" rx="16"/>
+<text class="h1" x="26" y="346">Merge rules, per field, the same on every replica</text>
+
+<rect class="box" x="26" y="362" width="455" height="34" rx="8"/>
+<text class="m" x="40" y="383">lww</text>
+<text class="s" x="146" y="383">last writer wins by hybrid logical clock</text>
+<rect class="box" x="499" y="362" width="455" height="34" rx="8"/>
+<text class="m" x="513" y="383">map_merge</text>
+<text class="s" x="619" y="383">answers merge per question, each by clock</text>
+
+<rect class="box" x="26" y="404" width="455" height="34" rx="8"/>
+<text class="m" x="40" y="425">set_add</text>
+<text class="s" x="146" y="425">add-only set, a merge never removes</text>
+<rect class="box" x="499" y="404" width="455" height="34" rx="8"/>
+<text class="m" x="513" y="425">create_only</text>
+<text class="s" x="619" y="425">set once at create, later patches dropped</text>
+
+<rect class="box" x="26" y="446" width="455" height="34" rx="8"/>
+<text class="m" x="40" y="467">state</text>
+<text class="s" x="146" y="467">status moves only along the state machine</text>
+<rect class="box" x="499" y="446" width="455" height="34" rx="8"/>
+<text class="m" x="513" y="467">server_only</text>
+<text class="s" x="619" y="467">score and CRM status, device patches dropped</text>
+
+<rect class="box" x="26" y="488" width="455" height="34" rx="8"/>
+<text class="m" x="40" y="509">tombstone</text>
+<text class="s" x="146" y="509">delete is a clocked field, restore orders too</text>
+<rect class="box" x="499" y="488" width="455" height="34" rx="8"/>
+<text class="m" x="513" y="509">lost write</text>
+<text class="s" x="619" y="509">kept in the conflict log, record flagged</text>
+
+<rect class="box" x="26" y="530" width="455" height="34" rx="8"/>
+<text class="m" x="40" y="551">consent</text>
+<text class="s" x="146" y="551">never filled in from another capture</text>
+<rect class="box" x="499" y="530" width="455" height="34" rx="8"/>
+<text class="m" x="513" y="551">conversations</text>
+<text class="s" x="619" y="551">the server never merges two of them</text>
+</svg>

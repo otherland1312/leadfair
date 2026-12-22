@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 680" width="980" height="680" role="img" aria-labelledby="title desc">
+<!-- figure-style:start v1 (managed: edit ~/.claude/skills/figure-style/style-block.svg, then run apply_style.py) -->
+<style>
+  /* Roles: blue = AI agents, amber = humans, green = automatic or passed, neutral = code and infrastructure, grey dashed = planned or optional */
+  .bg { fill: #ffffff; }
+  .grp { fill: #f4f6fb; stroke: #c9d1e3; stroke-width: 1.5; }
+  .box { fill: #ffffff; stroke: #c9d1e3; stroke-width: 1.5; }
+  .gate { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .store { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .agent { fill: #e6edff; stroke: #2f62e8; stroke-width: 1.5; }
+  .agent-in { fill: #ffffff; stroke: #2f62e8; stroke-width: 1.2; }
+  .human { fill: #fff1d9; stroke: #b86a00; stroke-width: 1.5; }
+  .ok { fill: #dcf7ea; stroke: #0b8f55; stroke-width: 1.5; }
+  .plan { fill: none; stroke: #8a93ab; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #0d1b4a; }
+  .t { font-size: 13px; }
+  .b { font-size: 14px; font-weight: 600; }
+  .h1 { font-size: 16px; font-weight: 700; }
+  .s { font-size: 11.5px; fill: #566180; }
+  .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #566180; }
+  .c-agent { fill: #2f62e8; } .c-human { fill: #b86a00; } .c-ok { fill: #0b8f55; } .c-plan { fill: #8a93ab; }
+  .a { stroke: #0d1b4a; stroke-width: 1.5; fill: none; }
+  .a-agent { stroke: #2f62e8; stroke-width: 1.8; fill: none; }
+  .a-human { stroke: #b86a00; stroke-width: 1.8; fill: none; }
+  .a-ok { stroke: #0b8f55; stroke-width: 1.8; fill: none; }
+  .a-plan { stroke: #8a93ab; stroke-width: 1.5; fill: none; }
+  .dash { stroke-dasharray: 5 4; }
+  .hd { fill: #0d1b4a; } .hd-agent { fill: #2f62e8; } .hd-human { fill: #b86a00; } .hd-ok { fill: #0b8f55; } .hd-plan { fill: #8a93ab; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; }
+    .grp { fill: #151b2e; stroke: #30363d; }
+    .box, .gate, .store, .agent-in { fill: #0d1117; }
+    .box { stroke: #30363d; }
+    .gate, .store { stroke: #e6edf3; }
+    .agent { fill: #172554; stroke: #82a6ff; } .agent-in { stroke: #82a6ff; }
+    .human { fill: #3a2a0c; stroke: #ffbf55; }
+    .ok { fill: #0f3a2a; stroke: #3ee39a; }
+    .plan { stroke: #7480a3; }
+    text { fill: #e6edf3; }
+    .s, .m { fill: #9ba7c0; }
+    .c-agent { fill: #82a6ff; } .c-human { fill: #ffbf55; } .c-ok { fill: #3ee39a; } .c-plan { fill: #7480a3; }
+    .a { stroke: #e6edf3; } .a-agent { stroke: #82a6ff; } .a-human { stroke: #ffbf55; } .a-ok { stroke: #3ee39a; } .a-plan { stroke: #7480a3; }
+    .hd { fill: #e6edf3; } .hd-agent { fill: #82a6ff; } .hd-human { fill: #ffbf55; } .hd-ok { fill: #3ee39a; } .hd-plan { fill: #7480a3; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker>
+  <marker id="ah-agent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-agent"/></marker>
+  <marker id="ah-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-human"/></marker>
+  <marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-ok"/></marker>
+  <marker id="ah-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-plan"/></marker>
+</defs>
+<!-- figure-style:end -->
+<title id="title">How agents built leadfair</title>
+<desc id="desc">Agents did the work, a human set goals and decided, and scripts gated every step. Plan agents wrote a linked spec, builder agents worked in parallel on owned packages, three reviewer agents checked each package, and a story gate decided what could merge.</desc>
+<rect class="bg" x="0" y="0" width="980" height="680" rx="12"/>
+
+<!-- human: goals and decisions -->
+<rect class="human" x="30" y="20" width="220" height="64" rx="12"/>
+<text class="b c-human" x="46" y="46">Founder</text>
+<text class="s" x="46" y="65">goals, brief, priorities</text>
+
+<rect class="human" x="290" y="20" width="360" height="64" rx="12"/>
+<text class="b c-human" x="306" y="46">Decisions D1 to D38</text>
+<text class="s" x="306" y="65">open questions, scope, trade-offs</text>
+
+
+<!-- plan -->
+<rect class="grp" x="10" y="110" width="960" height="200" rx="16"/>
+<text class="h1" x="26" y="134">Plan</text>
+<line class="a-human" x1="140" y1="84" x2="140" y2="148" marker-end="url(#ah-human)"/>
+<line class="a-human" x1="380" y1="84" x2="380" y2="168" marker-end="url(#ah-human)"/>
+
+<rect class="agent" x="30" y="150" width="220" height="146" rx="12"/>
+<text class="b c-agent" x="46" y="176">Plan agents</text>
+<rect class="agent-in" x="46" y="188" width="188" height="22" rx="8"/>
+<text class="s" x="58" y="203">requirements, Opus</text>
+<rect class="agent-in" x="46" y="214" width="188" height="22" rx="8"/>
+<text class="s" x="58" y="229">architecture, Opus</text>
+<rect class="agent-in" x="46" y="240" width="188" height="22" rx="8"/>
+<text class="s" x="58" y="255">delivery, Sonnet</text>
+<rect class="agent-in" x="46" y="266" width="188" height="22" rx="8"/>
+<text class="s" x="58" y="281">coordinator, Opus</text>
+
+<line class="a-agent" x1="250" y1="222" x2="288" y2="222" marker-end="url(#ah-agent)"/>
+
+<rect class="box" x="290" y="170" width="180" height="104" rx="12"/>
+<text class="b" x="306" y="196">Spec graph</text>
+<text class="s" x="306" y="215">147 requirements</text>
+<text class="s" x="306" y="232">132 stories with ACs</text>
+<text class="s" x="306" y="249">18 ADRs, 28 specs</text>
+<text class="m" x="306" y="266">linked by ID</text>
+
+<line class="a" x1="470" y1="222" x2="508" y2="222" marker-end="url(#ah)"/>
+
+<rect class="ok" x="510" y="185" width="140" height="74" rx="12"/>
+<text class="b c-ok" x="526" y="211">ID check</text>
+<text class="s" x="526" y="230">script</text>
+<text class="s" x="526" y="247">every ID resolves</text>
+
+<line class="a-ok" x1="650" y1="222" x2="688" y2="222" marker-end="url(#ah-ok)"/>
+
+<rect class="box" x="690" y="170" width="260" height="104" rx="12"/>
+<text class="b" x="706" y="196">Work packages</text>
+<text class="s" x="706" y="215">owned files per package</text>
+<text class="s" x="706" y="232">own migration number range</text>
+<text class="s" x="706" y="249">sync contract frozen first</text>
+<text class="m" x="706" y="266">WP-0 ... WP-Z, A1 ... A4</text>
+
+<path class="a" d="M820,274 V325 H190 V408" marker-end="url(#ah)"/>
+<text class="s" x="505" y="345" text-anchor="middle">one builder agent per package</text>
+
+<!-- build and review -->
+<rect class="grp" x="10" y="360" width="960" height="270" rx="16"/>
+<text class="h1" x="26" y="384">Build and review</text>
+
+<rect class="agent" x="42" y="422" width="210" height="100" rx="12"/>
+<rect class="agent" x="36" y="416" width="210" height="100" rx="12"/>
+<rect class="agent" x="30" y="410" width="210" height="100" rx="12"/>
+<text class="b c-agent" x="46" y="436">Builder agents</text>
+<text class="s" x="46" y="455">up to 6 in parallel</text>
+<text class="s" x="46" y="472">own git worktree, own DB</text>
+<text class="s" x="46" y="489">own emulator port</text>
+
+<line class="a-agent" x1="252" y1="460" x2="288" y2="460" marker-end="url(#ah-agent)"/>
+
+<rect class="agent" x="290" y="400" width="270" height="206" rx="12"/>
+<text class="b c-agent" x="306" y="426">Reviewer agents</text>
+<rect class="agent-in" x="306" y="438" width="238" height="40" rx="8"/>
+<text class="t" x="318" y="454">C correctness</text>
+<text class="s" x="318" y="470">semantics, idempotency, test validity</text>
+<rect class="agent-in" x="306" y="484" width="238" height="40" rx="8"/>
+<text class="t" x="318" y="500">S security</text>
+<text class="s" x="318" y="516">findings CONFIRMED or PLAUSIBLE</text>
+<rect class="agent-in" x="306" y="530" width="238" height="58" rx="8"/>
+<text class="t" x="318" y="546">U usability</text>
+<text class="s" x="318" y="562">drives the real app on an emulator</text>
+<text class="s" x="318" y="578">persona tasks, screenshots</text>
+
+<path class="a-agent dash" d="M290,590 H120 V524" marker-end="url(#ah-agent)"/>
+<text class="s c-agent" x="130" y="580">findings, fixed test-first</text>
+
+<line class="a-agent" x1="560" y1="460" x2="608" y2="460" marker-end="url(#ah-agent)"/>
+<text class="s" x="584" y="450" text-anchor="middle">clean</text>
+
+<rect class="ok" x="610" y="410" width="190" height="100" rx="12"/>
+<text class="b c-ok" x="626" y="436">Story gate</text>
+<text class="s" x="626" y="455">tests tagged by story, AC</text>
+<text class="s" x="626" y="472">failing baseline only shrinks</text>
+<text class="s" x="626" y="489">descoping needs a decision</text>
+
+<line class="a-ok" x1="800" y1="460" x2="838" y2="460" marker-end="url(#ah-ok)"/>
+<text class="s" x="895" y="430" text-anchor="middle">integration, master</text>
+<rect class="ok" x="840" y="440" width="110" height="40" rx="20"/>
+<text class="b c-ok" x="895" y="465" text-anchor="middle">Merge</text>
+
+<rect class="human" x="610" y="530" width="340" height="80" rx="12"/>
+<text class="b c-human" x="626" y="556">Founder</text>
+<text class="s" x="626" y="575">device session on a real phone, findings go to agents</text>
+<text class="s" x="626" y="592">approves the merge to master</text>
+<line class="a-human" x1="895" y1="530" x2="895" y2="482" marker-end="url(#ah-human)"/>
+
+<!-- legend -->
+<rect class="agent" x="30" y="646" width="16" height="16" rx="4"/>
+<text class="s" x="54" y="659">AI agents did the work</text>
+<rect class="human" x="250" y="646" width="16" height="16" rx="4"/>
+<text class="s" x="274" y="659">a human set goals and decided</text>
+<rect class="ok" x="510" y="646" width="16" height="16" rx="4"/>
+<text class="s" x="534" y="659">scripts gated every step</text>
+</svg>

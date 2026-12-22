@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 505" width="980" height="505" role="img" aria-labelledby="title desc">
+<!-- figure-style:start v1 (managed: edit ~/.claude/skills/figure-style/style-block.svg, then run apply_style.py) -->
+<style>
+  /* Roles: blue = AI agents, amber = humans, green = automatic or passed, neutral = code and infrastructure, grey dashed = planned or optional */
+  .bg { fill: #ffffff; }
+  .grp { fill: #f4f6fb; stroke: #c9d1e3; stroke-width: 1.5; }
+  .box { fill: #ffffff; stroke: #c9d1e3; stroke-width: 1.5; }
+  .gate { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .store { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .agent { fill: #e6edff; stroke: #2f62e8; stroke-width: 1.5; }
+  .agent-in { fill: #ffffff; stroke: #2f62e8; stroke-width: 1.2; }
+  .human { fill: #fff1d9; stroke: #b86a00; stroke-width: 1.5; }
+  .ok { fill: #dcf7ea; stroke: #0b8f55; stroke-width: 1.5; }
+  .plan { fill: none; stroke: #8a93ab; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #0d1b4a; }
+  .t { font-size: 13px; }
+  .b { font-size: 14px; font-weight: 600; }
+  .h1 { font-size: 16px; font-weight: 700; }
+  .s { font-size: 11.5px; fill: #566180; }
+  .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #566180; }
+  .c-agent { fill: #2f62e8; } .c-human { fill: #b86a00; } .c-ok { fill: #0b8f55; } .c-plan { fill: #8a93ab; }
+  .a { stroke: #0d1b4a; stroke-width: 1.5; fill: none; }
+  .a-agent { stroke: #2f62e8; stroke-width: 1.8; fill: none; }
+  .a-human { stroke: #b86a00; stroke-width: 1.8; fill: none; }
+  .a-ok { stroke: #0b8f55; stroke-width: 1.8; fill: none; }
+  .a-plan { stroke: #8a93ab; stroke-width: 1.5; fill: none; }
+  .dash { stroke-dasharray: 5 4; }
+  .hd { fill: #0d1b4a; } .hd-agent { fill: #2f62e8; } .hd-human { fill: #b86a00; } .hd-ok { fill: #0b8f55; } .hd-plan { fill: #8a93ab; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; }
+    .grp { fill: #151b2e; stroke: #30363d; }
+    .box, .gate, .store, .agent-in { fill: #0d1117; }
+    .box { stroke: #30363d; }
+    .gate, .store { stroke: #e6edf3; }
+    .agent { fill: #172554; stroke: #82a6ff; } .agent-in { stroke: #82a6ff; }
+    .human { fill: #3a2a0c; stroke: #ffbf55; }
+    .ok { fill: #0f3a2a; stroke: #3ee39a; }
+    .plan { stroke: #7480a3; }
+    text { fill: #e6edf3; }
+    .s, .m { fill: #9ba7c0; }
+    .c-agent { fill: #82a6ff; } .c-human { fill: #ffbf55; } .c-ok { fill: #3ee39a; } .c-plan { fill: #7480a3; }
+    .a { stroke: #e6edf3; } .a-agent { stroke: #82a6ff; } .a-human { stroke: #ffbf55; } .a-ok { stroke: #3ee39a; } .a-plan { stroke: #7480a3; }
+    .hd { fill: #e6edf3; } .hd-agent { fill: #82a6ff; } .hd-human { fill: #ffbf55; } .hd-ok { fill: #3ee39a; } .hd-plan { fill: #7480a3; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker>
+  <marker id="ah-agent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-agent"/></marker>
+  <marker id="ah-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-human"/></marker>
+  <marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-ok"/></marker>
+  <marker id="ah-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-plan"/></marker>
+</defs>
+<!-- figure-style:end -->
+<title id="title">leadfair architecture</title>
+<desc id="desc">The booth app captures leads offline and syncs them to an EU backend. A model gateway reads the cards, a human reviews only the unsure cases, and leads reach the CRM without duplicates. An eval gate in CI blocks any release that makes extraction worse.</desc>
+<rect class="bg" x="0" y="0" width="980" height="505" rx="12"/>
+
+<rect class="grp" x="240" y="20" width="500" height="425" rx="16"/>
+<text class="h1" x="256" y="46">leadfair cloud, EU</text>
+
+<!-- booth -->
+<rect class="human" x="20" y="40" width="160" height="60" rx="12"/>
+<text class="b c-human" x="36" y="65">Booth staff</text>
+<text class="s" x="36" y="84">scan, ask, hand over</text>
+<line class="a-human" x1="100" y1="100" x2="100" y2="138" marker-end="url(#ah-human)"/>
+
+<rect class="box" x="20" y="140" width="160" height="120" rx="12"/>
+<text class="b" x="36" y="166">Capture app</text>
+<text class="s" x="36" y="185">card, badge or QR code</text>
+<text class="s" x="36" y="202">offline first, encrypted</text>
+<text class="m" x="36" y="221">HLC clock per field</text>
+
+<line class="a" x1="180" y1="210" x2="268" y2="210" marker-end="url(#ah)"/>
+<text class="s" x="210" y="202" text-anchor="middle">patches</text>
+<line class="a" x1="270" y1="245" x2="182" y2="245" marker-end="url(#ah)"/>
+<text class="s" x="210" y="237" text-anchor="middle">push</text>
+
+<!-- row A: agents -->
+<rect class="agent" x="270" y="60" width="210" height="90" rx="12"/>
+<text class="b c-agent" x="286" y="86">Follow-up draft</text>
+<text class="s" x="286" y="105">Sonnet, from the conversation</text>
+<text class="s" x="286" y="122">grounding check</text>
+<text class="s" x="286" y="139">owner edits and sends</text>
+
+<rect class="agent" x="510" y="60" width="200" height="90" rx="12"/>
+<text class="b c-agent" x="526" y="86">Model gateway</text>
+<text class="s" x="526" y="105">Haiku fast path</text>
+<text class="s" x="526" y="122">Sonnet when unsure</text>
+<text class="s" x="526" y="139">EU route (Bedrock)</text>
+
+<line class="a" x1="375" y1="190" x2="375" y2="152" marker-end="url(#ah)"/>
+<text class="s" x="385" y="176">record</text>
+<line class="a" x1="610" y1="190" x2="610" y2="152" marker-end="url(#ah)"/>
+<text class="s" x="620" y="176">card</text>
+
+<!-- row B: API -->
+<rect class="box" x="270" y="190" width="440" height="100" rx="12"/>
+<text class="b" x="286" y="216">API + job worker</text>
+<text class="s" x="286" y="235">sync writes, card reading, CRM push</text>
+<text class="s" x="286" y="252">alerts, webhooks, push notifications</text>
+<text class="m" x="286" y="271">REST /v1, OpenAPI 3.1</text>
+
+<!-- row C: sync path, flows left back to the phone -->
+<line class="a" x1="650" y1="290" x2="650" y2="328" marker-end="url(#ah)"/>
+<ellipse class="store" cx="650" cy="340" rx="60" ry="10"/>
+<path class="store" d="M590,340 V410 A60,10 0 0 0 710,410 V340"/>
+<text class="b" x="650" y="374" text-anchor="middle">Postgres</text>
+<text class="s" x="650" y="392" text-anchor="middle">RLS, projections</text>
+
+<line class="a" x1="590" y1="380" x2="517" y2="380" marker-end="url(#ah)"/>
+<text class="s" x="553" y="370" text-anchor="middle">replication</text>
+
+<ellipse class="store" cx="460" cy="340" rx="55" ry="10"/>
+<path class="store" d="M405,340 V410 A55,10 0 0 0 515,410 V340"/>
+<text class="b" x="460" y="374" text-anchor="middle">Sync DB</text>
+<text class="s" x="460" y="392" text-anchor="middle">projections only</text>
+
+<line class="a" x1="405" y1="380" x2="372" y2="380" marker-end="url(#ah)"/>
+<rect class="box" x="270" y="335" width="100" height="85" rx="12"/>
+<text class="b" x="286" y="361">PowerSync</text>
+<text class="s" x="286" y="380">sync rules</text>
+<text class="s" x="286" y="397">per user</text>
+
+<path class="a" d="M270,400 H100 V262" marker-end="url(#ah)"/>
+<text class="s" x="110" y="330">reads</text>
+
+
+<!-- right column -->
+<line class="a-human" x1="710" y1="95" x2="788" y2="95" marker-end="url(#ah-human)"/>
+<rect class="human" x="790" y="40" width="170" height="90" rx="12"/>
+<text class="b c-human" x="806" y="66">Console review</text>
+<text class="s" x="806" y="85">unsure fields</text>
+<text class="s" x="806" y="102">same person?</text>
+<text class="s" x="806" y="119">a human decides</text>
+
+<rect class="ok" x="790" y="150" width="170" height="75" rx="12"/>
+<text class="b c-ok" x="806" y="176">Eval gate, CI</text>
+<text class="s" x="806" y="195">held-out cards</text>
+<text class="s" x="806" y="212">blocks a worse release</text>
+<path class="a-ok dash" d="M790,188 H752 V135 H712" marker-end="url(#ah-ok)"/>
+
+<line class="a" x1="710" y1="270" x2="788" y2="270" marker-end="url(#ah)"/>
+<path class="a" d="M760,270 V365 H788" marker-end="url(#ah)"/>
+<path class="a" d="M760,365 V450 H788" marker-end="url(#ah)"/>
+
+<rect class="box" x="790" y="240" width="170" height="70" rx="12"/>
+<text class="b" x="806" y="266">CRM</text>
+<text class="s" x="806" y="285">HubSpot, Salesforce</text>
+<text class="s" x="806" y="302">no duplicates</text>
+
+<rect class="box" x="790" y="335" width="170" height="60" rx="12"/>
+<text class="b" x="806" y="361">Your systems</text>
+<text class="s" x="806" y="380">signed webhooks</text>
+
+<rect class="box" x="790" y="415" width="170" height="70" rx="12"/>
+<text class="b" x="806" y="441">Teams channel</text>
+<text class="s" x="806" y="460">pointer-only cards</text>
+<text class="s" x="806" y="477">customer's webhook</text>
+</svg>
