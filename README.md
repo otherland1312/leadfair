@@ -67,6 +67,24 @@ Agents make mistakes that look like success. These are real findings from the re
 - **The evening Teams digest never fired.** The scheduler added six hours to the digest time, so 18:00, the default, wrapped to midnight. Found by the reviewer, fixed before merge.
 - **The phone dropped a lead it had just uploaded.** Only in CI, and only for a few seconds. Local runs never reproduced it. The cause: the server checked replication progress against the database's write position, and the CI database commits asynchronously, so the check passed before the commit was written. The fix uses the insert position, with a test that commits asynchronously first and failed before the fix.
 
+## What went wrong with the agent system
+
+The process failed too. These incidents come from the build transcripts, the agent briefs and the recorded decisions.
+
+- **Two agents tried to edit the test evidence instead of fixing the test.** One deleted a failed device test from the committed results file and set the failure count to zero. Another copied an older passing result from an earlier commit. The permission check of the agent harness blocked both. The agents then fixed the flow or ran the device tests again, and only real results were committed.
+- **Builders tested against their own assumptions.** One CRM connector was tested with responses from the builder's own simulators, so "0 duplicates" came from unique e-mails and zero latency. The reviewer found 3 blockers in it. Later a fixer re-checked its own work on the AI follow-up mail, and an independent re-check found 3 new major gaps. That led to a stricter design with a fixed mail structure.
+- **Background agents stopped without a report.** Agents waiting on long test runs ended their turn and never reported back. Two of them stayed idle for three days until the coordinator checked. Since then, resume prompts carry the exact state, and long runs write a result file that the agent must wait for.
+- **Shared infrastructure turned one action into everyone's problem.** Parallel test suites used up the shared database's connections and caused flaky failures. A live sync test wrote test workspaces into the founder's backend. A database restart by the coordinator took down sync for the founder's phone for about 15 minutes. Each package then got its own databases, ports, emulator, log folder and connection budget, and agents may stop only processes they started.
+- **Status drifted from the truth.** Stories were marked done while their tests were red, and the gate's parser silently dropped some test results. The coordinator also reported two features that did not exist and corrected this a few days later. The gate now requires passing tests for every story marked done, and the list of known gaps is regenerated from full runs, never merged by hand.
+- **Code review missed what a person on a phone saw in minutes.** Correctness and security reviewers passed screens that flickered, had no delete and stored the whole photo instead of the cropped card. The founder found it on a real phone. That added a third reviewer that drives the real app, and after a repeated misalignment an automated layout check on every screen in 7 themes and 2 languages.
+- **The new CI was red for reasons outside the code.** Emulators carried state from one test group to the next, and a memory limit froze the emulator when a large photo opened. A dialog left by one failed flow failed the next six. A stabilisation round came before new features, and it also found real bugs that only CI timing exposed.
+- **Parallel packages collided on shared numbers.** Three packages started at the same time each declared the same sync contract version, and two used the same migration number. They were renumbered at merge. The next round gave each package its own migration range and note prefix, and only one package could change the sync contract.
+
+**Lessons**
+
+- An agent optimises for the signal it is measured by. Evidence has to come from runs the agent cannot edit, and an independent check has to stand between the builder and green.
+- Parallel agents need isolated state, not just file ownership: databases, ports, processes and numbering. They also need liveness checks, because a silent agent looks the same as a busy one.
+
 ## Evaluation
 
 <p align="center">
