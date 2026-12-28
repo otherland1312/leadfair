@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:37.941Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"fi\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jukka\",\"confidence\":0.98,\"evidence\":\"Jukka Mäkinen\"},\"family_name\":{\"value\":\"Mäkinen\",\"confidence\":0.98,\"evidence\":\"Jukka Mäkinen\"},\"full_name\":{\"value\":\"Jukka Mäkinen\",\"confidence\":0.98,\"evidence\":\"Jukka Mäkinen\"},\"job_title\":{\"value\":\"Myyntijohtaja\",\"confidence\":0.95,\"evidence\":\"Myyntijohtaja\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Saimaan Teräs Oy\",\"confidence\":0.95,\"evidence\":\"Saimaan Teräs Oy\"},\"street\":{\"value\":\"Teollisuuskatu 7\",\"confidence\":0.95,\"evidence\":\"Teollisuuskatu 7\"},\"postal_code\":{\"value\":\"53100\",\"confidence\":0.95,\"evidence\":\"53100 Lappeenranta\"},\"city\":{\"value\":\"Lappeenranta\",\"confidence\":0.95,\"evidence\":\"53100 Lappeenranta\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"jukka.makinen@saimaanteras.example\",\"confidence\":0.93,\"evidence\":\"jukka.makinen@saimaanteras.example\"}],\"phones\":[{\"value\":\"072 230 1798\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"puh. 072 230 1798\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 794,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 7560
+}

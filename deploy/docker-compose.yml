@@ -1,0 +1,147 @@
+# Self-hosted LeadFair, production-like: one host, TLS from Caddy, OIDC sign-in, no dev login.
+# Only the reverse proxy listens on public ports; everything else is on the internal network or on
+# 127.0.0.1 (for backups and debugging). See deploy/README.md for the first start.
+#   cd deploy && cp env.example .env && $EDITOR .env      domains, OIDC, CRM apps, mail
+#   node ../apps/api/src/config/setup-env.ts --out deploy/.env   (from the repository root) fills the secrets
+#   docker compose up -d                                  db -> migrate -> api, worker, powersync, proxy
+#   docker compose --profile idp up -d                    + Zitadel as the OIDC provider on AUTH_DOMAIN
+name: leadfair
+
+x-server: &server
+  image: ${LEADFAIR_IMAGE:-leadfair:local}
+  build: { context: .. }
+  env_file: .env
+  restart: unless-stopped
+  environment: &server-env
+    NODE_ENV: production
+    EDITION: ${EDITION:-selfhosted}
+    AUTH_MODE: oidc
+    HOST: 0.0.0.0
+    TRUST_PROXY: "1"
+    LEADFAIR_DB: leadfair
+    DATABASE_ADMIN_URL: postgres://postgres:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/postgres
+    DATABASE_OWNER_URL: postgres://leadfair_owner:${LEADFAIR_OWNER_PASSWORD:?set LEADFAIR_OWNER_PASSWORD}@db:5432/leadfair
+    DATABASE_URL: postgres://leadfair_app:${LEADFAIR_APP_PASSWORD:?set LEADFAIR_APP_PASSWORD}@db:5432/leadfair
+    DATABASE_JOBS_URL: postgres://leadfair_jobs:${LEADFAIR_JOBS_PASSWORD:?set LEADFAIR_JOBS_PASSWORD}@db:5432/leadfair
+    PUBLIC_API_URL: https://${LEADFAIR_DOMAIN:?set LEADFAIR_DOMAIN}
+    CONSOLE_PUBLIC_URL: https://${LEADFAIR_DOMAIN}/console
+    OAUTH_REDIRECT_URI: https://${LEADFAIR_DOMAIN}/console/integrations/callback
+    POWERSYNC_URL: https://${SYNC_DOMAIN:?set SYNC_DOMAIN}
+  networks: [internal]
+
+services:
+  proxy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      LEADFAIR_DOMAIN: ${LEADFAIR_DOMAIN}
+      SYNC_DOMAIN: ${SYNC_DOMAIN}
+      AUTH_DOMAIN: ${AUTH_DOMAIN:-auth.localhost}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [internal]
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    # logical replication feeds PowerSync; a forgotten replication slot may not fill the disk
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_slot_wal_keep_size=2GB"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:${PG_PORT:-5432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [internal]
+
+  # roles, schema and the PowerSync databases; idempotent, runs on every `up` and exits
+  migrate:
+    <<: *server
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - node packages/db/src/bootstrap.ts && node packages/db/src/migrate.ts && node packages/db/src/sync-setup.ts
+    healthcheck: { disable: true }
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *server
+    environment:
+      <<: *server-env
+      WORKER: "off"
+    ports: ["127.0.0.1:${API_PORT:-8787}:8787"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    <<: *server
+    command: ["node", "apps/api/src/worker.ts"]
+    healthcheck: { disable: true }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  powersync:
+    image: journeyapps/powersync-service:1.29.1
+    restart: unless-stopped
+    command: ["start", "-r", "unified"]
+    environment:
+      POWERSYNC_CONFIG_PATH: /config/powersync.yaml
+      # the sync database leadfair_sync (projections only), never the main database
+      PS_DATA_SOURCE_URI: postgres://leadfair_ps_source:${LEADFAIR_SYNC_PASSWORD:?set LEADFAIR_SYNC_PASSWORD}@db:5432/leadfair_sync
+      PS_STORAGE_SOURCE_URI: postgres://leadfair_ps_storage:${LEADFAIR_PS_STORAGE_PASSWORD:?set LEADFAIR_PS_STORAGE_PASSWORD}@db:5432/leadfair_powersync
+      PS_JWT_SECRET_B64URL: ${POWERSYNC_JWT_SECRET:?set POWERSYNC_JWT_SECRET}
+      PS_JWT_AUDIENCE: ${POWERSYNC_JWT_AUDIENCE:-leadfair-powersync}
+      PS_PORT: "8080"
+    ports: ["127.0.0.1:${POWERSYNC_PORT:-8792}:8080"]
+    volumes: ["../infra/powersync:/config:ro"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    networks: [internal]
+
+  # optional OIDC provider; any OIDC provider works (set OIDC_ISSUER in .env)
+  zitadel:
+    profiles: [idp]
+    image: ghcr.io/zitadel/zitadel:v2.71.6
+    restart: unless-stopped
+    command: start-from-init --masterkeyFromEnv --tlsMode external
+    environment:
+      ZITADEL_MASTERKEY: ${ZITADEL_MASTERKEY:?set ZITADEL_MASTERKEY (32 characters)}
+      ZITADEL_EXTERNALDOMAIN: ${AUTH_DOMAIN:?set AUTH_DOMAIN}
+      ZITADEL_EXTERNALPORT: 443
+      ZITADEL_EXTERNALSECURE: "true"
+      ZITADEL_DATABASE_POSTGRES_HOST: db
+      ZITADEL_DATABASE_POSTGRES_PORT: 5432
+      ZITADEL_DATABASE_POSTGRES_DATABASE: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_USERNAME: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_PASSWORD: ${ZITADEL_DB_PASSWORD:?set ZITADEL_DB_PASSWORD}
+      ZITADEL_DATABASE_POSTGRES_USER_SSL_MODE: disable
+      ZITADEL_DATABASE_POSTGRES_ADMIN_USERNAME: postgres
+      ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD: ${POSTGRES_PASSWORD}
+      ZITADEL_DATABASE_POSTGRES_ADMIN_SSL_MODE: disable
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_USERNAME: ${ZITADEL_ADMIN_USER:-admin}
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD: ${ZITADEL_ADMIN_PASSWORD:?set ZITADEL_ADMIN_PASSWORD}
+      # second factor required, passkeys allowed (REQ-NF-045)
+      ZITADEL_DEFAULTINSTANCE_LOGINPOLICY_FORCEMFA: "true"
+      ZITADEL_DEFAULTINSTANCE_LOGINPOLICY_PASSWORDLESSTYPE: 1
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+
+networks:
+  internal:
+
+volumes:
+  pgdata:
+  caddy-data:
+  caddy-config:

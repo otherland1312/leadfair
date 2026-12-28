@@ -1,0 +1,31 @@
+# US-121/AC2: the join QR names the event before Join; the joiner waits for approval (own leads only).
+appId: app.leadfair.capture
+name: "US-121/AC2 join QR: event named, pending approval"
+tags:
+  - US-121/AC2
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- openLink: "leadfair://login?join=${JOIN}"
+- extendedWaitUntil:
+    visible:
+      id: "signin-where"
+    timeout: 10000
+- assertVisible: "Demo Expo 2027 · .*"
+- tapOn:
+    id: "login-name"
+- inputText: "Lena Aushilfe"
+- hideKeyboard
+- tapOn:
+    id: "login-join"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 10000
+- assertVisible: "Your event manager still has to confirm you.*"

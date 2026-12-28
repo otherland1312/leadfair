@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="Test Suite" tests="6" failures="0">
+    <testcase id="US-121/AC2 join QR: event named, pending approval" name="US-121/AC2 join QR: event named, pending approval" classname="US-121/AC2 join QR: event named, pending approval" file="apps/mobile/e2e/session/us121-join.yaml" time="20.954" timestamp="2026-11-28T23:03:03" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-121/AC2, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-122/AC1 invite link -&gt; signed in on the event, no technical fields" name="US-122/AC1 invite link -&gt; signed in on the event, no technical fields" classname="US-122/AC1 invite link -&gt; signed in on the event, no technical fields" file="apps/mobile/e2e/session/us122-invite.yaml" time="14.931" timestamp="2026-11-28T23:01:42" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-122/AC4 offline sign-in names the reason" name="US-122/AC4 offline sign-in names the reason" classname="US-122/AC4 offline sign-in names the reason" file="apps/mobile/e2e/session/us122-offline.yaml" time="17.049" timestamp="2026-11-28T23:02:42" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC4, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-122/AC2 sign-out then sign-in completes within 10 s" name="US-122/AC2 sign-out then sign-in completes within 10 s" classname="US-122/AC2 sign-out then sign-in completes within 10 s" file="apps/mobile/e2e/session/us122-reason.yaml" time="16.127" timestamp="2026-11-28T23:02:01" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC2, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-242/AC1 sign-out guard with unsent leads" name="US-242/AC1 sign-out guard with unsent leads" classname="US-242/AC1 sign-out guard with unsent leads" file="apps/mobile/e2e/session/us242-guard.yaml" time="16.318" timestamp="2026-11-28T23:02:21" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-242/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-413/AC1 removed member: signed out with a notice" name="US-413/AC1 removed member: signed out with a notice" classname="US-413/AC1 removed member: signed out with a notice" file="us413-removed.yaml" time="17.42" timestamp="2026-11-28T23:03:43" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-413/AC1, e2e-device" />
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

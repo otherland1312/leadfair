@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:01.285Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Oliver\",\"confidence\":0.9,\"evidence\":\"Oliver Evans\"},\"family_name\":{\"value\":\"Evans\",\"confidence\":0.9,\"evidence\":\"Oliver Evans\"},\"full_name\":{\"value\":\"Oliver Evans\",\"confidence\":0.9,\"evidence\":\"Oliver Evans\"},\"job_title\":{\"value\":\"Sales Director\",\"confidence\":0.9,\"evidence\":\"Sales Director\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Thames Engineering Ltd\",\"confidence\":0.9,\"evidence\":\"Thames Engineering Ltd\"},\"street\":{\"value\":\"14 Riverside Way\",\"confidence\":0.85,\"evidence\":\"14 Riverside Way\"},\"postal_code\":{\"value\":\"M1 1AE\",\"confidence\":0.75,\"evidence\":\"Manchester M1 1AE\"},\"city\":{\"value\":\"Manchester\",\"confidence\":0.85,\"evidence\":\"Manchester M1 1AE\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"thames-engineer.example\",\"confidence\":0.8,\"evidence\":\"thames-engineer.example\"}},\"emails\":[{\"value\":null,\"confidence\":0.3,\"evidence\":\"E oliveve@thames-engineer.example (partly blurred, exact spelling unreadable)\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1293,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 6155
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:53.286Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"dr\",\"confidence\":0.97,\"evidence\":\"dr Krzysztof Szymańska\"},\"given_name\":{\"value\":\"Krzysztof\",\"confidence\":0.95,\"evidence\":\"Krzysztof\"},\"family_name\":{\"value\":\"Szymańska\",\"confidence\":0.93,\"evidence\":\"Szymańska\"},\"full_name\":{\"value\":\"dr Krzysztof Szymańska\",\"confidence\":0.95,\"evidence\":\"dr Krzysztof Szymańska\"},\"job_title\":{\"value\":\"Kierownik Działu Zakupów\",\"confidence\":0.97,\"evidence\":\"Kierownik Działu Zakupów\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Bałtyk Systemy Sp. z o.o.\",\"confidence\":0.97,\"evidence\":\"Bałtyk Systemy Sp. z o.o.\"},\"street\":{\"value\":\"ul. Przemysłowa 5\",\"confidence\":0.96,\"evidence\":\"ul. Przemysłowa 5\"},\"postal_code\":{\"value\":\"31-002\",\"confidence\":0.96,\"evidence\":\"31-002 Kraków\"},\"city\":{\"value\":\"Kraków\",\"confidence\":0.96,\"evidence\":\"31-002 Kraków\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.baltyk-systemy.example\",\"confidence\":0.96,\"evidence\":\"www.baltyk-systemy.example\"}},\"emails\":[{\"value\":\"krzysztof.szymanska@baltyk-systemy.example\",\"confidence\":0.93,\"evidence\":\"e-mail krzysztof.szymanska@baltyk-systemy.example\"}],\"phones\":[{\"value\":\"+48 205 855 727\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"tel. +48 205 855 727\"},{\"value\":\"+48 274 572 699\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"kom. +48 274 572 699\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 913,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1795
+ },
+ "recordedLatencyMs": 6454
+}

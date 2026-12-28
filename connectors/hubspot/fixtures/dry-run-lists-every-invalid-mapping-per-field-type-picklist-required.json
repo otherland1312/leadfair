@@ -1,0 +1,887 @@
+{
+ "name": "hubspot: TST-005 REQ-F-004 dry-run lists every invalid mapping per field: type, picklist, required",
+ "source": "simulator",
+ "meta": {
+  "seed": "ab1cf3c9",
+  "now": "2026-11-28T21:39:51.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:51.999Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/oauth/v1/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "client_id": "sim-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code": "redacted-code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "token_type": "bearer",
+     "refresh_token": "redacted-refresh_token",
+     "access_token": "redacted-access_token",
+     "expires_in": 1800
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/account-info/v3/details"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "portalId": 4242,
+     "accountType": "DEVELOPER_TEST",
+     "timeZone": "Europe/Berlin",
+     "companyCurrency": "EUR",
+     "additionalCurrencies": [],
+     "utcOffset": "+01:00",
+     "utcOffsetMilliseconds": 3600000,
+     "uiDomain": "app-eu1.hubspot.com",
+     "dataHostingLocation": "eu1"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/contacts/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/contacts",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "contactinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/companies/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/companies",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "companyinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/companies",
+    "query": {
+     "archived": "false"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "results": [
+      {
+       "name": "name",
+       "label": "name",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "domain",
+       "label": "domain",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "website",
+       "label": "website",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "city",
+       "label": "city",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "country",
+       "label": "country",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "phone",
+       "label": "phone",
+       "type": "string",
+       "fieldType": "phonenumber",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "industry",
+       "label": "industry",
+       "type": "enumeration",
+       "fieldType": "select",
+       "options": [
+        {
+         "label": "MACHINERY",
+         "value": "MACHINERY",
+         "hidden": false
+        },
+        {
+         "label": "AUTOMOTIVE",
+         "value": "AUTOMOTIVE",
+         "hidden": false
+        },
+        {
+         "label": "COMPUTER_SOFTWARE",
+         "value": "COMPUTER_SOFTWARE",
+         "hidden": false
+        },
+        {
+         "label": "LOGISTICS_AND_SUPPLY_CHAIN",
+         "value": "LOGISTICS_AND_SUPPLY_CHAIN",
+         "hidden": false
+        }
+       ],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "numberofemployees",
+       "label": "numberofemployees",
+       "type": "number",
+       "fieldType": "number",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "annualrevenue",
+       "label": "annualrevenue",
+       "type": "number",
+       "fieldType": "number",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "hubspot_owner_id",
+       "label": "hubspot_owner_id",
+       "type": "enumeration",
+       "fieldType": "select",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "hs_object_id",
+       "label": "hs_object_id",
+       "type": "number",
+       "fieldType": "number",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": true
+       }
+      },
+      {
+       "name": "createdate",
+       "label": "createdate",
+       "type": "datetime",
+       "fieldType": "date",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": true
+       }
+      },
+      {
+       "name": "leadfair_id",
+       "label": "LeadFair id",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": true,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/contacts",
+    "query": {
+     "archived": "false"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "results": [
+      {
+       "name": "firstname",
+       "label": "firstname",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "lastname",
+       "label": "lastname",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "email",
+       "label": "email",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "company",
+       "label": "company",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "jobtitle",
+       "label": "jobtitle",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "phone",
+       "label": "phone",
+       "type": "string",
+       "fieldType": "phonenumber",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "mobilephone",
+       "label": "mobilephone",
+       "type": "string",
+       "fieldType": "phonenumber",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "website",
+       "label": "website",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "address",
+       "label": "address",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "city",
+       "label": "city",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "zip",
+       "label": "zip",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "country",
+       "label": "country",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "state",
+       "label": "state",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "lifecyclestage",
+       "label": "lifecyclestage",
+       "type": "enumeration",
+       "fieldType": "radio",
+       "options": [
+        {
+         "label": "subscriber",
+         "value": "subscriber",
+         "hidden": false
+        },
+        {
+         "label": "lead",
+         "value": "lead",
+         "hidden": false
+        },
+        {
+         "label": "marketingqualifiedlead",
+         "value": "marketingqualifiedlead",
+         "hidden": false
+        },
+        {
+         "label": "salesqualifiedlead",
+         "value": "salesqualifiedlead",
+         "hidden": false
+        },
+        {
+         "label": "opportunity",
+         "value": "opportunity",
+         "hidden": false
+        },
+        {
+         "label": "customer",
+         "value": "customer",
+         "hidden": false
+        },
+        {
+         "label": "evangelist",
+         "value": "evangelist",
+         "hidden": false
+        },
+        {
+         "label": "other",
+         "value": "other",
+         "hidden": false
+        }
+       ],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "hs_lead_status",
+       "label": "hs_lead_status",
+       "type": "enumeration",
+       "fieldType": "select",
+       "options": [
+        {
+         "label": "NEW",
+         "value": "NEW",
+         "hidden": false
+        },
+        {
+         "label": "OPEN",
+         "value": "OPEN",
+         "hidden": false
+        },
+        {
+         "label": "IN_PROGRESS",
+         "value": "IN_PROGRESS",
+         "hidden": false
+        },
+        {
+         "label": "OPEN_DEAL",
+         "value": "OPEN_DEAL",
+         "hidden": false
+        },
+        {
+         "label": "UNQUALIFIED",
+         "value": "UNQUALIFIED",
+         "hidden": false
+        },
+        {
+         "label": "ATTEMPTED_TO_CONTACT",
+         "value": "ATTEMPTED_TO_CONTACT",
+         "hidden": false
+        },
+        {
+         "label": "CONNECTED",
+         "value": "CONNECTED",
+         "hidden": false
+        },
+        {
+         "label": "BAD_TIMING",
+         "value": "BAD_TIMING",
+         "hidden": false
+        }
+       ],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "hs_object_id",
+       "label": "hs_object_id",
+       "type": "number",
+       "fieldType": "number",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": true
+       }
+      },
+      {
+       "name": "createdate",
+       "label": "createdate",
+       "type": "datetime",
+       "fieldType": "date",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": true
+       }
+      },
+      {
+       "name": "lastmodifieddate",
+       "label": "lastmodifieddate",
+       "type": "datetime",
+       "fieldType": "date",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": true
+       }
+      },
+      {
+       "name": "budget_eur",
+       "label": "budget_eur",
+       "type": "number",
+       "fieldType": "number",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "booth_interest",
+       "label": "booth_interest",
+       "type": "enumeration",
+       "fieldType": "checkbox",
+       "options": [
+        {
+         "label": "Drives",
+         "value": "Drives",
+         "hidden": false
+        },
+        {
+         "label": "Sensors",
+         "value": "Sensors",
+         "hidden": false
+        },
+        {
+         "label": "Software",
+         "value": "Software",
+         "hidden": false
+        }
+       ],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "hubspot_owner_id",
+       "label": "hubspot_owner_id",
+       "type": "enumeration",
+       "fieldType": "select",
+       "options": [],
+       "hasUniqueValue": false,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      },
+      {
+       "name": "leadfair_id",
+       "label": "LeadFair id",
+       "type": "string",
+       "fieldType": "text",
+       "options": [],
+       "hasUniqueValue": true,
+       "calculated": false,
+       "hidden": false,
+       "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": false,
+        "readOnlyValue": false
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+# US-210/AC1 (D36): the trainee types in the card of a customer: the lead screen names the customer
+# ("Customer Müller Hydraulik GmbH · J. Weber") within 3 s, through the real capture path (no deep link), and the
+# contact type becomes "customer".
+appId: app.leadfair.capture
+name: "US-210/AC1 type-in of an existing customer: the lead screen shows the customer line"
+tags:
+  - US-210/AC1
+  - e2e-device
+---
+- runFlow: _dev.yaml
+- runFlow: ../team/_login.yaml
+- extendedWaitUntil:
+    visible:
+      id: "scan-typein"
+    timeout: 15000
+- tapOn:
+    id: "scan-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 5000
+    optional: true
+# dev builds only: a LogBox sheet that the tap opened (the dev error toast sits over the button) is put away
+- runFlow:
+    when:
+      visible: "Console Error"
+    commands:
+      - tapOn: "Dismiss"
+      - tapOn:
+          id: "scan-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 10000
+- inputText: "Klaus"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Becker"
+- tapOn:
+    id: "field-email"
+- inputText: "k.becker2@mueller-hydraulik.example"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Customer Müller Hydraulik GmbH · J. Weber"
+    timeout: 15000
+- takeScreenshot: results/us210-typein-label

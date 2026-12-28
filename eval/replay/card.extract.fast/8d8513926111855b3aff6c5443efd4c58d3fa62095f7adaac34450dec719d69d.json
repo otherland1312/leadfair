@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:24.159Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Elisabeth\",\"confidence\":0.97,\"evidence\":\"Elisabeth Wagner\"},\"family_name\":{\"value\":\"Wagner\",\"confidence\":0.97,\"evidence\":\"Elisabeth Wagner\"},\"full_name\":{\"value\":\"Elisabeth Wagner\",\"confidence\":0.97,\"evidence\":\"Elisabeth Wagner\"},\"job_title\":{\"value\":\"Leiterin Qualitätsmanagement\",\"confidence\":0.95,\"evidence\":\"Leiterin Qualitätsmanagement\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Alpin Messtechnik GmbH\",\"confidence\":0.97,\"evidence\":\"Alpin Messtechnik GmbH\"},\"street\":{\"value\":\"Mariahilfer Straße 45\",\"confidence\":0.95,\"evidence\":\"Mariahilfer Straße 45\"},\"postal_code\":{\"value\":\"8010\",\"confidence\":0.95,\"evidence\":\"A-8010 Graz\"},\"city\":{\"value\":\"Graz\",\"confidence\":0.95,\"evidence\":\"A-8010 Graz\"},\"country\":{\"value\":\"Österreich\",\"confidence\":0.9,\"evidence\":\"Österreich\"},\"website\":{\"value\":\"www.alpin-messtech.example\",\"confidence\":0.95,\"evidence\":\"www.alpin-messtech.example\"}},\"emails\":[{\"value\":\"wagner@alpin-messtech.example\",\"confidence\":0.95,\"evidence\":\"E-Mail wagner@alpin-messtech.example\"}],\"phones\":[{\"value\":\"+43 20 098 7184\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"Tel. +43 20 098 7184\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 837,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1800
+ },
+ "recordedLatencyMs": 8833
+}

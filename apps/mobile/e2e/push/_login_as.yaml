@@ -1,0 +1,37 @@
+# Helper (no tag): sign in as ${LOGIN} with the dev e-mail login, the event ${EVENT} chosen, camera closed.
+appId: app.leadfair.capture
+---
+- launchApp
+- runFlow:
+    when:
+      visible:
+        id: "login-email"
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "login-dev-email"
+      - tapOn:
+          id: "login-dev-email"
+      - inputText: ${LOGIN}
+      - hideKeyboard
+      - scrollUntilVisible:
+          element:
+            id: "login-submit"
+      - tapOn:
+          id: "login-submit"
+      - extendedWaitUntil:
+          notVisible:
+            id: "login-submit"
+          timeout: 20000
+- runFlow:
+    when:
+      visible: "Choose your event"
+    commands:
+      - tapOn: ${EVENT}
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"

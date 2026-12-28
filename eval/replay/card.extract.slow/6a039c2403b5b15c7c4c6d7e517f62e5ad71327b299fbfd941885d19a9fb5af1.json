@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:09.790Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"伟\",\"confidence\":0.9,\"evidence\":\"赵伟\"},\"family_name\":{\"value\":\"赵\",\"confidence\":0.9,\"evidence\":\"赵伟\"},\"full_name\":{\"value\":\"赵伟\",\"confidence\":0.98,\"evidence\":\"赵伟\"},\"job_title\":{\"value\":\"销售经理\",\"confidence\":0.97,\"evidence\":\"销售经理\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"宏达机械有限公司\",\"confidence\":0.97,\"evidence\":\"宏达机械有限公司\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.hongda.example\",\"confidence\":0.97,\"evidence\":\"www.hongda.example\"}},\"emails\":[{\"value\":\"zhao@hongda.example\",\"confidence\":0.97,\"evidence\":\"邮箱 zhao@hongda.example\"}],\"phones\":[{\"value\":\"+86 263 4129 9873\",\"type\":\"other\",\"confidence\":0.93,\"evidence\":\"电话 +86 263 4129 9873\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 709,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1727
+ },
+ "recordedLatencyMs": 5592
+}

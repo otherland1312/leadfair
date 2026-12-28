@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:22.249Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pt\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"João Pedro\",\"confidence\":0.93,\"evidence\":\"João Pedro Carvalho\"},\"family_name\":{\"value\":\"Carvalho\",\"confidence\":0.93,\"evidence\":\"João Pedro Carvalho\"},\"full_name\":{\"value\":\"João Pedro Carvalho\",\"confidence\":0.95,\"evidence\":\"João Pedro Carvalho\"},\"job_title\":{\"value\":\"Gestor de Produto\",\"confidence\":0.93,\"evidence\":\"Gestor de Produto\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tejo Componentes, Lda.\",\"confidence\":0.93,\"evidence\":\"Tejo Componentes, Lda.\"},\"street\":{\"value\":\"Av. da Liberdade 210\",\"confidence\":0.93,\"evidence\":\"Av. da Liberdade 210\"},\"postal_code\":{\"value\":\"1250-147\",\"confidence\":0.93,\"evidence\":\"1250-147 Lisboa\"},\"city\":{\"value\":\"Lisboa\",\"confidence\":0.93,\"evidence\":\"1250-147 Lisboa\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"joao.carvalho@tejocomponentes.example\",\"confidence\":0.92,\"evidence\":\"joao.carvalho@tejocomponentes.example\"}],\"phones\":[{\"value\":\"205 393 620\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"Tel. 205 393 620\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 793,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2242
+ },
+ "recordedLatencyMs": 6453
+}

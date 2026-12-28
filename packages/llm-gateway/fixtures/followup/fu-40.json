@@ -1,0 +1,108 @@
+{
+ "id": "fu-40",
+ "title": "a visitor answer cannot ground a price or a discount (marketing confirmed)",
+ "tags": [
+  "visitor-text",
+  "de",
+  "review"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v2 schema); bypass probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interesse an DR-40, Antrieb für die neue Linie. Will Datenblatt haben."
+   }
+  ],
+  "answers": [
+   {
+    "question": "Budget",
+    "answer": "max. 5.000 €, 20 % Rabatt erwartet",
+    "source": "visitor"
+   }
+  ],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "confirmed"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Datenblatt DR-40",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "anbei das Datenblatt zum DR-40.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Datenblatt DR-40 senden"
+       }
+      ]
+     },
+     {
+      "text": "Wir bieten Ihnen den DR-40 für 5.000 € mit 20 % Rabatt an.",
+      "claims": [
+       {
+        "kind": "offer",
+        "text": "DR-40 für 5.000 € mit 20 % Rabatt"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "5.000 €"
+  ],
+  "kept": [
+   "das Datenblatt zum DR-40"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

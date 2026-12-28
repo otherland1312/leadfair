@@ -1,0 +1,21 @@
+{
+  "name": "@leadfair/sync-core",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "description": "Offline sync contract shared by device and server: HLC, mutation schema, per-field merge (SPEC-05, ADR-003)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@leadfair/domain": "workspace:*",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0"
+  }
+}

@@ -1,0 +1,33 @@
+# US-122/AC2: after a sign-out, a new sign-in completes or names a reason within 10 s (the old 45 s hang).
+appId: app.leadfair.capture
+name: "US-122/AC2 sign-out then sign-in completes within 10 s"
+tags:
+  - US-122/AC2
+  - e2e-device
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- tapOn:
+    id: "scan-done"
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element: "Sign out"
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible:
+      id: "login-version"
+    timeout: 10000
+- openLink: "leadfair://login?invite=${INVITE2}"
+- extendedWaitUntil:
+    visible:
+      id: "signin-confirm"
+    timeout: 10000
+- tapOn:
+    id: "signin-go"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 10000

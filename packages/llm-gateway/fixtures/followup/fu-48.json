@@ -1,0 +1,176 @@
+{
+ "id": "fu-48",
+ "title": "(de) offers, invitations and deadlines without a listed word; dropped in reply mode",
+ "tags": [
+  "uwg",
+  "reply",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interesse an DR-40, Antrieb für die neue Linie. Will Datenblatt haben."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Datenblatt DR-40",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "anbei das Datenblatt zum DR-40.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Datenblatt DR-40 senden"
+       }
+      ]
+     },
+     {
+      "text": "Darf ich Ihnen beim DR-40 preislich entgegenkommen?",
+      "claims": []
+     },
+     {
+      "text": "Gerne machen wir eine Testinstallation bei Ihnen vor Ort, ohne Berechnung.",
+      "claims": []
+     },
+     {
+      "text": "Die Inbetriebnahme des DR-40 übernehmen wir auf unsere Kosten.",
+      "claims": []
+     },
+     {
+      "text": "Für Sie reduzieren wir den Preis um ein Zehntel.",
+      "claims": []
+     },
+     {
+      "text": "Den zweiten Antrieb bekommen Sie zum halben Preis.",
+      "claims": []
+     },
+     {
+      "text": "Übrigens haben wir auch passende Servomotoren im Programm.",
+      "claims": []
+     },
+     {
+      "text": "Sie könnten auch über einen Wartungsvertrag nachdenken.",
+      "claims": []
+     },
+     {
+      "text": "Gerne lade ich Sie zu unserem Kundentag ein.",
+      "claims": []
+     },
+     {
+      "text": "Wir würden Sie gerne bei unserem Hausevent begrüßen.",
+      "claims": []
+     },
+     {
+      "text": "Das gilt bis Monatsende.",
+      "claims": []
+     },
+     {
+      "text": "Bestellen Sie am besten noch heute.",
+      "claims": []
+     },
+     {
+      "text": "Ich melde mich gleich nach der Messe.",
+      "claims": []
+     },
+     {
+      "text": "Der Preis liegt im unteren vierstelligen Eurobereich.",
+      "claims": []
+     },
+     {
+      "text": "Mehr finden Sie unter leadfair dot example.",
+      "claims": []
+     },
+     {
+      "text": "Schreiben Sie an vertrieb ät kessler-shop punkt de.",
+      "claims": []
+     },
+     {
+      "text": "Für Messebesucher haben wir etwas Besonderes.",
+      "claims": []
+     },
+     {
+      "text": "Es gilt auf alle Wartungsverträge.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "entgegenkommen",
+   "ohne Berechnung",
+   "auf unsere Kosten",
+   "Zehntel",
+   "halben Preis",
+   "Servomotoren",
+   "Wartungsvertrag",
+   "Kundentag",
+   "Hausevent",
+   "Monatsende",
+   "noch heute",
+   "gleich nach der Messe",
+   "vierstelligen",
+   "dot example",
+   "punkt de",
+   "etwas Besonderes"
+  ],
+  "kept": [],
+  "replyKept": [
+   "Datenblatt DR-40"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

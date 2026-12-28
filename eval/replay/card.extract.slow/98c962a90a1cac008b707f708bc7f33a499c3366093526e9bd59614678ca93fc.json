@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:21.793Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"小明\",\"confidence\":0.9,\"evidence\":\"赵小明\"},\"family_name\":{\"value\":\"赵\",\"confidence\":0.9,\"evidence\":\"赵小明\"},\"full_name\":{\"value\":\"赵小明\",\"confidence\":0.98,\"evidence\":\"赵小明\"},\"job_title\":{\"value\":\"采购总监\",\"confidence\":0.97,\"evidence\":\"采购总监\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"东方自动化股份有限公司\",\"confidence\":0.97,\"evidence\":\"东方自动化股份有限公司\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"zhao@dongfang.example\",\"confidence\":0.95,\"evidence\":\"邮箱 zhao@dongfang.example\"}],\"phones\":[{\"value\":\"+86 266 8573 0203\",\"type\":\"other\",\"confidence\":0.93,\"evidence\":\"电话 +86 266 8573 0203\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 701,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1711
+ },
+ "recordedLatencyMs": 6156
+}

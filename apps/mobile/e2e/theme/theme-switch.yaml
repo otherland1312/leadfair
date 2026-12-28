@@ -1,0 +1,46 @@
+# Settings → Appearance: pick a stylized theme, it applies at once, survives a restart,
+# and System restores the OS theme. Params: DEVICE_KEY, API (see ../_harness/README.md).
+appId: app.leadfair.capture
+name: "XG-VA-7 theme picker switches the theme live and keeps it after a restart"
+tags:
+  - XG-VA-7
+---
+- runFlow: ../_harness/login-event.yaml
+- tapOn:
+    id: "scan-close"
+- tapOn:
+    id: "tab-settings"
+- scrollUntilVisible:
+    element:
+      id: "theme-fair"
+    direction: DOWN
+- tapOn:
+    id: "theme-fair"
+- assertVisible:
+    id: "theme-fair-selected"
+- runFlow: ../_harness/restart-app.yaml
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- tapOn:
+    id: "scan-close"
+- tapOn:
+    id: "tab-settings"
+- scrollUntilVisible:
+    element:
+      id: "theme-fair-selected"
+    direction: DOWN
+- assertVisible:
+    id: "theme-fair-selected"
+# System is the first entry (Studio pair after it, then the other themes): back up to it
+- scrollUntilVisible:
+    element:
+      id: "theme-system"
+    direction: UP
+- tapOn:
+    id: "theme-system"
+- assertVisible:
+    id: "theme-system-selected"
+- assertNotVisible:
+    id: "theme-fair-selected"

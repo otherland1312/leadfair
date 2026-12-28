@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:01.106Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"sv\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Linnéa\",\"confidence\":0.97,\"evidence\":\"Linnéa Åkesson\"},\"family_name\":{\"value\":\"Åkesson\",\"confidence\":0.97,\"evidence\":\"Linnéa Åkesson\"},\"full_name\":{\"value\":\"Linnéa Åkesson\",\"confidence\":0.97,\"evidence\":\"Linnéa Åkesson\"},\"job_title\":{\"value\":\"Inköpschef\",\"confidence\":0.93,\"evidence\":\"Inköpschef\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Norrfors Hydraulik AB\",\"confidence\":0.97,\"evidence\":\"Norrfors Hydraulik AB\"},\"street\":{\"value\":\"Industrigatan 9\",\"confidence\":0.95,\"evidence\":\"Industrigatan 9\"},\"postal_code\":{\"value\":\"722 12\",\"confidence\":0.9,\"evidence\":\"722 12 Västerås\"},\"city\":{\"value\":\"Västerås\",\"confidence\":0.93,\"evidence\":\"722 12 Västerås\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"linnea.akesson@norrfors.example\",\"confidence\":0.95,\"evidence\":\"linnea.akesson@norrfors.example\"}],\"phones\":[{\"value\":\"071 160 46 99\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tel 071 160 46 99\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1271,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2338
+ },
+ "recordedLatencyMs": 10166
+}

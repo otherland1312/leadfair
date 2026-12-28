@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:33.994Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Oliver\",\"confidence\":0.93,\"evidence\":\"Oliver Grant\"},\"family_name\":{\"value\":\"Grant\",\"confidence\":0.93,\"evidence\":\"Oliver Grant\"},\"full_name\":{\"value\":\"Oliver Grant\",\"confidence\":0.94,\"evidence\":\"Oliver Grant\"},\"job_title\":{\"value\":\"Senior Buyer\",\"confidence\":0.92,\"evidence\":\"Senior Buyer\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Harrow & Finch Instruments plc\",\"confidence\":0.9,\"evidence\":\"Harrow & Finch Instruments plc\"},\"street\":{\"value\":\"48 Canal Street\",\"confidence\":0.85,\"evidence\":\"48 Canal Street\"},\"postal_code\":{\"value\":\"B1 2NP\",\"confidence\":0.8,\"evidence\":\"Birmingham B1 2NP\"},\"city\":{\"value\":\"Birmingham\",\"confidence\":0.88,\"evidence\":\"Birmingham B1 2NP\"},\"country\":{\"value\":\"United Kingdom\",\"confidence\":0.95,\"evidence\":\"United Kingdom\"},\"website\":{\"value\":\"harrowfinch.example\",\"confidence\":0.8,\"evidence\":\"harrowfinch.example\"}},\"emails\":[{\"value\":\"o.grant@harrowfinch.example\",\"confidence\":0.85,\"evidence\":\"o.grant@harrowfinch.example\"}],\"phones\":[{\"value\":\"+44 121 496 0733\",\"type\":\"other\",\"confidence\":0.8,\"evidence\":\"+44 121 496 0733\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 797,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2241
+ },
+ "recordedLatencyMs": 7602
+}

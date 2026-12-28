@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:53.571Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Kevin\",\"confidence\":0.98,\"evidence\":\"Kevin O'Brien\"},\"family_name\":{\"value\":\"O'Brien\",\"confidence\":0.98,\"evidence\":\"Kevin O'Brien\"},\"full_name\":{\"value\":\"Kevin O'Brien\",\"confidence\":0.98,\"evidence\":\"Kevin O'Brien\"},\"job_title\":{\"value\":\"Director, Channel Sales\",\"confidence\":0.97,\"evidence\":\"Director, Channel Sales\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Northwind Robotics, Inc.\",\"confidence\":0.97,\"evidence\":\"Northwind Robotics, Inc.\"},\"street\":{\"value\":\"Building A-3, 1200 Innovation Drive\",\"confidence\":0.95,\"evidence\":\"Building A-3, 1200 Innovation Drive\"},\"postal_code\":{\"value\":\"27606\",\"confidence\":0.97,\"evidence\":\"Raleigh, NC 27606\"},\"city\":{\"value\":\"Raleigh\",\"confidence\":0.97,\"evidence\":\"Raleigh, NC 27606\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"northwindrobotics.example\",\"confidence\":0.95,\"evidence\":\"northwindrobotics.example\"}},\"emails\":[{\"value\":\"kobrien@northwind-robotics.example\",\"confidence\":0.96,\"evidence\":\"kobrien@northwind-robotics.example\"}],\"phones\":[{\"value\":\"(919) 555-0142\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Office (919) 555-0142\"},{\"value\":\"(919) 555-0187\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Mobile (919) 555-0187\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 866,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2264
+ },
+ "recordedLatencyMs": 9026
+}

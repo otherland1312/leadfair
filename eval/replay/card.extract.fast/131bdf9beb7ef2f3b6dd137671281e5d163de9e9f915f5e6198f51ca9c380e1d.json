@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T16:28:12.183Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Lachlan\",\"confidence\":0.97,\"evidence\":\"Lachlan McKenzie\"},\"family_name\":{\"value\":\"McKenzie\",\"confidence\":0.97,\"evidence\":\"Lachlan McKenzie\"},\"full_name\":{\"value\":\"Lachlan McKenzie\",\"confidence\":0.97,\"evidence\":\"Lachlan McKenzie\"},\"job_title\":{\"value\":\"National Sales Manager\",\"confidence\":0.96,\"evidence\":\"National Sales Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Wattle Creek Pumps Pty Ltd\",\"confidence\":0.95,\"evidence\":\"Wattle Creek Pumps Pty Ltd\"},\"street\":{\"value\":\"88 Raglan St\",\"confidence\":0.95,\"evidence\":\"88 Raglan St\"},\"postal_code\":{\"value\":\"3072\",\"confidence\":0.95,\"evidence\":\"Preston VIC 3072\"},\"city\":{\"value\":\"Preston VIC\",\"confidence\":0.85,\"evidence\":\"Preston VIC 3072\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"lachlan@wattlecreekpumps.example\",\"confidence\":0.93,\"evidence\":\"lachlan@wattlecreekpumps.example\"}],\"phones\":[{\"value\":\"(03) 5550 2240\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Ph (03) 5550 2240\"},{\"value\":\"0491 570 006\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"M 0491 570 006\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1138,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2361
+ },
+ "recordedLatencyMs": 6964
+}

@@ -1,0 +1,47 @@
+# US-241/AC2 (D30): on a conversation, "Hand to…" shows the event team strip; picking a colleague (with a note) makes
+# them the owner. The phone (booth@demo.test) hands its own conversation with Emma Roth to Jonas; the API (the team
+# view Jonas's phone receives) shows Jonas as owner, handed by the phone, with the note as a team entry.
+appId: app.leadfair.capture
+name: "US-241/AC2 'Hand to…' shows the event team strip; picking a colleague with a note makes them owner"
+tags:
+  - US-241/AC2
+  - e2e-device
+---
+- runFlow: _login.yaml
+- openLink: "leadfair://conversation/${EMMA}"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-handover"
+    timeout: 30000
+- tapOn:
+    id: "conversation-handover"
+- extendedWaitUntil:
+    visible:
+      id: "handover-strip"
+    timeout: 10000
+- assertVisible:
+    id: "handover-confirm"
+    enabled: false
+- tapOn:
+    id: "handover-member-${JONAS_ID}"
+- tapOn:
+    id: "handover-note"
+- inputText: "Hydraulics question, please come to booth 3"
+- hideKeyboard
+- takeScreenshot: results/us241-handover-sheet
+- tapOn:
+    id: "handover-confirm"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-handover-(done|pending)"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: "conversation-handover-done"
+    timeout: 30000
+- runScript:
+    file: api.js
+    env:
+      ACTION: check-owner
+      LEAD: ${EMMA}
+- takeScreenshot: results/us241-handed

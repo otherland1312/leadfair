@@ -1,0 +1,92 @@
+{
+ "id": "fu-61",
+ "title": "price discounts on a requested price list are not kept (\"preis…\" prefix)",
+ "tags": [
+  "reply",
+  "uwg",
+  "task",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Möchte die Preisliste."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Preisnachlass 10 % auf Preisliste",
+    "dueOn": null
+   },
+   {
+    "text": "Preisvorteil Preisliste senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuch",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Es hat mich gefreut, mit Ihnen zu sprechen.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Preisnachlass",
+   "Preisvorteil",
+   "10 %"
+  ],
+  "kept": [],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

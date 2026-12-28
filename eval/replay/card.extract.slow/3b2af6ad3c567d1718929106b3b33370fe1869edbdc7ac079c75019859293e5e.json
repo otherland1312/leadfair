@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:38.010Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":2,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"George\",\"confidence\":0.97,\"evidence\":\"George Taylor\"},\"family_name\":{\"value\":\"Taylor\",\"confidence\":0.97,\"evidence\":\"George Taylor\"},\"full_name\":{\"value\":\"George Taylor\",\"confidence\":0.97,\"evidence\":\"George Taylor\"},\"job_title\":{\"value\":\"Procurement Manager\",\"confidence\":0.97,\"evidence\":\"Procurement Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Thames Instruments Limited\",\"confidence\":0.95,\"evidence\":\"Thames Instruments Limited\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"United Kingdom\",\"confidence\":0.95,\"evidence\":\"United Kingdom\"},\"website\":{\"value\":\"www.thames-instrume.example\",\"confidence\":0.9,\"evidence\":\"www.thames-instrume.example\"}},\"emails\":[{\"value\":\"taylor@thames-instrume.example\",\"confidence\":0.92,\"evidence\":\"E taylor@thames-instrume.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0446\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +44 20 7946 0446\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 739,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 5311
+}

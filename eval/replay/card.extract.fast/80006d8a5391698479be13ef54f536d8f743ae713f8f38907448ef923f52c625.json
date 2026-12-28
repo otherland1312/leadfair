@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:12.298Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.95,\"evidence\":\"Dr James Brown\"},\"given_name\":{\"value\":\"James\",\"confidence\":0.95,\"evidence\":\"Dr James Brown\"},\"family_name\":{\"value\":\"Brown\",\"confidence\":0.95,\"evidence\":\"Dr James Brown\"},\"full_name\":{\"value\":\"Dr James Brown\",\"confidence\":0.95,\"evidence\":\"Dr James Brown\"},\"job_title\":{\"value\":\"Procurement Manager\",\"confidence\":0.95,\"evidence\":\"Procurement Manager\"},\"department\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"company\":{\"value\":\"Pennine Instruments plc\",\"confidence\":0.95,\"evidence\":\"Pennine Instruments plc\"},\"street\":{\"value\":\"Unit 7, Harbour Park\",\"confidence\":0.95,\"evidence\":\"Unit 7, Harbour Park\"},\"postal_code\":{\"value\":\"M1 1AE\",\"confidence\":0.95,\"evidence\":\"Manchester M1 1AE\"},\"city\":{\"value\":\"Manchester\",\"confidence\":0.95,\"evidence\":\"Manchester M1 1AE\"},\"country\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"website\":{\"value\":\"www.pennine-instrume.example\",\"confidence\":0.9,\"evidence\":\"www.pennine-instrume.example\"}},\"emails\":[{\"value\":\"brown@pennine-instrume.example\",\"confidence\":0.9,\"evidence\":\"E brown@pennine-instrume.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0831\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +44 20 7946 0831\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1268,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1767
+ },
+ "recordedLatencyMs": 5766
+}

@@ -1,0 +1,984 @@
+{
+ "version": 1,
+ "seed": 20261128,
+ "width": 1280,
+ "height": 960,
+ "cards": [
+  {
+   "file": "cards/fx-01.jpg",
+   "corners": [
+    [
+     62.9,
+     338
+    ],
+    [
+     929.4,
+     87.6
+    ],
+    [
+     1085.6,
+     502.5
+    ],
+    [
+     268.5,
+     885.1
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Maximilian",
+   "lastName": "Wagner",
+   "company": "Lindner Verpackung SE",
+   "tags": [
+    "clutter"
+   ]
+  },
+  {
+   "file": "cards/fx-02.jpg",
+   "corners": [
+    [
+     396.3,
+     322.6
+    ],
+    [
+     1086.1,
+     325.2
+    ],
+    [
+     1126.9,
+     770.8
+    ],
+    [
+     329.1,
+     727
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Emily",
+   "lastName": "Wilson",
+   "company": "Thames Systems Ltd.",
+   "tags": [
+    "clutter-hard",
+    "thumb"
+   ]
+  },
+  {
+   "file": "cards/fx-03.jpg",
+   "corners": [
+    [
+     233.7,
+     342.7
+    ],
+    [
+     951.3,
+     201.2
+    ],
+    [
+     1032.8,
+     630
+    ],
+    [
+     298,
+     743.8
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Jessica",
+   "lastName": "Williams",
+   "company": "Summit Robotics Corp.",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-04.jpg",
+   "corners": [
+    [
+     218.1,
+     411.2
+    ],
+    [
+     1000.9,
+     103.9
+    ],
+    [
+     1106.6,
+     589.1
+    ],
+    [
+     396.5,
+     779.1
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Léa",
+   "lastName": "Girard",
+   "company": "Azur Électronique SARL",
+   "tags": [
+    "clutter"
+   ]
+  },
+  {
+   "file": "cards/fx-05.jpg",
+   "corners": [
+    [
+     298.9,
+     228.6
+    ],
+    [
+     848.6,
+     339.1
+    ],
+    [
+     816.7,
+     624.8
+    ],
+    [
+     244.3,
+     584
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Markus",
+   "lastName": "Bauer",
+   "company": "Tauern Messtechnik AG",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-06.jpg",
+   "corners": [
+    [
+     296.4,
+     163.5
+    ],
+    [
+     1021,
+     463.2
+    ],
+    [
+     848.8,
+     878.5
+    ],
+    [
+     124.6,
+     576.1
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Giulia",
+   "lastName": "Ricci",
+   "company": "Dolomiti Meccanica S.p.A.",
+   "tags": [
+    "clutter-hard",
+    "thumb"
+   ]
+  },
+  {
+   "file": "cards/fx-07.jpg",
+   "corners": [
+    [
+     594.5,
+     168.2
+    ],
+    [
+     1006.7,
+     242.8
+    ],
+    [
+     833.5,
+     845
+    ],
+    [
+     473.9,
+     723.7
+    ]
+   ],
+   "portrait": true,
+   "firstName": "Simone",
+   "lastName": "Brunner",
+   "company": "Limmat Automation GmbH",
+   "tags": [
+    "clutter",
+    "portrait"
+   ]
+  },
+  {
+   "file": "cards/fx-08.jpg",
+   "corners": [
+    [
+     266.2,
+     418.4
+    ],
+    [
+     934.1,
+     270.1
+    ],
+    [
+     1020.7,
+     576.8
+    ],
+    [
+     414.5,
+     839.6
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Agnieszka",
+   "lastName": "Lewandowski",
+   "company": "Bałtyk Technika sp. z o.o.",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-09.jpg",
+   "corners": [
+    [
+     218.1,
+     522.7
+    ],
+    [
+     813.5,
+     341.4
+    ],
+    [
+     884.6,
+     708.5
+    ],
+    [
+     315.1,
+     821.3
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Maximilian",
+   "lastName": "Schmidt",
+   "company": "Sonnen Antriebstechnik GmbH & Co. KG",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-10.jpg",
+   "corners": [
+    [
+     155.2,
+     315.5
+    ],
+    [
+     949.2,
+     321.5
+    ],
+    [
+     920.2,
+     807.5
+    ],
+    [
+     137,
+     730.9
+    ]
+   ],
+   "portrait": false,
+   "firstName": "George",
+   "lastName": "Wilson",
+   "company": "Thames Instruments PLC",
+   "tags": [
+    "clutter",
+    "thumb"
+   ]
+  },
+  {
+   "file": "cards/fx-11.jpg",
+   "corners": [
+    [
+     219.4,
+     318.4
+    ],
+    [
+     870.9,
+     196.7
+    ],
+    [
+     869.1,
+     575
+    ],
+    [
+     320,
+     626.1
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Michael",
+   "lastName": "Garcia",
+   "company": "Liberty Manufacturing Inc.",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-12.jpg",
+   "corners": [
+    [
+     344.6,
+     111
+    ],
+    [
+     1010,
+     362.5
+    ],
+    [
+     862.6,
+     828.5
+    ],
+    [
+     128.9,
+     444.5
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Léa",
+   "lastName": "Girard",
+   "company": "Atlantique Électronique S.A.",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-13.jpg",
+   "corners": [
+    [
+     265.8,
+     186.5
+    ],
+    [
+     898.3,
+     172.9
+    ],
+    [
+     926.3,
+     615
+    ],
+    [
+     193.8,
+     524.5
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Johanna",
+   "lastName": "Huber",
+   "company": "Tauern Messtechnik GmbH",
+   "tags": [
+    "clutter"
+   ]
+  },
+  {
+   "file": "cards/fx-14.jpg",
+   "corners": [
+    [
+     186.5,
+     261.9
+    ],
+    [
+     1036,
+     421.7
+    ],
+    [
+     871.4,
+     898.6
+    ],
+    [
+     139.7,
+     688.5
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Francesca",
+   "lastName": "Ricci",
+   "company": "Tirrena Meccanica S.p.A.",
+   "tags": [
+    "clutter-hard",
+    "thumb"
+   ]
+  },
+  {
+   "file": "cards/fx-15.jpg",
+   "corners": [
+    [
+     424.4,
+     292.8
+    ],
+    [
+     829.8,
+     160.3
+    ],
+    [
+     966.4,
+     828.5
+    ],
+    [
+     543.8,
+     866.6
+    ]
+   ],
+   "portrait": true,
+   "firstName": "Urs",
+   "lastName": "Baumann",
+   "company": "Helvetia Medtech AG",
+   "tags": [
+    "clutter-hard",
+    "portrait"
+   ]
+  },
+  {
+   "file": "cards/fx-16.jpg",
+   "corners": [
+    [
+     114.9,
+     427.8
+    ],
+    [
+     909.1,
+     215
+    ],
+    [
+     1054.4,
+     588.9
+    ],
+    [
+     293.4,
+     942.6
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Agnieszka",
+   "lastName": "Nowak",
+   "company": "Wisła Automatyka sp. z o.o.",
+   "tags": [
+    "clutter"
+   ]
+  },
+  {
+   "file": "cards/fx-17.jpg",
+   "corners": [
+    [
+     475.9,
+     105.7
+    ],
+    [
+     1070.3,
+     274.4
+    ],
+    [
+     969.1,
+     687.1
+    ],
+    [
+     319,
+     404.1
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Lukas",
+   "lastName": "Wagner",
+   "company": "Hansa Antriebstechnik GmbH & Co. KG",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-18.jpg",
+   "corners": [
+    [
+     212.8,
+     175.6
+    ],
+    [
+     1069.2,
+     209.8
+    ],
+    [
+     1062.3,
+     713
+    ],
+    [
+     175,
+     668.9
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Harry",
+   "lastName": "Walker",
+   "company": "Pennine Systems PLC",
+   "tags": [
+    "clutter-hard",
+    "thumb"
+   ]
+  },
+  {
+   "file": "cards/fx-19.jpg",
+   "corners": [
+    [
+     393.2,
+     -5.2
+    ],
+    [
+     1200,
+     385.1
+    ],
+    [
+     948.7,
+     760.8
+    ],
+    [
+     258.1,
+     474.8
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Robert",
+   "lastName": "Miller",
+   "company": "Summit Manufacturing Corp.",
+   "tags": [
+    "clutter"
+   ]
+  },
+  {
+   "file": "cards/fx-20.jpg",
+   "corners": [
+    [
+     256,
+     409.8
+    ],
+    [
+     988.5,
+     72.6
+    ],
+    [
+     1187.1,
+     583.6
+    ],
+    [
+     366,
+     786.5
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Camille",
+   "lastName": "Dubois",
+   "company": "Provence Électronique SARL",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-21.jpg",
+   "corners": [
+    [
+     494.4,
+     343.9
+    ],
+    [
+     1136.4,
+     460.4
+    ],
+    [
+     997,
+     817.1
+    ],
+    [
+     473.6,
+     653.2
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Markus",
+   "lastName": "Huber",
+   "company": "Donau Messtechnik GmbH",
+   "tags": [
+    "clutter-hard"
+   ]
+  },
+  {
+   "file": "cards/fx-22.jpg",
+   "corners": [
+    [
+     313.9,
+     57.7
+    ],
+    [
+     1071.9,
+     337.3
+    ],
+    [
+     880.1,
+     762
+    ],
+    [
+     177.7,
+     467.6
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Matteo",
+   "lastName": "Russo",
+   "company": "Dolomiti Meccanica S.r.l.",
+   "tags": [
+    "clutter",
+    "thumb"
+   ]
+  },
+  {
+   "file": "cards/fx-23.jpg",
+   "corners": [
+    [
+     262.1,
+     413.2
+    ],
+    [
+     529.3,
+     258.8
+    ],
+    [
+     715.4,
+     728.1
+    ],
+    [
+     413,
+     798.3
+    ]
+   ],
+   "portrait": true,
+   "firstName": "Beat",
+   "lastName": "Zimmermann",
+   "company": "Rigi Präzisionstechnik AG",
+   "tags": [
+    "clutter-hard",
+    "portrait"
+   ]
+  },
+  {
+   "file": "cards/fx-24.jpg",
+   "corners": [
+    [
+     475.8,
+     144.4
+    ],
+    [
+     1181.4,
+     423.7
+    ],
+    [
+     1016.3,
+     746.9
+    ],
+    [
+     388,
+     583.5
+    ]
+   ],
+   "portrait": false,
+   "firstName": "Agnieszka",
+   "lastName": "Kowalski",
+   "company": "Wisła Automatyka S.A.",
+   "tags": [
+    "clutter-hard"
+   ]
+  }
+ ],
+ "empty": [
+  "empty/empty-1.jpg",
+  "empty/empty-2.jpg",
+  "empty/empty-3.jpg",
+  "empty/empty-4.jpg"
+ ],
+ "codes": [
+  {
+   "file": "codes/code-01.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Becker;Anna\nFN:Anna Becker\nORG:Kessler Antriebe 1 GmbH\nEMAIL:anna.becker0@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Anna Becker",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-02.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Krause;Jonas\nFN:Jonas Krause\nORG:Kessler Antriebe 2 GmbH\nEMAIL:jonas.krause1@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Jonas Krause",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-03.jpg",
+   "payload": "MECARD:N:Sauer,Lea;ORG:Kessler Antriebe 3 GmbH;EMAIL:lea2@kessler.example;;",
+   "kind": "mecard",
+   "name": "Lea Sauer",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-04.jpg",
+   "payload": "HM27-123757",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-05.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Wolf;Mia\nFN:Mia Wolf\nORG:Kessler Antriebe 5 GmbH\nEMAIL:mia.wolf4@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Mia Wolf",
+   "carrier": "phone"
+  },
+  {
+   "file": "codes/code-06.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Vogel;Paul\nFN:Paul Vogel\nORG:Kessler Antriebe 6 GmbH\nEMAIL:paul.vogel5@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Paul Vogel",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-07.jpg",
+   "payload": "MECARD:N:Roth,Emma;ORG:Kessler Antriebe 7 GmbH;EMAIL:emma6@kessler.example;;",
+   "kind": "mecard",
+   "name": "Emma Roth",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-08.jpg",
+   "payload": "HM27-155433",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-09.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Hahn;Lina\nFN:Lina Hahn\nORG:Kessler Antriebe 9 GmbH\nEMAIL:lina.hahn8@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Lina Hahn",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-10.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Lang;Noah\nFN:Noah Lang\nORG:Kessler Antriebe 10 GmbH\nEMAIL:noah.lang9@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Noah Lang",
+   "carrier": "phone"
+  },
+  {
+   "file": "codes/code-11.jpg",
+   "payload": "MECARD:N:Becker,Anna;ORG:Kessler Antriebe 11 GmbH;EMAIL:anna10@kessler.example;;",
+   "kind": "mecard",
+   "name": "Anna Becker",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-12.jpg",
+   "payload": "HM27-187109",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-13.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Sauer;Lea\nFN:Lea Sauer\nORG:Kessler Antriebe 13 GmbH\nEMAIL:lea.sauer12@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Lea Sauer",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-14.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Brandt;Felix\nFN:Felix Brandt\nORG:Kessler Antriebe 14 GmbH\nEMAIL:felix.brandt13@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Felix Brandt",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-15.jpg",
+   "payload": "MECARD:N:Wolf,Mia;ORG:Kessler Antriebe 15 GmbH;EMAIL:mia14@kessler.example;;",
+   "kind": "mecard",
+   "name": "Mia Wolf",
+   "carrier": "phone"
+  },
+  {
+   "file": "codes/code-16.jpg",
+   "payload": "HM27-218785",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-17.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Roth;Emma\nFN:Emma Roth\nORG:Kessler Antriebe 17 GmbH\nEMAIL:emma.roth16@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Emma Roth",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-18.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Weber;Ben\nFN:Ben Weber\nORG:Kessler Antriebe 18 GmbH\nEMAIL:ben.weber17@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Ben Weber",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-19.jpg",
+   "payload": "MECARD:N:Hahn,Lina;ORG:Kessler Antriebe 19 GmbH;EMAIL:lina18@kessler.example;;",
+   "kind": "mecard",
+   "name": "Lina Hahn",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-20.jpg",
+   "payload": "HM27-250461",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "phone"
+  },
+  {
+   "file": "codes/code-21.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Becker;Anna\nFN:Anna Becker\nORG:Kessler Antriebe 21 GmbH\nEMAIL:anna.becker20@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Anna Becker",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-22.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Krause;Jonas\nFN:Jonas Krause\nORG:Kessler Antriebe 22 GmbH\nEMAIL:jonas.krause21@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Jonas Krause",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-23.jpg",
+   "payload": "MECARD:N:Sauer,Lea;ORG:Kessler Antriebe 23 GmbH;EMAIL:lea22@kessler.example;;",
+   "kind": "mecard",
+   "name": "Lea Sauer",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-24.jpg",
+   "payload": "HM27-282137",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-25.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Wolf;Mia\nFN:Mia Wolf\nORG:Kessler Antriebe 25 GmbH\nEMAIL:mia.wolf24@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Mia Wolf",
+   "carrier": "phone"
+  },
+  {
+   "file": "codes/code-26.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Vogel;Paul\nFN:Paul Vogel\nORG:Kessler Antriebe 26 GmbH\nEMAIL:paul.vogel25@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Paul Vogel",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-27.jpg",
+   "payload": "MECARD:N:Roth,Emma;ORG:Kessler Antriebe 27 GmbH;EMAIL:emma26@kessler.example;;",
+   "kind": "mecard",
+   "name": "Emma Roth",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-28.jpg",
+   "payload": "HM27-313813",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-29.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Hahn;Lina\nFN:Lina Hahn\nORG:Kessler Antriebe 29 GmbH\nEMAIL:lina.hahn28@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Lina Hahn",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-30.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Lang;Noah\nFN:Noah Lang\nORG:Kessler Antriebe 30 GmbH\nEMAIL:noah.lang29@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Noah Lang",
+   "carrier": "phone"
+  },
+  {
+   "file": "codes/code-31.jpg",
+   "payload": "MECARD:N:Becker,Anna;ORG:Kessler Antriebe 31 GmbH;EMAIL:anna30@kessler.example;;",
+   "kind": "mecard",
+   "name": "Anna Becker",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-32.jpg",
+   "payload": "HM27-345489",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-33.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Sauer;Lea\nFN:Lea Sauer\nORG:Kessler Antriebe 33 GmbH\nEMAIL:lea.sauer32@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Lea Sauer",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-34.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Brandt;Felix\nFN:Felix Brandt\nORG:Kessler Antriebe 34 GmbH\nEMAIL:felix.brandt33@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Felix Brandt",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-35.jpg",
+   "payload": "MECARD:N:Wolf,Mia;ORG:Kessler Antriebe 35 GmbH;EMAIL:mia34@kessler.example;;",
+   "kind": "mecard",
+   "name": "Mia Wolf",
+   "carrier": "phone"
+  },
+  {
+   "file": "codes/code-36.jpg",
+   "payload": "HM27-377165",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-37.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Roth;Emma\nFN:Emma Roth\nORG:Kessler Antriebe 37 GmbH\nEMAIL:emma.roth36@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Emma Roth",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-38.jpg",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nN:Weber;Ben\nFN:Ben Weber\nORG:Kessler Antriebe 38 GmbH\nEMAIL:ben.weber37@kessler.example\nEND:VCARD",
+   "kind": "vcard",
+   "name": "Ben Weber",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-39.jpg",
+   "payload": "MECARD:N:Hahn,Lina;ORG:Kessler Antriebe 39 GmbH;EMAIL:lina38@kessler.example;;",
+   "kind": "mecard",
+   "name": "Lina Hahn",
+   "carrier": "badge"
+  },
+  {
+   "file": "codes/code-40.jpg",
+   "payload": "HM27-408841",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "phone"
+  },
+  {
+   "file": "codes/id-lc1001.jpg",
+   "payload": "LC-1001",
+   "kind": "badge_id",
+   "name": null,
+   "carrier": "badge"
+  }
+ ]
+}

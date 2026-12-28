@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:23.003Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"晓丽\",\"confidence\":0.9,\"evidence\":\"张晓丽\"},\"family_name\":{\"value\":\"张\",\"confidence\":0.9,\"evidence\":\"张晓丽\"},\"full_name\":{\"value\":\"张晓丽\",\"confidence\":0.98,\"evidence\":\"张晓丽\"},\"job_title\":{\"value\":\"技术工程师\",\"confidence\":0.97,\"evidence\":\"技术工程师\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"东方电子科技股份有限公司\",\"confidence\":0.97,\"evidence\":\"东方电子科技股份有限公司\"},\"street\":{\"value\":\"国际会展中心 B-12 馆\",\"confidence\":0.9,\"evidence\":\"国际会展中心 B-12 馆\"},\"postal_code\":{\"value\":\"510620\",\"confidence\":0.95,\"evidence\":\"广州市 510620\"},\"city\":{\"value\":\"广州市\",\"confidence\":0.95,\"evidence\":\"广州市 510620\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.dongfang.example\",\"confidence\":0.95,\"evidence\":\"www.dongfang.example\"}},\"emails\":[{\"value\":\"xiaoliz@dongfang.example\",\"confidence\":0.95,\"evidence\":\"邮箱 xiaoliz@dongfang.example\"}],\"phones\":[{\"value\":\"266 3504 3085\",\"type\":\"landline\",\"confidence\":0.7,\"evidence\":\"电话 266 3504 3085\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 770,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 9346
+}

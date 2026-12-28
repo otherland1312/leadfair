@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:10.375Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.95,\"evidence\":\"Dr Louis Girard\"},\"given_name\":{\"value\":\"Louis\",\"confidence\":0.95,\"evidence\":\"Dr Louis Girard\"},\"family_name\":{\"value\":\"Girard\",\"confidence\":0.95,\"evidence\":\"Dr Louis Girard\"},\"full_name\":{\"value\":\"Louis Girard\",\"confidence\":0.95,\"evidence\":\"Dr Louis Girard\"},\"job_title\":{\"value\":\"Responsable achats\",\"confidence\":0.95,\"evidence\":\"Responsable achats\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Azur Électronique SARL\",\"confidence\":0.95,\"evidence\":\"Azur Électronique SARL\"},\"street\":{\"value\":\"12 rue de la République\",\"confidence\":0.95,\"evidence\":\"12 rue de la République\"},\"postal_code\":{\"value\":\"31000\",\"confidence\":0.9,\"evidence\":\"31000 Toulouse\"},\"city\":{\"value\":\"Toulouse\",\"confidence\":0.95,\"evidence\":\"31000 Toulouse\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"azur-electron.example\",\"confidence\":0.95,\"evidence\":\"azur-electron.example\"}},\"emails\":[{\"value\":\"louisg@azur-electron.example\",\"confidence\":0.95,\"evidence\":\"Courriel louisg@azur-electron.example\"}],\"phones\":[{\"value\":\"+33 1 99 00 26 51\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tél. +33 1 99 00 26 51\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1231,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1768
+ },
+ "recordedLatencyMs": 7027
+}

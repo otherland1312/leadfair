@@ -1,0 +1,21 @@
+# A phone (card-shaped, no printed text) in Card mode is never auto-captured;
+# a badge held in Card mode is read from its code, not stored as a card.
+appId: app.leadfair.capture
+name: "US-202/AC1 US-201/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code"
+tags:
+  - US-202/AC1
+  - US-201/AC1
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- openLink: "leadfair://scan?fx=rot/phone.jpg&fxmode=card&fxms=5000"
+- extendedWaitUntil:
+    visible: "Not a business card. Hold a card flat."
+    timeout: 6000
+- assertNotVisible:
+    id: "toast-capture"
+- openLink: "leadfair://scan?fx=codes/code-06.jpg&fxmode=card&fxms=5000"
+- extendedWaitUntil:
+    visible: "Captured: Paul .*"
+    timeout: 8000
+- assertVisible: "Badge read from its code"

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:49.073Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":0,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"family_name\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"full_name\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Bałtyk Automatyka\",\"confidence\":0.95,\"evidence\":\"Bałtyk Automatyka\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 574,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 4471
+}

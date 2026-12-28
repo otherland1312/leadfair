@@ -1,0 +1,30 @@
+# US-122/AC4: with no network the sign-in screen says to sign in on Wi-Fi once (within 10 s, never silent).
+appId: app.leadfair.capture
+name: "US-122/AC4 offline sign-in names the reason"
+tags:
+  - US-122/AC4
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- setAirplaneMode: enabled
+- openLink: "leadfair://login?invite=${INVITE3}"
+- extendedWaitUntil:
+    visible: "Sign in once on Wi-Fi. After that capture works offline."
+    timeout: 10000
+- assertVisible:
+    id: "signin-error"
+- setAirplaneMode: disabled
+- tapOn:
+    id: "signin-retry"
+- tapOn:
+    id: "signin-go"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000

@@ -1,0 +1,30 @@
+# US-210/AC4 (D36): a company name alone is no anchor: the conversation asks "Possible customer: Weber
+# Pumpen AG?" (no owner, nobody alerted); one tap "Yes, customer" makes it a customer conversation.
+appId: app.leadfair.capture
+name: "US-210/AC4 a name-only match is a question with one tap to confirm"
+tags:
+  - US-210/AC4
+  - e2e-device
+---
+- runFlow: _dev.yaml
+- runFlow: ../team/_login.yaml
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- openLink: "leadfair://conversation/${PCONV}"
+- extendedWaitUntil:
+    visible:
+      id: "account-possible"
+    timeout: 30000
+- assertVisible: "Possible customer: Weber Pumpen AG?"
+- takeScreenshot: results/us210-possible
+- tapOn:
+    id: "account-confirm"
+- extendedWaitUntil:
+    visible: "Customer Weber Pumpen AG · .*"
+    timeout: 20000
+- takeScreenshot: results/us210-confirmed

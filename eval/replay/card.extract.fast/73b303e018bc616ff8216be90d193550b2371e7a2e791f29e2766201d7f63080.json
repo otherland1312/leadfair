@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:30.351Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Ashley\",\"confidence\":0.97,\"evidence\":\"Ashley Garcia\"},\"family_name\":{\"value\":\"Garcia\",\"confidence\":0.97,\"evidence\":\"Ashley Garcia\"},\"full_name\":{\"value\":\"Ashley Garcia\",\"confidence\":0.97,\"evidence\":\"Ashley Garcia\"},\"job_title\":{\"value\":\"Purchasing Agent\",\"confidence\":0.97,\"evidence\":\"Purchasing Agent\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Pioneer Manufacturing Corp.\",\"confidence\":0.95,\"evidence\":\"Pioneer Manufacturing Corp.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"USA\",\"confidence\":0.9,\"evidence\":\"USA\"},\"website\":{\"value\":\"www.pioneer-manufact.example\",\"confidence\":0.93,\"evidence\":\"www.pioneer-manufact.example\"}},\"emails\":[{\"value\":\"garcia@pioneer-manufact.example\",\"confidence\":0.95,\"evidence\":\"E garcia@pioneer-manufact.example\"}],\"phones\":[{\"value\":\"+1 312 555 0172\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +1 312 555 0172\"},{\"value\":\"+1 512 555 0107\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"M +1 512 555 0107\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 850,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1779
+ },
+ "recordedLatencyMs": 4414
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:02:54.166Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"badge\",\"legible\":true,\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"given_name\":{\"value\":\"娜娜\",\"confidence\":0.85,\"evidence\":\"赵娜娜\"},\"family_name\":{\"value\":\"赵\",\"confidence\":0.9,\"evidence\":\"赵娜娜\"},\"full_name\":{\"value\":\"赵娜娜\",\"confidence\":0.95,\"evidence\":\"赵娜娜\"},\"job_title\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"company\":{\"value\":\"金桥电子科技股份有限公司\",\"confidence\":0.95,\"evidence\":\"金桥电子科技股份有限公司\"},\"street\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"country\":{\"value\":\"中国\",\"confidence\":0.9,\"evidence\":\"中国\"},\"website\":{\"value\":null,\"confidence\":1,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 887,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1714
+ },
+ "recordedLatencyMs": 4676
+}

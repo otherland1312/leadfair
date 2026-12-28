@@ -1,0 +1,26 @@
+{
+  "name": "@leadfair/eval",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'",
+    "replay": "node src/run.ts",
+    "generate": "node src/generate/main.ts",
+    "generate:heldout": "node src/heldout/main.ts",
+    "prune-replay": "node src/prune-replay.ts"
+  },
+  "dependencies": {
+    "@leadfair/domain": "workspace:*",
+    "@leadfair/extraction": "workspace:*",
+    "@leadfair/llm-gateway": "workspace:*",
+    "yaml": "2.9.1",
+    "libphonenumber-js": "1.13.15"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1",
+    "qrcode": "1.5.4",
+    "@types/qrcode": "1.5.5"
+  }
+}

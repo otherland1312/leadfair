@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:01.628Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Sabine\",\"confidence\":0.95,\"evidence\":\"SABINE WOLF\"},\"family_name\":{\"value\":\"Wolf\",\"confidence\":0.95,\"evidence\":\"SABINE WOLF\"},\"full_name\":{\"value\":\"Sabine Wolf\",\"confidence\":0.95,\"evidence\":\"SABINE WOLF\"},\"job_title\":{\"value\":\"Leiterin Einkauf\",\"confidence\":0.95,\"evidence\":\"Leiterin Einkauf\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Sonnen Elektronik Gmbh\",\"confidence\":0.9,\"evidence\":\"Sonnen Elektronik Gmbh\"},\"street\":{\"value\":\"Lindenallee 3a\",\"confidence\":0.95,\"evidence\":\"Lindenallee 3a\"},\"postal_code\":{\"value\":\"50667\",\"confidence\":0.95,\"evidence\":\"50667 Köln\"},\"city\":{\"value\":\"Köln\",\"confidence\":0.95,\"evidence\":\"50667 Köln\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"sonnen-elektron.example\",\"confidence\":0.9,\"evidence\":\"sonnen-elektron.example\"}},\"emails\":[{\"value\":\"wolf@sonnen-elektron.example\",\"confidence\":0.93,\"evidence\":\"E-Mail wolf@sonnen-elektron.example\"}],\"phones\":[{\"value\":\"+49 221 4710307\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +49 221 4710307\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1104,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1787
+ },
+ "recordedLatencyMs": 5572
+}

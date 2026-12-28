@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:14.454Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Luc\",\"confidence\":0.95,\"evidence\":\"Luc Favre\"},\"family_name\":{\"value\":\"Favre\",\"confidence\":0.95,\"evidence\":\"Luc Favre\"},\"full_name\":{\"value\":\"Luc Favre\",\"confidence\":0.95,\"evidence\":\"Luc Favre\"},\"job_title\":{\"value\":\"Directeur technique\",\"confidence\":0.95,\"evidence\":\"Directeur technique\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Atelier Horloger Favre Sàrl\",\"confidence\":0.95,\"evidence\":\"Atelier Horloger Favre Sàrl\"},\"street\":{\"value\":\"Rue du Rhône 42\",\"confidence\":0.95,\"evidence\":\"Rue du Rhône 42\"},\"postal_code\":{\"value\":\"1204\",\"confidence\":0.95,\"evidence\":\"1204 Genève\"},\"city\":{\"value\":\"Genève\",\"confidence\":0.95,\"evidence\":\"1204 Genève\"},\"country\":{\"value\":\"Suisse\",\"confidence\":0.9,\"evidence\":\"Suisse\"},\"website\":{\"value\":\"atelier-favre.example\",\"confidence\":0.9,\"evidence\":\"atelier-favre.example\"}},\"emails\":[{\"value\":\"luc.favre@atelier-favre.example\",\"confidence\":0.9,\"evidence\":\"luc.favre@atelier-favre.example\"}],\"phones\":[{\"value\":\"+41 20 746 26 15\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"+41 20 746 26 15\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 785,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2243
+ },
+ "recordedLatencyMs": 9347
+}

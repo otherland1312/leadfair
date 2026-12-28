@@ -1,0 +1,49 @@
+name: Database settings for the tests
+description: >
+  Turns on logical replication in the Postgres service container (the sync database needs it), generates passwords
+  and signing keys for this run only and exports the connection strings for the test database.
+inputs:
+  postgres-id:
+    description: The id of the Postgres service container (job.services.postgres.id)
+    required: true
+  admin-password:
+    description: The password of the postgres superuser of the service container
+    required: true
+  database:
+    description: The name of the test database
+    default: leadfair_test
+runs:
+  using: composite
+  steps:
+    - name: Logical replication (service containers take no command line, so set it and restart)
+      shell: bash
+      env:
+        PG_ID: ${{ inputs.postgres-id }}
+      run: |
+        docker exec "$PG_ID" psql -U postgres -c "alter system set wal_level = logical"
+        docker restart "$PG_ID"
+        until docker exec "$PG_ID" pg_isready -U postgres; do sleep 1; done
+    - name: Passwords for this run and connection strings
+      shell: bash
+      env:
+        ADMIN_PW: ${{ inputs.admin-password }}
+        DB: ${{ inputs.database }}
+      run: |
+        vars="LEADFAIR_OWNER_PASSWORD LEADFAIR_APP_PASSWORD LEADFAIR_JOBS_PASSWORD LEADFAIR_SYNC_PASSWORD"
+        vars="$vars LEADFAIR_SYNC_FEED_PASSWORD LEADFAIR_PS_STORAGE_PASSWORD LEADFAIR_SECRETS_KEY"
+        for v in $vars; do
+          p=$(openssl rand -hex 32); echo "::add-mask::$p"; echo "$v=$p" >> "$GITHUB_ENV"; printf -v "$v" '%s' "$p"
+        done
+        # signing keys of the API (the sync token key is base64url, shared with PowerSync); test-only, new each run
+        for v in DEV_AUTH_SECRET MAIL_EVENTS_SECRET; do
+          p=$(openssl rand -hex 32); echo "::add-mask::$p"; echo "$v=$p" >> "$GITHUB_ENV"
+        done
+        p=$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=\n'); echo "::add-mask::$p"; echo "POWERSYNC_JWT_SECRET=$p" >> "$GITHUB_ENV"
+        pg=localhost:5432
+        {
+          echo "TEST_DATABASE_NAME=$DB"
+          echo "DATABASE_ADMIN_URL=postgres://postgres:${ADMIN_PW}@${pg}/postgres"
+          echo "DATABASE_OWNER_URL=postgres://leadfair_owner:${LEADFAIR_OWNER_PASSWORD}@${pg}/${DB}"
+          echo "DATABASE_URL=postgres://leadfair_app:${LEADFAIR_APP_PASSWORD}@${pg}/${DB}"
+          echo "DATABASE_JOBS_URL=postgres://leadfair_jobs:${LEADFAIR_JOBS_PASSWORD}@${pg}/${DB}"
+        } >> "$GITHUB_ENV"

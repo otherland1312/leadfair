@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="Test Suite" tests="5" failures="0"><testcase id="US-241/AC2 'Hand to…' shows the event team strip; picking a colleague with a note makes them owner" name="US-241/AC2 'Hand to…' shows the event team strip; picking a colleague with a note makes them owner" classname="US-241/AC2 'Hand to…' shows the event team strip; picking a colleague with a note makes them owner" file="apps/mobile/e2e/team/us241-handover.yaml" time="46.407" timestamp="2026-11-30T18:38:45" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-241/AC2, e2e-device" />
+      </properties>
+    </testcase>
+  <testcase id="US-241/AC2 the colleague's phone shows the hand-over over live sync: 'Handed to you' entry (and a local notification) that opens the conversation" name="US-241/AC2 the colleague's phone shows the hand-over over live sync: 'Handed to you' entry (and a local notification) that opens the conversation" classname="US-241/AC2 the colleague's phone shows the hand-over over live sync: 'Handed to you' entry (and a local notification) that opens the conversation" file="apps/mobile/e2e/team/us241-receive.yaml" time="44.017" timestamp="2026-11-30T18:39:38" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-241/AC2, e2e-device" />
+      </properties>
+    </testcase>
+  <testcase id="US-246/AC1 @mention picker from the event team while typing; a mention of me shows 'Mentioned you' (and a notification) and opens the conversation" name="US-246/AC1 @mention picker from the event team while typing; a mention of me shows 'Mentioned you' (and a notification) and opens the conversation" classname="US-246/AC1 @mention picker from the event team while typing; a mention of me shows 'Mentioned you' (and a notification) and opens the conversation" file="apps/mobile/e2e/team/us246-mention.yaml" time="57.452" timestamp="2026-11-30T18:40:28" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-246/AC1, e2e-device" />
+      </properties>
+    </testcase>
+  <testcase id="US-247/AC1 'Need help' with a topic to everyone on duty; the first 'On my way' is shown to the sender; a colleague's request offers 'On my way'" name="US-247/AC1 'Need help' with a topic to everyone on duty; the first 'On my way' is shown to the sender; a colleague's request offers 'On my way'" classname="US-247/AC1 'Need help' with a topic to everyone on duty; the first 'On my way' is shown to the sender; a colleague's request offers 'On my way'" file="apps/mobile/e2e/team/us247-help.yaml" time="52.903" timestamp="2026-11-30T18:41:31" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-247/AC1, e2e-device" />
+      </properties>
+    </testcase>
+  <testcase id="US-248/AC1 US-248/AC2 Call from the team strip (Teams/WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'" name="US-248/AC1 US-248/AC2 Call from the team strip (Teams/WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'" classname="US-248/AC1 US-248/AC2 Call from the team strip (Teams/WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'" file="apps/mobile/e2e/team/us248-call.yaml" time="64.903" timestamp="2026-11-30T18:42:30" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-248/AC1, US-248/AC2, e2e-device" />
+      </properties>
+    </testcase>
+  </testsuite></testsuites>

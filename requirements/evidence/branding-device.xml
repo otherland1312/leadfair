@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="58.274" timestamp="2026-12-05T01:42:44">
+    <testcase id="US-124/AC2 customer logo in the lead list header and on the visitor screen, cached for offline use" name="US-124/AC2 customer logo in the lead list header and on the visitor screen, cached for offline use" classname="US-124/AC2 customer logo in the lead list header and on the visitor screen, cached for offline use" file="apps/mobile/e2e/branding/us124-customer-logo.yaml" time="58.26" timestamp="2026-12-05T01:42:44" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-124/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="58.382" timestamp="2026-12-05T01:43:50">
+    <testcase id="US-124/AC2 customer logo in the lead list header and on the visitor screen, cached for offline use" name="US-124/AC2 customer logo in the lead list header and on the visitor screen, cached for offline use" classname="US-124/AC2 customer logo in the lead list header and on the visitor screen, cached for offline use" file="apps/mobile/e2e/branding/us124-customer-logo.yaml" time="58.368" timestamp="2026-12-05T01:43:50" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-124/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

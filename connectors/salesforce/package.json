@@ -1,0 +1,19 @@
+{
+  "name": "@leadfair/connector-salesforce",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "description": "Salesforce CRM connector (REST API, OAuth with PKCE, Lead or Contact + Account)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./simulator": "./src/simulator.ts"
+  },
+  "dependencies": {
+    "@leadfair/domain": "workspace:*",
+    "@leadfair/connector-sdk": "workspace:*"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'"
+  }
+}

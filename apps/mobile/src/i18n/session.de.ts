@@ -1,0 +1,65 @@
+// Namensraum "session". Gleiche Schlüssel wie session.en.ts.
+import type { sessionEn } from "./session.en.ts";
+
+export const sessionDe: Record<keyof typeof sessionEn, string> = {
+  "login.noServer.title": "Diese App kennt keinen Server",
+  "login.noServer.body":
+    "Sie wurde ohne EXPO_PUBLIC_API_URL gebaut. Bauen Sie sie mit der Adresse Ihres LeadFair-Servers neu (siehe apps/mobile/README.md).",
+  "login.title": "Anmelden",
+  "login.hint":
+    "Öffnen Sie den Link aus Ihrer Einladungsmail auf diesem Telefon, oder scannen Sie den Beitritts-QR mit der Kamera.",
+  "login.email": "Geschäftliche E-Mail",
+  "login.newLink": "Neuen Link senden",
+  "login.linkSent": "Gesendet. Öffnen Sie die Mail auf diesem Telefon.",
+  "login.noConnection": "Keine Verbindung zum Server – bitte erneut versuchen.",
+  "login.name": "Ihr Name",
+  "login.joinTitle": "Dem Messeteam beitreten",
+  "login.join": "Beitreten",
+  "login.dev": "Entwickler-Anmeldung",
+  "login.server": "Server",
+  "login.devkey": "oder Geräteschlüssel",
+  "login.submit": "Anmelden",
+  "login.failed": "Anmeldung fehlgeschlagen: {reason}",
+  "signin.progress": "Anmeldung für {event} …",
+  "signin.progressPlain": "Anmeldung …",
+  "signin.offline": "Einmal im WLAN anmelden. Danach geht es auch offline.",
+  "signin.timeout": "Der Server antwortet nicht. WLAN prüfen oder erneut versuchen.",
+  "signin.expired": "Dieser Link ist abgelaufen. Bitten Sie {inviter} um einen neuen.",
+  "signin.expiredPlain": "Dieser Link ist abgelaufen. Bitten Sie Ihre Eventleitung um einen neuen.",
+  "signin.invalid": "Dieser Link funktioniert nicht. Bitten Sie Ihre Eventleitung um einen neuen.",
+  "signin.full": "Dieser Beitritts-QR ist voll. Bitten Sie Ihre Eventleitung um einen neuen.",
+  "signin.removed": "Sie sind nicht mehr in diesem Team. Fragen Sie Ihre Eventleitung.",
+  "signin.retry": "Erneut versuchen",
+  "signin.scanQr": "Oder scannen Sie den Beitritts-QR mit der Kamera.",
+  "signin.lostPhone":
+    "{n, plural, one {Ihr altes Telefon hat # ungesendeten Lead. Öffnen Sie es im WLAN, um ihn zu senden.} other {Ihr altes Telefon hat # ungesendete Leads. Öffnen Sie es im WLAN, um sie zu senden.}}",
+  "signout.pending": "{n, plural, one {# Lead noch nicht gesendet} other {# Leads noch nicht gesendet}}",
+  "signout.body":
+    "Jetzt senden, oder abmelden: Sie bleiben auf diesem Telefon und werden als Ihre gesendet, sobald Netz da ist.",
+  "signout.send": "Jetzt senden",
+  "signout.sending": "Wird gesendet …",
+  "signout.anyway": "Trotzdem abmelden (werden als Ihre gesendet)",
+  "signout.offline": "Senden geht gerade nicht. WLAN prüfen, oder trotzdem abmelden.",
+  "access.ended": "Ihr Zugang für dieses Event ist beendet. Ihre Leads wurden gesendet.",
+  "access.again": "Bitte melden Sie sich mit Ihrem Einladungslink neu an.",
+  "access.signedOut.title": "Abgemeldet – bitte neu anmelden",
+  "access.signedOut.none":
+    "Die Sitzung auf diesem Telefon ist beendet. Nichts geht verloren: Melden Sie sich mit Ihrem Link neu an.",
+  "access.signedOut.pending":
+    "{n, plural, one {Die Sitzung auf diesem Telefon ist beendet. # noch nicht gesendeter Lead bleibt auf diesem Telefon und wird nach der neuen Anmeldung unter Ihrem Namen gesendet.} other {Die Sitzung auf diesem Telefon ist beendet. # noch nicht gesendete Leads bleiben auf diesem Telefon und werden nach der neuen Anmeldung unter Ihrem Namen gesendet.}}",
+  "signin.as": "Anmelden als {account}",
+  "signin.switch": "{name} ist auf diesem Telefon angemeldet und wird abgemeldet.",
+  "signin.go": "Anmelden",
+  "signin.notMe": "Nicht ich",
+  "signin.joinPending": "Ihre Eventleitung bestätigt Sie in der Teamliste. Bis dahin sehen Sie nur Ihre eigenen Leads.",
+  "signin.chooseWorkspace": "Sie sind in zwei Teams. Für welches ist dieses Telefon?",
+  "signin.busy": "Zu viele Versuche. Bitte eine Minute warten und erneut versuchen.",
+  "signin.pendingNotice": "Ihre Eventleitung muss Sie noch bestätigen. Bis dahin sehen Sie nur Ihre eigenen Leads.",
+  "signin.signedInAs": "Angemeldet als {name}",
+  "access.noWorkspace":
+    "Sie sind nicht mehr in diesem Team. Ihre ungesendeten Leads bleiben auf diesem Telefon, bis Sie sich wieder anmelden.",
+  "events.title": "Event wählen",
+  "events.none": "Sie sind noch keinem Event zugeordnet",
+  "events.none.sub": "Bitten Sie Ihren Admin um den Einladungslink.",
+  wiped: "Von Ihrem Admin abgemeldet.",
+};

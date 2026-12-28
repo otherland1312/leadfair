@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:59.114Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Grace\",\"confidence\":0.97,\"evidence\":\"Grace Whitfield\"},\"family_name\":{\"value\":\"Whitfield\",\"confidence\":0.97,\"evidence\":\"Grace Whitfield\"},\"full_name\":{\"value\":\"Grace Whitfield\",\"confidence\":0.97,\"evidence\":\"Grace Whitfield\"},\"job_title\":{\"value\":\"VP Engineering\",\"confidence\":0.95,\"evidence\":\"VP Engineering\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Redwood Motion LLC\",\"confidence\":0.95,\"evidence\":\"Redwood Motion LLC\"},\"street\":{\"value\":\"455 Market St, Suite 900\",\"confidence\":0.95,\"evidence\":\"455 Market St, Suite 900\"},\"postal_code\":{\"value\":\"94105\",\"confidence\":0.95,\"evidence\":\"San Francisco, CA 94105\"},\"city\":{\"value\":\"San Francisco\",\"confidence\":0.95,\"evidence\":\"San Francisco, CA 94105\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[{\"value\":\"grace@redwoodmotion.example\",\"confidence\":0.95,\"evidence\":\"grace@redwoodmotion.example\"}],\"phones\":[{\"value\":\"+1 415 555 0119\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"+1 415 555 0119\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1161,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2242
+ },
+ "recordedLatencyMs": 7883
+}

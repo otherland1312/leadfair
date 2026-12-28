@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:13.229Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"badge\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Oliver\",\"confidence\":0.98,\"evidence\":\"Oliver Walker\"},\"family_name\":{\"value\":\"Walker\",\"confidence\":0.98,\"evidence\":\"Oliver Walker\"},\"full_name\":{\"value\":\"Oliver Walker\",\"confidence\":0.98,\"evidence\":\"Oliver Walker\"},\"job_title\":{\"value\":\"Sales Director\",\"confidence\":0.97,\"evidence\":\"Sales Director\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Kestrel Engineering Limited\",\"confidence\":0.97,\"evidence\":\"Kestrel Engineering Limited\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"United Kingdom\",\"confidence\":0.97,\"evidence\":\"United Kingdom\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 632,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1705
+ },
+ "recordedLatencyMs": 4716
+}

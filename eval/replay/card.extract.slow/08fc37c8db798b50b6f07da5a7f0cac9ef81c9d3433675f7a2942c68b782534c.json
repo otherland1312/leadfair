@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:00.570Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Katarzyna\",\"confidence\":0.98,\"evidence\":\"Katarzyna Wiśniewska\"},\"family_name\":{\"value\":\"Wiśniewska\",\"confidence\":0.98,\"evidence\":\"Katarzyna Wiśniewska\"},\"full_name\":{\"value\":\"Katarzyna Wiśniewska\",\"confidence\":0.98,\"evidence\":\"Katarzyna Wiśniewska\"},\"job_title\":{\"value\":\"Inżynier Projektu\",\"confidence\":0.97,\"evidence\":\"Inżynier Projektu\"},\"department\":{\"value\":\"Dział Logistyki\",\"confidence\":0.95,\"evidence\":\"Dział Logistyki\"},\"company\":{\"value\":\"Bałtyk Automatyka S.A.\",\"confidence\":0.97,\"evidence\":\"Bałtyk Automatyka S.A.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"katarzyna.wisniewska@baltyk-automaty.example\",\"confidence\":0.85,\"evidence\":\"e-mail katarzyna.wisniewska@baltyk-\\nautomaty.example\"}],\"phones\":[{\"value\":\"+48 205 482 996\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"tel. +48 205 482 996\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 941,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 9963
+}

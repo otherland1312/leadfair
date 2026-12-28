@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="Test Suite" tests="2" failures="0">
+    <testcase id="US-219/AC7 rating switched off for the event: no rating control on the conversation step, no list badge, no picker" name="US-219/AC7 rating switched off for the event: no rating control on the conversation step, no list badge, no picker" classname="US-219/AC7 rating switched off for the event: no rating control on the conversation step, no list badge, no picker" file="apps/mobile/e2e/reminders/flows/us219-rating-off.yaml" time="79.223" timestamp="2026-12-29T12:37:54" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-219/AC7, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-219/AC8 US-219/AC7 a custom scale: its labels in the conversation step, the list badge and the picker; switched off, the badge goes" name="US-219/AC8 US-219/AC7 a custom scale: its labels in the conversation step, the list badge and the picker; switched off, the badge goes" classname="US-219/AC8 US-219/AC7 a custom scale: its labels in the conversation step, the list badge and the picker; switched off, the badge goes" file="apps/mobile/e2e/reminders/flows/us219-rating-custom.yaml" time="83.797" timestamp="2026-12-29T12:36:22" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-219/AC8, US-219/AC7, e2e-device" />
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

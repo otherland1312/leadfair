@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:41:23.994Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Maximilian\",\"confidence\":0.98,\"evidence\":\"Maximilian Wagner\"},\"family_name\":{\"value\":\"Wagner\",\"confidence\":0.98,\"evidence\":\"Maximilian Wagner\"},\"full_name\":{\"value\":\"Maximilian Wagner\",\"confidence\":0.98,\"evidence\":\"Maximilian Wagner\"},\"job_title\":{\"value\":\"Technischer Leiter\",\"confidence\":0.97,\"evidence\":\"Technischer Leiter\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Lindner Verpackung SE\",\"confidence\":0.97,\"evidence\":\"Lindner Verpackung SE\"},\"street\":{\"value\":\"Messegelände, Halle B-12, Stand C04\",\"confidence\":0.85,\"evidence\":\"Messegelände, Halle B-12, Stand C04\"},\"postal_code\":{\"value\":\"70173\",\"confidence\":0.97,\"evidence\":\"70173 Stuttgart\"},\"city\":{\"value\":\"Stuttgart\",\"confidence\":0.97,\"evidence\":\"70173 Stuttgart\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.lindner-verpacku.example\",\"confidence\":0.9,\"evidence\":\"www.lindner-verpacku.example\"}},\"emails\":[{\"value\":\"maximilian.wagner@lindner-verpacku.example\",\"confidence\":0.9,\"evidence\":\"E-Mail maximilian.wagner@lindner-verpacku.example\"}],\"phones\":[{\"value\":\"030 23125100\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tel. 030 23125100\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 829,
+  "cachedTokens": 0,
+  "cacheWriteTokens": 5365
+ },
+ "recordedLatencyMs": 5985
+}

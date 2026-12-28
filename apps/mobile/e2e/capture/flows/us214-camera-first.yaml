@@ -1,0 +1,96 @@
+# US-214 (amended by D26): a cold start with an active event opens the camera; returning from the background shows
+# the screen that was active (the list stays the list, a half-filled lead keeps its input), the camera one tap away;
+# with the camera permission denied the screen explains why, offers "Open settings" and "Type in", and typing works.
+appId: app.leadfair.capture
+name: "US-214/AC1 US-214/AC2 US-214/AC4 camera on a cold start, the same screen after the pocket (D26), permission denied"
+tags:
+  - US-214/AC1
+  - US-214/AC2
+  - US-214/AC4
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- tapOn:
+    id: "scan-done"
+- assertVisible:
+    id: "list-title"
+# AC2 (D26): back from the pocket, the list is still the list
+- pressKey: home
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible:
+      id: "list-title"
+    timeout: 10000
+- assertNotVisible:
+    id: "event-pill"
+# AC2: a half-filled lead keeps its input after the pocket (also after > 30 s away)
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Halfway"
+- hideKeyboard
+- pressKey: home
+- extendedWaitUntil:
+    visible:
+      id: "never-there"
+    timeout: 32000
+    optional: true
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+      text: "Halfway"
+    timeout: 10000
+- assertNotVisible:
+    id: "event-pill"
+- takeScreenshot: results/us214-back-to-lead
+# the camera stays one tap away (D26: leave the half-filled lead as a draft, then the tab bar)
+- hideKeyboard
+- tapOn:
+    id: "lead-draft"
+- extendedWaitUntil:
+    visible:
+      id: "tab-scan"
+    timeout: 8000
+- tapOn:
+    id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 10000
+# AC4: permission denied
+- launchApp:
+    permissions:
+      camera: deny
+# the camera asks once on its own; refuse it here
+- runFlow:
+    when:
+      visible: "Don.t allow"
+    commands:
+      - tapOn: "Don.t allow"
+- extendedWaitUntil:
+    visible:
+      id: "perm-panel"
+    timeout: 15000
+- assertVisible: "The camera reads badges and cards. Only the card image is kept, no video."
+- assertVisible:
+    id: "perm-settings"
+- tapOn:
+    id: "perm-typein"
+- extendedWaitUntil:
+    visible: "First name"
+    timeout: 10000
+- launchApp:
+    permissions:
+      camera: allow

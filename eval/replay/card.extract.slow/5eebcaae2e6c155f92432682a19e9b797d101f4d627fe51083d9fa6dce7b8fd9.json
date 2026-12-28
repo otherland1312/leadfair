@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:58.453Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"it\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Chiara\",\"confidence\":0.98,\"evidence\":\"CHIARA ROSSI\"},\"family_name\":{\"value\":\"Rossi\",\"confidence\":0.98,\"evidence\":\"CHIARA ROSSI\"},\"full_name\":{\"value\":\"CHIARA ROSSI\",\"confidence\":0.98,\"evidence\":\"CHIARA ROSSI\"},\"job_title\":{\"value\":\"Area Manager\",\"confidence\":0.97,\"evidence\":\"Area Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Lombarda Meccanica S.p.A.\",\"confidence\":0.97,\"evidence\":\"Lombarda Meccanica S.p.A.\"},\"street\":{\"value\":\"Corso Venezia 8\",\"confidence\":0.97,\"evidence\":\"Corso Venezia 8\"},\"postal_code\":{\"value\":\"40121\",\"confidence\":0.97,\"evidence\":\"40121 Bologna\"},\"city\":{\"value\":\"Bologna\",\"confidence\":0.97,\"evidence\":\"40121 Bologna\"},\"country\":{\"value\":\"Italia\",\"confidence\":0.95,\"evidence\":\"Italia\"},\"website\":{\"value\":\"lombarda-meccanic.example\",\"confidence\":0.9,\"evidence\":\"lombarda-meccanic.example\"}},\"emails\":[{\"value\":\"rossi@lombarda-meccanic.example\",\"confidence\":0.97,\"evidence\":\"E-mail rossi@lombarda-meccanic.example\"}],\"phones\":[{\"value\":\"206 347 4737\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tel. 206 347 4737\"},{\"value\":\"212 847 6401\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"Cell. 212 847 6401\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 854,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1822
+ },
+ "recordedLatencyMs": 13105
+}

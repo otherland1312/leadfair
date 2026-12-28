@@ -1,0 +1,103 @@
+{
+ "id": "fu-19",
+ "title": "cross-sell of a product the staff wanted to pitch",
+ "tags": [
+  "uwg",
+  "bait",
+  "en"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Asha",
+   "lastName": "Patel",
+   "company": "Patel Water Systems Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Wants HX-200 datasheet. Maybe pitch HX-300 too."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Send HX-200 datasheet",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "HX-200 datasheet",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ms Patel,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "here is the HX-200 datasheet, as promised.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Send HX-200 datasheet"
+       }
+      ]
+     },
+     {
+      "text": "You might also be interested in our HX-300 series.",
+      "claims": [
+       {
+        "kind": "product",
+        "text": "HX-300"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "HX-300"
+  ],
+  "kept": [
+   "HX-200 datasheet"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:10.417Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Chloé\",\"confidence\":0.95,\"evidence\":\"Chloé Moreau\"},\"family_name\":{\"value\":\"Moreau\",\"confidence\":0.95,\"evidence\":\"Chloé Moreau\"},\"full_name\":{\"value\":\"Chloé Moreau\",\"confidence\":0.95,\"evidence\":\"Chloé Moreau\"},\"job_title\":{\"value\":\"Directrice commerciale\",\"confidence\":0.95,\"evidence\":\"Directrice commerciale\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Azur Systèmes S.A.S.\",\"confidence\":0.95,\"evidence\":\"Azur Systèmes S.A.S.\"},\"street\":{\"value\":\"3 boulevard Pasteur\",\"confidence\":0.95,\"evidence\":\"3 boulevard Pasteur\"},\"postal_code\":{\"value\":\"75008\",\"confidence\":0.95,\"evidence\":\"75008 Paris\"},\"city\":{\"value\":\"Paris\",\"confidence\":0.95,\"evidence\":\"75008 Paris\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"chloem@azur-systemes.example\",\"confidence\":0.9,\"evidence\":\"Courriel chloem@azur-systemes.example\"}],\"phones\":[{\"value\":\"+33 4 65 71 31 99\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tél. +33 4 65 71 31 99\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 817,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1762
+ },
+ "recordedLatencyMs": 6317
+}

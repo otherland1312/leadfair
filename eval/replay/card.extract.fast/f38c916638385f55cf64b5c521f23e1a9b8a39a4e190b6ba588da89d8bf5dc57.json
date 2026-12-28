@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:15.944Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.95,\"evidence\":\"Dr Chloé Moreau\"},\"given_name\":{\"value\":\"Chloé\",\"confidence\":0.95,\"evidence\":\"Dr Chloé Moreau\"},\"family_name\":{\"value\":\"Moreau\",\"confidence\":0.95,\"evidence\":\"Dr Chloé Moreau\"},\"full_name\":{\"value\":\"Chloé Moreau\",\"confidence\":0.95,\"evidence\":\"Dr Chloé Moreau\"},\"job_title\":{\"value\":\"Ingénieur d'affaires\",\"confidence\":0.95,\"evidence\":\"Ingénieur d'affaires\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Azur Emballage SA\",\"confidence\":0.95,\"evidence\":\"Azur Emballage SA\"},\"street\":{\"value\":\"12 rue de la République\",\"confidence\":0.95,\"evidence\":\"12 rue de la République\"},\"postal_code\":{\"value\":\"31000\",\"confidence\":0.95,\"evidence\":\"31000 Toulouse\"},\"city\":{\"value\":\"Toulouse\",\"confidence\":0.95,\"evidence\":\"31000 Toulouse\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.azur-emballag.example\",\"confidence\":0.9,\"evidence\":\"www.azur-emballag.example\"}},\"emails\":[{\"value\":\"c.moreau@azur-emballag.example\",\"confidence\":0.9,\"evidence\":\"Courriel c.moreau@azur-emballag.example\"}],\"phones\":[{\"value\":\"+33 5 36 49 46 67\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tél. +33 5 36 49 46 67\"},{\"value\":\"+33 6 39 98 65 52\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Port. +33 6 39 98 65 52\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1258,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1806
+ },
+ "recordedLatencyMs": 8988
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:52:10.866Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Francesca\",\"confidence\":0.97,\"evidence\":\"Francesca Ricci\"},\"family_name\":{\"value\":\"Ricci\",\"confidence\":0.97,\"evidence\":\"Francesca Ricci\"},\"full_name\":{\"value\":\"Francesca Ricci\",\"confidence\":0.97,\"evidence\":\"Francesca Ricci\"},\"job_title\":{\"value\":\"Area Manager\",\"confidence\":0.96,\"evidence\":\"Area Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Vesuvio Meccanica S.r.l.\",\"confidence\":0.96,\"evidence\":\"Vesuvio Meccanica S.r.l.\"},\"street\":{\"value\":\"Corso Venezia 8\",\"confidence\":0.95,\"evidence\":\"Corso Venezia 8\"},\"postal_code\":{\"value\":\"10121\",\"confidence\":0.96,\"evidence\":\"10121 Torino\"},\"city\":{\"value\":\"Torino\",\"confidence\":0.96,\"evidence\":\"10121 Torino\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"vesuvio-meccanic.example\",\"confidence\":0.94,\"evidence\":\"vesuvio-meccanic.example\"}},\"emails\":[{\"value\":\"f.ricci@vesuvio-meccanic.example\",\"confidence\":0.95,\"evidence\":\"E-mail f.ricci@vesuvio-meccanic.example\"}],\"phones\":[{\"value\":\"+39 202 864 8060\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tel. +39 202 864 8060\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1350,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1824
+ },
+ "recordedLatencyMs": 9329
+}

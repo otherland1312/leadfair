@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:00:53.811Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"George\",\"confidence\":0.97,\"evidence\":\"George Evans\"},\"family_name\":{\"value\":\"Evans\",\"confidence\":0.97,\"evidence\":\"George Evans\"},\"full_name\":{\"value\":\"George Evans\",\"confidence\":0.97,\"evidence\":\"George Evans\"},\"job_title\":{\"value\":\"Business Development Manager\",\"confidence\":0.95,\"evidence\":\"Business Development Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Harbour Systems Limited\",\"confidence\":0.96,\"evidence\":\"Harbour Systems Limited\"},\"street\":{\"value\":\"14 Riverside Way\",\"confidence\":0.94,\"evidence\":\"14 Riverside Way\"},\"postal_code\":{\"value\":\"M1 1AE\",\"confidence\":0.93,\"evidence\":\"Manchester M1 1AE\"},\"city\":{\"value\":\"Manchester\",\"confidence\":0.95,\"evidence\":\"Manchester M1 1AE\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[{\"value\":\"georgee@harbour-systems.example\",\"confidence\":0.95,\"evidence\":\"E georgee@harbour-systems.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0511\",\"type\":\"other\",\"confidence\":0.8,\"evidence\":\"T +44 20 7946 0511\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1135,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 5841
+}

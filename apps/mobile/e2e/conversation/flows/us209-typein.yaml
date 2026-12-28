@@ -1,0 +1,54 @@
+# US-209/AC3: a type-in with the e-mail of a person I talked to before (Jonas Krause, my
+# conversation of yesterday + Jonas Weber's of today, seed.mjs) opens the same return-visit choice as a scan.
+appId: app.leadfair.capture
+name: "US-209/AC3 type-in with a known person's e-mail: the same Continue / New conversation choice"
+tags:
+  - US-209/AC3
+  - e2e-device
+---
+- runFlow: _login.yaml
+# my earlier conversations are on this phone (own_leads) before the type-in checks against them
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible: "Jonas Krause"
+    timeout: 30000
+- tapOn:
+    id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "scan-typein"
+    timeout: 10000
+- tapOn:
+    id: "scan-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 10000
+- inputText: "Jonas"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Krause"
+- tapOn:
+    id: "field-email"
+- inputText: "jonas.krause1@kessler.example"
+- hideKeyboard
+- extendedWaitUntil:
+    visible:
+      id: "conversation-picker"
+    timeout: 15000
+- assertVisible: "You talked to Jonas Krause before"
+- assertVisible: "Sensors"
+- assertVisible: "New conversation"
+- assertVisible:
+    id: "picker-continue"
+# New conversation keeps the typed draft
+- tapOn:
+    id: "picker-new"
+- extendedWaitUntil:
+    notVisible:
+      id: "conversation-picker"
+    timeout: 5000
+- assertVisible:
+    id: "field-email"
+    text: "jonas.krause1@kessler.example"

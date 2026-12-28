@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:32.178Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":2,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.2,\"evidence\":null},\"given_name\":{\"value\":\"Louis\",\"confidence\":0.8,\"evidence\":\"r Louis Lefèvre\"},\"family_name\":{\"value\":\"Lefèvre\",\"confidence\":0.9,\"evidence\":\"r Louis Lefèvre\"},\"full_name\":{\"value\":\"Louis Lefèvre\",\"confidence\":0.75,\"evidence\":\"r Louis Lefèvre (start of the name is hidden behind the AE logo)\"},\"job_title\":{\"value\":\"Directrice commerciale\",\"confidence\":0.95,\"evidence\":\"Directrice commerciale\"},\"department\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"company\":{\"value\":\"Atlantique Emballage S.A.\",\"confidence\":0.95,\"evidence\":\"Atlantique Emballage S.A.\"},\"street\":{\"value\":\"45 avenue des Champs\",\"confidence\":0.95,\"evidence\":\"45 avenue des Champs\"},\"postal_code\":{\"value\":\"31000\",\"confidence\":0.95,\"evidence\":\"31000 Toulouse\"},\"city\":{\"value\":\"Toulouse\",\"confidence\":0.95,\"evidence\":\"31000 Toulouse\"},\"country\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0,\"evidence\":null}},\"emails\":[{\"value\":\"lefevre@atlantique-emballag.example\",\"confidence\":0.85,\"evidence\":\"Courriel lefevre@atlantique-emballag.example\"}],\"phones\":[{\"value\":\"+33 4 65 71 67 88\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"Tél. +33 4 65 71 67 88\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1470,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1667
+ },
+ "recordedLatencyMs": 7194
+}

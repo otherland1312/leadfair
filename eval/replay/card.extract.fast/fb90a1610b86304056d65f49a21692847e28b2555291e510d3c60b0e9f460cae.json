@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:21.199Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"badge\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Robert\",\"confidence\":0.97,\"evidence\":\"Robert Johnson\"},\"family_name\":{\"value\":\"Johnson\",\"confidence\":0.97,\"evidence\":\"Robert Johnson\"},\"full_name\":{\"value\":\"Robert Johnson\",\"confidence\":0.97,\"evidence\":\"Robert Johnson\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Lakeside Manufacturing LLC\",\"confidence\":0.96,\"evidence\":\"Lakeside Manufacturing LLC\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"United States\",\"confidence\":0.9,\"evidence\":\"United States\"},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 843,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 4610
+}

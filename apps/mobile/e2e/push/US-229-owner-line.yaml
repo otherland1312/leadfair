@@ -1,0 +1,25 @@
+# US-229/AC4 (D36): the capturer of a key account's conversation sees one line that names the account and how
+# the owner was told: "Customer Petra Kunde AG · Petra Schulz was e-mailed" (Petra is not a LeadFair member: the alert
+# went to her CRM owner e-mail, seed-push.mjs waits for it).
+appId: app.leadfair.capture
+name: "US-229/AC4 the capturer sees 'Customer <account> · <owner> was e-mailed' in the conversation"
+tags:
+  - US-229/AC4
+  - e2e-device
+---
+- runFlow: _dev.yaml
+- runFlow: ../team/_login.yaml
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- openLink: "leadfair://conversation/${KEYCONV}"
+- extendedWaitUntil:
+    visible: "Customer Petra Kunde AG · Petra Schulz was e-mailed"
+    timeout: 30000
+- assertVisible:
+    id: "account-label"
+- takeScreenshot: results/us229-owner-line

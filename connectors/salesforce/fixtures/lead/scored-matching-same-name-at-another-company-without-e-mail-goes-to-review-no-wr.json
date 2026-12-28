@@ -1,0 +1,147 @@
+{
+ "name": "salesforce-lead: REQ-F-061 scored matching: same name at another company without e-mail goes to review, no write",
+ "source": "simulator",
+ "meta": {
+  "seed": "7743016f",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.010Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992009"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Lead",
+    "body": {
+     "FirstName": "Felix",
+     "LastName": "Hoffmann4",
+     "Email": "ct-7743016f-4@tikilelokile-7743.example.org",
+     "Company": "Former Employer AG",
+     "LeadSource": "Trade Show"
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=1/15000"
+    },
+    "body": {
+     "id": "00Q000000000001AAA",
+     "success": true,
+     "errors": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName, LastName, Email, Company, Title, Phone, MobilePhone, Website, Street, City, PostalCode, Country, LeadSource, Rating, OwnerId, Leadfair_Id__c FROM Lead WHERE ((LastName = 'Hoffmann4' AND Company LIKE 'Tikile%') OR (LastName = 'Hoffmann4' AND FirstName = 'Felix') OR (FirstName = 'Felix' AND Company LIKE 'Tikile%')) AND IsConverted = false LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=2/15000"
+    },
+    "body": {
+     "totalSize": 1,
+     "done": true,
+     "records": [
+      {
+       "attributes": {
+        "type": "Lead",
+        "url": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+       },
+       "Id": "00Q000000000001AAA",
+       "FirstName": "Felix",
+       "LastName": "Hoffmann4",
+       "Email": "ct-7743016f-4@tikilelokile-7743.example.org",
+       "Company": "Former Employer AG",
+       "Title": null,
+       "Phone": null,
+       "MobilePhone": null,
+       "Website": null,
+       "Street": null,
+       "City": null,
+       "PostalCode": null,
+       "Country": null,
+       "LeadSource": "Trade Show",
+       "Rating": null,
+       "OwnerId": null,
+       "Leadfair_Id__c": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, Email, FirstName, LastName, Phone, MobilePhone FROM Contact WHERE ((LastName = 'Hoffmann4' AND FirstName = 'Felix')) LIMIT 10"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=3/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=4/15000"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

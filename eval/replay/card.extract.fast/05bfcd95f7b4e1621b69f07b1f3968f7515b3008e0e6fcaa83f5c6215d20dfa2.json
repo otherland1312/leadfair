@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:39.995Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Katarzyna\",\"confidence\":0.95,\"evidence\":\"KATARZYNA SZYMAŃSKA\"},\"family_name\":{\"value\":\"Szymańska\",\"confidence\":0.95,\"evidence\":\"KATARZYNA SZYMAŃSKA\"},\"full_name\":{\"value\":\"Katarzyna Szymańska\",\"confidence\":0.95,\"evidence\":\"KATARZYNA SZYMAŃSKA\"},\"job_title\":{\"value\":\"Specjalista ds. Sprzedaży\",\"confidence\":0.95,\"evidence\":\"Specjalista ds. Sprzedaży\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tatry Systemy S.A.\",\"confidence\":0.95,\"evidence\":\"Tatry Systemy S.A.\"},\"street\":{\"value\":\"ul. Przemysłowa 5\",\"confidence\":0.95,\"evidence\":\"ul. Przemysłowa 5\"},\"postal_code\":{\"value\":\"00-950\",\"confidence\":0.95,\"evidence\":\"00-950 Warszawa\"},\"city\":{\"value\":\"Warszawa\",\"confidence\":0.95,\"evidence\":\"00-950 Warszawa\"},\"country\":{\"value\":\"Polska\",\"confidence\":0.9,\"evidence\":\"Polska\"},\"website\":{\"value\":\"www.tatry-systemy.example\",\"confidence\":0.9,\"evidence\":\"www.tatry-systemy.example\"}},\"emails\":[{\"value\":\"katarzyna.szymanska@tatry-systemy.example\",\"confidence\":0.95,\"evidence\":\"e-mail katarzyna.szymanska@tatry-systemy.example\"}],\"phones\":[{\"value\":\"+48 275 381 561\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"kom. +48 275 381 561\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 871,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1814
+ },
+ "recordedLatencyMs": 6826
+}

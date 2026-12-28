@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:50:07.785Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Michael\",\"confidence\":0.97,\"evidence\":\"Michael Davis\"},\"family_name\":{\"value\":\"Davis\",\"confidence\":0.97,\"evidence\":\"Michael Davis\"},\"full_name\":{\"value\":\"Michael Davis\",\"confidence\":0.97,\"evidence\":\"Michael Davis\"},\"job_title\":{\"value\":\"VP Sales\",\"confidence\":0.95,\"evidence\":\"VP Sales\"},\"department\":{\"value\":\"Industrial Division\",\"confidence\":0.7,\"evidence\":\"Industrial Division\"},\"company\":{\"value\":\"Liberty Manufacturing LLC\",\"confidence\":0.97,\"evidence\":\"Liberty Manufacturing LLC\"},\"street\":{\"value\":\"2500 Commerce Blvd, Suite 300\",\"confidence\":0.95,\"evidence\":\"2500 Commerce Blvd, Suite 300\"},\"postal_code\":{\"value\":\"60601\",\"confidence\":0.95,\"evidence\":\"Chicago, IL 60601\"},\"city\":{\"value\":\"Chicago\",\"confidence\":0.95,\"evidence\":\"Chicago, IL 60601\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.liberty-manufact.example\",\"confidence\":0.9,\"evidence\":\"www.liberty-manufact.example\"}},\"emails\":[{\"value\":\"michaeld@liberty-manufact.example\",\"confidence\":0.9,\"evidence\":\"E michaeld@liberty-manufact.example\"}],\"phones\":[{\"value\":\"+1 312 555 0113\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"T +1 312 555 0113\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1383,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1823
+ },
+ "recordedLatencyMs": 8032
+}

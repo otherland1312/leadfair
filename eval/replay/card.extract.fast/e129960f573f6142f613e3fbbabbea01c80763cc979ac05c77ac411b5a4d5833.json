@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:41:40.698Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"George\",\"confidence\":0.95,\"evidence\":\"GEORGE THOMPSON\"},\"family_name\":{\"value\":\"Thompson\",\"confidence\":0.95,\"evidence\":\"GEORGE THOMPSON\"},\"full_name\":{\"value\":\"George Thompson\",\"confidence\":0.95,\"evidence\":\"GEORGE THOMPSON\"},\"job_title\":{\"value\":\"Sales Director\",\"confidence\":0.95,\"evidence\":\"Sales Director\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Harbour Instruments plc\",\"confidence\":0.95,\"evidence\":\"Harbour Instruments plc\"},\"street\":{\"value\":\"Exhibition Centre, Hall A-3, Booth 214\",\"confidence\":0.9,\"evidence\":\"Exhibition Centre, Hall A-3, Booth 214\"},\"postal_code\":{\"value\":\"LS1 4AP\",\"confidence\":0.95,\"evidence\":\"Leeds LS1 4AP\"},\"city\":{\"value\":\"Leeds\",\"confidence\":0.95,\"evidence\":\"Leeds LS1 4AP\"},\"country\":{\"value\":\"United Kingdom\",\"confidence\":0.95,\"evidence\":\"United Kingdom\"},\"website\":{\"value\":\"harbour-instrume.example\",\"confidence\":0.9,\"evidence\":\"harbour-instrume.example\"}},\"emails\":[{\"value\":\"thompson@harbour-instrume.example\",\"confidence\":0.9,\"evidence\":\"E thompson@harbour-instrume.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0518\",\"type\":\"landline\",\"confidence\":0.8,\"evidence\":\"T +44 20 7946 0518\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1322,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1797
+ },
+ "recordedLatencyMs": 5790
+}

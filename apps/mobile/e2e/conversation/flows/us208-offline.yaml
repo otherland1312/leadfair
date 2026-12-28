@@ -1,0 +1,30 @@
+# US-208/AC3 offline (or a lookup slower than 1.5 s): no label at all; the capture is a new conversation.
+appId: app.leadfair.capture
+name: "US-208/AC3 offline: no label, a new conversation"
+tags:
+  - US-208/AC3
+  - e2e-device
+---
+- runFlow: _login.yaml
+- setAirplaneMode: enabled
+# Paul Vogel: Jonas talked to him today; offline the phone cannot know
+- openLink: "leadfair://scan?fx=codes/code-06.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Paul Vogel"
+    timeout: 10000
+- assertNotVisible:
+    id: "conversation-hint"
+- runFlow:
+    file: _pause.yaml
+    env:
+      MS: 2500
+- assertNotVisible:
+    id: "conversation-hint"
+- assertNotVisible:
+    id: "conversation-picker"
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible: "Paul Vogel"
+    timeout: 10000
+- setAirplaneMode: disabled

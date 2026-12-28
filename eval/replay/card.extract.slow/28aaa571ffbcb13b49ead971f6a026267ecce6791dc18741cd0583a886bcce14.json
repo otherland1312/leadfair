@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:33.377Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Florian\",\"confidence\":0.98,\"evidence\":\"Florian Huber\"},\"family_name\":{\"value\":\"Huber\",\"confidence\":0.98,\"evidence\":\"Florian Huber\"},\"full_name\":{\"value\":\"Florian Huber\",\"confidence\":0.98,\"evidence\":\"Florian Huber\"},\"job_title\":{\"value\":\"Verkaufsleiter\",\"confidence\":0.97,\"evidence\":\"Verkaufsleiter\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Inn Messtechnik AG\",\"confidence\":0.97,\"evidence\":\"Inn Messtechnik AG\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.inn-messtech.example\",\"confidence\":0.97,\"evidence\":\"www.inn-messtech.example\"}},\"emails\":[{\"value\":\"florian.huber@inn-messtech.example\",\"confidence\":0.97,\"evidence\":\"E-Mail florian.huber@inn-messtech.example\"}],\"phones\":[{\"value\":\"+43 23 067 1312\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Mobil +43 23 067 1312\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 748,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1746
+ },
+ "recordedLatencyMs": 7738
+}

@@ -1,0 +1,137 @@
+{
+ "id": "fu-57",
+ "title": "empty claims for a sentence with content strike it (Servomotoren, Inbetriebnahme on our cost)",
+ "tags": [
+  "free",
+  "verifier",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interesse an DR-40, Antrieb für die neue Linie. Will Datenblatt haben."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "confirmed"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Datenblatt DR-40",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "anbei das Datenblatt zum DR-40.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Datenblatt DR-40 senden"
+       }
+      ]
+     },
+     {
+      "text": "Übrigens haben wir auch passende Servomotoren im Programm.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "verify": {
+  "items": [
+   {
+    "id": "S0",
+    "fully_supported": true,
+    "claims": [
+     {
+      "kind": "product",
+      "text": "Datenblatt DR-40",
+      "support": "Datenblatt DR-40 senden"
+     }
+    ]
+   },
+   {
+    "id": "S1",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S2",
+    "fully_supported": true,
+    "claims": [
+     {
+      "kind": "promise",
+      "text": "anbei das Datenblatt zum DR-40",
+      "support": "Datenblatt DR-40 senden"
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S4",
+    "fully_supported": true,
+    "claims": []
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Servomotoren"
+  ],
+  "kept": [
+   "das Datenblatt zum DR-40"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

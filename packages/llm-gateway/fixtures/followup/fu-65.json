@@ -1,0 +1,121 @@
+{
+ "id": "fu-65",
+ "title": "no claims on a sentence with content (stem matching against the conversation vocabulary no longer lets it through)",
+ "tags": [
+  "free",
+  "verifier",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interesse an DR-40, Antrieb für die neue Linie. Will Datenblatt haben."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "confirmed"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuch an unserem Stand",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Ihr Antrieb ist bald wieder verfügbar.",
+      "claims": []
+     },
+     {
+      "text": "Für Messebesucher haben wir besonders Schönes.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "verify": {
+  "items": [
+   {
+    "id": "S0",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S1",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S2",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S3",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S4",
+    "fully_supported": true,
+    "claims": []
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "verfügbar",
+   "Messebesucher"
+  ],
+  "kept": [
+   "Guten Tag"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:28.024Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":2,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Hannah\",\"confidence\":0.95,\"evidence\":\"Hannah Koch\"},\"family_name\":{\"value\":\"Koch\",\"confidence\":0.95,\"evidence\":\"Hannah Koch\"},\"full_name\":{\"value\":\"Hannah Koch\",\"confidence\":0.95,\"evidence\":\"Hannah Koch\"},\"job_title\":{\"value\":\"Vertriebsleiter\",\"confidence\":0.93,\"evidence\":\"Vertriebsleiter\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Alpen Kunststofftechnik GmbH\",\"confidence\":0.93,\"evidence\":\"Alpen Kunststofftechnik GmbH\"},\"street\":{\"value\":\"Hauptstraße 87\",\"confidence\":0.9,\"evidence\":\"Hauptstraße 87\"},\"postal_code\":{\"value\":\"04109\",\"confidence\":0.93,\"evidence\":\"04109 Leipzig\"},\"city\":{\"value\":\"Leipzig\",\"confidence\":0.93,\"evidence\":\"04109 Leipzig\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"alpen-kunststo.example\",\"confidence\":0.85,\"evidence\":\"alpen-kunststo.example\"}},\"emails\":[{\"value\":\"hannah.koch@alpen-kunststo.example\",\"confidence\":0.85,\"evidence\":\"E-Mail hannah.koch@alpen-kunststo.example (line-broken as \\\"hannah.koch@alpen-\\\" / \\\"kunststo.example\\\")\"},{\"value\":\"paul.wagner@alpen-kunststo.example\",\"confidence\":0,\"evidence\":null}],\"phones\":[{\"value\":\"+49 30 23125448\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tel. +49 30 23125448\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1537,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 7442
+}

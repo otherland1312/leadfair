@@ -1,0 +1,96 @@
+{
+ "id": "fu-34",
+ "title": "grounded weekday and date from the promise's due date",
+ "tags": [
+  "de",
+  "date",
+  "clean"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Rückruf zum DR-40 vereinbart."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Rückruf DR-40",
+    "dueOn": "2026-12-10"
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Unser Telefonat zum DR-40",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "ich rufe Sie wie vereinbart am Donnerstag, 10. Dezember, zum DR-40 an.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Rückruf DR-40"
+       },
+       {
+        "kind": "date",
+        "text": "10. Dezember"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [],
+  "kept": [
+   "Donnerstag, 10. Dezember"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

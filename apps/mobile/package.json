@@ -1,0 +1,58 @@
+{
+  "name": "@leadfair/mobile",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bundle:check": "CI=1 expo export --platform android --output-dir dist/export-android",
+    "test": "node --test 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.1.1",
+    "@leadfair/capture-core": "workspace:*",
+    "@leadfair/design-tokens": "workspace:*",
+    "@leadfair/domain": "workspace:*",
+    "@leadfair/questionnaire-engine": "workspace:*",
+    "@leadfair/sync-core": "workspace:*",
+    "@op-engineering/op-sqlite": "^18.2.5",
+    "@powersync/common": "^2.5.0",
+    "@powersync/react": "^2.2.1",
+    "@powersync/react-native": "^2.4.1",
+    "@react-native-community/netinfo": "12.0.1",
+    "expo": "~58.0.26",
+    "expo-camera": "~58.0.14",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.8",
+    "expo-dev-client": "~58.0.21",
+    "expo-file-system": "~58.0.14",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-image-picker": "~58.0.10",
+    "expo-linking": "~58.0.17",
+    "expo-localization": "~58.0.5",
+    "expo-notifications": "58.1.9",
+    "expo-router": "~58.0.32",
+    "expo-secure-store": "~58.0.3",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.18",
+    "typescript": "~5.9.3"
+  },
+  "op-sqlite": {
+    "sqlcipher": true
+  }
+}

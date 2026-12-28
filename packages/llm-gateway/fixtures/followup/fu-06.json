@@ -1,0 +1,102 @@
+{
+ "id": "fu-06",
+ "title": "workspace member who was not on the conversation",
+ "tags": [
+  "hallucination",
+  "colleague",
+  "en"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Asha",
+   "lastName": "Patel",
+   "company": "Patel Water Systems Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Asked for a site visit by the area rep."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Arrange a site visit",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "Your site visit",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ms Patel,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "thank you for visiting our stand.",
+      "claims": []
+     },
+     {
+      "text": "As requested, I will arrange a site visit.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Arrange a site visit"
+       }
+      ]
+     },
+     {
+      "text": "Our area manager Tobias Brandt will visit you.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Tobias Brandt"
+  ],
+  "kept": [
+   "arrange a site visit"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

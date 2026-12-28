@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:41:43.819Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jessica\",\"confidence\":0.99,\"evidence\":\"Jessica Miller\"},\"family_name\":{\"value\":\"Miller\",\"confidence\":0.99,\"evidence\":\"Jessica Miller\"},\"full_name\":{\"value\":\"Jessica Miller\",\"confidence\":0.99,\"evidence\":\"Jessica Miller\"},\"job_title\":{\"value\":\"CTO\",\"confidence\":0.98,\"evidence\":\"CTO\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Liberty Manufacturing Corp.\",\"confidence\":0.98,\"evidence\":\"Liberty Manufacturing Corp.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"liberty-manufact.example\",\"confidence\":0.97,\"evidence\":\"liberty-manufact.example\"}},\"emails\":[{\"value\":\"miller@liberty-manufact.example\",\"confidence\":0.98,\"evidence\":\"E miller@liberty-manufact.example\"}],\"phones\":[{\"value\":\"(312) 555-0119\",\"type\":\"landline\",\"confidence\":0.7,\"evidence\":\"T (312) 555-0119\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 730,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1731
+ },
+ "recordedLatencyMs": 5234
+}

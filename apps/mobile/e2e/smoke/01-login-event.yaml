@@ -1,0 +1,5 @@
+# Sign in with a booth device key and pick the event (needs the network once). The app then opens on the
+# camera (camera first); the shared helper does the steps.
+appId: app.leadfair.capture
+---
+- runFlow: ../_harness/login-event.yaml

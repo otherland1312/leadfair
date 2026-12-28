@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:00.946Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Lea\",\"confidence\":0.9,\"evidence\":\"LEA WEBER\"},\"family_name\":{\"value\":\"Weber\",\"confidence\":0.9,\"evidence\":\"LEA WEBER\"},\"full_name\":{\"value\":\"LEA WEBER\",\"confidence\":0.95,\"evidence\":\"LEA WEBER\"},\"job_title\":{\"value\":\"Projektingenieurin\",\"confidence\":0.95,\"evidence\":\"Projektingenieurin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Weser Antriebstechnik SE\",\"confidence\":0.95,\"evidence\":\"Weser Antriebstechnik SE\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.weser-antriebs.example\",\"confidence\":0.9,\"evidence\":\"www.weser-antriebs.example\"}},\"emails\":[{\"value\":\"leaw@weser-antriebs.example\",\"confidence\":0.9,\"evidence\":\"E-Mail leaw@weser-antriebs.example\"}],\"phones\":[{\"value\":\"+49 221 4710018\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tel. +49 221 4710018\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 751,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1767
+ },
+ "recordedLatencyMs": 3928
+}

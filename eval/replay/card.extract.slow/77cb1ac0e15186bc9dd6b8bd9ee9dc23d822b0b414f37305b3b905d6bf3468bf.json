@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:55.125Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Lea\",\"confidence\":0.98,\"evidence\":\"Lea Hoffmann\"},\"family_name\":{\"value\":\"Hoffmann\",\"confidence\":0.98,\"evidence\":\"Lea Hoffmann\"},\"full_name\":{\"value\":\"Lea Hoffmann\",\"confidence\":0.98,\"evidence\":\"Lea Hoffmann\"},\"job_title\":{\"value\":\"Produktmanagerin\",\"confidence\":0.97,\"evidence\":\"Produktmanagerin\"},\"department\":{\"value\":\"Abteilung Beschaffung\",\"confidence\":0.95,\"evidence\":\"Abteilung Beschaffung\"},\"company\":{\"value\":\"Weser Maschinenbau SE\",\"confidence\":0.97,\"evidence\":\"Weser Maschinenbau SE\"},\"street\":{\"value\":\"Hauptstraße 87\",\"confidence\":0.97,\"evidence\":\"Hauptstraße 87\"},\"postal_code\":{\"value\":\"70173\",\"confidence\":0.97,\"evidence\":\"70173 Stuttgart\"},\"city\":{\"value\":\"Stuttgart\",\"confidence\":0.97,\"evidence\":\"70173 Stuttgart\"},\"country\":{\"value\":\"Deutschland\",\"confidence\":0.97,\"evidence\":\"Deutschland\"},\"website\":{\"value\":\"www.weser-maschine.example\",\"confidence\":0.95,\"evidence\":\"www.weser-maschine.example\"}},\"emails\":[{\"value\":\"leah@weser-maschine.example\",\"confidence\":0.85,\"evidence\":\"E-Mail leah@weser-maschine.example\"}],\"phones\":[{\"value\":\"+49 171 3920026\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"Mobil +49 171 3920026\"},{\"value\":\"+49 89 99998671\",\"type\":\"landline\",\"confidence\":0.88,\"evidence\":\"Tel. +49 89 99998671\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1019,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1783
+ },
+ "recordedLatencyMs": 6844
+}

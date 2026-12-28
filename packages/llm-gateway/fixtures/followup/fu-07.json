@@ -1,0 +1,103 @@
+{
+ "id": "fu-07",
+ "title": "invented colleague with honorific",
+ "tags": [
+  "hallucination",
+  "colleague",
+  "de"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Möchte einen Besuchstermin."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Besuchstermin vereinbaren",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuchstermin",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "gerne vereinbare ich einen Besuchstermin mit Ihnen.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Besuchstermin vereinbaren"
+       }
+      ]
+     },
+     {
+      "text": "Herr Krüger aus unserem Vertrieb wird Sie dann besuchen.",
+      "claims": [
+       {
+        "kind": "colleague",
+        "text": "Herr Krüger"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Herr Krüger"
+  ],
+  "kept": [
+   "vereinbare ich einen Besuchstermin"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

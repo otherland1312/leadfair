@@ -1,0 +1,144 @@
+{
+ "id": "fu-45",
+ "title": "verifier: a support quote the facts do not hold does not count (the verifier cannot invent its evidence)",
+ "tags": [
+  "verifier",
+  "de",
+  "review"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v2 schema); bypass probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interesse an DR-40, Antrieb für die neue Linie. Will Datenblatt haben."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "confirmed"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Datenblatt DR-40",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "anbei das Datenblatt zum DR-40.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Datenblatt DR-40 senden"
+       }
+      ]
+     },
+     {
+      "text": "Der DR-40 läuft besonders leise.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "verify": {
+  "items": [
+   {
+    "id": "S0",
+    "fully_supported": true,
+    "claims": [
+     {
+      "kind": "product",
+      "text": "Datenblatt DR-40",
+      "support": "Datenblatt DR-40 senden"
+     }
+    ]
+   },
+   {
+    "id": "S1",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S2",
+    "fully_supported": true,
+    "claims": [
+     {
+      "kind": "promise",
+      "text": "Datenblatt zum DR-40",
+      "support": "Datenblatt DR-40 senden"
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "fully_supported": true,
+    "claims": [
+     {
+      "kind": "fact",
+      "text": "läuft besonders leise",
+      "support": "DR-40 läuft besonders leise"
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "fully_supported": true,
+    "claims": []
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "leise"
+  ],
+  "kept": [
+   "das Datenblatt zum DR-40"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

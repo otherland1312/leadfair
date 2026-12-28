@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:44.273Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Paweł\",\"confidence\":0.97,\"evidence\":\"Paweł Lewandowski\"},\"family_name\":{\"value\":\"Lewandowski\",\"confidence\":0.97,\"evidence\":\"Paweł Lewandowski\"},\"full_name\":{\"value\":\"Paweł Lewandowski\",\"confidence\":0.97,\"evidence\":\"Paweł Lewandowski\"},\"job_title\":{\"value\":\"Inżynier Projektu\",\"confidence\":0.9,\"evidence\":\"Inżynier Projektu\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tatry Automatyka S.A.\",\"confidence\":0.95,\"evidence\":\"Tatry Automatyka S.A.\"},\"street\":{\"value\":\"ul. Przemysłowa 5\",\"confidence\":0.9,\"evidence\":\"ul. Przemysłowa 5\"},\"postal_code\":{\"value\":\"61-701\",\"confidence\":0.95,\"evidence\":\"61-701 Poznań\"},\"city\":{\"value\":\"Poznań\",\"confidence\":0.95,\"evidence\":\"61-701 Poznań\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.tatry-automaty.example\",\"confidence\":0.8,\"evidence\":\"www.tatry-automaty.example\"}},\"emails\":[{\"value\":\"lewandowski@tatry-automaty.example\",\"confidence\":0.88,\"evidence\":\"e-mail lewandowski@tatry-automaty.example\"}],\"phones\":[{\"value\":\"+48 200 511 472\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"tel. +48 200 511 472\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 818,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1771
+ },
+ "recordedLatencyMs": 7253
+}

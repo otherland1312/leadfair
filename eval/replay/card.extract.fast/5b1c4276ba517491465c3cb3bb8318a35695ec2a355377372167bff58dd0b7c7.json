@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:17.347Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"badge\",\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"花子\",\"confidence\":0.9,\"evidence\":\"伊藤 花子\"},\"family_name\":{\"value\":\"伊藤\",\"confidence\":0.9,\"evidence\":\"伊藤 花子\"},\"full_name\":{\"value\":\"伊藤 花子\",\"confidence\":0.95,\"evidence\":\"伊藤 花子\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"トーワ電子合同会社\",\"confidence\":0.95,\"evidence\":\"トーワ電子合同会社\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"日本\",\"confidence\":0.9,\"evidence\":\"日本\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"hanako.ito@towa.example\",\"confidence\":0.9,\"evidence\":\"E-mail hanako.ito@towa.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 689,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1703
+ },
+ "recordedLatencyMs": 3783
+}

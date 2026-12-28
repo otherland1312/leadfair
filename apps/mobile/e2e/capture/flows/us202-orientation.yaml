@@ -1,0 +1,20 @@
+# Review M-9: an upside-down card and a sideways card are read (OCR in reading orientation) and stored
+# turned the right way; the on-device name appears in the toast.
+appId: app.leadfair.capture
+name: "US-202/AC1 US-203b/AC1 upside-down and sideways cards"
+tags:
+  - US-202/AC1
+  - US-203b/AC1
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- setAirplaneMode: enabled
+- openLink: "leadfair://scan?fx=rot/fx-05-rot180.jpg&fxmode=card&fxms=7000"
+- extendedWaitUntil:
+    visible: "Markus Bauer\\? · .*"
+    timeout: 10000
+- openLink: "leadfair://scan?fx=rot/fx-01-rot90.jpg&fxmode=card&fxms=7000"
+- extendedWaitUntil:
+    visible: "Maximilian Wagner\\? · .*"
+    timeout: 10000
+- setAirplaneMode: disabled

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:27.202Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"mgr inż.\",\"confidence\":0.97,\"evidence\":\"mgr inż.\"},\"given_name\":{\"value\":\"Krzysztof\",\"confidence\":0.95,\"evidence\":\"Krzysztof\"},\"family_name\":{\"value\":\"Kamińska\",\"confidence\":0.95,\"evidence\":\"Kamińska\"},\"full_name\":{\"value\":\"mgr inż. Krzysztof Kamińska\",\"confidence\":0.95,\"evidence\":\"mgr inż. Krzysztof Kamińska\"},\"job_title\":{\"value\":\"Inżynier Projektu\",\"confidence\":0.97,\"evidence\":\"Inżynier Projektu\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Mazowia Systemy S.A.\",\"confidence\":0.97,\"evidence\":\"Mazowia Systemy S.A.\"},\"street\":{\"value\":\"al. Jerozolimskie 100\",\"confidence\":0.97,\"evidence\":\"al. Jerozolimskie 100\"},\"postal_code\":{\"value\":\"31-002\",\"confidence\":0.97,\"evidence\":\"31-002 Kraków\"},\"city\":{\"value\":\"Kraków\",\"confidence\":0.97,\"evidence\":\"31-002 Kraków\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"krzysztofk@mazowia-systemy.example\",\"confidence\":0.97,\"evidence\":\"e-mail krzysztofk@mazowia-systemy.example\"}],\"phones\":[{\"value\":\"+48 209 153 002\",\"type\":\"landline\",\"confidence\":0.96,\"evidence\":\"tel. +48 209 153 002\"},{\"value\":\"+48 278 431 800\",\"type\":\"mobile\",\"confidence\":0.96,\"evidence\":\"kom. +48 278 431 800\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 865,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1771
+ },
+ "recordedLatencyMs": 7567
+}

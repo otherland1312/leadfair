@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:30.674Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"娜娜\",\"confidence\":0.85,\"evidence\":\"陈娜娜\"},\"family_name\":{\"value\":\"陈\",\"confidence\":0.9,\"evidence\":\"陈娜娜\"},\"full_name\":{\"value\":\"陈娜娜\",\"confidence\":0.98,\"evidence\":\"陈娜娜\"},\"job_title\":{\"value\":\"总经理\",\"confidence\":0.97,\"evidence\":\"总经理\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"博远电子科技股份有限公司\",\"confidence\":0.97,\"evidence\":\"博远电子科技股份有限公司\"},\"street\":{\"value\":\"浦东新区张江路88号\",\"confidence\":0.93,\"evidence\":\"浦东新区张江路88号\"},\"postal_code\":{\"value\":\"510620\",\"confidence\":0.95,\"evidence\":\"广州市 510620\"},\"city\":{\"value\":\"广州市\",\"confidence\":0.95,\"evidence\":\"广州市 510620\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"nanac@boyuan.example\",\"confidence\":0.96,\"evidence\":\"邮箱 nanac@boyuan.example\"}],\"phones\":[{\"value\":\"+86 262 4186 4975\",\"type\":\"landline\",\"confidence\":0.8,\"evidence\":\"电话 +86 262 4186 4975\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 749,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1648
+ },
+ "recordedLatencyMs": 6953
+}

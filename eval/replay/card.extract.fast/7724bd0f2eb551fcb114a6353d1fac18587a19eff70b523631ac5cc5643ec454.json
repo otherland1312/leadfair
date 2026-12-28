@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:22.326Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":null,\"confidence\":0.9,\"evidence\":\"赵芳\"},\"family_name\":{\"value\":\"赵\",\"confidence\":0.9,\"evidence\":\"赵芳\"},\"full_name\":{\"value\":\"赵芳\",\"confidence\":0.97,\"evidence\":\"赵芳\"},\"job_title\":{\"value\":\"技术工程师\",\"confidence\":0.95,\"evidence\":\"技术工程师\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"宏达机械股份有限公司\",\"confidence\":0.97,\"evidence\":\"宏达机械股份有限公司\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"hongda.example\",\"confidence\":0.9,\"evidence\":\"hongda.example\"}},\"emails\":[{\"value\":\"zhao@hongda.example\",\"confidence\":0.95,\"evidence\":\"邮箱 zhao@hongda.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 690,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1734
+ },
+ "recordedLatencyMs": 4407
+}

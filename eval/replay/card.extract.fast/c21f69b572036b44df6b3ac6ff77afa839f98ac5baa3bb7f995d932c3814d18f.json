@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:41:50.183Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Agnieszka\",\"confidence\":0.9,\"evidence\":\"AGNIESZKA LEWANDOWSKI\"},\"family_name\":{\"value\":\"Lewandowski\",\"confidence\":0.9,\"evidence\":\"AGNIESZKA LEWANDOWSKI\"},\"full_name\":{\"value\":\"Agnieszka Lewandowski\",\"confidence\":0.9,\"evidence\":\"AGNIESZKA LEWANDOWSKI\"},\"job_title\":{\"value\":\"Inżynier Projektu\",\"confidence\":0.95,\"evidence\":\"Inżynier Projektu\"},\"department\":{\"value\":\"Dział Logistyki\",\"confidence\":0.9,\"evidence\":\"Dział Logistyki\"},\"company\":{\"value\":\"Bałtyk Technika sp. z o.o.\",\"confidence\":0.95,\"evidence\":\"Bałtyk Technika sp. z o.o.\"},\"street\":{\"value\":\"al. Jerozolimskie 100\",\"confidence\":0.95,\"evidence\":\"al. Jerozolimskie 100\"},\"postal_code\":{\"value\":\"00-950\",\"confidence\":0.95,\"evidence\":\"00-950 Warszawa\"},\"city\":{\"value\":\"Warszawa\",\"confidence\":0.95,\"evidence\":\"00-950 Warszawa\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.baltyk-technika.example\",\"confidence\":0.95,\"evidence\":\"www.baltyk-technika.example\"}},\"emails\":[{\"value\":\"agnieszka.lewandowski@baltyk-technika.example\",\"confidence\":0.95,\"evidence\":\"e-mail agnieszka.lewandowski@baltyk-technika.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1160,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1799
+ },
+ "recordedLatencyMs": 6351
+}

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="50.017" timestamp="2026-12-06T12:31:37">
+    <testcase id="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" name="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" classname="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" file="apps/mobile/e2e/capture/flows/us201-badge-codes.yaml" time="50.008" timestamp="2026-12-06T12:31:37" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC1, US-201/AC4, US-201/AC6, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="13.932" timestamp="2026-12-06T12:32:32">
+    <testcase id="US-201/AC2 ID-only badge: name follows from the provider without a rescan" name="US-201/AC2 ID-only badge: name follows from the provider without a rescan" classname="US-201/AC2 ID-only badge: name follows from the provider without a rescan" file="apps/mobile/e2e/capture/flows/us201-id-only.yaml" time="13.924" timestamp="2026-12-06T12:32:32" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="17.429" timestamp="2026-12-06T12:32:50">
+    <testcase id="US-201/AC2 an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'" name="US-201/AC2 an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'" classname="US-201/AC2 an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'" file="apps/mobile/e2e/capture/flows/us201-not-found.yaml" time="17.419" timestamp="2026-12-06T12:32:50" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="20.087" timestamp="2026-12-06T12:33:11">
+    <testcase id="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" name="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" classname="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" file="apps/mobile/e2e/capture/flows/us202-card.yaml" time="20.077" timestamp="2026-12-06T12:33:11" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-202/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="14.075" timestamp="2026-12-06T12:33:35">
+    <testcase id="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" name="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" classname="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" file="apps/mobile/e2e/capture/flows/us202-gate.yaml" time="14.067" timestamp="2026-12-06T12:33:35" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-201/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="12.872" timestamp="2026-12-06T12:33:53">
+    <testcase id="US-202/AC1 US-203b/AC1 upside-down and sideways cards" name="US-202/AC1 US-203b/AC1 upside-down and sideways cards" classname="US-202/AC1 US-203b/AC1 upside-down and sideways cards" file="apps/mobile/e2e/capture/flows/us202-orientation.yaml" time="12.863" timestamp="2026-12-06T12:33:53" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-203b/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="72.233" timestamp="2026-12-06T12:34:10">
+    <testcase id="US-202/AC1 card files encrypted at rest and deleted on sign-out" name="US-202/AC1 card files encrypted at rest and deleted on sign-out" classname="US-202/AC1 card files encrypted at rest and deleted on sign-out" file="apps/mobile/e2e/capture/flows/us202-wipe.yaml" time="72.22" timestamp="2026-12-06T12:34:10" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="12.084" timestamp="2026-12-06T12:35:27">
+    <testcase id="US-203b/AC1 offline name from on-device OCR, marked provisional" name="US-203b/AC1 offline name from on-device OCR, marked provisional" classname="US-203b/AC1 offline name from on-device OCR, marked provisional" file="apps/mobile/e2e/capture/flows/us203b-offline.yaml" time="12.073" timestamp="2026-12-06T12:35:27" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-203b/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="15.96" timestamp="2026-12-06T12:35:43">
+    <testcase id="US-203/AC2 name and company on the toast and list row online" name="US-203/AC2 name and company on the toast and list row online" classname="US-203/AC2 name and company on the toast and list row online" file="apps/mobile/e2e/capture/flows/us203-online-name.yaml" time="15.949" timestamp="2026-12-06T12:35:43" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-203/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="24.88" timestamp="2026-12-06T12:36:03">
+    <testcase id="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" name="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" classname="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" file="apps/mobile/e2e/capture/flows/us204-undo.yaml" time="24.87" timestamp="2026-12-06T12:36:03" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-204/AC1, US-204/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="62.754" timestamp="2026-12-06T12:40:19">
+    <testcase id="US-212/AC2 US-209/AC2 desk mode: no picker, known badge, match in the list" name="US-212/AC2 US-209/AC2 desk mode: no picker, known badge, match in the list" classname="US-212/AC2 US-209/AC2 desk mode: no picker, known badge, match in the list" file="apps/mobile/e2e/capture/flows/us212-desk-known.yaml" time="62.743" timestamp="2026-12-06T12:40:19" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-212/AC2, US-209/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="72.231" timestamp="2026-12-06T12:41:25">
+    <testcase id="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards (no picker)" name="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards (no picker)" classname="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards (no picker)" file="apps/mobile/e2e/capture/flows/us212-import.yaml" time="72.219" timestamp="2026-12-06T12:41:25" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-212/AC1, US-212/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

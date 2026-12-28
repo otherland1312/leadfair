@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:48:05.775Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Corinne\",\"confidence\":0.95,\"evidence\":\"CORINNE KELLER\"},\"family_name\":{\"value\":\"Keller\",\"confidence\":0.95,\"evidence\":\"CORINNE KELLER\"},\"full_name\":{\"value\":\"Corinne Keller\",\"confidence\":0.95,\"evidence\":\"CORINNE KELLER\"},\"job_title\":{\"value\":\"Head of Sales\",\"confidence\":0.95,\"evidence\":\"Head of Sales\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Helvetia Medtech AG\",\"confidence\":0.95,\"evidence\":\"Helvetia Medtech AG\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Schweiz\",\"confidence\":0.9,\"evidence\":\"Schweiz\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"corinnek@helvetia-medtech.example\",\"confidence\":0.93,\"evidence\":\"E-Mail corinnek@helvetia-medtech.example\"}],\"phones\":[{\"value\":\"+41 20 734 24 97\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tel. +41 20 734 24 97\"},{\"value\":\"+41 25 205 04 24\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"Mobil +41 25 205 04 24\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1197,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1767
+ },
+ "recordedLatencyMs": 10764
+}

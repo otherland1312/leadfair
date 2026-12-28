@@ -1,0 +1,43 @@
+# Sign in with the booth device key (env DEVICE_KEY) unless already signed in. Dismisses the dev-client menu.
+appId: app.leadfair.capture
+---
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- runFlow:
+    when:
+      visible: "Reload"
+    commands:
+      - back
+- runFlow:
+    when:
+      visible: "or device key"
+    commands:
+      - tapOn: "lfk_…"
+      - inputText: ${DEVICE_KEY}
+      - hideKeyboard
+      - tapOn:
+          text: "Sign in"
+          index: 1
+      - extendedWaitUntil:
+          notVisible: "or device key"
+          timeout: 20000
+- runFlow:
+    when:
+      visible: "Choose your event"
+    commands:
+      # many events in a shared dev DB push the demo event below the fold
+      - scrollUntilVisible:
+          element:
+            text: "Demo Expo 2027"
+          direction: DOWN
+          timeout: 30000
+          visibilityPercentage: 100
+          centerElement: true
+      - tapOn: "Demo Expo 2027"
+- extendedWaitUntil:
+    visible:
+      text: "Demo Expo 2027"
+    timeout: 20000

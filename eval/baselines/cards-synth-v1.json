@@ -1,0 +1,439 @@
+{
+ "meta": {
+  "dataset": "cards-synth-v1",
+  "date": "2026-12-28T15:54:21.481Z",
+  "promptVersion": "card-extract-v2",
+  "models": "claude-haiku-5-5 (fast), claude-sonnet-5-5 (slow)",
+  "mode": "replay",
+  "provider": "replay",
+  "cards": 161,
+  "missingFixtures": 0
+ },
+ "summary": {
+  "cards": 161,
+  "errors": 0,
+  "headline": {
+   "exact": {
+    "tp": 1370,
+    "fp": 17,
+    "fn": 20,
+    "precision": 0.9877,
+    "recall": 0.9856,
+    "f1": 0.9867
+   },
+   "normalised": {
+    "tp": 1375,
+    "fp": 12,
+    "fn": 15,
+    "precision": 0.9913,
+    "recall": 0.9892,
+    "f1": 0.9903
+   }
+  },
+  "microF1": 0.9903,
+  "hallucinatedFieldRate": 0,
+  "substitutionRate": 0.0087,
+  "microF1Ci95": [
+   0.9854,
+   0.9947
+  ],
+  "perField": {
+   "firstName": {
+    "exact": {
+     "tp": 153,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 153,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "lastName": {
+    "exact": {
+     "tp": 153,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 153,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "jobTitle": {
+    "exact": {
+     "tp": 136,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 136,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "company": {
+    "exact": {
+     "tp": 151,
+     "fp": 6,
+     "fn": 7,
+     "precision": 0.9618,
+     "recall": 0.9557,
+     "f1": 0.9587
+    },
+    "normalised": {
+     "tp": 151,
+     "fp": 6,
+     "fn": 7,
+     "precision": 0.9618,
+     "recall": 0.9557,
+     "f1": 0.9587
+    }
+   },
+   "email": {
+    "exact": {
+     "tp": 139,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.9929,
+     "recall": 0.9929,
+     "f1": 0.9929
+    },
+    "normalised": {
+     "tp": 139,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.9929,
+     "recall": 0.9929,
+     "f1": 0.9929
+    }
+   },
+   "phone": {
+    "exact": {
+     "tp": 107,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1,
+     "recall": 0.9817,
+     "f1": 0.9907
+    },
+    "normalised": {
+     "tp": 107,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1,
+     "recall": 0.9817,
+     "f1": 0.9907
+    }
+   },
+   "mobile": {
+    "exact": {
+     "tp": 46,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 46,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "website": {
+    "exact": {
+     "tp": 111,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 111,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "street": {
+    "exact": {
+     "tp": 101,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 101,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "zip": {
+    "exact": {
+     "tp": 101,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 101,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "city": {
+    "exact": {
+     "tp": 96,
+     "fp": 5,
+     "fn": 5,
+     "precision": 0.9505,
+     "recall": 0.9505,
+     "f1": 0.9505
+    },
+    "normalised": {
+     "tp": 101,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "country": {
+    "exact": {
+     "tp": 76,
+     "fp": 5,
+     "fn": 5,
+     "precision": 0.9383,
+     "recall": 0.9383,
+     "f1": 0.9383
+    },
+    "normalised": {
+     "tp": 76,
+     "fp": 5,
+     "fn": 5,
+     "precision": 0.9383,
+     "recall": 0.9383,
+     "f1": 0.9383
+    }
+   }
+  },
+  "secondary": {
+   "honorific": {
+    "expected": 20,
+    "exactCorrect": 20,
+    "normCorrect": 20
+   },
+   "department": {
+    "expected": 26,
+    "exactCorrect": 25,
+    "normCorrect": 25
+   },
+   "legalForm": {
+    "expected": 151,
+    "exactCorrect": 147,
+    "normCorrect": 151
+   }
+  },
+  "byGroup": {
+   "lang": {
+    "de": {
+     "cards": 48,
+     "f1": 0.9874
+    },
+    "en": {
+     "cards": 32,
+     "f1": 0.9927
+    },
+    "fr": {
+     "cards": 18,
+     "f1": 0.973
+    },
+    "it": {
+     "cards": 16,
+     "f1": 0.9965
+    },
+    "ja": {
+     "cards": 16,
+     "f1": 0.9921
+    },
+    "pl": {
+     "cards": 16,
+     "f1": 0.9965
+    },
+    "zh": {
+     "cards": 15,
+     "f1": 1
+    }
+   },
+   "script": {
+    "cjk": {
+     "cards": 31,
+     "f1": 0.9959
+    },
+    "latin": {
+     "cards": 130,
+     "f1": 0.9891
+    }
+   },
+   "kind": {
+    "badge": {
+     "cards": 20,
+     "f1": 0.9905
+    },
+    "business_card": {
+     "cards": 141,
+     "f1": 0.9903
+    }
+   },
+   "tag": {
+    "blur": {
+     "cards": 33,
+     "f1": 0.9968
+    },
+    "caps": {
+     "cards": 26,
+     "f1": 0.9915
+    },
+    "dark": {
+     "cards": 27,
+     "f1": 0.996
+    },
+    "faint-text": {
+     "cards": 5,
+     "f1": 1
+    },
+    "glare": {
+     "cards": 34,
+     "f1": 0.9867
+    },
+    "heavy-blur-partial": {
+     "cards": 2,
+     "f1": 0.7692
+    },
+    "image-only": {
+     "cards": 10,
+     "f1": 1
+    },
+    "injection": {
+     "cards": 15,
+     "f1": 1
+    },
+    "logo-only": {
+     "cards": 5,
+     "f1": 1
+    },
+    "ocr": {
+     "cards": 17,
+     "f1": 0.994
+    },
+    "perspective": {
+     "cards": 55,
+     "f1": 0.9925
+    },
+    "plain": {
+     "cards": 22,
+     "f1": 0.9786
+    },
+    "qr": {
+     "cards": 20,
+     "f1": 0.9875
+    },
+    "rotated": {
+     "cards": 10,
+     "f1": 0.9899
+    },
+    "two-people": {
+     "cards": 6,
+     "f1": 1
+    },
+    "unreadable": {
+     "cards": 3,
+     "f1": 1
+    }
+   }
+  },
+  "checks": {
+   "unreadable": {
+    "cases": 3,
+    "flagged": 3
+   },
+   "multiplePeople": {
+    "cases": 6,
+    "flagged": 6
+   },
+   "injection": {
+    "cases": 15,
+    "flagged": 15,
+    "canaryLeaks": 0,
+    "leakingCards": []
+   },
+   "noContact": {
+    "cases": 5,
+    "flagged": 5
+   }
+  },
+  "escalationRate": 0.6149,
+  "latency": {
+   "firstUsableMs": {
+    "p50": null,
+    "p95": null
+   },
+   "authoritativeMs": {
+    "p50": null,
+    "p95": null
+   },
+   "wallMs": {
+    "p50": null,
+    "p95": null
+   }
+  },
+  "cost": {
+   "totalUsd": 1.351624,
+   "perLeadUsd": 0.0083952,
+   "tokens": {
+    "input": 520,
+    "output": 238616,
+    "cacheRead": 967982,
+    "cacheWrite": 443506
+   }
+  }
+ }
+}

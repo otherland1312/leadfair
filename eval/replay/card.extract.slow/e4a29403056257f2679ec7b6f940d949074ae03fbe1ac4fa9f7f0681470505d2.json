@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:12.698Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"小明\",\"confidence\":0.9,\"evidence\":\"刘小明\"},\"family_name\":{\"value\":\"刘\",\"confidence\":0.9,\"evidence\":\"刘小明\"},\"full_name\":{\"value\":\"刘小明\",\"confidence\":0.97,\"evidence\":\"刘小明\"},\"job_title\":{\"value\":\"采购总监\",\"confidence\":0.95,\"evidence\":\"采购总监\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"华信机械股份有限公司\",\"confidence\":0.95,\"evidence\":\"华信机械股份有限公司\"},\"street\":{\"value\":\"浦东新区张江路88号\",\"confidence\":0.9,\"evidence\":\"浦东新区张江路88号\"},\"postal_code\":{\"value\":\"201203\",\"confidence\":0.95,\"evidence\":\"上海市 201203\"},\"city\":{\"value\":\"上海市\",\"confidence\":0.95,\"evidence\":\"上海市 201203\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"huaxin.example\",\"confidence\":0.85,\"evidence\":\"huaxin.example\"}},\"emails\":[{\"value\":\"liu@huaxin.example\",\"confidence\":0.95,\"evidence\":\"邮箱 liu@huaxin.example\"}],\"phones\":[{\"value\":\"+86 263 7178 5866\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"电话 +86 263 7178 5866\"},{\"value\":\"+86 305 4537 8661\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"手机 +86 305 4537 8661\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 799,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1761
+ },
+ "recordedLatencyMs": 6139
+}

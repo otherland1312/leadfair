@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:19.402Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"翔太\",\"confidence\":0.9,\"evidence\":\"渡辺 翔太\"},\"family_name\":{\"value\":\"渡辺\",\"confidence\":0.9,\"evidence\":\"渡辺 翔太\"},\"full_name\":{\"value\":\"渡辺 翔太\",\"confidence\":0.9,\"evidence\":\"渡辺 翔太\"},\"job_title\":{\"value\":\"主任技師\",\"confidence\":0.9,\"evidence\":\"主任技師\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"株式会社サンプルシステムズ\",\"confidence\":0.9,\"evidence\":\"株式会社サンプルシステムズ\"},\"street\":{\"value\":\"港区芝公園1-2-3\",\"confidence\":0.8,\"evidence\":\"港区芝公園1-2-3\"},\"postal_code\":{\"value\":\"530-0001\",\"confidence\":0.85,\"evidence\":\"〒530-0001 大阪市\"},\"city\":{\"value\":\"大阪市\",\"confidence\":0.85,\"evidence\":\"〒530-0001 大阪市\"},\"country\":{\"value\":\"日本\",\"confidence\":0.9,\"evidence\":\"日本\"},\"website\":{\"value\":\"sample.example\",\"confidence\":0.85,\"evidence\":\"sample.example\"}},\"emails\":[{\"value\":\"shotaw@sample.example\",\"confidence\":0.85,\"evidence\":\"E-mail shotaw@sample.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1138,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 5760
+}

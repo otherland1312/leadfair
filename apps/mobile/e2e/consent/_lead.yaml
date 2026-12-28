@@ -1,0 +1,35 @@
+# A new manual lead for LAST_NAME (with EMAIL), required questions answered, at the consent step.
+appId: app.leadfair.capture
+---
+- runFlow: ../capture/flows/_camera.yaml
+- openLink: "leadfair://lead/new"
+- extendedWaitUntil:
+    visible:
+      id: "field-lastName"
+    timeout: 10000
+- tapOn:
+    id: "field-lastName"
+- inputText: ${LAST_NAME}
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "field-email"
+- tapOn:
+    id: "field-email"
+- inputText: ${EMAIL}
+- hideKeyboard
+- tapOn:
+    id: "lead-next"
+- tapOn:
+    id: "q-interest-1"
+- scrollUntilVisible:
+    element:
+      id: "q-followup-1"
+- tapOn:
+    id: "q-followup-1"
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible:
+      id: "consent-quote"
+    timeout: 5000

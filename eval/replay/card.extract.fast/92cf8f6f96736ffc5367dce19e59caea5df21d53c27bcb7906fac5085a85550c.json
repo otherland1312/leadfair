@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:18.352Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.93,\"evidence\":\"Dr Nicolas Dubois\"},\"given_name\":{\"value\":\"Nicolas\",\"confidence\":0.95,\"evidence\":\"Dr Nicolas Dubois\"},\"family_name\":{\"value\":\"Dubois\",\"confidence\":0.95,\"evidence\":\"Dr Nicolas Dubois\"},\"full_name\":{\"value\":\"Nicolas Dubois\",\"confidence\":0.95,\"evidence\":\"Dr Nicolas Dubois\"},\"job_title\":{\"value\":\"Responsable achats\",\"confidence\":0.95,\"evidence\":\"Responsable achats\"},\"department\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"company\":{\"value\":\"Azur Emballage SA\",\"confidence\":0.95,\"evidence\":\"Azur Emballage SA\"},\"street\":{\"value\":\"45 avenue des Champs\",\"confidence\":0.95,\"evidence\":\"45 avenue des Champs\"},\"postal_code\":{\"value\":\"69002\",\"confidence\":0.95,\"evidence\":\"69002 Lyon\"},\"city\":{\"value\":\"Lyon\",\"confidence\":0.95,\"evidence\":\"69002 Lyon\"},\"country\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"website\":{\"value\":\"www.azur-emballag.example\",\"confidence\":0.9,\"evidence\":\"www.azur-emballag.example\"}},\"emails\":[{\"value\":\"dubois@azur-emballag.example\",\"confidence\":0.9,\"evidence\":\"Courriel dubois@azur-emballag.example\"}],\"phones\":[{\"value\":\"+33 3 53 01 24 49\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tél. +33 3 53 01 24 49\"},{\"value\":\"+33 6 39 98 12 77\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"Port. +33 6 39 98 12 77\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 872,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1667
+ },
+ "recordedLatencyMs": 7730
+}

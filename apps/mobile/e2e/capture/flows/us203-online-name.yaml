@@ -1,0 +1,21 @@
+# US-203/AC2 online: the toast and the list row update to the visitor's name and company; nothing says
+# "Name follows when online" while online and fields exist. (Server: mock extraction from the OCR text.)
+appId: app.leadfair.capture
+name: "US-203/AC2 name and company on the toast and list row online"
+tags:
+  - US-203/AC2
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- openLink: "leadfair://scan?fx=cards/fx-01.jpg&fxmode=card&fxms=6000"
+- extendedWaitUntil:
+    visible: "Captured: Maximilian Wagner"
+    timeout: 10000
+- assertVisible: "Lindner Verpackung SE"
+- assertNotVisible: ".*Name follows.*"
+- tapOn:
+    id: "scan-done"
+# the row of this capture shows name and company (rows of ID-only badges the provider does not know may
+# still say "Name follows": they have no fields, which the AC allows)
+- assertVisible: "Maximilian Wagner"
+- assertVisible: ".*Lindner Verpackung SE.*"

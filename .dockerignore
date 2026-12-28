@@ -1,0 +1,19 @@
+# Only packages/, connectors/ and apps/ (without the mobile app) go into the image.
+**/node_modules
+apps/console/dist
+**/.turbo
+**/*.test.ts
+**/e2e
+.env
+.env.*
+!.env.example
+.git
+.github
+.zitadel
+apps/mobile
+docs
+eval
+tests
+tools
+deploy
+infra

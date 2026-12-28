@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:48:19.731Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Reto\",\"confidence\":0.98,\"evidence\":\"Reto Brunner\"},\"family_name\":{\"value\":\"Brunner\",\"confidence\":0.98,\"evidence\":\"Reto Brunner\"},\"full_name\":{\"value\":\"Reto Brunner\",\"confidence\":0.98,\"evidence\":\"Reto Brunner\"},\"job_title\":{\"value\":\"Account Managerin\",\"confidence\":0.93,\"evidence\":\"Account Managerin\"},\"department\":{\"value\":\"Business Unit Medtech\",\"confidence\":0.85,\"evidence\":\"Business Unit Medtech\"},\"company\":{\"value\":\"Säntis Präzisionstechnik AG\",\"confidence\":0.97,\"evidence\":\"Säntis Präzisionstechnik AG\"},\"street\":{\"value\":\"Seestrasse 101\",\"confidence\":0.97,\"evidence\":\"Seestrasse 101\"},\"postal_code\":{\"value\":\"8001\",\"confidence\":0.95,\"evidence\":\"CH-8001 Zürich\"},\"city\":{\"value\":\"Zürich\",\"confidence\":0.97,\"evidence\":\"CH-8001 Zürich\"},\"country\":{\"value\":\"CH\",\"confidence\":0.85,\"evidence\":\"CH-8001 Zürich\"},\"website\":{\"value\":\"www.santis-prazisio.example\",\"confidence\":0.93,\"evidence\":\"www.santis-prazisio.example\"}},\"emails\":[{\"value\":\"retob@santis-prazisio.example\",\"confidence\":0.93,\"evidence\":\"E-Mail retob@santis-prazisio.example\"}],\"phones\":[{\"value\":\"+41 20 243 01 21\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. +41 20 243 01 21\"},{\"value\":\"+41 25 582 44 81\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Mobil +41 25 582 44 81\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1090,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 9959
+}

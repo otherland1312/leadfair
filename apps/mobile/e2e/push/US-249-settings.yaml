@@ -1,0 +1,88 @@
+# US-249/AC7 (D36): Settings has a "Notifications" section with one switch per kind (hand-overs, mentions, help, key
+# accounts; all on by default), kept on the server (a switched-off kind is not pushed: tests/push/push.int.test.ts),
+# and the OS permission state: allowed, or not allowed with a way to fix it.
+appId: app.leadfair.capture
+name: "US-249/AC7 Settings show one switch per kind (all on by default) and the OS permission state with a way to fix it"
+tags:
+  - US-249/AC7
+  - e2e-device
+---
+- runFlow: _dev.yaml
+- runFlow: ../team/_login.yaml
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- openLink: "leadfair:///settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings-details"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: "push-key_account-on"
+- assertVisible:
+    id: "push-handover-on"
+- assertVisible:
+    id: "push-mention-on"
+- assertVisible:
+    id: "push-help-on"
+- assertVisible: "My customers at the booth"
+# a real switch named by its kind (TalkBack: "Mentions, switch, on")
+- assertVisible:
+    id: "push-mention-on"
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: "push-permission-on"
+- takeScreenshot: results/us249-settings-on
+- tapOn:
+    id: "push-mention-on"
+- extendedWaitUntil:
+    visible:
+      id: "push-mention-off"
+    timeout: 10000
+- runScript:
+    file: api.js
+    env:
+      ACTION: check-prefs
+# muted on the phone too: a colleague's mention now gives no OS notification (run.sh checks the shade), the
+# in-app entry stays
+- runScript:
+    file: api.js
+    env:
+      ACTION: mention
+- runScript:
+    file: api.js
+    env: { ACTION: wait, MS: "8000" }
+- takeScreenshot: results/us249-settings-muted
+- tapOn:
+    id: "push-mention-off"
+- extendedWaitUntil:
+    visible:
+      id: "push-mention-on"
+    timeout: 10000
+# the OS permission withdrawn: the section says so and offers the fix
+- launchApp:
+    permissions:
+      notifications: deny
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- openLink: "leadfair:///settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings-details"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: "push-permission-fix"
+- assertVisible: "Notifications are not allowed yet: nothing reaches you while the app is closed."
+- takeScreenshot: results/us249-settings-off

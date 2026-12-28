@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:17.392Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jennifer\",\"confidence\":0.97,\"evidence\":\"Jennifer Garcia\"},\"family_name\":{\"value\":\"Garcia\",\"confidence\":0.97,\"evidence\":\"Jennifer Garcia\"},\"full_name\":{\"value\":\"Jennifer Garcia\",\"confidence\":0.97,\"evidence\":\"Jennifer Garcia\"},\"job_title\":{\"value\":\"CTO\",\"confidence\":0.97,\"evidence\":\"CTO\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Summit Robotics LLC\",\"confidence\":0.97,\"evidence\":\"Summit Robotics LLC\"},\"street\":{\"value\":\"2500 Commerce Blvd, Suite 300\",\"confidence\":0.95,\"evidence\":\"2500 Commerce Blvd, Suite 300\"},\"postal_code\":{\"value\":\"60601\",\"confidence\":0.95,\"evidence\":\"Chicago, IL 60601\"},\"city\":{\"value\":\"Chicago, IL\",\"confidence\":0.9,\"evidence\":\"Chicago, IL 60601\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.summit-robotics.example\",\"confidence\":0.8,\"evidence\":\"www.summit-robotics.example\"}},\"emails\":[{\"value\":\"garcia@summit-robotics.example\",\"confidence\":0.95,\"evidence\":\"E garcia@summit-robotics.example\"}],\"phones\":[{\"value\":\"+1 312 555 0199\",\"type\":\"other\",\"confidence\":0.85,\"evidence\":\"T +1 312 555 0199\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 799,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1783
+ },
+ "recordedLatencyMs": 4162
+}

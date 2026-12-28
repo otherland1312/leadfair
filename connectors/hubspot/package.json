@@ -1,0 +1,19 @@
+{
+  "name": "@leadfair/connector-hubspot",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "description": "HubSpot CRM connector (CRM v3/v4 API, OAuth or private-app token)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./simulator": "./src/simulator.ts"
+  },
+  "dependencies": {
+    "@leadfair/domain": "workspace:*",
+    "@leadfair/connector-sdk": "workspace:*"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'"
+  }
+}

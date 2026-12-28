@@ -1,0 +1,4 @@
+# Helper: airplane mode off.
+appId: app.leadfair.capture
+---
+- setAirplaneMode: disabled

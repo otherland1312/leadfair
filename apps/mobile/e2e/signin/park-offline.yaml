@@ -1,0 +1,35 @@
+# Setup half of signed-out.yaml (no AC of its own): A signs in by invite, captures a card offline (1 lead not sent yet).
+# The runner then ends A's session on the server (as a server-side sign-out would).
+appId: app.leadfair.capture
+name: "setup: signed in by invite, one capture parked offline"
+tags:
+  - setup
+---
+# the runner cleared the app before pushing the card fixtures (clearState would delete them)
+- launchApp
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- openLink: "leadfair://login?invite=${INVITE}"
+- extendedWaitUntil:
+    visible:
+      id: "signin-confirm"
+    timeout: 10000
+- tapOn:
+    id: "signin-go"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- setAirplaneMode: enabled
+- openLink: "leadfair://scan?fx=cards/fx-03.jpg&fxmode=card&fxms=5000"
+- extendedWaitUntil:
+    visible:
+      id: "toast-.*"
+    timeout: 10000
+- assertVisible:
+    id: "stack-count"
+    text: "1"
+- stopApp

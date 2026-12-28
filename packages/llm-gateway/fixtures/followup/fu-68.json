@@ -1,0 +1,85 @@
+{
+ "id": "fu-68",
+ "title": "a name field naming a second person is not rendered in the greeting",
+ "tags": [
+  "reply",
+  "names",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber und Kollegin Petra Lang",
+   "company": "Weber GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Fragt nach dem Datenblatt für den DR-40."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuch",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Es hat mich gefreut, mit Ihnen zu sprechen.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Kollegin",
+   "Petra Lang"
+  ],
+  "kept": [],
+  "withheld": 0,
+  "subjectReplaced": false,
+  "replyKept": [
+   "Guten Tag,",
+   "Viele Grüße\nJens Müller"
+  ]
+ }
+}

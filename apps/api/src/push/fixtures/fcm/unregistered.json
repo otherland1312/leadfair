@@ -1,0 +1,45 @@
+{
+  "name": "unregistered",
+  "source": "Shapes from the FCM HTTP v1 reference (projects.messages.send, ErrorCode); ids and tokens are placeholders, no real credentials.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/projects/leadfair-test/messages:send",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "message": {
+        "token": "fcm-token-placeholder-0001",
+        "android": {
+          "priority": "HIGH",
+          "ttl": "300s",
+          "collapse_key": "handover:lead-1.1764600000000"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 404,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": 404,
+          "message": "Requested entity was not found.",
+          "status": "NOT_FOUND",
+          "details": [
+            {
+              "@type": "type.googleapis.com/google.firebase.fcm.v1.FcmError",
+              "errorCode": "UNREGISTERED"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "status": "invalid_token",
+    "error": "UNREGISTERED"
+  },
+  "tokenRequests": 1
+}

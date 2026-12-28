@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:51.109Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"it\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Marco\",\"confidence\":0.95,\"evidence\":\"Marco Russo\"},\"family_name\":{\"value\":\"Russo\",\"confidence\":0.95,\"evidence\":\"Marco Russo\"},\"full_name\":{\"value\":\"Marco Russo\",\"confidence\":0.95,\"evidence\":\"Marco Russo\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Vesuvio Automazione SpA\",\"confidence\":0.95,\"evidence\":\"Vesuvio Automazione SpA\"},\"street\":{\"value\":\"Via Roma 21\",\"confidence\":0.95,\"evidence\":\"Via Roma 21\"},\"postal_code\":{\"value\":\"10121\",\"confidence\":0.95,\"evidence\":\"10121 Torino\"},\"city\":{\"value\":\"Torino\",\"confidence\":0.95,\"evidence\":\"10121 Torino\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.vesuvio-automazi.example\",\"confidence\":0.9,\"evidence\":\"www.vesuvio-automazi.example\"}},\"emails\":[{\"value\":\"marcor@vesuvio-automazi.example\",\"confidence\":0.9,\"evidence\":\"E-mail marcor@vesuvio-automazi.example\"}],\"phones\":[{\"value\":\"+39 207 431 0124\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"Tel. +39 207 431 0124\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 806,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 6700
+}

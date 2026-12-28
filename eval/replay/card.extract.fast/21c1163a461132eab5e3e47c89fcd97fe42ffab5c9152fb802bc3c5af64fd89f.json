@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:52:36.522Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"given_name\":{\"value\":\"Andreas\",\"confidence\":0.7,\"evidence\":\"Andreas\"},\"family_name\":{\"value\":\"Wagner\",\"confidence\":0.7,\"evidence\":\"Wagner\"},\"full_name\":{\"value\":\"Andreas Wagner\",\"confidence\":0.7,\"evidence\":\"Andreas Wagner\"},\"job_title\":{\"value\":null,\"confidence\":0.2,\"evidence\":\"A line below the name is printed but too blurred to read reliably\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":null,\"confidence\":0.2,\"evidence\":\"A line below the job area is printed but too blurred to read reliably\"},\"street\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.2,\"evidence\":\"A purple line under the name is too blurred to read reliably\"}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1113,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 11127
+}

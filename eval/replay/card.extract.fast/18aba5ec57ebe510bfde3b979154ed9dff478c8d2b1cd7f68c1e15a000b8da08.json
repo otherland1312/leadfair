@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T16:27:59.870Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Sabine\",\"confidence\":0.95,\"evidence\":\"Sabine Krause\"},\"family_name\":{\"value\":\"Krause\",\"confidence\":0.95,\"evidence\":\"Sabine Krause\"},\"full_name\":{\"value\":\"Sabine Krause\",\"confidence\":0.95,\"evidence\":\"Sabine Krause\"},\"job_title\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"department\":{\"value\":\"Einkauf\",\"confidence\":0.8,\"evidence\":\"Einkauf\"},\"company\":{\"value\":\"Elbwerk Metallbau GmbH\",\"confidence\":0.95,\"evidence\":\"Elbwerk Metallbau GmbH\"},\"street\":{\"value\":\"Gewerbering 11\",\"confidence\":0.95,\"evidence\":\"Gewerbering 11\"},\"postal_code\":{\"value\":\"39112\",\"confidence\":0.95,\"evidence\":\"39112 Magdeburg\"},\"city\":{\"value\":\"Magdeburg\",\"confidence\":0.95,\"evidence\":\"39112 Magdeburg\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.elbwerk-metallbau.example\",\"confidence\":0.9,\"evidence\":\"www.elbwerk-metallbau.example\"}},\"emails\":[{\"value\":\"s.krause@elbwerk-metallbau.example\",\"confidence\":0.9,\"evidence\":\"s.krause@elbwerk-metallbau.example\"}],\"phones\":[{\"value\":\"+49 69 90009202\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +49 69 90009202\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1192,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2241
+ },
+ "recordedLatencyMs": 5462
+}

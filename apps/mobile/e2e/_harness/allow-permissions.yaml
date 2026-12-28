@@ -1,0 +1,13 @@
+# Helper: accept the system permission dialog if it is shown (camera, notifications). Safe to call when none is shown.
+appId: app.leadfair.capture
+---
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- runFlow:
+    when:
+      visible: "While using the app"
+    commands:
+      - tapOn: "While using the app"

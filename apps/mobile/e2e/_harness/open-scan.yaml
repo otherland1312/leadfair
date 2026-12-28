@@ -1,0 +1,6 @@
+# Helper: open the camera tab and accept the camera permission.
+appId: app.leadfair.capture
+---
+- tapOn:
+    id: "tab-scan"
+- runFlow: allow-permissions.yaml

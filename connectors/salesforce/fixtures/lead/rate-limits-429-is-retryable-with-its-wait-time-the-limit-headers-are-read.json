@@ -1,0 +1,65 @@
+{
+ "name": "salesforce-lead: rate limits: 429 is retryable with its wait time; the limit headers are read",
+ "source": "simulator",
+ "meta": {
+  "seed": "a919034f",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.012Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992012"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName FROM Lead WHERE (Email = 'nobody@example.org') AND IsConverted = false LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 429,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "retry-after": "30",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": [
+     {
+      "message": "Too many requests",
+      "errorCode": "REQUEST_LIMIT_EXCEEDED"
+     }
+    ]
+   }
+  }
+ ]
+}

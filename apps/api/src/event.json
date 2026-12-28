@@ -1,0 +1,25 @@
+{
+  "id": "demo-hm-2027",
+  "name": "Demo Expo 2027",
+  "questionnaire": {
+    "id": "q-default",
+    "title": "Booth conversation",
+    "questions": [
+      { "id": "interest", "label": "Product interest", "type": "multi", "options": ["Drives", "Sensors", "Software", "Service"], "required": true },
+      { "id": "sw_users", "label": "How many software users?", "type": "number", "showIf": [{ "question": "interest", "includes": "Software" }] },
+      { "id": "timeline", "label": "Purchase timeline", "type": "single", "options": ["< 3 months", "3-12 months", "> 12 months", "unknown"], "important": true },
+      { "id": "budget", "label": "Budget confirmed?", "type": "boolean", "showIf": [{ "question": "timeline", "equals": "< 3 months" }] },
+      { "id": "budget_owner", "label": "Who owns the budget?", "type": "text", "showIf": [{ "question": "budget", "equals": true }] },
+      { "id": "followup", "label": "Follow-up wanted", "type": "single", "options": ["Call", "Offer", "Visit", "Material only", "None"], "required": true }
+    ],
+    "scoreRules": [
+      { "question": "timeline", "equals": "< 3 months", "points": 40 },
+      { "question": "timeline", "equals": "3-12 months", "points": 20 },
+      { "question": "budget", "equals": true, "points": 30 },
+      { "question": "followup", "equals": "Offer", "points": 20 },
+      { "question": "followup", "equals": "Visit", "points": 15 },
+      { "question": "followup", "equals": "Call", "points": 10 },
+      { "question": "interest", "includes": "Software", "points": 10 }
+    ]
+  }
+}

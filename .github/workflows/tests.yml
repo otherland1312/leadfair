@@ -1,0 +1,312 @@
+# Tests on every push to main and every pull request; a release runs them too (release.yml).
+# quick and secrets give the first verdict in a few minutes. The other jobs start after quick and run in parallel.
+# No secrets are needed: database passwords are generated for each run.
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# an explicit bash runs with pipefail: a failing gate in front of `| tee` fails its step (the default shell has no pipefail)
+defaults:
+  run:
+    shell: bash
+
+# Test mode for every job: dev routes and the mock model, dev sign-in, the demo CRM. Never a live model or CRM key.
+env:
+  LEADFAIR_ENV: test
+  LLM_MODE: mock
+  AUTH_MODE: dev
+  CRM_FALLBACK: fake
+
+concurrency:
+  # a new push to a pull request stops its older run; on main every commit gets its own result
+  group: tests-${{ github.ref }}-${{ github.event_name == 'pull_request' || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    name: Quick checks and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the design-system lint looks at the files changed since the base
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: # a unit test compiles the card detector's Java core and checks it against the fixtures
+          distribution: temurin
+          java-version: "17"
+      - uses: ./.github/actions/setup
+      - name: Design-system lint (no new findings in changed files)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BASE_REF" ]; then base="origin/$BASE_REF"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then base="$BEFORE"
+          else base="HEAD~1"; fi
+          DS_LINT_BASE="$base" pnpm lint:ui
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint and formatting (ESLint, Prettier)
+        run: |
+          pnpm lint
+          pnpm format:check
+      - name: Requirements, stories and decisions are in sync with docs/requirements
+        run: |
+          node tools/trace/sync-ids.ts --check
+          node tools/trace/stories-sync.ts --check
+          node tools/trace/usability.ts
+      - name: Unit tests
+        run: >
+          node --test
+          --test-reporter=dot --test-reporter-destination=stdout
+          --test-reporter=junit --test-reporter-destination=junit-unit.xml
+          'packages/**/*.test.ts' 'connectors/**/*.test.ts' 'apps/api/src/**/*.test.ts' 'apps/mobile/src/**/*.test.ts'
+          'apps/console/src/**/*.test.ts' 'tools/**/*.test.ts' 'tests/chaos/*-chaos.test.ts' 'eval/src/**/*.test.ts'
+      - name: Trace gate on the sources (unknown ids, a TST without its requirement) and the architecture gate
+        run: |
+          node tools/trace/trace.ts --gate
+          node tools/trace/arch.ts --gate
+      - name: AI extraction eval (replay of recorded model answers, no model is called)
+        run: |
+          node eval/src/run.ts --dataset eval/datasets/cards-synth-v1 --out eval-replay-dev.json
+          node eval/src/run.ts --dataset eval/datasets/cards-synth-v1-plus --out eval-replay-plus.json
+          node eval/src/run.ts --dataset eval/datasets/heldout-v3 --out eval-replay-heldout-v3.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: junit-unit
+          path: junit-unit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: eval-replay
+          path: eval-replay-*
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: gitleaks over the whole history
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          f="gitleaks_${VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$f" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/$f"
+          echo "$SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --config .gitleaks.toml --redact --no-banner
+
+  build:
+    name: Build (console, mobile bundle, container image)
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: Typecheck of the console and the mobile app, console build
+        run: pnpm turbo run typecheck build
+      - name: Mobile app bundles (Metro, Android; every import resolves, no device needed)
+        run: pnpm bundle:mobile
+      - name: Container image
+        run: docker build -t leadfair:ci .
+
+  chaos:
+    name: CRM connector chaos
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: 10,000 runs per connector against the simulators (TST-031)
+        run: pnpm test:chaos
+
+  integration:
+    name: Integration tests (${{ matrix.shard }}/3)
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-postgres-${{ github.run_id }}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 30
+      mailpit: # the SMTP and double opt-in tests deliver here and read the mail back
+        image: axllent/mailpit:v1.27.3
+        ports: ["1025:1025", "8025:8025"]
+    env:
+      MAILPIT_URL: http://localhost:8025
+      SMTP_PORT: "1025"
+      MAILPIT_TLS_URL: http://localhost:8146
+      SMTP_TLS_PORT: "1146"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/db-env
+        with:
+          postgres-id: ${{ job.services.postgres.id }}
+          admin-password: ci-postgres-${{ github.run_id }}
+      # the relay test needs STARTTLS with a certificate it trusts: a self-signed one for localhost, made for this run
+      - name: TLS mail catcher (STARTTLS required, any AUTH accepted)
+        run: |
+          certs="$RUNNER_TEMP/mail-certs"; mkdir -p "$certs"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost \
+            -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" -keyout "$certs/key.pem" -out "$certs/cert.pem" 2>/dev/null
+          chmod 644 "$certs/key.pem"
+          docker run -d --name mailpit-tls -p 127.0.0.1:1146:1025 -p 127.0.0.1:8146:8025 -v "$certs:/certs:ro" \
+            -e MP_SMTP_TLS_CERT=/certs/cert.pem -e MP_SMTP_TLS_KEY=/certs/key.pem \
+            -e MP_SMTP_REQUIRE_STARTTLS=true -e MP_SMTP_AUTH_ACCEPT_ANY=true axllent/mailpit:v1.27.3
+          echo "SMTP_TLS_CA_FILE=$certs/cert.pem" >> "$GITHUB_ENV"
+          for _ in $(seq 60); do curl -sf "$MAILPIT_TLS_URL/api/v1/info" > /dev/null && exit 0; sleep 1; done
+          docker logs mailpit-tls; exit 1
+      - name: Integration tests, shard ${{ matrix.shard }} of 3 (real Postgres with row-level security)
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          node tools/db/reset-test-db.ts
+          node --test --test-concurrency=1 --test-shard="$SHARD/3" \
+            --test-reporter=dot --test-reporter-destination=stdout \
+            --test-reporter=junit --test-reporter-destination="junit-int-$SHARD.xml" \
+            'tests/**/*.int.test.ts'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: junit-int-${{ matrix.shard }}
+          path: junit-int-${{ matrix.shard }}.xml
+
+  sync-contract:
+    name: Live sync and API contract
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-postgres-${{ github.run_id }}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: ./.github/actions/db-env
+        with:
+          postgres-id: ${{ job.services.postgres.id }}
+          admin-password: ci-postgres-${{ github.run_id }}
+          database: leadfair_ps
+      - name: PowerSync from zero (docker run; it reaches Postgres through the host)
+        env:
+          PG_PORT: "5432"
+        run: |
+          node tools/db/reset-test-db.ts
+          LEADFAIR_DB=leadfair_ps POWERSYNC_STORAGE_DB=leadfair_powersync_ps pnpm test:powersync | tee "$RUNNER_TEMP/ps.log"
+          # without docker or a variable the live tests skip themselves: here that is a failure, not a green job
+          grep -Eq '^(ℹ|#) skipped 0$' "$RUNNER_TEMP/ps.log" || { echo "::error::live PowerSync tests were skipped"; exit 1; }
+      - name: Contract tests of the public API (Schemathesis against /v1; uvx fetches the pinned version)
+        run: |
+          for v in DATABASE_OWNER_URL DATABASE_URL DATABASE_JOBS_URL; do export "$v=${!v%/leadfair_ps}/leadfair_test"; done
+          TEST_DATABASE_NAME=leadfair_test pnpm test:contract
+
+  console-e2e:
+    name: Console end to end (Playwright and axe)
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-postgres-${{ github.run_id }}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 30
+      stripe-mock:
+        image: stripe/stripe-mock:v0.197.0
+        ports: ["12111:12111"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: ./.github/actions/db-env
+        with:
+          postgres-id: ${{ job.services.postgres.id }}
+          admin-password: ci-postgres-${{ github.run_id }}
+      - name: Console E2E
+        run: |
+          PW_CHROMIUM="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")"
+          export PW_CHROMIUM
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE="$GITHUB_WORKSPACE/junit-console.xml" pnpm test:console --reporter=list,junit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: junit-console
+          path: junit-console.xml
+
+  gates:
+    name: Trace and story gates
+    needs: [quick, integration, console-e2e]
+    if: always() && needs.quick.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the story gate compares stories.json and the baseline with the base
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: junit-*
+          merge-multiple: true
+      - name: Trace gate with test results
+        run: |
+          junit=$(printf '%s,' junit-unit.xml junit-int-*.xml)
+          echo "JUNIT_FILES=${junit%,}" >> "$GITHUB_ENV"
+          node tools/trace/trace.ts --gate --junit "${junit%,}" | tee trace.txt
+          { echo '### Traceability'; echo '```'; cat trace.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # Pull requests (also from forks) get the report only. A push to main runs in branch mode: the committed baseline
+      # allow-list applies and may only shrink against the previous commit.
+      - name: Story gate
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          mode=branch; base=""
+          if [ "$EVENT" = pull_request ]; then mode=report
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then base="$BEFORE"; fi
+          junit="$JUNIT_FILES,e2e-web=junit-console.xml"
+          set +e
+          node tools/trace/stories-gate.ts --mode "$mode" ${base:+--base-ref "$base"} --junit "$junit" \
+            --report trace-report.md > stories.txt
+          status=$?
+          cat stories.txt
+          cat trace-report.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: trace-report
+          path: trace-report.md

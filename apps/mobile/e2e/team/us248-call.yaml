@@ -1,0 +1,82 @@
+# US-248/AC1 + AC2: the Team tab strip offers Call for a colleague with a phone number in their own profile
+# (WhatsApp only when installed: not on this emulator; Teams since D36 always, as https links); from a conversation, a call opens the dialer and, back
+# in the app, "Note about the call with Jonas Weber?" saves a note "Call with … · time · approx. n min"; promises
+# in it are proposed as tasks and created only on "Add task" (checked through the API).
+appId: app.leadfair.capture
+name: "US-248/AC1 US-248/AC2 Call from the team strip (WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'"
+tags:
+  - US-248/AC1
+  - US-248/AC2
+  - e2e-device
+---
+- runFlow: _login.yaml
+- openLink: "leadfair://conversation/team"
+- extendedWaitUntil:
+    visible:
+      id: "team-member-${JONAS_ID}"
+    timeout: 30000
+- tapOn:
+    id: "team-member-${JONAS_ID}"
+- extendedWaitUntil:
+    visible:
+      id: "team-contact-phone"
+    timeout: 10000
+# D36 (AC5, AC6): Teams call + Teams chat are https links, shown without the installed check
+- assertVisible:
+    id: "team-contact-teams"
+- assertNotVisible:
+    id: "team-contact-whatsapp"
+- takeScreenshot: results/us248-strip-call
+- openLink: "leadfair://conversation/${EMMA}"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-contact"
+    timeout: 20000
+- tapOn:
+    id: "conversation-contact"
+- tapOn:
+    id: "contact-member-${JONAS_ID}"
+- tapOn:
+    id: "contact-sheet-buttons-phone"
+# the dialer is in front now; come back after a few seconds
+- swipe:
+    start: 50%, 50%
+    end: 50%, 50%
+    duration: 4500
+- launchApp:
+    clearState: false
+    stopApp: false
+- extendedWaitUntil:
+    visible:
+      id: "call-note-text"
+    timeout: 15000
+- assertVisible: "Note about the call with Jonas Weber?"
+- tapOn:
+    id: "call-note-text"
+- inputText: "Jonas will send the hydraulics datasheet by Friday."
+- hideKeyboard
+- tapOn:
+    id: "call-note-save"
+# promises in the note are proposed (a sheet over the conversation); nothing is created before "Add task"
+- extendedWaitUntil:
+    visible:
+      id: "call-task-add-0"
+    timeout: 15000
+- takeScreenshot: results/us248-call-note-tasks
+- tapOn:
+    id: "call-task-add-0"
+- extendedWaitUntil:
+    visible:
+      id: "call-task-added-0"
+    timeout: 10000
+- tapOn:
+    id: "call-tasks-done"
+# the note entry: "Call with Jonas Weber · <time> · approx. 1 min" + the user's text
+- extendedWaitUntil:
+    visible: "Call with Jonas Weber[\\s\\S]*approx\\. [0-9]+ min[\\s\\S]*datasheet[\\s\\S]*"
+    timeout: 10000
+- runScript:
+    file: api.js
+    env:
+      ACTION: check-task
+      LEAD: ${EMMA}

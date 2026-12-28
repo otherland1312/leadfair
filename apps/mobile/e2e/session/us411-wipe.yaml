@@ -1,0 +1,60 @@
+# A phone signed in by invite (a member, not a device key) is in the console's device
+# list (it used to fail with 500); the owner wipes it; on its next start the phone is empty and the sign-in screen says
+# "Signed out by your admin."; the device list reports the wipe as done.
+appId: app.leadfair.capture
+name: "US-411/AC2 a member's phone wiped from the device list: empty, signed out by your admin, reported as wiped"
+tags:
+  - US-411/AC2
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- openLink: "leadfair://login?invite=${INVITE}"
+- extendedWaitUntil:
+    visible:
+      id: "signin-confirm"
+    timeout: 10000
+- tapOn:
+    id: "signin-go"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- runScript:
+    file: wipe-device.js
+    env:
+      API: ${API_HOST}
+      OWNER: ${OWNER}
+      EMAIL: ${EMAIL}
+- assertTrue: ${output.listed == "yes"}
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "login-notice"
+      text: "Signed out by your admin."
+    timeout: 20000
+- assertNotVisible:
+    id: "event-pill"
+- takeScreenshot: results/m1-wiped-signin
+- runScript:
+    file: wipe-device.js
+    env:
+      API: ${API_HOST}
+      OWNER: ${OWNER}
+      EMAIL: ${EMAIL}
+      STEP: check
+- assertTrue: ${output.wiped == "yes"}
+# survives a restart
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "login-notice"
+      text: "Signed out by your admin."
+    timeout: 10000

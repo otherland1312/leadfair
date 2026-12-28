@@ -1,0 +1,36 @@
+/* Privacy and analytics page styles (privacy tabs, DNS records, phone preview, debrief at 390 px). Tokens only. */
+.table-scroll { overflow-x: auto; }
+.dns-table td { vertical-align: top; }
+/* ds-lint-allow raw-size: content measure of a page (there are no layout-width tokens) */
+.dns-value { display: block; max-width: 28rem; overflow-wrap: anywhere; word-break: break-all; font-size: var(--lc-font-size-xs); margin-bottom: var(--lc-space-1); }
+.check-fail { color: var(--lc-color-danger); font-size: var(--lc-font-size-xs); }
+.tabs-nav { flex-wrap: wrap; margin-bottom: var(--lc-space-4); }
+.tabs-nav .tab { display: inline-flex; align-items: center; text-decoration: none; }
+.text-pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--lc-space-4); align-items: start; }
+/* ds-lint-allow raw-size: content measure of a page (there are no layout-width tokens) */
+.phone { border: var(--lc-border-width-control) solid var(--lc-color-border); border-radius: var(--lc-radius-lg); padding: var(--lc-space-4); max-width: 20rem; background: var(--lc-color-surface); }
+.phone-head { font-size: var(--lc-font-size-xs); font-weight: var(--lc-font-weight-semibold); color: var(--lc-color-brand-text); margin-bottom: var(--lc-space-2); }
+.phone-body { font-size: var(--lc-font-size-lg); line-height: var(--lc-line-height-normal); white-space: pre-wrap; }
+/* ds-lint-allow raw-size: content measure of a page (there are no layout-width tokens) */
+.doi-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--lc-space-3); }
+.counters-debrief { margin-top: var(--lc-space-4); }
+@media (max-width: 1100px) {
+  .text-pair { grid-template-columns: 1fr; }
+}
+/* US-351 AC2: at phone width the debrief numbers come before the navigation */
+@media (max-width: 760px) {
+  .shell:has(.debrief) .main-col { order: 1; }
+  .shell:has(.debrief) .sidebar { order: 2; }
+  .debrief .counters { grid-template-columns: repeat(2, 1fr); }
+}
+/* phone preview: the visitor screen / staff prompt at phone width */
+/* ds-lint-allow raw-size: content measure of a page (there are no layout-width tokens) */
+.phone { width: 100%; max-width: 22rem; }
+.phone-tabs { margin-bottom: var(--lc-space-2); }
+.phone-screen { display: grid; gap: var(--lc-space-3); }
+.phone-check { display: flex; gap: var(--lc-space-2); align-items: flex-start; }
+.phone-check input { margin-top: var(--lc-space-1); width: var(--lc-icon-md); height: var(--lc-icon-md); }
+.phone-lang { float: right; font-weight: var(--lc-font-weight-semibold); }
+.phone-link { color: var(--lc-color-brand-text); text-decoration: underline; margin: 0; }
+.phone-give { border-top: var(--lc-border-width-hairline) solid var(--lc-color-border); padding-top: var(--lc-space-2); margin: 0; font-weight: var(--lc-font-weight-semibold); }
+.phone-actions { display: flex; gap: var(--lc-space-3); margin: 0; font-weight: var(--lc-font-weight-semibold); }

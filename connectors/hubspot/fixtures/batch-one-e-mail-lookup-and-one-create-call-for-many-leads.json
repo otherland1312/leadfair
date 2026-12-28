@@ -1,0 +1,465 @@
+{
+ "name": "hubspot: batch: one e-mail lookup and one create call for many leads",
+ "source": "simulator",
+ "meta": {
+  "seed": "0e408b81",
+  "now": "2026-11-28T21:39:53.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:53.235Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/oauth/v1/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "client_id": "sim-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code": "redacted-code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "token_type": "bearer",
+     "refresh_token": "redacted-refresh_token",
+     "access_token": "redacted-access_token",
+     "expires_in": 1800
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/account-info/v3/details"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "portalId": 4242,
+     "accountType": "DEVELOPER_TEST",
+     "timeZone": "Europe/Berlin",
+     "companyCurrency": "EUR",
+     "additionalCurrencies": [],
+     "utcOffset": "+01:00",
+     "utcOffsetMilliseconds": 3600000,
+     "uiDomain": "app-eu1.hubspot.com",
+     "dataHostingLocation": "eu1"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/contacts/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/contacts",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "contactinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/companies/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/companies",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "companyinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/contacts/batch/create",
+    "body": {
+     "inputs": [
+      {
+       "properties": {
+        "firstname": "Ömer",
+        "lastname": "Yılmaz6",
+        "email": "ct-0e408b81-6@dumoperumope-0e40.example.org",
+        "company": "Dumope Rumope 0e40 SE",
+        "jobtitle": "Head of Engineering",
+        "website": "https://www.dumoperumope-0e40.example.org",
+        "city": "Hannover",
+        "country": "Germany",
+        "lifecyclestage": "lead"
+       }
+      },
+      {
+       "properties": {
+        "firstname": "Sophie",
+        "lastname": "Fischer7",
+        "email": "ct-0e408b81-7@sunesekapese-0e40.example.org",
+        "company": "Sunese Kapese 0e40 GmbH",
+        "jobtitle": "Head of Engineering",
+        "website": "https://www.sunesekapese-0e40.example.org",
+        "city": "Hannover",
+        "country": "Germany",
+        "lifecyclestage": "lead"
+       }
+      },
+      {
+       "properties": {
+        "firstname": "Lukas",
+        "lastname": "Wagner8",
+        "email": "ct-0e408b81-8@larutezarute-0e40.example.org",
+        "company": "Larute Zarute 0e40 AG",
+        "jobtitle": "Head of Engineering",
+        "website": "https://www.larutezarute-0e40.example.org",
+        "city": "Hannover",
+        "country": "Germany",
+        "lifecyclestage": "lead"
+       }
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "COMPLETE",
+     "results": [
+      {
+       "id": "1003",
+       "properties": {
+        "hs_object_id": "1003",
+        "createdate": "2026-11-28T21:39:53.235Z",
+        "lastmodifieddate": "2026-11-28T21:39:53.235Z",
+        "firstname": "Lukas",
+        "lastname": "Wagner8",
+        "email": "ct-0e408b81-8@larutezarute-0e40.example.org",
+        "company": "Larute Zarute 0e40 AG",
+        "jobtitle": "Head of Engineering",
+        "website": "https://www.larutezarute-0e40.example.org",
+        "city": "Hannover",
+        "country": "Germany",
+        "lifecyclestage": "lead"
+       },
+       "createdAt": "2026-11-28T21:39:53.235Z",
+       "updatedAt": "2026-11-28T21:39:53.235Z",
+       "archived": false
+      },
+      {
+       "id": "1002",
+       "properties": {
+        "hs_object_id": "1002",
+        "createdate": "2026-11-28T21:39:53.235Z",
+        "lastmodifieddate": "2026-11-28T21:39:53.235Z",
+        "firstname": "Sophie",
+        "lastname": "Fischer7",
+        "email": "ct-0e408b81-7@sunesekapese-0e40.example.org",
+        "company": "Sunese Kapese 0e40 GmbH",
+        "jobtitle": "Head of Engineering",
+        "website": "https://www.sunesekapese-0e40.example.org",
+        "city": "Hannover",
+        "country": "Germany",
+        "lifecyclestage": "lead"
+       },
+       "createdAt": "2026-11-28T21:39:53.235Z",
+       "updatedAt": "2026-11-28T21:39:53.235Z",
+       "archived": false
+      },
+      {
+       "id": "1001",
+       "properties": {
+        "hs_object_id": "1001",
+        "createdate": "2026-11-28T21:39:53.235Z",
+        "lastmodifieddate": "2026-11-28T21:39:53.235Z",
+        "firstname": "Ömer",
+        "lastname": "Yılmaz6",
+        "email": "ct-0e408b81-6@dumoperumope-0e40.example.org",
+        "company": "Dumope Rumope 0e40 SE",
+        "jobtitle": "Head of Engineering",
+        "website": "https://www.dumoperumope-0e40.example.org",
+        "city": "Hannover",
+        "country": "Germany",
+        "lifecyclestage": "lead"
+       },
+       "createdAt": "2026-11-28T21:39:53.235Z",
+       "updatedAt": "2026-11-28T21:39:53.235Z",
+       "archived": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/contacts/batch/read",
+    "body": {
+     "idProperty": "email",
+     "properties": [
+      "email"
+     ],
+     "inputs": [
+      {
+       "id": "ct-0e408b81-6@dumoperumope-0e40.example.org"
+      },
+      {
+       "id": "ct-0e408b81-7@sunesekapese-0e40.example.org"
+      },
+      {
+       "id": "ct-0e408b81-8@larutezarute-0e40.example.org"
+      },
+      {
+       "id": "absent@example.org"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 207,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "COMPLETE",
+     "results": [
+      {
+       "id": "1001",
+       "properties": {
+        "hs_object_id": "1001",
+        "createdate": "2026-11-28T21:39:53.235Z",
+        "lastmodifieddate": "2026-11-28T21:39:53.235Z",
+        "email": "ct-0e408b81-6@dumoperumope-0e40.example.org"
+       },
+       "createdAt": "2026-11-28T21:39:53.235Z",
+       "updatedAt": "2026-11-28T21:39:53.235Z",
+       "archived": false
+      },
+      {
+       "id": "1002",
+       "properties": {
+        "hs_object_id": "1002",
+        "createdate": "2026-11-28T21:39:53.235Z",
+        "lastmodifieddate": "2026-11-28T21:39:53.235Z",
+        "email": "ct-0e408b81-7@sunesekapese-0e40.example.org"
+       },
+       "createdAt": "2026-11-28T21:39:53.235Z",
+       "updatedAt": "2026-11-28T21:39:53.235Z",
+       "archived": false
+      },
+      {
+       "id": "1003",
+       "properties": {
+        "hs_object_id": "1003",
+        "createdate": "2026-11-28T21:39:53.235Z",
+        "lastmodifieddate": "2026-11-28T21:39:53.235Z",
+        "email": "ct-0e408b81-8@larutezarute-0e40.example.org"
+       },
+       "createdAt": "2026-11-28T21:39:53.235Z",
+       "updatedAt": "2026-11-28T21:39:53.235Z",
+       "archived": false
+      }
+     ],
+     "numErrors": 1,
+     "errors": [
+      {
+       "status": "error",
+       "category": "OBJECT_NOT_FOUND",
+       "message": "Could not get some objects, they may be deleted or not exist.",
+       "context": {
+        "ids": [
+         "absent@example.org"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/crm/v3/objects/contacts/1003"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/crm/v3/objects/contacts/1002"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/crm/v3/objects/contacts/1001"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

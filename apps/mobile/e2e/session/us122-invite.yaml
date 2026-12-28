@@ -1,0 +1,33 @@
+# US-122/AC1: the invite link opened on the phone signs in on the right event; no password, server or key.
+appId: app.leadfair.capture
+name: "US-122/AC1 invite link -> signed in on the event, no technical fields"
+tags:
+  - US-122/AC1
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- assertNotVisible: "Password"
+- openLink: "leadfair://login?invite=${INVITE}"
+# M-4: the account and the event are named before anything happens
+- extendedWaitUntil:
+    visible:
+      id: "signin-confirm"
+    timeout: 10000
+- assertVisible: "Sign in as .*@agency.example"
+- assertVisible: "Demo Expo 2027 · .*"
+- tapOn:
+    id: "signin-go"
+# the store-like screen never shows a server or key field on this path
+- assertNotVisible: "Server"
+- assertNotVisible: "lfk_…"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 10000
+- assertVisible: "Demo Expo 2027"

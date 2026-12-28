@@ -1,0 +1,836 @@
+{
+ "name": "salesforce-contact: TST-002 REQ-F-002 schema discovery: objects, fields, types, picklists and required fields within 30 s",
+ "source": "simulator",
+ "meta": {
+  "seed": "17123cb4",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.023Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992022"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Account/describe"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=1/15000"
+    },
+    "body": {
+     "name": "Account",
+     "label": "Account",
+     "keyPrefix": "001",
+     "fields": [
+      {
+       "name": "Id",
+       "label": "Id",
+       "type": "id",
+       "length": 0,
+       "nillable": false,
+       "createable": false,
+       "updateable": false,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Name",
+       "label": "Name",
+       "type": "string",
+       "length": 255,
+       "nillable": false,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Website",
+       "label": "Website",
+       "type": "url",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Phone",
+       "label": "Phone",
+       "type": "phone",
+       "length": 40,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "BillingStreet",
+       "label": "BillingStreet",
+       "type": "textarea",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "BillingCity",
+       "label": "BillingCity",
+       "type": "string",
+       "length": 40,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "BillingPostalCode",
+       "label": "BillingPostalCode",
+       "type": "string",
+       "length": 20,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "BillingCountry",
+       "label": "BillingCountry",
+       "type": "string",
+       "length": 80,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Industry",
+       "label": "Industry",
+       "type": "picklist",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": [
+        {
+         "value": "Machinery",
+         "label": "Machinery",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Manufacturing",
+         "label": "Manufacturing",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Technology",
+         "label": "Technology",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Transportation",
+         "label": "Transportation",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Other",
+         "label": "Other",
+         "active": true,
+         "defaultValue": false
+        }
+       ]
+      },
+      {
+       "name": "NumberOfEmployees",
+       "label": "NumberOfEmployees",
+       "type": "int",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "AnnualRevenue",
+       "label": "AnnualRevenue",
+       "type": "currency",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "OwnerId",
+       "label": "OwnerId",
+       "type": "reference",
+       "length": 0,
+       "nillable": false,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [
+        "User"
+       ],
+       "picklistValues": []
+      },
+      {
+       "name": "CreatedDate",
+       "label": "CreatedDate",
+       "type": "datetime",
+       "length": 0,
+       "nillable": false,
+       "createable": false,
+       "updateable": false,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Leadfair_Id__c",
+       "label": "Leadfair_Id__c",
+       "type": "string",
+       "length": 64,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": true,
+       "unique": true,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Contact/describe"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=2/15000"
+    },
+    "body": {
+     "name": "Contact",
+     "label": "Contact",
+     "keyPrefix": "003",
+     "fields": [
+      {
+       "name": "Id",
+       "label": "Id",
+       "type": "id",
+       "length": 0,
+       "nillable": false,
+       "createable": false,
+       "updateable": false,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "FirstName",
+       "label": "FirstName",
+       "type": "string",
+       "length": 40,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "LastName",
+       "label": "LastName",
+       "type": "string",
+       "length": 80,
+       "nillable": false,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Email",
+       "label": "Email",
+       "type": "email",
+       "length": 80,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Title",
+       "label": "Title",
+       "type": "string",
+       "length": 128,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Phone",
+       "label": "Phone",
+       "type": "phone",
+       "length": 40,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "MobilePhone",
+       "label": "MobilePhone",
+       "type": "phone",
+       "length": 40,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "MailingStreet",
+       "label": "MailingStreet",
+       "type": "textarea",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "MailingCity",
+       "label": "MailingCity",
+       "type": "string",
+       "length": 40,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "MailingPostalCode",
+       "label": "MailingPostalCode",
+       "type": "string",
+       "length": 20,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "MailingCountry",
+       "label": "MailingCountry",
+       "type": "string",
+       "length": 80,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "LeadSource",
+       "label": "LeadSource",
+       "type": "picklist",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": [
+        {
+         "value": "Web",
+         "label": "Web",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Phone Inquiry",
+         "label": "Phone Inquiry",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Partner Referral",
+         "label": "Partner Referral",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Purchased List",
+         "label": "Purchased List",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Trade Show",
+         "label": "Trade Show",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Other",
+         "label": "Other",
+         "active": true,
+         "defaultValue": false
+        }
+       ]
+      },
+      {
+       "name": "AccountId",
+       "label": "AccountId",
+       "type": "reference",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [
+        "Account"
+       ],
+       "picklistValues": []
+      },
+      {
+       "name": "Department",
+       "label": "Department",
+       "type": "string",
+       "length": 80,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Description",
+       "label": "Description",
+       "type": "textarea",
+       "length": 32000,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "OwnerId",
+       "label": "OwnerId",
+       "type": "reference",
+       "length": 0,
+       "nillable": false,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [
+        "User"
+       ],
+       "picklistValues": []
+      },
+      {
+       "name": "CreatedDate",
+       "label": "CreatedDate",
+       "type": "datetime",
+       "length": 0,
+       "nillable": false,
+       "createable": false,
+       "updateable": false,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Leadfair_Id__c",
+       "label": "Leadfair_Id__c",
+       "type": "string",
+       "length": 64,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": true,
+       "unique": true,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Task/describe"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=3/15000"
+    },
+    "body": {
+     "name": "Task",
+     "label": "Task",
+     "keyPrefix": "00T",
+     "fields": [
+      {
+       "name": "Id",
+       "label": "Id",
+       "type": "id",
+       "length": 0,
+       "nillable": false,
+       "createable": false,
+       "updateable": false,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Subject",
+       "label": "Subject",
+       "type": "combobox",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Description",
+       "label": "Description",
+       "type": "textarea",
+       "length": 32000,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "WhoId",
+       "label": "WhoId",
+       "type": "reference",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [
+        "Contact",
+        "Lead"
+       ],
+       "picklistValues": []
+      },
+      {
+       "name": "WhatId",
+       "label": "WhatId",
+       "type": "reference",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [
+        "Account"
+       ],
+       "picklistValues": []
+      },
+      {
+       "name": "ActivityDate",
+       "label": "ActivityDate",
+       "type": "date",
+       "length": 0,
+       "nillable": true,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": false,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [],
+       "picklistValues": []
+      },
+      {
+       "name": "Status",
+       "label": "Status",
+       "type": "picklist",
+       "length": 0,
+       "nillable": false,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": true,
+       "referenceTo": [],
+       "picklistValues": [
+        {
+         "value": "Not Started",
+         "label": "Not Started",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "In Progress",
+         "label": "In Progress",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Completed",
+         "label": "Completed",
+         "active": true,
+         "defaultValue": false
+        }
+       ]
+      },
+      {
+       "name": "Priority",
+       "label": "Priority",
+       "type": "picklist",
+       "length": 0,
+       "nillable": false,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": true,
+       "referenceTo": [],
+       "picklistValues": [
+        {
+         "value": "High",
+         "label": "High",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Normal",
+         "label": "Normal",
+         "active": true,
+         "defaultValue": false
+        },
+        {
+         "value": "Low",
+         "label": "Low",
+         "active": true,
+         "defaultValue": false
+        }
+       ]
+      },
+      {
+       "name": "OwnerId",
+       "label": "OwnerId",
+       "type": "reference",
+       "length": 0,
+       "nillable": false,
+       "createable": true,
+       "updateable": true,
+       "defaultedOnCreate": true,
+       "externalId": false,
+       "unique": false,
+       "restrictedPicklist": false,
+       "referenceTo": [
+        "User"
+       ],
+       "picklistValues": []
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

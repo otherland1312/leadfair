@@ -1,0 +1,37 @@
+# Signed in (the card-capture login flow), event chosen, on the Leads list (the app opens on the camera, US-214).
+appId: app.leadfair.capture
+---
+- launchApp
+- runFlow: ../../capture/flows/_login.yaml
+# camera -> list. The camera may still be starting (a fresh sign-in on the slow CI emulator: camera.ready ~6 s after
+# the event choice) and swallow the first close (seen in CI in all three rating flows): retry until the list
+# is really there
+- repeat:
+    times: 4
+    while:
+      notVisible:
+        id: "verdict-slot"
+    commands:
+      - runFlow:
+          when:
+            visible:
+              id: "event-pill"
+          commands:
+            - tapOn:
+                id: "scan-close"
+      - runFlow:
+          when:
+            visible:
+              id: "tab-index"
+          commands:
+            - tapOn:
+                id: "tab-index"
+      - extendedWaitUntil:
+          visible:
+            id: "verdict-slot"
+          timeout: 5000
+          optional: true
+- extendedWaitUntil:
+    visible:
+      id: "verdict-slot"
+    timeout: 15000

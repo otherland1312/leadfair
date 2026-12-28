@@ -1,0 +1,281 @@
+{
+ "name": "salesforce-contact: TST-033 REQ-F-063 complement only: non-empty CRM fields stay unchanged, empty ones are filled",
+ "source": "simulator",
+ "meta": {
+  "seed": "c2623561",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.030Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992029"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Contact",
+    "body": {
+     "LastName": "Wagner3",
+     "Email": "ct-c2623561-3@figugesiguge-c262.example.org",
+     "Title": "Original Title",
+     "LeadSource": "Trade Show"
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=1/15000"
+    },
+    "body": {
+     "id": "003000000000001AAA",
+     "success": true,
+     "errors": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName, LastName, Email, Title, Phone, MobilePhone, MailingStreet, MailingCity, MailingPostalCode, MailingCountry, LeadSource, OwnerId, AccountId, Leadfair_Id__c FROM Contact WHERE (Email = 'ct-c2623561-3@figugesiguge-c262.example.org' OR (LastName = 'Wagner3' AND FirstName = 'Lukas')) LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=2/15000"
+    },
+    "body": {
+     "totalSize": 1,
+     "done": true,
+     "records": [
+      {
+       "attributes": {
+        "type": "Contact",
+        "url": "/services/data/v62.0/sobjects/Contact/003000000000001AAA"
+       },
+       "Id": "003000000000001AAA",
+       "FirstName": null,
+       "LastName": "Wagner3",
+       "Email": "ct-c2623561-3@figugesiguge-c262.example.org",
+       "Title": "Original Title",
+       "Phone": null,
+       "MobilePhone": null,
+       "MailingStreet": null,
+       "MailingCity": null,
+       "MailingPostalCode": null,
+       "MailingCountry": null,
+       "LeadSource": "Trade Show",
+       "OwnerId": null,
+       "AccountId": null,
+       "Leadfair_Id__c": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Contact/003000000000001AAA",
+    "query": {
+     "fields": "Id,AccountId"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=3/15000"
+    },
+    "body": {
+     "attributes": {
+      "type": "Contact",
+      "url": "/services/data/v62.0/sobjects/Contact/003000000000001AAA"
+     },
+     "Id": "003000000000001AAA",
+     "AccountId": null
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, Name, Website, BillingStreet, BillingCity, BillingPostalCode, BillingCountry, Leadfair_Id__c FROM Account WHERE (Name LIKE 'Figuge%' OR Website LIKE '%figugesiguge-c262.example.org%') LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=4/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Account",
+    "body": {
+     "Name": "Figuge Siguge c262 AG",
+     "Website": "https://www.figugesiguge-c262.example.org",
+     "BillingCity": "Hannover",
+     "BillingCountry": "Germany",
+     "Leadfair_Id__c": "c2623561-0000-4000-8000-000000000003"
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=5/15000"
+    },
+    "body": {
+     "id": "001000000000002AAA",
+     "success": true,
+     "errors": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "PATCH",
+    "path": "/services/data/v62.0/sobjects/Contact/003000000000001AAA",
+    "body": {
+     "FirstName": "Lukas",
+     "Phone": "+495111234567",
+     "MailingCity": "Hannover",
+     "MailingCountry": "Germany",
+     "AccountId": "001000000000002AAA"
+    }
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=6/15000"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Task",
+    "body": {
+     "Subject": "Trade show lead: Contract Messe [lc-c486097002af]",
+     "Description": "Lead captured at Contract Messe (2026-11-28) by booth-1, source: card\nLead score: 80/100\nMarketing email consent: yes (2026-11-28T21:39:52.000Z, notice v1)\n\nInterest: Drives, Sensors\nBudget approved: yes\nTimeline: < 3 months\n\nRef: lc-c486097002af",
+     "WhoId": "003000000000001AAA",
+     "WhatId": "001000000000002AAA",
+     "ActivityDate": "2026-11-28",
+     "Status": "Completed",
+     "Priority": "Normal"
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=7/15000"
+    },
+    "body": {
+     "id": "00T000000000003AAA",
+     "success": true,
+     "errors": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Contact/003000000000001AAA",
+    "query": {
+     "fields": "Id,Title,Phone,FirstName"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=8/15000"
+    },
+    "body": {
+     "attributes": {
+      "type": "Contact",
+      "url": "/services/data/v62.0/sobjects/Contact/003000000000001AAA"
+     },
+     "Id": "003000000000001AAA",
+     "Title": "Original Title",
+     "Phone": "+495111234567",
+     "FirstName": "Lukas"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Account/001000000000002AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=9/15000"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Contact/003000000000001AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=10/15000"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

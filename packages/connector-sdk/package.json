@@ -1,0 +1,19 @@
+{
+  "name": "@leadfair/connector-sdk",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "description": "CRM-neutral push core: connector interface and registry, entity resolution, complement-only sync with an idempotent step journal, HTTP client",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./simulator": "./src/testing/simulator.ts"
+  },
+  "dependencies": {
+    "@leadfair/domain": "workspace:*"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'"
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:45.530Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Tomasz\",\"confidence\":0.97,\"evidence\":\"Tomasz Szymańska\"},\"family_name\":{\"value\":\"Szymańska\",\"confidence\":0.95,\"evidence\":\"Tomasz Szymańska\"},\"full_name\":{\"value\":\"Tomasz Szymańska\",\"confidence\":0.97,\"evidence\":\"Tomasz Szymańska\"},\"job_title\":{\"value\":\"Kierownik Działu Zakupów\",\"confidence\":0.95,\"evidence\":\"Kierownik Działu Zakupów\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Bałtyk Automatyka S.A.\",\"confidence\":0.97,\"evidence\":\"Bałtyk Automatyka S.A.\"},\"street\":{\"value\":\"ul. Marszałkowska 10\",\"confidence\":0.96,\"evidence\":\"ul. Marszałkowska 10\"},\"postal_code\":{\"value\":\"00-950\",\"confidence\":0.95,\"evidence\":\"00-950 Warszawa\"},\"city\":{\"value\":\"Warszawa\",\"confidence\":0.96,\"evidence\":\"00-950 Warszawa\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"baltyk-automaty.example\",\"confidence\":0.9,\"evidence\":\"baltyk-automaty.example\"}},\"emails\":[{\"value\":\"tomasz.szymanska@baltyk-automaty.example\",\"confidence\":0.95,\"evidence\":\"e-mail tomasz.szymanska@baltyk-automaty.example\"}],\"phones\":[{\"value\":\"+48 201 455 289\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"tel. +48 201 455 289\"},{\"value\":\"+48 278 294 188\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"kom. +48 278 294 188\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 889,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1772
+ },
+ "recordedLatencyMs": 8454
+}

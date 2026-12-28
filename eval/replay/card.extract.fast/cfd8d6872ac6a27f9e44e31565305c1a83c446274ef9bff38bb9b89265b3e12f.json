@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T15:57:52.765Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dipl.-Ing.\",\"confidence\":0.95,\"evidence\":\"Dipl.-Ing. Jonas Schneider\"},\"given_name\":{\"value\":\"Jonas\",\"confidence\":0.95,\"evidence\":\"Dipl.-Ing. Jonas Schneider\"},\"family_name\":{\"value\":\"Schneider\",\"confidence\":0.95,\"evidence\":\"Dipl.-Ing. Jonas Schneider\"},\"full_name\":{\"value\":\"Jonas Schneider\",\"confidence\":0.95,\"evidence\":\"Dipl.-Ing. Jonas Schneider\"},\"job_title\":{\"value\":\"Vertriebsleiter\",\"confidence\":0.95,\"evidence\":\"Vertriebsleiter\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Weser Maschinenbau G.m.b.H.\",\"confidence\":0.9,\"evidence\":\"Weser Maschinenbau G.m.b.H.\"},\"street\":{\"value\":\"Lindenallee 3a\",\"confidence\":0.95,\"evidence\":\"Lindenallee 3a\"},\"postal_code\":{\"value\":\"20095\",\"confidence\":0.9,\"evidence\":\"20095 Hamburg\"},\"city\":{\"value\":\"Hamburg\",\"confidence\":0.95,\"evidence\":\"20095 Hamburg\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.weser-maschine.example\",\"confidence\":0.85,\"evidence\":\"www.weser-maschine.example\"}},\"emails\":[{\"value\":\"jonas.schneider@weser-maschine.example\",\"confidence\":0.92,\"evidence\":\"E-Mail jonas.schneider@weser-maschine.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 823,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1792
+ },
+ "recordedLatencyMs": 4055
+}

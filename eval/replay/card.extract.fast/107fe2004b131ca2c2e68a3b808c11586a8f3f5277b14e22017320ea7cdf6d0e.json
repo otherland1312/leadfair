@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:37.196Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Chloé\",\"confidence\":0.97,\"evidence\":\"Chloé Martin\"},\"family_name\":{\"value\":\"Martin\",\"confidence\":0.97,\"evidence\":\"Chloé Martin\"},\"full_name\":{\"value\":\"Chloé Martin\",\"confidence\":0.97,\"evidence\":\"Chloé Martin\"},\"job_title\":{\"value\":\"Chef de projet\",\"confidence\":0.95,\"evidence\":\"Chef de projet\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Provence Systèmes S.A.\",\"confidence\":0.96,\"evidence\":\"Provence Systèmes S.A.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"France\",\"confidence\":0.95,\"evidence\":\"France\"},\"website\":{\"value\":\"www.provence-systemes.example\",\"confidence\":0.95,\"evidence\":\"www.provence-systemes.example\"}},\"emails\":[{\"value\":\"martin@provence-systemes.example\",\"confidence\":0.95,\"evidence\":\"Courriel martin@provence-systemes.example\"}],\"phones\":[{\"value\":\"+33 1 99 00 57 33\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tél. +33 1 99 00 57 33\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 784,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1765
+ },
+ "recordedLatencyMs": 5983
+}

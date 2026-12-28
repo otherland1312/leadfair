@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T16:27:58.991Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"badge\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Fatima\",\"confidence\":0.95,\"evidence\":\"Fatima Al-Sayed\"},\"family_name\":{\"value\":\"Al-Sayed\",\"confidence\":0.95,\"evidence\":\"Fatima Al-Sayed\"},\"full_name\":{\"value\":\"Fatima Al-Sayed\",\"confidence\":0.95,\"evidence\":\"Fatima Al-Sayed\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Dune Crest Trading LLC\",\"confidence\":0.95,\"evidence\":\"Dune Crest Trading LLC\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"United Arab Emirates\",\"confidence\":0.9,\"evidence\":\"United Arab Emirates\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 838,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2241
+ },
+ "recordedLatencyMs": 4575
+}

@@ -1,0 +1,16 @@
+# Signed in, event chosen, camera open (US-214: the app opens on the camera with an active event).
+appId: app.leadfair.capture
+---
+- launchApp
+- runFlow: _login.yaml
+- runFlow:
+    when:
+      notVisible:
+        id: "event-pill"
+    commands:
+      - tapOn:
+          id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000

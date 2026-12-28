@@ -1,0 +1,63 @@
+# US-248/AC6 (D36): with the Teams button enabled, the team strip and a conversation offer "Teams chat" next to
+# "Teams call" for a colleague with a Teams address (GET /api/sync/team-members teamsAddress). Both are https links
+# (teams.microsoft.com/l/chat|call/0/0?users=…): the Teams app opens them when installed, otherwise the browser
+# (this emulator has no Teams app: the browser comes to the front).
+appId: app.leadfair.capture
+name: "US-248/AC6 US-248/AC2 Teams chat next to Teams call on the strip and the conversation; opens Teams or the browser; the note sheet asks about the chat"
+tags:
+  - US-248/AC6
+  - US-248/AC2
+  - e2e-device
+---
+- runFlow: _login.yaml
+- openLink: "leadfair://conversation/team"
+- extendedWaitUntil:
+    visible:
+      id: "team-member-${JONAS_ID}"
+    timeout: 30000
+- tapOn:
+    id: "team-member-${JONAS_ID}"
+- extendedWaitUntil:
+    visible:
+      id: "team-contact-teams_chat"
+    timeout: 10000
+- assertVisible: "Teams chat"
+- assertVisible: "Teams call"
+- takeScreenshot: results/us248-teams-strip
+- openLink: "leadfair://conversation/${EMMA}"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-contact"
+    timeout: 20000
+- tapOn:
+    id: "conversation-contact"
+- tapOn:
+    id: "contact-member-${JONAS_ID}"
+- extendedWaitUntil:
+    visible:
+      id: "contact-sheet-buttons-teams_chat"
+    timeout: 10000
+- assertVisible:
+    id: "contact-sheet-buttons-teams"
+- takeScreenshot: results/us248-teams-sheet
+- tapOn:
+    id: "contact-sheet-buttons-teams_chat"
+# the app leaves the front: the browser (or Teams) shows the chat link
+- extendedWaitUntil:
+    notVisible:
+      id: "contact-sheet-buttons-teams_chat"
+    timeout: 10000
+# back in the app after a Teams chat, the note sheet asks about the chat, not a call
+- swipe:
+    start: 50%, 50%
+    end: 50%, 50%
+    duration: 4500
+- launchApp:
+    clearState: false
+    stopApp: false
+- extendedWaitUntil:
+    visible:
+      id: "call-note-text"
+    timeout: 15000
+- assertVisible: "Note about the chat with Jonas Weber?"
+- takeScreenshot: results/us248-teams-chat-note

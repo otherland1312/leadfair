@@ -1,0 +1,188 @@
+# Rate and type (US-219 amended by D24/D27/D29, US-218 by D27): the rating is the first item of the conversation's last
+# staff step, right before Complete: the event's levels (default Hot / Warm / Cold, D29), a one-line hint on first use, one tap,
+# changeable; the contact type is set right next to it (chip -> sheet) and shown on the lead (subtitle, list icon); a
+# non-sales type collapses the questionnaire to notes + Done. In the list each row shows the rating as a small quiet
+# badge (nothing when unrated); tapping it opens a compact picker with the same levels.
+appId: app.leadfair.capture
+name: "US-219/AC1 US-219/AC2 US-218/AC1 US-223/AC2 rating first before Complete with captions and first-use hint, type next to it; quiet badge + picker in the list row; type on the lead"
+tags:
+  - US-219/AC1
+  - US-219/AC2
+  - US-218/AC1
+  - US-223/AC2
+  - e2e-device
+---
+# D29: the event on its default rating setting (another flow may have changed it)
+- runScript:
+    file: set-rating.js
+    env:
+      RATING: '{}'
+- launchApp:
+    clearState: true
+- runFlow: _list.yaml
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Rita"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Rival"
+- hideKeyboard
+# D24 / D27: neither rating nor type on the contact step (both are set at the end of the conversation)
+- assertNotVisible:
+    id: "lead-rating-hot"
+- assertNotVisible:
+    id: "lead-type"
+- tapOn:
+    id: "lead-next"
+# AC1: the last staff step starts with the rating, before Complete; the type sits next to it (US-218/AC1)
+- extendedWaitUntil:
+    visible:
+      id: "lead-rating-block"
+    timeout: 3000
+- assertVisible:
+    id: "lead-type"
+- assertVisible: "Rate the conversation"
+- assertVisible:
+    id: "lead-rating-hint"
+    text: "For the people after you: who sales follows up first."
+# D29: the event's default scale Hot / Warm / Cold (word labels need no letter captions)
+- assertVisible:
+    id: "lead-rating-hot"
+- assertVisible: "Hot"
+- assertVisible:
+    id: "lead-rating-warm"
+- assertVisible: "Warm"
+- assertVisible:
+    id: "lead-rating-cold"
+- assertVisible: "Cold"
+- assertNotVisible:
+    id: "lead-rating-hot-caption"
+- tapOn:
+    id: "lead-rating-hot"
+- assertVisible:
+    id: "lead-rating-hot"
+    selected: true
+# the hint is a first-use hint only
+- assertNotVisible:
+    id: "lead-rating-hint"
+- tapOn:
+    id: "lead-rating-warm"
+- assertVisible:
+    id: "lead-rating-warm"
+    selected: true
+- assertVisible:
+    id: "lead-rating-hot"
+    selected: false
+# the type next to the rating: chip -> sheet -> competitor (default prospect, US-218/AC1)
+- tapOn:
+    id: "lead-type"
+- extendedWaitUntil:
+    visible:
+      id: "type-sheet"
+    timeout: 3000
+- tapOn:
+    id: "type-competitor"
+- extendedWaitUntil:
+    notVisible:
+      id: "type-sheet"
+    timeout: 3000
+- takeScreenshot: results/us219-rating-before-done
+# non-sales: no questions, notes + Done, 2 steps; the type is shown on the lead (subtitle)
+- extendedWaitUntil:
+    visible:
+      id: "lead-nonsales"
+    timeout: 3000
+- assertNotVisible:
+    id: "q-interest"
+- assertVisible: "Step 2 of 2 · Competitor.*"
+- tapOn:
+    id: "lead-done"
+- extendedWaitUntil:
+    visible: "Rita Rival"
+    timeout: 8000
+- assertVisible:
+    id: "type-.*"
+# AC2 (D27): the row shows the rating as a small badge (no A/B/C button row); tapping it opens the compact picker
+- assertVisible:
+    id: "row-rating-.*-warm"
+- assertNotVisible:
+    id: "row-rating-.*-hot"
+- assertNotVisible:
+    id: "row-rating-.*-cold"
+- tapOn:
+    id: "row-rating-.*-warm"
+- extendedWaitUntil:
+    visible:
+      id: "rating-picker"
+    timeout: 3000
+- assertVisible:
+    id: "rating-picker-rating-warm"
+    selected: true
+- tapOn:
+    id: "rating-picker-rating-cold"
+- extendedWaitUntil:
+    notVisible:
+      id: "rating-picker"
+    timeout: 3000
+- assertVisible:
+    id: "row-rating-.*-cold"
+- assertNotVisible:
+    id: "row-rating-.*-warm"
+- takeScreenshot: results/us219-row-rating
+# the change reached the lead: reopen it, the questions step shows Cold
+- tapOn: "Rita Rival"
+- extendedWaitUntil:
+    visible:
+      id: "lead-next"
+    timeout: 5000
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible:
+      id: "lead-rating-cold"
+      selected: true
+    timeout: 5000
+# an unrated row draws no badge; "Rate the conversation" in its "⋯" sheet opens the same picker
+- back
+- extendedWaitUntil:
+    visible:
+      id: "list-typein"
+    timeout: 5000
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Uli"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Unrated"
+- hideKeyboard
+- back
+- extendedWaitUntil:
+    visible: "Uli Unrated"
+    timeout: 8000
+- assertNotVisible:
+    id: "row-rating-.*-hot"
+- longPressOn: "Uli Unrated"
+- extendedWaitUntil:
+    visible:
+      id: "row-sheet-rate"
+    timeout: 3000
+- tapOn:
+    id: "row-sheet-rate"
+- extendedWaitUntil:
+    visible:
+      id: "rating-picker"
+    timeout: 3000
+- tapOn:
+    id: "rating-picker-rating-hot"
+- extendedWaitUntil:
+    visible:
+      id: "row-rating-.*-hot"
+    timeout: 3000

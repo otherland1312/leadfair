@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:13.456Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"DAVID\",\"confidence\":0.97,\"evidence\":\"DAVID DAVIS\"},\"family_name\":{\"value\":\"DAVIS\",\"confidence\":0.97,\"evidence\":\"DAVID DAVIS\"},\"full_name\":{\"value\":\"DAVID DAVIS\",\"confidence\":0.98,\"evidence\":\"DAVID DAVIS\"},\"job_title\":{\"value\":\"VP Sales\",\"confidence\":0.97,\"evidence\":\"VP Sales\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Pioneer Technologies Corp.\",\"confidence\":0.97,\"evidence\":\"Pioneer Technologies Corp.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.pioneer-technolo.example\",\"confidence\":0.93,\"evidence\":\"www.pioneer-technolo.example\"}},\"emails\":[{\"value\":\"d.davis@pioneer-technolo.example\",\"confidence\":0.93,\"evidence\":\"E d.davis@pioneer-technolo.example\"}],\"phones\":[{\"value\":\"(312) 555-0137\",\"type\":\"landline\",\"confidence\":0.7,\"evidence\":\"T (312) 555-0137\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 754,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 8031
+}

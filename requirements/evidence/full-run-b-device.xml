@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="Test Suite" tests="53" failures="0"><testcase id="US-207/AC1 airplane mode: capture, qualify, complete, survive a force-stop, upload on reconnect" name="US-207/AC1 airplane mode: capture, qualify, complete, survive a force-stop, upload on reconnect" classname="US-207/AC1 airplane mode: capture, qualify, complete, survive a force-stop, upload on reconnect" file="02-airplane-manual-lead.yaml" time="90.809" timestamp="2026-11-30T15:41:53" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-207/AC1"/>
+      </properties>
+    </testcase>
+<testcase id="US-221/AC1 US-221/AC2 a rule shows and hides a question in place and its hidden value is not sent; a missing required answer stops Next with 'Pick one to complete', an important one only warns" name="US-221/AC1 US-221/AC2 a rule shows and hides a question in place and its hidden value is not sent; a missing required answer stops Next with 'Pick one to complete', an important one only warns" classname="US-221/AC1 US-221/AC2 a rule shows and hides a question in place and its hidden value is not sent; a missing required answer stops Next with 'Pick one to complete', an important one only warns" file="US-221-rules.yaml" time="103.977" timestamp="2026-11-30T14:23:59" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-221/AC1, US-221/AC2"/>
+      </properties>
+    </testcase>
+<testcase id="US-415/AC1 after switching the event, the camera header shows it and a new capture carries it" name="US-415/AC1 after switching the event, the camera header shows it and a new capture carries it" classname="US-415/AC1 after switching the event, the camera header shows it and a new capture carries it" file="US-415-switch.yaml" time="60.737" timestamp="2026-11-30T15:33:50" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-415/AC1"/>
+      </properties>
+    </testcase>
+<testcase id="US-208 US-209 US-216 weak matches, Add to a colleague's conversation opens it, picker replaced, team link" name="US-208 US-209 US-216 weak matches, Add to a colleague's conversation opens it, picker replaced, team link" classname="US-208 US-209 US-216 weak matches, Add to a colleague's conversation opens it, picker replaced, team link" file="review-match.yaml" time="67.954" timestamp="2026-11-30T15:40:30" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-208, US-209, US-216, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-214 system back on the camera returns to the previous screen or the lead list, never out of the app" name="US-214 system back on the camera returns to the previous screen or the lead list, never out of the app" classname="US-214 system back on the camera returns to the previous screen or the lead list, never out of the app" file="s1-15-camera-back.yaml" time="41.488" timestamp="2026-11-30T14:29:40" status="SUCCESS">
+      <properties>
+        <property name="tags" value=""/>
+      </properties>
+    </testcase>
+<testcase id="setup: signed in by invite, one capture parked offline" name="setup: signed in by invite, one capture parked offline" classname="setup: signed in by invite, one capture parked offline" file="s1-4a-park-offline.yaml" time="16.077" timestamp="2026-11-30T14:27:15" status="SUCCESS">
+      <properties>
+        <property name="tags" value="setup"/>
+      </properties>
+    </testcase>
+<testcase id="US-122/AC5 US-331/AC3 US-242 signed out by the server: clear prompt, lead held for its author and named as not sent (never refused) in list and Settings, uploads as the author after the next sign-in (leadfair://l/ link)" name="US-122/AC5 US-331/AC3 US-242 signed out by the server: clear prompt, lead held for its author and named as not sent (never refused) in list and Settings, uploads as the author after the next sign-in (leadfair://l/ link)" classname="US-122/AC5 US-331/AC3 US-242 signed out by the server: clear prompt, lead held for its author and named as not sent (never refused) in list and Settings, uploads as the author after the next sign-in (leadfair://l/ link)" file="s1-4b-signed-out.yaml" time="56.376" timestamp="2026-11-30T14:27:37" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC5, US-331/AC3, US-242, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-122/AC6 a sign-in link request without a connection to the server is not reported as sent" name="US-122/AC6 a sign-in link request without a connection to the server is not reported as sent" classname="US-122/AC6 a sign-in link request without a connection to the server is not reported as sent" file="s1-5-link-offline.yaml" time="32.106" timestamp="2026-11-30T14:28:39" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC6, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-122/AC7 an unknown deep link shows a friendly 'This link is not valid' with a way back" name="US-122/AC7 an unknown deep link shows a friendly 'This link is not valid' with a way back" classname="US-122/AC7 an unknown deep link shows a friendly 'This link is not valid' with a way back" file="s1-6-bad-link.yaml" time="14.602" timestamp="2026-11-30T14:29:17" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC7, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="XG-VA-7 theme picker switches the theme live and keeps it after a restart" name="XG-VA-7 theme picker switches the theme live and keeps it after a restart" classname="XG-VA-7 theme picker switches the theme live and keeps it after a restart" file="theme-switch.yaml" time="54.378" timestamp="2026-11-30T14:30:28" status="SUCCESS">
+      <properties>
+        <property name="tags" value="XG-VA-7"/>
+      </properties>
+    </testcase>
+<testcase id="US-121/AC2 join QR: event named, pending approval" name="US-121/AC2 join QR: event named, pending approval" classname="US-121/AC2 join QR: event named, pending approval" file="us121-join.yaml" time="19.943" timestamp="2026-11-30T14:31:29" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-121/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-122/AC1 invite link -> signed in on the event, no technical fields" name="US-122/AC1 invite link -> signed in on the event, no technical fields" classname="US-122/AC1 invite link -> signed in on the event, no technical fields" file="us122-invite.yaml" time="14.764" timestamp="2026-11-30T14:31:55" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-122/AC4 offline sign-in names the reason" name="US-122/AC4 offline sign-in names the reason" classname="US-122/AC4 offline sign-in names the reason" file="us122-offline.yaml" time="16.467" timestamp="2026-11-30T14:32:17" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC4, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-122/AC2 sign-out then sign-in completes within 10 s" name="US-122/AC2 sign-out then sign-in completes within 10 s" classname="US-122/AC2 sign-out then sign-in completes within 10 s" file="us122-reason.yaml" time="21.279" timestamp="2026-11-30T14:32:40" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-122/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-133/AC1 one coach mark on first launch, never again" name="US-133/AC1 one coach mark on first launch, never again" classname="US-133/AC1 one coach mark on first launch, never again" file="us133-coachmark.yaml" time="33.982" timestamp="2026-11-30T14:34:27" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-133/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" name="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" classname="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" file="us201-badge-codes.yaml" time="51.68" timestamp="2026-11-30T14:35:08" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC1, US-201/AC4, US-201/AC6, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-201/AC2 ID-only badge: name follows from the provider without a rescan" name="US-201/AC2 ID-only badge: name follows from the provider without a rescan" classname="US-201/AC2 ID-only badge: name follows from the provider without a rescan" file="us201-id-only.yaml" time="47.68" timestamp="2026-11-30T14:36:06" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-201/AC2 an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'" name="US-201/AC2 an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'" classname="US-201/AC2 an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'" file="us201-not-found.yaml" time="44.396" timestamp="2026-11-30T14:38:55" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-201/AC5 40 codes at 3/s: none dropped" name="US-201/AC5 40 codes at 3/s: none dropped" classname="US-201/AC5 40 codes at 3/s: none dropped" file="us201-throughput.yaml" time="53.858" timestamp="2026-11-30T14:39:47" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC5, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" name="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" classname="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" file="us202-card.yaml" time="47.632" timestamp="2026-11-30T14:40:48" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-202/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" name="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" classname="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" file="us202-gate.yaml" time="41.881" timestamp="2026-11-30T15:34:59" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-201/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-202/AC1 US-203b/AC1 upside-down and sideways cards" name="US-202/AC1 US-203b/AC1 upside-down and sideways cards" classname="US-202/AC1 US-203b/AC1 upside-down and sideways cards" file="us202-orientation.yaml" time="40.664" timestamp="2026-11-30T14:42:40" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-203b/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-202/AC1 card files encrypted at rest and deleted on sign-out" name="US-202/AC1 card files encrypted at rest and deleted on sign-out" classname="US-202/AC1 card files encrypted at rest and deleted on sign-out" file="us202-wipe.yaml" time="113.735" timestamp="2026-11-30T14:43:26" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-203/AC2 name and company on the toast and list row online" name="US-203/AC2 name and company on the toast and list row online" classname="US-203/AC2 name and company on the toast and list row online" file="us203-online-name.yaml" time="47.072" timestamp="2026-11-30T14:46:18" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-203/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-203b/AC1 offline name from on-device OCR, marked provisional" name="US-203b/AC1 offline name from on-device OCR, marked provisional" classname="US-203b/AC1 offline name from on-device OCR, marked provisional" file="us203b-offline.yaml" time="40.56" timestamp="2026-11-30T14:45:30" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-203b/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" name="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" classname="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" file="us204-undo.yaml" time="55.936" timestamp="2026-11-30T14:47:14" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-204/AC1, US-204/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-205/AC1 US-205/AC2 delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case" name="US-205/AC1 US-205/AC2 delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case" classname="US-205/AC1 US-205/AC2 delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case" file="us205-delete.yaml" time="145.231" timestamp="2026-11-30T15:12:41" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-205/AC1, US-205/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-206/AC1 US-206/AC3 no scan: short form, visitor types own details, no other lead shown, no image" name="US-206/AC1 US-206/AC3 no scan: short form, visitor types own details, no other lead shown, no image" classname="US-206/AC1 US-206/AC3 no scan: short form, visitor types own details, no other lead shown, no image" file="us206-noscan.yaml" time="70.916" timestamp="2026-11-30T15:15:13" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-206/AC1, US-206/AC3, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-208/AC2 US-208/AC4 US-208/AC5 US-210a/AC1 hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation" name="US-208/AC2 US-208/AC4 US-208/AC5 US-210a/AC1 hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation" classname="US-208/AC2 US-208/AC4 US-208/AC5 US-210a/AC1 hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation" file="us208-hint.yaml" time="47.448" timestamp="2026-11-30T15:05:46" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-208/AC2, US-208/AC4, US-208/AC5, US-210a/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-208/AC3 offline: no label, a new conversation" name="US-208/AC3 offline: no label, a new conversation" classname="US-208/AC3 offline: no label, a new conversation" file="us208-offline.yaml" time="32.639" timestamp="2026-11-30T15:06:41" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-208/AC3, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-209/AC1 return visit: picker with Continue (note input focused) and New conversation" name="US-209/AC1 return visit: picker with Continue (note input focused) and New conversation" classname="US-209/AC1 return visit: picker with Continue (note input focused) and New conversation" file="us209-return.yaml" time="63.87" timestamp="2026-11-30T15:07:21" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-209/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-209/AC2 a card scan linked on sync: the list suggests 'Same person as Jonas Krause? Link', Link opens my earlier conversation" name="US-209/AC2 a card scan linked on sync: the list suggests 'Same person as Jonas Krause? Link', Link opens my earlier conversation" classname="US-209/AC2 a card scan linked on sync: the list suggests 'Same person as Jonas Krause? Link', Link opens my earlier conversation" file="us209-samep.yaml" time="40.708" timestamp="2026-11-30T15:08:32" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-209/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-209/AC3 type-in with a known person's e-mail: the same Continue / New conversation choice" name="US-209/AC3 type-in with a known person's e-mail: the same Continue / New conversation choice" classname="US-209/AC3 type-in with a known person's e-mail: the same Continue / New conversation choice" file="us209-typein.yaml" time="54.184" timestamp="2026-11-30T15:09:19" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-209/AC3, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-211/AC1 camera Done: today's unfinished conversations newest first above the tab bar, opening at the missing step" name="US-211/AC1 camera Done: today's unfinished conversations newest first above the tab bar, opening at the missing step" classname="US-211/AC1 camera Done: today's unfinished conversations newest first above the tab bar, opening at the missing step" file="us211-done.yaml" time="51.141" timestamp="2026-11-30T15:16:30" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-211/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-211/AC1 US-303/AC1 unfinished sheet newest first, opening at the missing question; Needs you on top" name="US-211/AC1 US-303/AC1 unfinished sheet newest first, opening at the missing question; Needs you on top" classname="US-211/AC1 US-303/AC1 unfinished sheet newest first, opening at the missing question; Needs you on top" file="us211-us303-unfinished.yaml" time="56.362" timestamp="2026-11-30T15:17:28" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-211/AC1, US-303/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards" name="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards" classname="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards" file="us212-import.yaml" time="99.429" timestamp="2026-11-30T15:35:47" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-212/AC1, US-212/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-212/AC1 B1 share from Google Photos after > 30 s in the background" name="US-212/AC1 B1 share from Google Photos after > 30 s in the background" classname="US-212/AC1 B1 share from Google Photos after > 30 s in the background" file="us212-share.yaml" time="98.97" timestamp="2026-11-30T15:37:35" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-212/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-213/AC1 type in: labelled entry, first name focused, 4 fields + More fields, saves as you type" name="US-213/AC1 type in: labelled entry, first name focused, 4 fields + More fields, saves as you type" classname="US-213/AC1 type in: labelled entry, first name focused, 4 fields + More fields, saves as you type" file="us213-typein.yaml" time="87.661" timestamp="2026-11-30T15:18:53" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-213/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-214/AC1 US-214/AC2 US-214/AC4 camera on a cold start, the same screen after the pocket (D26), permission denied" name="US-214/AC1 US-214/AC2 US-214/AC4 camera on a cold start, the same screen after the pocket (D26), permission denied" classname="US-214/AC1 US-214/AC2 US-214/AC4 camera on a cold start, the same screen after the pocket (D26), permission denied" file="us214-camera-first.yaml" time="108.516" timestamp="2026-11-30T14:53:39" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-214/AC1, US-214/AC2, US-214/AC4, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-216/AC5 Team tab member strip (initials, name, role) above the list; tap filters to that colleague today; no per-person counts unless switched on" name="US-216/AC5 Team tab member strip (initials, name, role) above the list; tap filters to that colleague today; no per-person counts unless switched on" classname="US-216/AC5 Team tab member strip (initials, name, role) above the list; tap filters to that colleague today; no per-person counts unless switched on" file="us216-strip.yaml" time="34.3" timestamp="2026-11-30T15:10:21" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-216/AC5, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-216/AC4 US-210a/AC1 US-210a/AC4 team view by colleague with search; note log from the team view; own entries only" name="US-216/AC4 US-210a/AC1 US-210a/AC4 team view by colleague with search; note log from the team view; own entries only" classname="US-216/AC4 US-210a/AC1 US-210a/AC4 team view by colleague with search; note log from the team view; own entries only" file="us216-team.yaml" time="92.464" timestamp="2026-11-30T15:11:02" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-216/AC4, US-210a/AC1, US-210a/AC4, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-219/AC3 US-218/AC1 the capture toast shows no rating control and no type chip (name and Undo only, D24 D27)" name="US-219/AC3 US-218/AC1 the capture toast shows no rating control and no type chip (name and Undo only, D24 D27)" classname="US-219/AC3 US-218/AC1 the capture toast shows no rating control and no type chip (name and Undo only, D24 D27)" file="us219-toast-no-rating.yaml" time="45.583" timestamp="2026-11-30T14:55:35" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-219/AC3, US-218/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-219/AC1 US-219/AC2 US-218/AC1 US-223/AC2 rating first before Complete with captions and first-use hint, type next to it; quiet badge + picker in the list row; type on the lead" name="US-219/AC1 US-219/AC2 US-218/AC1 US-223/AC2 rating first before Complete with captions and first-use hint, type next to it; quiet badge + picker in the list row; type on the lead" classname="US-219/AC1 US-219/AC2 US-218/AC1 US-223/AC2 rating first before Complete with captions and first-use hint, type next to it; quiet badge + picker in the list row; type on the lead" file="us219-us218-rate-type.yaml" time="113.855" timestamp="2026-11-30T15:20:30" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-219/AC1, US-219/AC2, US-218/AC1, US-223/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-222/AC1 unsure fields marked, card shown on focus; thumbnails and provisional names in the list" name="US-222/AC1 unsure fields marked, card shown on focus; thumbnails and provisional names in the list" classname="US-222/AC1 unsure fields marked, card shown on focus; thumbnails and provisional names in the list" file="us222-check.yaml" time="62.089" timestamp="2026-11-30T15:22:34" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-222/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-230/AC1 US-230/AC4 US-233/AC1 spoken consent with one tap, published wording, notice QR; Complete without a signature" name="US-230/AC1 US-230/AC4 US-233/AC1 spoken consent with one tap, published wording, notice QR; Complete without a signature" classname="US-230/AC1 US-230/AC4 US-233/AC1 spoken consent with one tap, published wording, notice QR; Complete without a signature" file="us230-spoken.yaml" time="95.991" timestamp="2026-11-30T14:59:31" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-230/AC1, US-230/AC4, US-233/AC1, REQ-F-100, REQ-F-101, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-231/AC1 US-231/AC2 US-231/AC3 US-231/AC4 US-231/AC5 US-223/AC1 US-117/AC2 visitor screen: own room, published text, notice never ticks, language at the tick, v2 + de + time stored" name="US-231/AC1 US-231/AC2 US-231/AC3 US-231/AC4 US-231/AC5 US-223/AC1 US-117/AC2 visitor screen: own room, published text, notice never ticks, language at the tick, v2 + de + time stored" classname="US-231/AC1 US-231/AC2 US-231/AC3 US-231/AC4 US-231/AC5 US-223/AC1 US-117/AC2 visitor screen: own room, published text, notice never ticks, language at the tick, v2 + de + time stored" file="us231-visitor.yaml" time="101.309" timestamp="2026-11-30T15:01:14" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-231/AC1, US-231/AC2, US-231/AC3, US-231/AC4, US-231/AC5, US-223/AC1, US-117/AC2, REQ-F-100, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-232/AC2 a spoken No: staff see a neutral confirmation and the conversation completes" name="US-232/AC2 a spoken No: staff see a neutral confirmation and the conversation completes" classname="US-232/AC2 a spoken No: staff see a neutral confirmation and the conversation completes" file="us232-decline.yaml" time="74.43" timestamp="2026-11-30T15:03:01" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-232/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-242/AC1 sign-out guard with unsent leads" name="US-242/AC1 sign-out guard with unsent leads" classname="US-242/AC1 sign-out guard with unsent leads" file="us242-guard.yaml" time="22.441" timestamp="2026-11-30T14:33:08" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-242/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-331/AC1 US-331/AC2 Settings says offline within seconds, a CRM outage reads 'CRM is paused', then in the CRM" name="US-331/AC1 US-331/AC2 Settings says offline within seconds, a CRM outage reads 'CRM is paused', then in the CRM" classname="US-331/AC1 US-331/AC2 Settings says offline within seconds, a CRM outage reads 'CRM is paused', then in the CRM" file="us331-paused.yaml" time="103.293" timestamp="2026-11-30T15:28:57" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-331/AC1, US-331/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-331/AC1 US-331/AC2 US-207/AC2 US-207/AC3 verdict offline and online, Settings details, truthful toast" name="US-331/AC1 US-331/AC2 US-207/AC2 US-207/AC3 verdict offline and online, Settings details, truthful toast" classname="US-331/AC1 US-331/AC2 US-207/AC2 US-207/AC3 verdict offline and online, Settings details, truthful toast" file="us331-verdict.yaml" time="108.369" timestamp="2026-11-30T15:30:47" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-331/AC1, US-331/AC2, US-207/AC2, US-207/AC3, US-205/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-401 REQ-F-102 erasure removes the conversation and its card file from the phone" name="US-401 REQ-F-102 erasure removes the conversation and its card file from the phone" classname="US-401 REQ-F-102 erasure removes the conversation and its card file from the phone" file="us401-erasure-card.yaml" time="52.09" timestamp="2026-11-30T14:58:32" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-401, REQ-F-102, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-411/AC2 a member's phone wiped from the device list: empty, signed out by your admin, reported as wiped" name="US-411/AC2 a member's phone wiped from the device list: empty, signed out by your admin, reported as wiped" classname="US-411/AC2 a member's phone wiped from the device list: empty, signed out by your admin, reported as wiped" file="us411-wipe.yaml" time="18.727" timestamp="2026-11-30T14:33:37" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-411/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+<testcase id="US-413/AC1 removed member: signed out with a notice" name="US-413/AC1 removed member: signed out with a notice" classname="US-413/AC1 removed member: signed out with a notice" file="us413-removed.yaml" time="18.466" timestamp="2026-11-30T14:34:03" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-413/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+</testsuite></testsuites>

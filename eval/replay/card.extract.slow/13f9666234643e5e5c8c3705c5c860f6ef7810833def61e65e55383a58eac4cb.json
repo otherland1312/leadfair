@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:09.594Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"小明\",\"confidence\":0.9,\"evidence\":\"刘小明\"},\"family_name\":{\"value\":\"刘\",\"confidence\":0.9,\"evidence\":\"刘小明\"},\"full_name\":{\"value\":\"刘小明\",\"confidence\":0.98,\"evidence\":\"刘小明\"},\"job_title\":{\"value\":\"总经理\",\"confidence\":0.97,\"evidence\":\"总经理\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"华信机械有限公司\",\"confidence\":0.97,\"evidence\":\"华信机械有限公司\"},\"street\":{\"value\":\"天河区天河路385号\",\"confidence\":0.93,\"evidence\":\"天河区天河路385号\"},\"postal_code\":{\"value\":\"100022\",\"confidence\":0.95,\"evidence\":\"北京市 100022\"},\"city\":{\"value\":\"北京市\",\"confidence\":0.95,\"evidence\":\"北京市 100022\"},\"country\":{\"value\":\"中国\",\"confidence\":0.97,\"evidence\":\"中国\"},\"website\":{\"value\":\"huaxin.example\",\"confidence\":0.93,\"evidence\":\"huaxin.example\"}},\"emails\":[{\"value\":\"x.liu@huaxin.example\",\"confidence\":0.96,\"evidence\":\"邮箱 x.liu@huaxin.example\"}],\"phones\":[{\"value\":\"269 2794 6489\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"电话 269 2794 6489\"},{\"value\":\"309 9647 3522\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"手机 309 9647 3522\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 785,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1751
+ },
+ "recordedLatencyMs": 6003
+}

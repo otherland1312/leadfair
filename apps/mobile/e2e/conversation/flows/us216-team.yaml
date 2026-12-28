@@ -1,0 +1,96 @@
+# US-216 Team tab + US-210a note log from the team view. Jonas (second phone, seeded through the API) talked to
+# Anna Becker (Drives, one note), Lea Sauer, Paul Vogel and Jonas Krause today.
+appId: app.leadfair.capture
+name: "US-216/AC4 US-210a/AC1 US-210a/AC4 team view by colleague with search; note log from the team view; own entries only"
+tags:
+  - US-216/AC4
+  - US-210a/AC1
+  - US-210a/AC4
+  - e2e-device
+---
+- runFlow: _login.yaml
+- openLink: "leadfair://conversation/team"
+# AC4 (was AC3 before D28 added the strip as AC5): today's conversations grouped by colleague (name, not e-mail), each with person, company, topic
+- extendedWaitUntil:
+    visible: "Jonas Weber"
+    timeout: 30000
+- assertVisible: "Anna Becker"
+- assertVisible: "Lea Sauer"
+- assertVisible: "Paul Vogel"
+- assertVisible: "Drives"
+- assertVisible: ".*1 note.*"
+# never scores, ratings, types, consent or card images (team view columns only)
+- assertNotVisible:
+    id: "rating"
+- assertNotVisible:
+    id: "lead-score"
+- assertNotVisible:
+    id: "type-chip"
+# search by name or company
+- tapOn:
+    id: "team-search"
+- inputText: "sauer"
+- assertVisible: "Lea Sauer"
+- assertNotVisible: "Anna Becker"
+- tapOn:
+    id: "team-search-clear"
+- hideKeyboard
+- assertVisible: "Anna Becker"
+# US-210a/AC1: from the team view the note log opens with the input focused (typing without a tap)
+- tapOn: "Anna Becker"
+- extendedWaitUntil:
+    visible: "Asked for servo drives.*"
+    timeout: 10000
+- assertVisible: "Jonas Weber"
+- assertVisible: "Your event team sees these notes."
+- inputText: "Expert joined: wants a demo unit."
+- tapOn:
+    id: "note-composer-send"
+- extendedWaitUntil:
+    visible: "Expert joined: wants a demo unit."
+    timeout: 5000
+- hideKeyboard
+# US-210a/AC4: a colleague's entry opens nothing; my own opens Edit / Delete; an edit shows "edited"
+- tapOn: "Asked for servo drives.*"
+- assertNotVisible:
+    id: "note-menu"
+- tapOn: "Expert joined: wants a demo unit."
+- extendedWaitUntil:
+    visible:
+      id: "note-menu"
+    timeout: 3000
+- tapOn:
+    id: "note-menu-edit"
+- assertVisible: "Editing your note"
+- eraseText: 60
+- inputText: "Expert joined: wants two demo units."
+- tapOn:
+    id: "note-composer-send"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Expert joined: wants two demo units."
+    timeout: 5000
+- assertVisible: ".*edited.*"
+- assertNotVisible: "Expert joined: wants a demo unit."
+- assertVisible: "Asked for servo drives.*"
+# delete my own entry (confirm states the scope); Jonas's entry stays
+- tapOn: "Expert joined: wants two demo units."
+- tapOn:
+    id: "note-menu-delete"
+- assertVisible: "Colleagues and the CRM lose it too."
+- tapOn:
+    id: "note-delete-confirm"
+- extendedWaitUntil:
+    notVisible: "Expert joined: wants two demo units."
+    timeout: 5000
+- assertVisible: "Asked for servo drives.*"
+# a second own entry stays (it is uploaded for the CRM check below / the team)
+- tapOn:
+    id: "note-composer-input"
+- inputText: "Demo unit promised for Friday."
+- tapOn:
+    id: "note-composer-send"
+- extendedWaitUntil:
+    visible:
+      id: ".*-synced"
+    timeout: 20000

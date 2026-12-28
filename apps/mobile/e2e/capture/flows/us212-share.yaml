@@ -1,0 +1,145 @@
+# A photo shared from Google Photos (real system share sheet, real short-lived content://
+# grant) while LeadFair has been in the background for > 30 s opens the import screen, not the
+# camera, and becomes a lead.
+appId: app.leadfair.capture
+name: "US-212/AC1 share from Google Photos after > 30 s in the background"
+tags:
+  - US-212/AC1
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- pressKey: home
+# LeadFair stays in the background for > 30 s (the "shared hours later" case)
+- extendedWaitUntil:
+    visible: "this text never appears"
+    timeout: 35000
+    optional: true
+- launchApp:
+    appId: com.google.android.apps.photos
+    stopApp: false
+# Photos' first-run screens on a fresh emulator (the CI AVD): the update promo ("Not now") and the backup sheet
+# ("Get started with Google Photos backup", dismissed by a tap above it; a tap on touch_outside's centre hits the sheet
+# and does nothing, reproduced on a read-only API-35 AVD after `pm clear` of Photos). A dismissal may close Photos:
+# up to three tries until the photo grid is there, relaunching Photos only when it is gone (seen in CI)
+- runFlow:
+    when:
+      notVisible: "Photo taken on.*"
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - runFlow:
+          when:
+            visible:
+              id: "com.google.android.apps.photos:id/touch_outside"
+          commands:
+            # its centre lies on the sheet itself (touch_outside spans the whole screen): tap the dimmed top part
+            - tapOn:
+                point: "50%,30%"
+      - runFlow:
+          when:
+            visible: "Not now"
+          commands:
+            - tapOn: "Not now"
+      - runFlow:
+          when:
+            notVisible:
+              id: "com.google.android.apps.photos:id/.*"
+          commands:
+            - launchApp:
+                appId: com.google.android.apps.photos
+                stopApp: false
+      - extendedWaitUntil:
+          visible: "Photo taken on.*"
+          timeout: 6000
+          optional: true
+- runFlow:
+    when:
+      notVisible: "Photo taken on.*"
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - runFlow:
+          when:
+            visible:
+              id: "com.google.android.apps.photos:id/touch_outside"
+          commands:
+            # its centre lies on the sheet itself (touch_outside spans the whole screen): tap the dimmed top part
+            - tapOn:
+                point: "50%,30%"
+      - runFlow:
+          when:
+            visible: "Not now"
+          commands:
+            - tapOn: "Not now"
+      - runFlow:
+          when:
+            notVisible:
+              id: "com.google.android.apps.photos:id/.*"
+          commands:
+            - launchApp:
+                appId: com.google.android.apps.photos
+                stopApp: false
+      - extendedWaitUntil:
+          visible: "Photo taken on.*"
+          timeout: 6000
+          optional: true
+- runFlow:
+    when:
+      notVisible: "Photo taken on.*"
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - runFlow:
+          when:
+            visible:
+              id: "com.google.android.apps.photos:id/touch_outside"
+          commands:
+            # its centre lies on the sheet itself (touch_outside spans the whole screen): tap the dimmed top part
+            - tapOn:
+                point: "50%,30%"
+      - runFlow:
+          when:
+            visible: "Not now"
+          commands:
+            - tapOn: "Not now"
+      - runFlow:
+          when:
+            notVisible:
+              id: "com.google.android.apps.photos:id/.*"
+          commands:
+            - launchApp:
+                appId: com.google.android.apps.photos
+                stopApp: false
+      - extendedWaitUntil:
+          visible: "Photo taken on.*"
+          timeout: 6000
+          optional: true
+- extendedWaitUntil:
+    visible: "Photo taken on.*"
+    timeout: 20000
+- tapOn: "Photo taken on.*"
+# the viewer may start with its controls hidden: one tap shows them
+- runFlow:
+    when:
+      notVisible: "Share"
+    commands:
+      - tapOn:
+          point: "50%,50%"
+- tapOn: "Share"
+- tapOn: "LeadFair"
+- extendedWaitUntil:
+    visible: "Import 1 photo to Demo Expo 2027?"
+    timeout: 20000
+# Google Photos (left in the background with the 12 MP photo) may raise its own "isn't responding" dialog over our
+# import screen on the slow CI emulator: the photo is already staged by LeadFair, so close
+# Photos. Only Photos' dialog: an ANR of LeadFair itself still fails the flow
+- runFlow:
+    when:
+      visible: "Photos isn't responding"
+    commands:
+      - tapOn: "Close app"
+- tapOn:
+    id: "import-go"
+- extendedWaitUntil:
+    visible: "1 lead added"
+    timeout: 30000

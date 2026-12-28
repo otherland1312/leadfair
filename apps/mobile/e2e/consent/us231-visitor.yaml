@@ -1,0 +1,173 @@
+# Optional visitor screen (D18): "For you" in the VisitorFrame shows only visitor content in the visitor's
+# language: the published text with an unticked box, the privacy notice (opening it never ticks), an
+# optional signature with "Zurücksetzen", "Give back to staff". A tick records method visitor_screen and
+# the language shown at the tick; a later switch keeps the tick; the last choice is the visitor language.
+appId: app.leadfair.capture
+name: "US-231/AC1 US-231/AC2 US-231/AC3 US-231/AC4 US-231/AC5 US-223/AC1 US-117/AC2 visitor screen: own room, published text, notice never ticks, language at the tick, v2 + de + time stored"
+tags:
+  - US-231/AC1
+  - US-231/AC2
+  - US-231/AC3
+  - US-231/AC4
+  - US-231/AC5
+  - US-223/AC1
+  - US-117/AC2
+  - REQ-F-100
+  - e2e-device
+env:
+  LAST_NAME: "Visitor${STAMP}"
+  EMAIL: "visitor${STAMP}@kessler.example"
+---
+- runFlow: _lead.yaml
+# shown and given back without an answer -> a neutral staff state, not a "no"
+- tapOn:
+    id: "consent-show"
+- extendedWaitUntil:
+    visible:
+      id: "visitor-frame"
+    timeout: 5000
+- tapOn:
+    id: "visitor-giveback"
+- extendedWaitUntil:
+    visible:
+      id: "consent-note"
+      text: "The visitor gave the phone back without answering."
+    timeout: 5000
+- assertVisible:
+    id: "consent-yes"
+    checked: false
+- assertVisible:
+    id: "consent-no"
+    checked: false
+- tapOn:
+    id: "consent-show"
+- extendedWaitUntil:
+    visible:
+      id: "visitor-frame"
+    timeout: 5000
+# US-223/AC1: nothing internal on the visitor screen
+- assertNotVisible:
+    id: "lead-score"
+- assertNotVisible:
+    id: "lead-complete"
+- assertNotVisible:
+    id: "screen-back"
+- assertNotVisible:
+    id: "consent-quote"
+- assertNotVisible: "Step .*"
+- assertNotVisible: "Lead score.*"
+- assertNotVisible:
+    id: "lead-rating-A"
+# US-231/AC1: published text in the chosen language, language switch visible without scrolling, box unticked
+- assertVisible:
+    id: "visitor-header"
+    text: "For you"
+- assertVisible:
+    id: "visitor-lang-de"
+- assertVisible:
+    id: "visitor-text-marketingEmail"
+    text: ${TEXT_EN}
+- tapOn:
+    id: "visitor-lang-de"
+- assertVisible:
+    id: "visitor-header"
+    text: "Für Sie"
+- assertVisible:
+    id: "visitor-text-marketingEmail"
+    text: ${TEXT_DE}
+- assertVisible:
+    id: "visitor-box-marketingEmail"
+    checked: false
+# the box is there (run once with the OS in dark mode as well)
+- takeScreenshot: results/m9-visitor-box
+# US-231/AC2: the privacy notice opens and changes no box
+- scrollUntilVisible:
+    element:
+      id: "visitor-notice"
+- tapOn:
+    id: "visitor-notice"
+- assertVisible:
+    id: "notice-text"
+    text: "Die Demo GmbH speichert.*"
+- tapOn:
+    id: "notice-sheet-close"
+- scrollUntilVisible:
+    element:
+      id: "visitor-box-marketingEmail"
+    direction: UP
+- assertVisible:
+    id: "visitor-box-marketingEmail"
+    checked: false
+# the system back does not leave the visitor screen (only "Give back" does)
+- back
+- assertVisible:
+    id: "visitor-frame"
+# tick in DE, then switch to English: the tick stays
+- tapOn:
+    id: "visitor-box-marketingEmail"
+- assertVisible:
+    id: "visitor-box-marketingEmail"
+    checked: true
+# US-231/AC4: optional signature, clear labelled "Zurücksetzen" (not "Löschen")
+- scrollUntilVisible:
+    element:
+      id: "signature-clear"
+- assertVisible:
+    id: "signature-clear"
+    text: "Zurücksetzen"
+- assertNotVisible: "Löschen"
+- swipe:
+    from:
+      id: "signature-pad"
+    direction: RIGHT
+    duration: 400
+- tapOn:
+    id: "visitor-lang-en"
+- scrollUntilVisible:
+    element:
+      id: "visitor-box-marketingEmail"
+    direction: UP
+- assertVisible:
+    id: "visitor-box-marketingEmail"
+    checked: true
+- assertVisible:
+    id: "visitor-text-marketingEmail"
+    text: ${TEXT_EN}
+# US-231/AC5: the screen ends with "Give back to staff", not a staff action
+- assertVisible:
+    id: "visitor-giveback"
+    text: "Give back to staff"
+- tapOn:
+    id: "visitor-giveback"
+# US-231/AC3: back with staff; the staff UI is in the staff language again
+- extendedWaitUntil:
+    visible:
+      id: "consent-quote"
+    timeout: 5000
+- assertVisible: "Consent"
+- assertVisible:
+    id: "consent-note"
+    text: "Answered by the visitor on the screen."
+- assertVisible:
+    id: "consent-signed"
+- tapOn:
+    id: "lead-complete"
+- extendedWaitUntil:
+    visible: "Lead complete.*"
+    timeout: 3000
+    optional: true
+# server: method visitor_screen, the DE text version + language of the tick, visitor language en (last choice)
+- runScript:
+    file: check-consent.js
+    env:
+      LAST_NAME: ${LAST_NAME}
+      WANT_METHOD: "visitor_screen"
+      WANT_SIGNATURE: "true"
+- assertTrue: ${output.method == "visitor_screen"}
+- assertTrue: ${output.language == "de"}
+- assertTrue: ${output.textVersionId == ID_DE}
+# US-117/AC2: the record carries the published version, language de and the time of the tick
+- assertTrue: ${output.version == VER}
+- assertTrue: ${output.at != "none"}
+- assertTrue: ${output.signature == "true"}
+- assertTrue: ${output.visitorLanguage == "en"}

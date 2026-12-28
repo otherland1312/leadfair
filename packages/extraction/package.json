@@ -1,0 +1,21 @@
+{
+  "name": "@leadfair/extraction",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "description": "Business card to contact fields: model fast and slow path, normalisation, injection guards. Server only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@leadfair/badge-decode": "workspace:*",
+    "@leadfair/domain": "workspace:*",
+    "@leadfair/llm-gateway": "workspace:*",
+    "libphonenumber-js": "1.13.15",
+    "zod": "^4.1.0"
+  }
+}

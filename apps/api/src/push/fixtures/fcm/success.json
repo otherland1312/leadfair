@@ -1,0 +1,37 @@
+{
+  "name": "success",
+  "source": "Shapes from the FCM HTTP v1 reference (projects.messages.send, ErrorCode); ids and tokens are placeholders, no real credentials.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/projects/leadfair-test/messages:send",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "message": {
+        "token": "fcm-token-placeholder-0001",
+        "android": {
+          "priority": "HIGH",
+          "ttl": "300s",
+          "collapse_key": "handover:lead-1.1764600000000"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8"
+      },
+      "body": {
+        "name": "projects/leadfair-test/messages/0:1764600000000000%31bd1c9631bd1c96"
+      }
+    }
+  ],
+  "expect": {
+    "status": "sent",
+    "id": "projects/leadfair-test/messages/0:1764600000000000%31bd1c9631bd1c96"
+  },
+  "tokenRequests": 1
+}

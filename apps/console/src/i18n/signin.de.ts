@@ -1,0 +1,46 @@
+// Namensraum "signin". Gleiche Schlüssel wie signin.en.ts.
+import type { signinEn } from "./signin.en.ts";
+
+export const signinDe: Record<keyof typeof signinEn, string> = {
+  "signin.title": "Bei LeadFair anmelden",
+  "signin.sub": "Messe-Leads direkt in Ihr CRM.",
+  "signin.eu": "Gehostet in der EU (Deutschland).",
+  "signin.email": "Geschäftliche E-Mail",
+  "signin.sendLink": "Anmeldelink senden",
+  "signin.linkSent":
+    "Bitte Postfach prüfen: Wir haben einen Anmeldelink an {email} gesendet. Er gilt einmal, 15 Minuten lang.",
+  "signin.linkAgain": "Andere Adresse verwenden",
+  "signin.redeeming": "Anmeldung …",
+  "signin.linkUsed": "Dieser Anmeldelink wurde schon verwendet. Fordern Sie einen neuen an.",
+  "signin.linkExpired": "Dieser Anmeldelink ist abgelaufen. Fordern Sie einen neuen an.",
+  "signin.linkInvalid": "Dieser Anmeldelink funktioniert nicht. Fordern Sie einen neuen an.",
+  "signin.mfa": "Ich habe mich mit zweitem Faktor angemeldet (für Inhaber und Admins nötig)",
+  "signin.submit": "Anmelden",
+  "signin.devNote": "Entwickler-Anmeldung (dieser Server läuft im Entwicklungsmodus).",
+  "signin.oidc": "Mit Firmenkonto anmelden",
+  "signin.callback": "Anmeldung wird abgeschlossen …",
+  "signin.failed": "Anmeldung fehlgeschlagen: {detail}. Bitte neu beginnen.",
+  "signin.mfaTitle": "Zweiten Faktor einrichten",
+  "signin.mfaSub": "Inhaber und Admins melden sich mit einem Code aus einer Authenticator-App an. Das ist Pflicht.",
+  "signin.mfaScan":
+    "Scannen Sie diesen Code mit Ihrer Authenticator-App (oder tippen Sie den Schlüssel unten ein) und geben Sie den 6-stelligen Code ein.",
+  "signin.mfaKey": "Schlüssel: {key}",
+  "signin.mfaEnter": "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.",
+  "signin.mfaCode": "6-stelliger Code",
+  "signin.mfaVerify": "Bestätigen",
+  "signin.mfaWrong": "Dieser Code ist falsch oder abgelaufen. Versuchen Sie den aktuellen.",
+  "ws.title": "Arbeitsbereich wählen",
+  "ws.none": "Sie gehören noch zu keinem Arbeitsbereich. Legen Sie einen für Ihre Firma an.",
+  "ws.name": "Firmen- oder Teamname",
+  "ws.create": "Arbeitsbereich anlegen",
+  "ws.creating": "Wird angelegt …",
+  "ws.role": "Ihre Rolle: {role}",
+  "ws.open": "Öffnen",
+  "signin.confirmAs": "Als {email} anmelden?",
+  "signin.continue": "Weiter",
+  "signin.notYou": "Dieser Link ist für {email}. Wenn Sie das nicht sind, schließen Sie diese Seite.",
+  "signin.mfaRecovery":
+    "Wiederherstellungscodes: Jeder gilt einmal, falls Sie Ihr Telefon verlieren. Bewahren Sie sie sicher auf.",
+  "signin.mfaOrRecovery": "oder ein Wiederherstellungscode",
+  "signin.mfaLocked": "Zu viele falsche Codes. Erneut versuchen ab {time}.",
+};

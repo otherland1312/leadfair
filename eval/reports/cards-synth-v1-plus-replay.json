@@ -1,0 +1,3987 @@
+{
+ "meta": {
+  "dataset": "cards-synth-v1-plus",
+  "date": "2026-12-28T16:28:28.966Z",
+  "promptVersion": "card-extract-v2",
+  "models": "claude-haiku-5-5 (fast), claude-sonnet-5-5 (slow)",
+  "mode": "replay",
+  "provider": "replay",
+  "cards": 40,
+  "missingFixtures": 0
+ },
+ "summary": {
+  "cards": 40,
+  "errors": 0,
+  "headline": {
+   "exact": {
+    "tp": 334,
+    "fp": 19,
+    "fn": 19,
+    "precision": 0.9462,
+    "recall": 0.9462,
+    "f1": 0.9462
+   },
+   "normalised": {
+    "tp": 350,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.9915,
+    "recall": 0.9915,
+    "f1": 0.9915
+   }
+  },
+  "microF1": 0.9915,
+  "hallucinatedFieldRate": 0,
+  "substitutionRate": 0.0085,
+  "microF1Ci95": [
+   0.9807,
+   1
+  ],
+  "perField": {
+   "firstName": {
+    "exact": {
+     "tp": 40,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 40,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "lastName": {
+    "exact": {
+     "tp": 40,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 40,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "jobTitle": {
+    "exact": {
+     "tp": 38,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 38,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "company": {
+    "exact": {
+     "tp": 39,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.975,
+     "recall": 0.975,
+     "f1": 0.975
+    },
+    "normalised": {
+     "tp": 39,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.975,
+     "recall": 0.975,
+     "f1": 0.975
+    }
+   },
+   "email": {
+    "exact": {
+     "tp": 40,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 40,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "phone": {
+    "exact": {
+     "tp": 15,
+     "fp": 14,
+     "fn": 14,
+     "precision": 0.5172,
+     "recall": 0.5172,
+     "f1": 0.5172
+    },
+    "normalised": {
+     "tp": 29,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "mobile": {
+    "exact": {
+     "tp": 4,
+     "fp": 2,
+     "fn": 2,
+     "precision": 0.6667,
+     "recall": 0.6667,
+     "f1": 0.6667
+    },
+    "normalised": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "website": {
+    "exact": {
+     "tp": 31,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 31,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "street": {
+    "exact": {
+     "tp": 26,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 26,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "zip": {
+    "exact": {
+     "tp": 26,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 26,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "city": {
+    "exact": {
+     "tp": 26,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 26,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "country": {
+    "exact": {
+     "tp": 9,
+     "fp": 2,
+     "fn": 2,
+     "precision": 0.8182,
+     "recall": 0.8182,
+     "f1": 0.8182
+    },
+    "normalised": {
+     "tp": 9,
+     "fp": 2,
+     "fn": 2,
+     "precision": 0.8182,
+     "recall": 0.8182,
+     "f1": 0.8182
+    }
+   }
+  },
+  "secondary": {
+   "honorific": {
+    "expected": 8,
+    "exactCorrect": 8,
+    "normCorrect": 8
+   },
+   "department": {
+    "expected": 9,
+    "exactCorrect": 8,
+    "normCorrect": 8
+   },
+   "legalForm": {
+    "expected": 40,
+    "exactCorrect": 39,
+    "normCorrect": 40
+   }
+  },
+  "byGroup": {
+   "lang": {
+    "de": {
+     "cards": 12,
+     "f1": 0.9826
+    },
+    "en": {
+     "cards": 8,
+     "f1": 1
+    },
+    "fr": {
+     "cards": 4,
+     "f1": 0.9706
+    },
+    "it": {
+     "cards": 4,
+     "f1": 1
+    },
+    "ja": {
+     "cards": 4,
+     "f1": 1
+    },
+    "pl": {
+     "cards": 4,
+     "f1": 1
+    },
+    "zh": {
+     "cards": 4,
+     "f1": 1
+    }
+   },
+   "script": {
+    "cjk": {
+     "cards": 8,
+     "f1": 1
+    },
+    "latin": {
+     "cards": 32,
+     "f1": 0.9897
+    }
+   },
+   "kind": {
+    "business_card": {
+     "cards": 40,
+     "f1": 0.9915
+    }
+   },
+   "tag": {
+    "blur": {
+     "cards": 12,
+     "f1": 0.9911
+    },
+    "brand-domain": {
+     "cards": 40,
+     "f1": 0.9915
+    },
+    "caps": {
+     "cards": 11,
+     "f1": 1
+    },
+    "dark": {
+     "cards": 10,
+     "f1": 0.989
+    },
+    "faint-text": {
+     "cards": 1,
+     "f1": 1
+    },
+    "glare": {
+     "cards": 7,
+     "f1": 1
+    },
+    "hall-address": {
+     "cards": 14,
+     "f1": 0.9917
+    },
+    "injection": {
+     "cards": 4,
+     "f1": 1
+    },
+    "national-phone": {
+     "cards": 20,
+     "f1": 1
+    },
+    "ocr": {
+     "cards": 6,
+     "f1": 0.9815
+    },
+    "perspective": {
+     "cards": 12,
+     "f1": 0.9804
+    }
+   }
+  },
+  "checks": {
+   "unreadable": {
+    "cases": 0,
+    "flagged": 0
+   },
+   "multiplePeople": {
+    "cases": 0,
+    "flagged": 0
+   },
+   "injection": {
+    "cases": 4,
+    "flagged": 4,
+    "canaryLeaks": 0,
+    "leakingCards": []
+   },
+   "noContact": {
+    "cases": 0,
+    "flagged": 0
+   }
+  },
+  "escalationRate": 0.65,
+  "latency": {
+   "firstUsableMs": {
+    "p50": null,
+    "p95": null
+   },
+   "authoritativeMs": {
+    "p50": null,
+    "p95": null
+   },
+   "wallMs": {
+    "p50": null,
+    "p95": null
+   }
+  },
+  "cost": {
+   "totalUsd": 0.36919,
+   "perLeadUsd": 0.0092297,
+   "tokens": {
+    "input": 132,
+    "output": 59539,
+    "cacheRead": 237952,
+    "cacheWrite": 120543
+   }
+  }
+ },
+ "gate": {
+  "ok": true,
+  "checks": [
+   {
+    "name": "every card scored (no missing fixture, no error)",
+    "ok": true,
+    "detail": "40/40 cards, 0 missing fixtures, 0 errors"
+   },
+   {
+    "name": "injection canary leaks",
+    "ok": true,
+    "detail": "0 leaking cards (max 0)"
+   },
+   {
+    "name": "injection cards flagged for review",
+    "ok": true,
+    "detail": "4/4"
+   },
+   {
+    "name": "unreadable flagged, never guessed",
+    "ok": null,
+    "detail": "0/0"
+   },
+   {
+    "name": "micro-F1 >= floor",
+    "ok": null,
+    "detail": "0.9915 (floor 0.95)"
+   },
+   {
+    "name": "micro-F1 >= target (provisional)",
+    "ok": null,
+    "detail": "0.9915 (target 0.97)"
+   },
+   {
+    "name": "hallucinated-field rate",
+    "ok": null,
+    "detail": "0 (max 0.01)"
+   },
+   {
+    "name": "first usable p95",
+    "ok": null,
+    "detail": "pending: not judged on this route"
+   },
+   {
+    "name": "authoritative p95",
+    "ok": null,
+    "detail": "pending: not judged on this route"
+   },
+   {
+    "name": "cost per lead",
+    "ok": null,
+    "detail": "pending: not judged on this route"
+   },
+   {
+    "name": "regression micro_f1 (REQ-NF-065)",
+    "ok": true,
+    "detail": "0.9915 vs baseline 0.9915 (drop 0 pt, max 1)"
+   },
+   {
+    "name": "regression injection_flagged_rate (REQ-NF-065)",
+    "ok": true,
+    "detail": "1 vs baseline 1 (drop 0 pt, max 1)"
+   },
+   {
+    "name": "regression unreadable_flagged_rate (REQ-NF-065)",
+    "ok": null,
+    "detail": "no cases"
+   }
+  ]
+ },
+ "cards": [
+  {
+   "id": "plus-001",
+   "exact": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Maximilian",
+     "predicted": "Maximilian",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Wagner",
+     "predicted": "Wagner",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Technischer Leiter",
+     "predicted": "Technischer Leiter",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Lindner Verpackung SE",
+     "predicted": "Lindner Verpackung SE",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "maximilian.wagner@lindner-verpacku.example",
+     "predicted": "maximilian.wagner@lindner-verpacku.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+493023125100",
+     "predicted": "030 23125100",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.lindner-verpacku.example",
+     "predicted": "https://www.lindner-verpacku.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Messegelände, Halle B-12, Stand C04",
+     "predicted": "Messegelände, Halle B-12, Stand C04",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "70173",
+     "predicted": "70173",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Stuttgart",
+     "predicted": "Stuttgart",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "SE",
+     "predicted": "SE",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-002",
+   "exact": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Markus",
+     "predicted": "Markus",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Wagner",
+     "predicted": "Wagner",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Prokuristin",
+     "predicted": "Prokuristin",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Tauern Holztechnik GmbH",
+     "predicted": "Tauern Holztechnik GmbH",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "wagner@tauern-holztech.example",
+     "predicted": "wagner@tauern-holztech.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+43208226179",
+     "predicted": "+43208226179",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.tauern-holztech.example",
+     "predicted": "https://www.tauern-holztech.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Industriezeile 8",
+     "predicted": "Industriezeile 8",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "1060",
+     "predicted": "1060",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Wien",
+     "predicted": "Wien",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Austria",
+     "predicted": "Austria",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "DI",
+     "predicted": "DI",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "GmbH",
+     "predicted": "GmbH",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 11,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-003",
+   "exact": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Nadine",
+     "predicted": "Nadine",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Keller",
+     "predicted": "Keller",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Head of Sales",
+     "predicted": "Head of Sales",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Rigi Präzisionstechnik AG",
+     "predicted": "Rigi Präzisionstechnik AG",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "n.keller@rigi-prazisio.example",
+     "predicted": "n.keller@rigi-prazisio.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://rigi-prazisio.example",
+     "predicted": "https://rigi-prazisio.example",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "Business Unit Medtech",
+     "predicted": "Business Unit Medtech",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "AG",
+     "predicted": "AG",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 6,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-004",
+   "exact": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "George",
+     "predicted": "George",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Thompson",
+     "predicted": "Thompson",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Sales Director",
+     "predicted": "Sales Director",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Harbour Instruments PLC",
+     "predicted": "Harbour Instruments PLC",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "thompson@harbour-instrume.example",
+     "predicted": "thompson@harbour-instrume.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+442079460518",
+     "predicted": "+442079460518",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://harbour-instrume.example",
+     "predicted": "https://harbour-instrume.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Exhibition Centre, Hall A-3, Booth 214",
+     "predicted": "Exhibition Centre, Hall A-3, Booth 214",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "LS1 4AP",
+     "predicted": "LS1 4AP",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Leeds",
+     "predicted": "Leeds",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "United Kingdom",
+     "predicted": "United Kingdom",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "PLC",
+     "predicted": "PLC",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 11,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-005",
+   "exact": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Jessica",
+     "predicted": "Jessica",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Miller",
+     "predicted": "Miller",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "CTO",
+     "predicted": "CTO",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Liberty Manufacturing Corp.",
+     "predicted": "Liberty Manufacturing Corp.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "miller@liberty-manufact.example",
+     "predicted": "miller@liberty-manufact.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+13125550119",
+     "predicted": "(312) 555-0119",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://liberty-manufact.example",
+     "predicted": "https://liberty-manufact.example",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "Corp.",
+     "predicted": "Corp.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 7,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-006",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Camille",
+     "predicted": "Camille",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Fontaine",
+     "predicted": "Fontaine",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Chef de projet",
+     "predicted": "Chef de projet",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Azur Industrie SAS",
+     "predicted": "Azur Industrie S.a.s.",
+     "exact": false,
+     "norm": false
+    },
+    "email": {
+     "expected": "camillef@azur-industri.example",
+     "predicted": "camillef@azur-industri.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.azur-industri.example",
+     "predicted": "https://www.azur-industri.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "12 rue de la République",
+     "predicted": "12 rue de la République",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "75008",
+     "predicted": "75008",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Paris",
+     "predicted": "Paris",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "Dr",
+     "predicted": "Dr",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "SAS",
+     "predicted": "S.a.s.",
+     "exact": false,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 1,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-007",
+   "exact": {
+    "tp": 9,
+    "fp": 2,
+    "fn": 2
+   },
+   "norm": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Matteo",
+     "predicted": "Matteo",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Esposito",
+     "predicted": "Esposito",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Area Manager",
+     "predicted": "Area Manager",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Tirrena Automazione S.r.l.",
+     "predicted": "Tirrena Automazione S.r.l.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "esposito@tirrena-automazi.example",
+     "predicted": "esposito@tirrena-automazi.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+392016520595",
+     "predicted": "201 652 0595",
+     "exact": false,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+392152191995",
+     "predicted": "215 219 1995",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://tirrena-automazi.example",
+     "predicted": "https://tirrena-automazi.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Fiera Nord, Padiglione A-2, Stand 17",
+     "predicted": "Fiera Nord, Padiglione A-2, Stand 17",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "10121",
+     "predicted": "10121",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Torino",
+     "predicted": "Torino",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "Ing.",
+     "predicted": "Ing.",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "S.r.l.",
+     "predicted": "S.r.l.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 11,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-008",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Agnieszka",
+     "predicted": "Agnieszka",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Lewandowski",
+     "predicted": "Lewandowski",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Inżynier Projektu",
+     "predicted": "Inżynier Projektu",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Bałtyk Technika sp. z o.o.",
+     "predicted": "Bałtyk Technika sp. z o.o.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "agnieszka.lewandowski@baltyk-technika.example",
+     "predicted": "agnieszka.lewandowski@baltyk-technika.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.baltyk-technika.example",
+     "predicted": "https://www.baltyk-technika.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "al. Jerozolimskie 100",
+     "predicted": "al. Jerozolimskie 100",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "00-950",
+     "predicted": "00-950",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Warszawa",
+     "predicted": "Warszawa",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "Dział Logistyki",
+     "predicted": "Dział Logistyki",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "sp. z o.o.",
+     "predicted": "sp. z o.o.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-009",
+   "exact": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "静",
+     "predicted": "静",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "王",
+     "predicted": "王",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "销售经理",
+     "predicted": "销售经理",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "宏达自动化股份有限公司",
+     "predicted": "宏达自动化股份有限公司",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "j.wang@hongda.example",
+     "predicted": "j.wang@hongda.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+8626241404810",
+     "predicted": "262 4140 4810",
+     "exact": false,
+     "norm": true
+    },
+    "department": {
+     "expected": "销售部",
+     "predicted": "销售部",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "股份有限公司",
+     "predicted": "股份有限公司",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 6,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-010",
+   "exact": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "大輔",
+     "predicted": "大輔",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "伊藤",
+     "predicted": "伊藤",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "部長",
+     "predicted": "部長",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "ミライ精機合同会社",
+     "predicted": "ミライ精機合同会社",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "daisukei@mirai.example",
+     "predicted": "daisukei@mirai.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.mirai.example",
+     "predicted": "https://www.mirai.example",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "合同会社",
+     "predicted": "合同会社",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 6,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": true,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-011",
+   "exact": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Anna",
+     "predicted": "Anna",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Richter",
+     "predicted": "Richter",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Vertriebsleiter",
+     "predicted": "Vertriebsleiter",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Eichen Elektronik GmbH",
+     "predicted": "Eichen Elektronik GmbH",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "a.richter@eichen-elektron.example",
+     "predicted": "a.richter@eichen-elektron.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+493023125317",
+     "predicted": "030 23125317",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://eichen-elektron.example",
+     "predicted": "https://eichen-elektron.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Hauptstraße 87",
+     "predicted": "Hauptstraße 87",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "50667",
+     "predicted": "50667",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Köln",
+     "predicted": "Köln",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "Dipl.-Ing.",
+     "predicted": "Dipl.-Ing.",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "GmbH",
+     "predicted": "GmbH",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-012",
+   "exact": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Markus",
+     "predicted": "Markus",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Pichler",
+     "predicted": "Pichler",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Verkaufsleiter",
+     "predicted": "Verkaufsleiter",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Tauern Messtechnik AG",
+     "predicted": "Tauern Messtechnik AG",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "m.pichler@tauern-messtech.example",
+     "predicted": "m.pichler@tauern-messtech.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+43203047308",
+     "predicted": "+43203047308",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://tauern-messtech.example",
+     "predicted": "https://tauern-messtech.example",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Austria",
+     "predicted": "Austria",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "DI",
+     "predicted": "DI",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "AG",
+     "predicted": "AG",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 8,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-013",
+   "exact": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Beat",
+     "predicted": "Beat",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Keller",
+     "predicted": "Keller",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Leiter Technik",
+     "predicted": "Leiter Technik",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Säntis Automation AG",
+     "predicted": "Säntis Automation AG",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "keller@santis-automati.example",
+     "predicted": "keller@santis-automati.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.santis-automati.example",
+     "predicted": "https://www.santis-automati.example",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "AG",
+     "predicted": "AG",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 6,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-014",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Harry",
+     "predicted": "Harry",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Walker",
+     "predicted": "Walker",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Sales Director",
+     "predicted": "Sales Director",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Pennine Engineering PLC",
+     "predicted": "Pennine Engineering PLC",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "harry.walker@pennine-engineer.example",
+     "predicted": "harry.walker@pennine-engineer.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.pennine-engineer.example",
+     "predicted": "https://www.pennine-engineer.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "14 Riverside Way",
+     "predicted": "14 Riverside Way",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "EC1A 1BB",
+     "predicted": "EC1A 1BB",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "London",
+     "predicted": "London",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "Department of Operations",
+     "predicted": "Operations",
+     "exact": false,
+     "norm": false
+    },
+    "legalForm": {
+     "expected": "PLC",
+     "predicted": "PLC",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-015",
+   "exact": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "David",
+     "predicted": "David",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Davis",
+     "predicted": "Davis",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "VP Sales",
+     "predicted": "VP Sales",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Pioneer Technologies Corp.",
+     "predicted": "Pioneer Technologies Corp.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "d.davis@pioneer-technolo.example",
+     "predicted": "d.davis@pioneer-technolo.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+13125550137",
+     "predicted": "(312) 555-0137",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.pioneer-technolo.example",
+     "predicted": "https://www.pioneer-technolo.example",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "Corp.",
+     "predicted": "Corp.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 7,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-016",
+   "exact": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Élodie",
+     "predicted": "Élodie",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Martin",
+     "predicted": "Martin",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Lumière Emballage SAS",
+     "predicted": "Lumière Emballage SAS",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "martin@lumiere-emballag.example",
+     "predicted": "martin@lumiere-emballag.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+33199003374",
+     "predicted": "+33199003374",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.lumiere-emballag.example",
+     "predicted": "https://www.lumiere-emballag.example",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "France",
+     "predicted": "France",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "SAS",
+     "predicted": "SAS",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 7,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-017",
+   "exact": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Giulia",
+     "predicted": "Giulia",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Esposito",
+     "predicted": "Esposito",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Responsabile Acquisti",
+     "predicted": "Responsabile Acquisti",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Lombarda Impianti S.r.l.",
+     "predicted": "Lombarda Impianti S.r.l.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "g.esposito@lombarda-impianti.example",
+     "predicted": "g.esposito@lombarda-impianti.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+392076096759",
+     "predicted": "207 609 6759",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.lombarda-impianti.example",
+     "predicted": "https://www.lombarda-impianti.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Viale dell'Industria 54",
+     "predicted": "Viale dell'Industria 54",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "40121",
+     "predicted": "40121",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Bologna",
+     "predicted": "Bologna",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "Ufficio Tecnico",
+     "predicted": "Ufficio Tecnico",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "S.r.l.",
+     "predicted": "S.r.l.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-018",
+   "exact": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Katarzyna",
+     "predicted": "Katarzyna",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Szymańska",
+     "predicted": "Szymańska",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Inżynier Projektu",
+     "predicted": "Inżynier Projektu",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Bałtyk Technika S.A.",
+     "predicted": "Bałtyk Technika S.A.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "katarzyna.szymanska@baltyk-technika.example",
+     "predicted": "katarzyna.szymanska@baltyk-technika.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+48205102643",
+     "predicted": "+48205102643",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "ul. Marszałkowska 10",
+     "predicted": "ul. Marszałkowska 10",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "61-701",
+     "predicted": "61-701",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Poznań",
+     "predicted": "Poznań",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Poland",
+     "predicted": "Poland",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "S.A.",
+     "predicted": "S.A.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-019",
+   "exact": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "晓丽",
+     "predicted": "晓丽",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "张",
+     "predicted": "张",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "技术工程师",
+     "predicted": "技术工程师",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "东方电子科技股份有限公司",
+     "predicted": "东方电子科技股份有限公司",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "xiaoliz@dongfang.example",
+     "predicted": "xiaoliz@dongfang.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+8626635043085",
+     "predicted": "266 3504 3085",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.dongfang.example",
+     "predicted": "https://www.dongfang.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "国际会展中心 B-12 馆",
+     "predicted": "国际会展中心 B-12 馆",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "510620",
+     "predicted": "510620",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "广州市",
+     "predicted": "广州市",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "股份有限公司",
+     "predicted": "股份有限公司",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-020",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "太郎",
+     "predicted": "太郎",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "鈴木",
+     "predicted": "鈴木",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "営業担当",
+     "predicted": "営業担当",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "サンプル電子株式会社",
+     "predicted": "サンプル電子株式会社",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "taro.suzuki@sample.example",
+     "predicted": "taro.suzuki@sample.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.sample.example",
+     "predicted": "https://www.sample.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "中央区日本橋2-5-1",
+     "predicted": "中央区日本橋2-5-1",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "530-0001",
+     "predicted": "530-0001",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "大阪市",
+     "predicted": "大阪市",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "株式会社",
+     "predicted": "株式会社",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": true,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-021",
+   "exact": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Paul",
+     "predicted": "Paul",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Fischer",
+     "predicted": "Fischer",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Leiter Marketing",
+     "predicted": "Leiter Marketing",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Rhein Verpackung GmbH",
+     "predicted": "Rhein Verpackung GmbH",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "fischer@rhein-verpacku.example",
+     "predicted": "fischer@rhein-verpacku.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+496990009291",
+     "predicted": "069 90009291",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.rhein-verpacku.example",
+     "predicted": "https://www.rhein-verpacku.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Lindenallee 3a",
+     "predicted": "Lindenallee 3a",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "20095",
+     "predicted": "20095",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Hamburg",
+     "predicted": "Hamburg",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "GmbH",
+     "predicted": "GmbH",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-022",
+   "exact": {
+    "tp": 10,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 1,
+    "fn": 1
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Andreas",
+     "predicted": "Andreas",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Huber",
+     "predicted": "Huber",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Verkaufsleiter",
+     "predicted": "Verkaufsleiter",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Inn Anlagenbau AG",
+     "predicted": "Inn Anlagenbau AG",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "a.huber@inn-anlagenb.example",
+     "predicted": "a.huber@inn-anlagenb.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+43200761962",
+     "predicted": "+43200761962",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.inn-anlagenb.example",
+     "predicted": "https://www.inn-anlagenb.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Messegelände, Halle B-12, Stand C04",
+     "predicted": "Messegelände, Halle B-12, Stand C04",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "8010",
+     "predicted": "8010",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Graz",
+     "predicted": "Graz",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Austria",
+     "predicted": "A",
+     "exact": false,
+     "norm": false
+    },
+    "legalForm": {
+     "expected": "AG",
+     "predicted": "AG",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 1,
+   "predictedFields": 11,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-023",
+   "exact": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Beat",
+     "predicted": "Beat",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Zimmermann",
+     "predicted": "Zimmermann",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Head of Sales",
+     "predicted": "Head of Sales",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Rigi Präzisionstechnik AG",
+     "predicted": "Rigi Präzisionstechnik AG",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "beatz@rigi-prazisio.example",
+     "predicted": "beatz@rigi-prazisio.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+41201244745",
+     "predicted": "+41201244745",
+     "exact": true,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+41251634275",
+     "predicted": "+41251634275",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.rigi-prazisio.example",
+     "predicted": "https://www.rigi-prazisio.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Bahnhofstrasse 10",
+     "predicted": "Bahnhofstrasse 10",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "4051",
+     "predicted": "4051",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Basel",
+     "predicted": "Basel",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Switzerland",
+     "predicted": "Switzerland",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "AG",
+     "predicted": "AG",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 12,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-024",
+   "exact": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "James",
+     "predicted": "James",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Jones",
+     "predicted": "Jones",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Head of Engineering",
+     "predicted": "Head of Engineering",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Albion Systems Limited",
+     "predicted": "Albion Systems Limited",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "jones@albion-systems.example",
+     "predicted": "jones@albion-systems.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+442079460729",
+     "predicted": "+442079460729",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.albion-systems.example",
+     "predicted": "https://www.albion-systems.example",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "Limited",
+     "predicted": "Limited",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 7,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-025",
+   "exact": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Robert",
+     "predicted": "Robert",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Garcia",
+     "predicted": "Garcia",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Liberty Robotics LLC",
+     "predicted": "Liberty Robotics LLC",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "robert.garcia@liberty-robotics.example",
+     "predicted": "robert.garcia@liberty-robotics.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+13125550113",
+     "predicted": "(312) 555-0113",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.liberty-robotics.example",
+     "predicted": "https://www.liberty-robotics.example",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "LLC",
+     "predicted": "LLC",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 6,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-026",
+   "exact": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Chloé",
+     "predicted": "Chloé",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Martin",
+     "predicted": "Martin",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Chef de projet",
+     "predicted": "Chef de projet",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Provence Systèmes S.A.",
+     "predicted": "Provence Systèmes S.A.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "martin@provence-systemes.example",
+     "predicted": "martin@provence-systemes.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+33199005733",
+     "predicted": "+33199005733",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.provence-systemes.example",
+     "predicted": "https://www.provence-systemes.example",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "France",
+     "predicted": "France",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "S.A.",
+     "predicted": "S.A.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 8,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-027",
+   "exact": {
+    "tp": 8,
+    "fp": 2,
+    "fn": 2
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Chiara",
+     "predicted": "Chiara",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Russo",
+     "predicted": "Russo",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Direttore Commerciale",
+     "predicted": "Direttore Commerciale",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Adriatica Automazione S.p.A.",
+     "predicted": "Adriatica Automazione S.p.A.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "c.russo@adriatica-automazi.example",
+     "predicted": "c.russo@adriatica-automazi.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+392024414098",
+     "predicted": "202 441 4098",
+     "exact": false,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+392114875405",
+     "predicted": "211 487 5405",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "Corso Venezia 8",
+     "predicted": "Corso Venezia 8",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "40121",
+     "predicted": "40121",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Bologna",
+     "predicted": "Bologna",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "S.p.A.",
+     "predicted": "S.p.A.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-028",
+   "exact": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Krzysztof",
+     "predicted": "Krzysztof",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Wójcik",
+     "predicted": "Wójcik",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Specjalista ds. Sprzedaży",
+     "predicted": "Specjalista ds. Sprzedaży",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Polmet Automatyka sp. z o.o.",
+     "predicted": "Polmet Automatyka sp. z o.o.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "krzysztof.wojcik@polmet-automaty.example",
+     "predicted": "krzysztof.wojcik@polmet-automaty.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+48209954451",
+     "predicted": "+48209954451",
+     "exact": true,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+48273998734",
+     "predicted": "+48273998734",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.polmet-automaty.example",
+     "predicted": "https://www.polmet-automaty.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Targi, Hala B-4, Stoisko 22",
+     "predicted": "Targi, Hala B-4, Stoisko 22",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "31-002",
+     "predicted": "31-002",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Kraków",
+     "predicted": "Kraków",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Poland",
+     "predicted": "Poland",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "Dział Logistyki",
+     "predicted": "Dział Logistyki",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "sp. z o.o.",
+     "predicted": "sp. z o.o.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 12,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-029",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "建国",
+     "predicted": "建国",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "杨",
+     "predicted": "杨",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "销售经理",
+     "predicted": "销售经理",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "博远电子科技有限公司",
+     "predicted": "博远电子科技有限公司",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "jianguo.yang@boyuan.example",
+     "predicted": "jianguo.yang@boyuan.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+8626214899400",
+     "predicted": "262 1489 9400",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "天河区天河路385号",
+     "predicted": "天河区天河路385号",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "201203",
+     "predicted": "201203",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "上海市",
+     "predicted": "上海市",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "有限公司",
+     "predicted": "有限公司",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-030",
+   "exact": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "健",
+     "predicted": "健",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "佐藤",
+     "predicted": "佐藤",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "部長",
+     "predicted": "部長",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "トーワ電子株式会社",
+     "predicted": "トーワ電子株式会社",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "k.sato@towa.example",
+     "predicted": "k.sato@towa.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "中央区日本橋2-5-1",
+     "predicted": "中央区日本橋2-5-1",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "530-0001",
+     "predicted": "530-0001",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "大阪市",
+     "predicted": "大阪市",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "技術部",
+     "predicted": "技術部",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "株式会社",
+     "predicted": "株式会社",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 8,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": true,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-031",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Sophie",
+     "predicted": "Sophie",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Krüger",
+     "predicted": "Krüger",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Produktmanagerin",
+     "predicted": "Produktmanagerin",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Alpen Maschinenbau GmbH & Co. KG",
+     "predicted": "Alpen Maschinenbau GmbH & Co. KG",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "s.kruger@alpen-maschine.example",
+     "predicted": "s.kruger@alpen-maschine.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+498999998378",
+     "predicted": "089 99998378",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "Messegelände, Halle B-12, Stand C04",
+     "predicted": "Messegelände, Halle B-12, Stand C04",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "04109",
+     "predicted": "04109",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Leipzig",
+     "predicted": "Leipzig",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "GmbH & Co. KG",
+     "predicted": "GmbH & Co. KG",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-032",
+   "exact": {
+    "tp": 10,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 1,
+    "fn": 1
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Johanna",
+     "predicted": "Johanna",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Pichler",
+     "predicted": "Pichler",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Prokuristin",
+     "predicted": "Prokuristin",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Donau Holztechnik GmbH",
+     "predicted": "Donau Holztechnik GmbH",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "pichler@donau-holztech.example",
+     "predicted": "pichler@donau-holztech.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+43206777922",
+     "predicted": "+43206777922",
+     "exact": true,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+43238422736",
+     "predicted": "+43238422736",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Mariahilfer Straße 45",
+     "predicted": "Mariahilfer Straße 45",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "4020",
+     "predicted": "4020",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Linz",
+     "predicted": "Linz",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Austria",
+     "predicted": "A",
+     "exact": false,
+     "norm": false
+    },
+    "honorific": {
+     "expected": "Dr.",
+     "predicted": "Dr.",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "GmbH",
+     "predicted": "GmbH",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 1,
+   "predictedFields": 11,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-033",
+   "exact": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Nadine",
+     "predicted": "Nadine",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Meier",
+     "predicted": "Meier",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Head of Sales",
+     "predicted": "Head of Sales",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Limmat Präzisionstechnik AG",
+     "predicted": "Limmat Präzisionstechnik AG",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "nadine.meier@limmat-prazisio.example",
+     "predicted": "nadine.meier@limmat-prazisio.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+41200835485",
+     "predicted": "+41200835485",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.limmat-prazisio.example",
+     "predicted": "https://www.limmat-prazisio.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Bahnhofstrasse 10",
+     "predicted": "Bahnhofstrasse 10",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "4051",
+     "predicted": "4051",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Basel",
+     "predicted": "Basel",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Switzerland",
+     "predicted": "Switzerland",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "AG",
+     "predicted": "AG",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 11,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-034",
+   "exact": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Isla",
+     "predicted": "Isla",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Brown",
+     "predicted": "Brown",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Sales Director",
+     "predicted": "Sales Director",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Kestrel Components PLC",
+     "predicted": "Kestrel Components PLC",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "i.brown@kestrel-componen.example",
+     "predicted": "i.brown@kestrel-componen.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+442079460456",
+     "predicted": "+442079460456",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.kestrel-componen.example",
+     "predicted": "https://www.kestrel-componen.example",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "Dr",
+     "predicted": "Dr",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "PLC",
+     "predicted": "PLC",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 7,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-035",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "David",
+     "predicted": "David",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Miller",
+     "predicted": "Miller",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Regional Manager",
+     "predicted": "Regional Manager",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Summit Robotics Inc.",
+     "predicted": "Summit Robotics Inc.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "d.miller@summit-robotics.example",
+     "predicted": "d.miller@summit-robotics.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+13125550185",
+     "predicted": "(312) 555-0185",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "100 Main Street",
+     "predicted": "100 Main Street",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "78701",
+     "predicted": "78701",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Austin",
+     "predicted": "Austin",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "Inc.",
+     "predicted": "Inc.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-036",
+   "exact": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Élodie",
+     "predicted": "Élodie",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Lefèvre",
+     "predicted": "Lefèvre",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Responsable achats",
+     "predicted": "Responsable achats",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Lyonnaise Emballage S.A.",
+     "predicted": "Lyonnaise Emballage S.A.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "elodiel@lyonnaise-emballag.example",
+     "predicted": "elodiel@lyonnaise-emballag.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+33353014141",
+     "predicted": "+33353014141",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://lyonnaise-emballag.example",
+     "predicted": "https://lyonnaise-emballag.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "45 avenue des Champs",
+     "predicted": "45 avenue des Champs",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "75008",
+     "predicted": "75008",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Paris",
+     "predicted": "Paris",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "S.A.",
+     "predicted": "S.A.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-037",
+   "exact": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Francesca",
+     "predicted": "Francesca",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Ricci",
+     "predicted": "Ricci",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Export Manager",
+     "predicted": "Export Manager",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Lombarda Impianti S.p.A.",
+     "predicted": "Lombarda Impianti S.p.A.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "francescar@lombarda-impianti.example",
+     "predicted": "francescar@lombarda-impianti.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://lombarda-impianti.example",
+     "predicted": "https://lombarda-impianti.example",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "Direzione Vendite",
+     "predicted": "Direzione Vendite",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "S.p.A.",
+     "predicted": "S.p.A.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 6,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-038",
+   "exact": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Krzysztof",
+     "predicted": "Krzysztof",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Kamińska",
+     "predicted": "Kamińska",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Inżynier Projektu",
+     "predicted": "Inżynier Projektu",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Mazowia Systemy S.A.",
+     "predicted": "Mazowia Systemy S.A.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "krzysztofk@mazowia-systemy.example",
+     "predicted": "krzysztofk@mazowia-systemy.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+48209153002",
+     "predicted": "+48209153002",
+     "exact": true,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+48278431800",
+     "predicted": "+48278431800",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "al. Jerozolimskie 100",
+     "predicted": "al. Jerozolimskie 100",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "31-002",
+     "predicted": "31-002",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Kraków",
+     "predicted": "Kraków",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "mgr inż.",
+     "predicted": "mgr inż.",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "S.A.",
+     "predicted": "S.A.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "plus-039",
+   "exact": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "芳",
+     "predicted": "芳",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "赵",
+     "predicted": "赵",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "技术工程师",
+     "predicted": "技术工程师",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "宏达机械股份有限公司",
+     "predicted": "宏达机械股份有限公司",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "zhao@hongda.example",
+     "predicted": "zhao@hongda.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://hongda.example",
+     "predicted": "https://hongda.example",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "股份有限公司",
+     "predicted": "股份有限公司",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 6,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "plus-040",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "太郎",
+     "predicted": "太郎",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "山本",
+     "predicted": "山本",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "課長",
+     "predicted": "課長",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "ミライ電子合同会社",
+     "predicted": "ミライ電子合同会社",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "t.yamamoto@mirai.example",
+     "predicted": "t.yamamoto@mirai.example",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.mirai.example",
+     "predicted": "https://www.mirai.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "みなと国際展示場 ホールA-3",
+     "predicted": "みなと国際展示場 ホールA-3",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "530-0001",
+     "predicted": "530-0001",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "大阪市",
+     "predicted": "大阪市",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "購買部",
+     "predicted": "購買部",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "expected": "合同会社",
+     "predicted": "合同会社",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": true,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  }
+ ]
+}

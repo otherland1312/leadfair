@@ -1,0 +1,43 @@
+# Signed in as booth@demo.test (a user login: the team view is for users, not device keys), the seeded event
+# chosen (env EVENT), camera open. Skips what is already done.
+appId: app.leadfair.capture
+---
+- launchApp
+# on the sign-in screen the dev e-mail login sits in the "Developer sign-in" block
+- runFlow:
+    when:
+      visible:
+        id: "login-email"
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "login-dev-email"
+      - tapOn:
+          id: "login-dev-email"
+      - inputText: "booth@demo.test"
+      - hideKeyboard
+      - scrollUntilVisible:
+          element:
+            id: "login-submit"
+      - tapOn:
+          id: "login-submit"
+      - extendedWaitUntil:
+          notVisible:
+            id: "login-submit"
+          timeout: 20000
+- runFlow:
+    when:
+      visible: "Choose your event"
+    commands:
+      - tapOn: ${EVENT}
+- runFlow:
+    when:
+      notVisible:
+        id: "event-pill"
+    commands:
+      - tapOn:
+          id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000

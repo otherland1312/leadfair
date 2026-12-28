@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:04:39.616Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"given_name\":{\"value\":\"Jessica\",\"confidence\":0.8,\"evidence\":\"JESSICA MARTINEZ\"},\"family_name\":{\"value\":\"Martinez\",\"confidence\":0.8,\"evidence\":\"JESSICA MARTINEZ\"},\"full_name\":{\"value\":\"Jessica Martinez\",\"confidence\":0.8,\"evidence\":\"JESSICA MARTINEZ\"},\"job_title\":{\"value\":null,\"confidence\":0.3,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":null,\"confidence\":0.3,\"evidence\":null},\"street\":{\"value\":null,\"confidence\":0.3,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.3,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.3,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.5,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.3,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 604,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 4702
+}

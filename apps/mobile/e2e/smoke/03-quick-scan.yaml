@@ -1,0 +1,30 @@
+# Quick-scan loop (REQ-F-024): camera screen, mode switch, Done to the list. Choosing the event opens the camera.
+# Captures with toasts are covered by the card-capture flows (they need the fixture build's frames, which this
+# harness's clearState launch would wipe).
+appId: app.leadfair.capture
+---
+- runFlow: 01-login-event.yaml
+- runFlow:
+    when:
+      notVisible:
+        id: "event-pill"
+    commands:
+      - tapOn:
+          id: "tab-scan"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- tapOn:
+    id: "mode-card"
+- assertVisible: "Hold the card flat. It captures by itself."
+- tapOn:
+    id: "mode-code"
+- assertVisible: "Point at the code. It captures by itself."
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible:
+      id: "list-title"
+    timeout: 10000

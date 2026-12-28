@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:28.336Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Paweł\",\"confidence\":0.98,\"evidence\":\"Paweł Zieliński\"},\"family_name\":{\"value\":\"Zieliński\",\"confidence\":0.98,\"evidence\":\"Paweł Zieliński\"},\"full_name\":{\"value\":\"Paweł Zieliński\",\"confidence\":0.98,\"evidence\":\"Paweł Zieliński\"},\"job_title\":{\"value\":\"Inżynier Projektu\",\"confidence\":0.97,\"evidence\":\"Inżynier Projektu\"},\"department\":{\"value\":\"Dział Logistyki\",\"confidence\":0.95,\"evidence\":\"Dział Logistyki\"},\"company\":{\"value\":\"Bałtyk Technika sp. z o.o.\",\"confidence\":0.97,\"evidence\":\"Bałtyk Technika sp. z o.o.\"},\"street\":{\"value\":\"ul. Przemysłowa 5\",\"confidence\":0.97,\"evidence\":\"ul. Przemysłowa 5\"},\"postal_code\":{\"value\":\"61-701\",\"confidence\":0.97,\"evidence\":\"61-701 Poznań\"},\"city\":{\"value\":\"Poznań\",\"confidence\":0.97,\"evidence\":\"61-701 Poznań\"},\"country\":{\"value\":\"Polska\",\"confidence\":0.97,\"evidence\":\"Polska\"},\"website\":{\"value\":\"www.baltyk-technika.example\",\"confidence\":0.96,\"evidence\":\"www.baltyk-technika.example\"}},\"emails\":[{\"value\":\"pawel.zielinski@baltyk-technika.example\",\"confidence\":0.96,\"evidence\":\"e-mail pawel.zielinski@baltyk-technika.example\"}],\"phones\":[{\"value\":\"204 394 939\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"tel. 204 394 939\"},{\"value\":\"276 573 907\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"kom. 276 573 907\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 887,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 7878
+}

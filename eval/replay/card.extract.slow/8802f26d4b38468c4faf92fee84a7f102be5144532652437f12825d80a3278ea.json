@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:54.931Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Reto\",\"confidence\":0.98,\"evidence\":\"Reto Bürgi\"},\"family_name\":{\"value\":\"Bürgi\",\"confidence\":0.98,\"evidence\":\"Reto Bürgi\"},\"full_name\":{\"value\":\"Reto Bürgi\",\"confidence\":0.98,\"evidence\":\"Reto Bürgi\"},\"job_title\":{\"value\":\"Leiter Verkauf\",\"confidence\":0.97,\"evidence\":\"Leiter Verkauf\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Bürgi Präzision AG\",\"confidence\":0.97,\"evidence\":\"Bürgi Präzision AG\"},\"street\":{\"value\":\"Industriestrasse 15\",\"confidence\":0.97,\"evidence\":\"Industriestrasse 15\"},\"postal_code\":{\"value\":\"8304\",\"confidence\":0.97,\"evidence\":\"8304 Wallisellen\"},\"city\":{\"value\":\"Wallisellen\",\"confidence\":0.97,\"evidence\":\"8304 Wallisellen\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"buergi-praezision.example\",\"confidence\":0.95,\"evidence\":\"buergi-praezision.example\"}},\"emails\":[{\"value\":\"r.buergi@buergi-praezision.example\",\"confidence\":0.96,\"evidence\":\"r.buergi@buergi-praezision.example\"}],\"phones\":[{\"value\":\"020 546 67 96\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"T 020 546 67 96\"},{\"value\":\"025 574 80 65\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"M 025 574 80 65\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 835,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2220
+ },
+ "recordedLatencyMs": 10005
+}

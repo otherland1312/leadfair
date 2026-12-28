@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:13.212Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cyrillic\",\"language\":\"ru\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Анна\",\"confidence\":0.9,\"evidence\":\"Иванова Анна Сергеевна\"},\"family_name\":{\"value\":\"Иванова\",\"confidence\":0.95,\"evidence\":\"Иванова Анна Сергеевна\"},\"full_name\":{\"value\":\"Иванова Анна Сергеевна\",\"confidence\":0.98,\"evidence\":\"Иванова Анна Сергеевна\"},\"job_title\":{\"value\":\"Менеджер по закупкам\",\"confidence\":0.98,\"evidence\":\"Менеджер по закупкам\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"ООО «ТехноСнаб»\",\"confidence\":0.98,\"evidence\":\"ООО «ТехноСнаб»\"},\"street\":{\"value\":\"ул. Ленина, д. 25, офис 310\",\"confidence\":0.97,\"evidence\":\"ул. Ленина, д. 25, офис 310\"},\"postal_code\":{\"value\":\"620014\",\"confidence\":0.98,\"evidence\":\"620014 Екатеринбург\"},\"city\":{\"value\":\"Екатеринбург\",\"confidence\":0.98,\"evidence\":\"620014 Екатеринбург\"},\"country\":{\"value\":\"Россия\",\"confidence\":0.98,\"evidence\":\"Россия\"},\"website\":{\"value\":\"www.tekhnosnab.example\",\"confidence\":0.97,\"evidence\":\"www.tekhnosnab.example\"}},\"emails\":[{\"value\":\"a.ivanova@tekhnosnab.example\",\"confidence\":0.97,\"evidence\":\"a.ivanova@tekhnosnab.example\"}],\"phones\":[{\"value\":\"+7 201 675 92 14\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Тел.: +7 201 675 92 14\"},{\"value\":\"+7 212 151 09 28\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Моб.: +7 212 151 09 28\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 913,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2220
+ },
+ "recordedLatencyMs": 11414
+}

@@ -1,0 +1,20 @@
+# TLS certificates come from Let's Encrypt for the domains in .env (ports 80 and 443 must reach this host).
+{
+	email {$ACME_EMAIL}
+}
+
+# API, console and public pages
+{$LEADFAIR_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy api:8787
+}
+
+# PowerSync: offline sync of the mobile app
+{$SYNC_DOMAIN} {
+	reverse_proxy powersync:8080
+}
+
+# Zitadel (profile idp); unused when OIDC_ISSUER points to another provider
+{$AUTH_DOMAIN} {
+	reverse_proxy h2c://zitadel:8080
+}

@@ -1,0 +1,32 @@
+// Namensraum "components". Gleiche Schlüssel wie components.en.ts.
+import type { componentsEn } from "./components.en.ts";
+
+export const componentsDe: Record<keyof typeof componentsEn, string> = {
+  "ds.back": "Zurück",
+  "ds.close": "Schließen",
+  "ds.dismiss": "Schließen",
+  "ds.undo": "Rückgängig",
+  "ds.loading": "Lädt …",
+  "ds.provisional": "{name}? · wird geprüft",
+  "ds.provisional.a11y": "{name}, noch nicht bestätigt",
+  "ds.note.placeholder": "Notiz hinzufügen …",
+  "ds.note.send": "Notiz senden",
+  "ds.note.dictate": "Diktieren",
+  "ds.note.edited": "bearbeitet",
+  "ds.note.pending": "Noch nicht gesendet",
+  "ds.note.synced": "Gesendet",
+  "ds.note.more": "Weitere Aktionen für diese Notiz",
+  "ds.note.edit": "Bearbeiten",
+  "ds.note.delete": "Löschen",
+  "ds.note.delete.confirm": "Diese Notiz löschen? Kollegen und das CRM verlieren sie auch.",
+  "ds.note.keep": "Behalten",
+  "ds.note.empty": "Noch keine Notizen. Die erste unten hinzufügen.",
+  "ds.note.by": "{name} · {time}",
+  "ds.visitor.header": "Für Sie",
+  "ds.visitor.giveback": "Zurück an das Team",
+  "ds.visitor.lang": "Sprache dieses Bildschirms",
+  "ds.rating.caption.A": "sofort nachfassen",
+  "ds.rating.caption.B": "nachfassen",
+  "ds.rating.caption.C": "nur Info",
+  "ds.type.change": "Kontaktart ändern",
+};

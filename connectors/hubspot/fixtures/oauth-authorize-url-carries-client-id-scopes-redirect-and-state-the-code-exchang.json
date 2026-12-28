@@ -1,0 +1,195 @@
+{
+ "name": "hubspot: TST-002 REQ-F-002 OAuth: authorize URL carries client id, scopes, redirect and state; the code exchange yields the portal id",
+ "source": "simulator",
+ "meta": {
+  "seed": "4150a84a",
+  "now": "2026-11-28T21:39:53.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:53.241Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/oauth/v1/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "client_id": "sim-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code": "redacted-code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "token_type": "bearer",
+     "refresh_token": "redacted-refresh_token",
+     "access_token": "redacted-access_token",
+     "expires_in": 1800
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/account-info/v3/details"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "portalId": 4242,
+     "accountType": "DEVELOPER_TEST",
+     "timeZone": "Europe/Berlin",
+     "companyCurrency": "EUR",
+     "additionalCurrencies": [],
+     "utcOffset": "+01:00",
+     "utcOffsetMilliseconds": 3600000,
+     "uiDomain": "app-eu1.hubspot.com",
+     "dataHostingLocation": "eu1"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/contacts/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/contacts",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "contactinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/companies/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/companies",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "companyinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  }
+ ]
+}

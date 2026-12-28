@@ -1,0 +1,45 @@
+# US-202 card on a cluttered background: auto-capture when held still, stored image = the
+# perspective-corrected card only (<= 300 KB, aspect 1.6); no edges in 3 s -> shutter + "Adjust crop".
+appId: app.leadfair.capture
+name: "US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path"
+tags:
+  - US-202/AC1
+  - US-202/AC2
+  - e2e-device
+---
+- runFlow: _camera.yaml
+# AC1: fx-02 (thumb over the edge, papers around) held still -> auto-capture, crop checked against the labels
+- openLink: "leadfair://scan?fx=cards/fx-02.jpg&fxmode=card&fxms=6000&labels=labels.json"
+- extendedWaitUntil:
+    visible:
+      id: "en1-crop"
+      text: "fx-02.jpg iou=0\\.9.* aspect=1\\.60 rot=90 crop=ok"
+    timeout: 10000
+- assertVisible: "Captured.*"
+# the toast keeps its height while the name / company arrive (A/B/C never moves)
+- takeScreenshot: results/m3-toast-first
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: results/m3-toast-later
+# AC2: no card in the frame for 3 s -> hint, shutter works, "Adjust crop" is offered
+- openLink: "leadfair://scan?fx=empty/empty-2.jpg&fxmode=card&fxms=10000"
+- extendedWaitUntil:
+    visible: "No card edges found. Press the shutter."
+    timeout: 6000
+- tapOn:
+    id: "scan-button"
+- extendedWaitUntil:
+    visible:
+      id: "toast-action"
+    timeout: 5000
+- assertVisible: "Whole photo kept. Adjust the crop?"
+# fxhud=0 (clean screenshots and recordings): the camera screen without the fixture status lines
+- openLink: "leadfair://scan?fx=empty/empty-2.jpg&fxmode=card&fxms=10000&fxhud=0"
+- extendedWaitUntil:
+    visible:
+      id: "scan-hint"
+    timeout: 6000
+- assertNotVisible:
+    id: "en1-stats"
+- assertNotVisible:
+    id: "en1-perf"

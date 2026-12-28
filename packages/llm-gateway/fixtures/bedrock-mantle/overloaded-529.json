@@ -1,0 +1,8 @@
+{
+  "provenance": "constructed from the Messages API error reference; not recorded live",
+  "response": {
+    "status": 529,
+    "headers": { "content-type": "application/json", "request-id": "req_fixture_529" },
+    "body": { "type": "error", "error": { "type": "overloaded_error", "message": "Overloaded" } }
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:05.801Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr.\",\"confidence\":0.98,\"evidence\":\"Dr. Johanna Pichler\"},\"given_name\":{\"value\":\"Johanna\",\"confidence\":0.98,\"evidence\":\"Dr. Johanna Pichler\"},\"family_name\":{\"value\":\"Pichler\",\"confidence\":0.98,\"evidence\":\"Dr. Johanna Pichler\"},\"full_name\":{\"value\":\"Dr. Johanna Pichler\",\"confidence\":0.97,\"evidence\":\"Dr. Johanna Pichler\"},\"job_title\":{\"value\":\"Prokuristin\",\"confidence\":0.97,\"evidence\":\"Prokuristin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Donau Holztechnik GmbH\",\"confidence\":0.98,\"evidence\":\"Donau Holztechnik GmbH\"},\"street\":{\"value\":\"Mariahilfer Straße 45\",\"confidence\":0.97,\"evidence\":\"Mariahilfer Straße 45\"},\"postal_code\":{\"value\":\"4020\",\"confidence\":0.95,\"evidence\":\"A-4020 Linz\"},\"city\":{\"value\":\"Linz\",\"confidence\":0.97,\"evidence\":\"A-4020 Linz\"},\"country\":{\"value\":\"A\",\"confidence\":0.7,\"evidence\":\"A-4020\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"pichler@donau-holztech.example\",\"confidence\":0.95,\"evidence\":\"E-Mail pichler@donau-holztech.example\"}],\"phones\":[{\"value\":\"+43 20 677 7922\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. +43 20 677 7922\"},{\"value\":\"+43 23 842 2736\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Mobil +43 23 842 2736\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 864,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1772
+ },
+ "recordedLatencyMs": 7531
+}

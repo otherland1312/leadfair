@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:54:18.926Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":0,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"given_name\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"family_name\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"full_name\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"job_title\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"company\":{\"value\":\"Weserglanz\",\"confidence\":0.9,\"evidence\":\"Weserglanz\"},\"street\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":1,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 542,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2243
+ },
+ "recordedLatencyMs": 3790
+}

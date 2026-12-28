@@ -1,0 +1,70 @@
+{
+ "id": "fu-70",
+ "title": "a next step in the English personal sentence is dropped",
+ "tags": [
+  "reply",
+  "personal",
+  "en"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Gespräch über Antrieb für die neue Linie."
+   }
+  ],
+  "answers": [
+   {
+    "question": "Topic",
+    "answer": "servomotoren project",
+    "source": "visitor"
+   }
+  ],
+  "intention": null,
+  "promises": [],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "Your visit",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "I enjoyed our talk, and we could also look at your servomotoren project together.",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "look at"
+  ],
+  "kept": [],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

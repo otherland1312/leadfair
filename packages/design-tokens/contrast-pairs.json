@@ -1,0 +1,335 @@
+{
+  "$description": "Every foreground/background pair the components use, checked in every theme. level: text = 4.5:1 (WCAG 1.4.3), large = 3:1 (>= 24px or >= 19px bold), ui = 3:1 (WCAG 1.4.11, boundaries, icons, focus), booth = 7:1 (XG-AX-4: booth-critical text: status, toasts, consent, visitor screen). The contrast theme raises text/large to 7:1 and ui to 4.5:1. Add a row when a component uses a new pair; the build fails if any row misses its ratio.",
+  "pairs": [
+    {
+      "fg": "text",
+      "bg": "bg",
+      "level": "text",
+      "usedBy": "page text"
+    },
+    {
+      "fg": "text",
+      "bg": "surface",
+      "level": "booth",
+      "usedBy": "cards, inputs, list items; Toast v2 card (title, name slot), staff consent quote card; RatingSegment idle letter, TypeChip letter"
+    },
+    {
+      "fg": "text",
+      "bg": "surface-sunken",
+      "level": "text",
+      "usedBy": "chip default, table header"
+    },
+    {
+      "fg": "muted",
+      "bg": "bg",
+      "level": "text",
+      "usedBy": "captions, empty state body; NoteLog author/time line"
+    },
+    {
+      "fg": "muted",
+      "bg": "surface",
+      "level": "text",
+      "usedBy": "list item meta, helper text, placeholder; Toast v2 provisional name, note time"
+    },
+    {
+      "fg": "muted",
+      "bg": "surface-sunken",
+      "level": "text",
+      "usedBy": "table header labels"
+    },
+    {
+      "fg": "brand-text",
+      "bg": "surface",
+      "level": "booth",
+      "usedBy": "links, secondary button label; ConversationHint action, Toast action"
+    },
+    {
+      "fg": "brand-text",
+      "bg": "bg",
+      "level": "text",
+      "usedBy": "links on page"
+    },
+    {
+      "fg": "brand-text",
+      "bg": "brand-subtle",
+      "level": "text",
+      "usedBy": "selected chip, info banner"
+    },
+    {
+      "fg": "on-brand",
+      "bg": "brand",
+      "level": "text",
+      "usedBy": "primary button, scan button; NavCount badge on the active nav item"
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "level": "booth",
+      "usedBy": "capture counter badge, 'new' mark; NavCount badge, capture counter"
+    },
+    {
+      "fg": "on-success",
+      "bg": "success",
+      "level": "text",
+      "usedBy": "success toast"
+    },
+    {
+      "fg": "on-warning",
+      "bg": "warning",
+      "level": "text",
+      "usedBy": "warning toast"
+    },
+    {
+      "fg": "on-danger",
+      "bg": "danger",
+      "level": "text",
+      "usedBy": "destructive button, error toast"
+    },
+    {
+      "fg": "success",
+      "bg": "success-subtle",
+      "level": "text",
+      "usedBy": "status pill 'In CRM'"
+    },
+    {
+      "fg": "warning",
+      "bg": "warning-subtle",
+      "level": "text",
+      "usedBy": "status pill 'Queued', offline banner"
+    },
+    {
+      "fg": "danger",
+      "bg": "danger-subtle",
+      "level": "text",
+      "usedBy": "status pill 'Error', error queue row"
+    },
+    {
+      "fg": "danger",
+      "bg": "surface",
+      "level": "text",
+      "usedBy": "text field error message"
+    },
+    {
+      "fg": "success",
+      "bg": "surface",
+      "level": "text",
+      "usedBy": "inline success text"
+    },
+    {
+      "fg": "warning",
+      "bg": "surface",
+      "level": "text",
+      "usedBy": "'important' field hint"
+    },
+    {
+      "fg": "on-camera",
+      "bg": "camera",
+      "level": "booth",
+      "usedBy": "viewfinder labels, scan button outer ring (brand alone is under 3:1 on black)"
+    },
+    {
+      "fg": "border-strong",
+      "bg": "surface",
+      "level": "ui",
+      "usedBy": "text field and chip outline"
+    },
+    {
+      "fg": "border-strong",
+      "bg": "bg",
+      "level": "ui",
+      "usedBy": "secondary button outline"
+    },
+    {
+      "fg": "brand",
+      "bg": "surface",
+      "level": "ui",
+      "usedBy": "selected chip outline, checkbox fill, progress"
+    },
+    {
+      "fg": "brand",
+      "bg": "bg",
+      "level": "ui",
+      "usedBy": "primary button boundary against page"
+    },
+    {
+      "fg": "focus",
+      "bg": "bg",
+      "level": "ui",
+      "usedBy": "focus ring on page"
+    },
+    {
+      "fg": "focus",
+      "bg": "surface",
+      "level": "ui",
+      "usedBy": "focus ring on cards"
+    },
+    {
+      "fg": "danger",
+      "bg": "bg",
+      "level": "ui",
+      "usedBy": "error icon"
+    },
+    {
+      "fg": "accent",
+      "bg": "camera",
+      "level": "ui",
+      "usedBy": "viewfinder frame on capture"
+    },
+    {
+      "fg": "status-local",
+      "bg": "status-local-subtle",
+      "level": "booth",
+      "usedBy": "SyncStatus pill 'local' (phone + console)"
+    },
+    {
+      "fg": "on-status-local",
+      "bg": "status-local",
+      "level": "booth",
+      "usedBy": "SyncStatus solid variant 'local'"
+    },
+    {
+      "fg": "status-local",
+      "bg": "surface",
+      "level": "booth",
+      "usedBy": "SyncStatus inline/icon-only 'local', verdict line"
+    },
+    {
+      "fg": "status-sent",
+      "bg": "status-sent-subtle",
+      "level": "booth",
+      "usedBy": "SyncStatus pill 'sent' (phone + console)"
+    },
+    {
+      "fg": "on-status-sent",
+      "bg": "status-sent",
+      "level": "booth",
+      "usedBy": "SyncStatus solid variant 'sent'"
+    },
+    {
+      "fg": "status-sent",
+      "bg": "surface",
+      "level": "booth",
+      "usedBy": "SyncStatus inline/icon-only 'sent', verdict line"
+    },
+    {
+      "fg": "status-crm",
+      "bg": "status-crm-subtle",
+      "level": "booth",
+      "usedBy": "SyncStatus pill 'crm' (phone + console)"
+    },
+    {
+      "fg": "on-status-crm",
+      "bg": "status-crm",
+      "level": "booth",
+      "usedBy": "SyncStatus solid variant 'crm'"
+    },
+    {
+      "fg": "status-crm",
+      "bg": "surface",
+      "level": "booth",
+      "usedBy": "SyncStatus inline/icon-only 'crm', verdict line"
+    },
+    {
+      "fg": "status-needs",
+      "bg": "status-needs-subtle",
+      "level": "booth",
+      "usedBy": "SyncStatus pill 'needs' (phone + console)"
+    },
+    {
+      "fg": "on-status-needs",
+      "bg": "status-needs",
+      "level": "booth",
+      "usedBy": "SyncStatus solid variant 'needs'"
+    },
+    {
+      "fg": "status-needs",
+      "bg": "surface",
+      "level": "booth",
+      "usedBy": "SyncStatus inline/icon-only 'needs', verdict line"
+    },
+    {
+      "fg": "status-paused",
+      "bg": "status-paused-subtle",
+      "level": "booth",
+      "usedBy": "SyncStatus pill 'paused' (phone + console)"
+    },
+    {
+      "fg": "on-status-paused",
+      "bg": "status-paused",
+      "level": "booth",
+      "usedBy": "SyncStatus solid variant 'paused'"
+    },
+    {
+      "fg": "status-paused",
+      "bg": "surface",
+      "level": "booth",
+      "usedBy": "SyncStatus inline/icon-only 'paused', verdict line"
+    },
+    {
+      "fg": "on-visitor",
+      "bg": "visitor-surface",
+      "level": "booth",
+      "usedBy": "VisitorFrame header 'For you'"
+    },
+    {
+      "fg": "visitor-accent",
+      "bg": "visitor-surface",
+      "level": "booth",
+      "usedBy": "VisitorFrame language switch (selected)"
+    },
+    {
+      "fg": "on-bubble-own",
+      "bg": "bubble-own",
+      "level": "booth",
+      "usedBy": "NoteBubble own"
+    },
+    {
+      "fg": "on-bubble-other",
+      "bg": "bubble-other",
+      "level": "booth",
+      "usedBy": "NoteBubble colleague"
+    },
+    {
+      "fg": "on-rating-selected",
+      "bg": "rating-selected",
+      "level": "booth",
+      "usedBy": "RatingSegment selected letter"
+    },
+    {
+      "fg": "rating-idle",
+      "bg": "surface",
+      "level": "ui",
+      "usedBy": "RatingSegment idle outline"
+    },
+    {
+      "fg": "rating-selected",
+      "bg": "surface",
+      "level": "ui",
+      "usedBy": "RatingSegment selected boundary"
+    },
+    {
+      "fg": "text",
+      "bg": "highlight-diff",
+      "level": "text",
+      "usedBy": "CompareRecords differing value"
+    },
+    {
+      "fg": "on-camera",
+      "bg": "scrim",
+      "level": "text",
+      "usedBy": "labels over the camera on the scrim (camera pairs below are composited on black)"
+    },
+    {
+      "fg": "logo-ink",
+      "bg": "bg",
+      "level": "large",
+      "usedBy": "logo lockup on the page background: phone lead list header, console sign-in (docs/design/brand.md)"
+    },
+    {
+      "fg": "logo-ink",
+      "bg": "surface",
+      "level": "large",
+      "usedBy": "logo lockup on surfaces: console sidebar"
+    }
+  ]
+}

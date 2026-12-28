@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:48:40.865Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Beat\",\"confidence\":0.95,\"evidence\":\"BEAT FREI\"},\"family_name\":{\"value\":\"Frei\",\"confidence\":0.95,\"evidence\":\"BEAT FREI\"},\"full_name\":{\"value\":\"BEAT FREI\",\"confidence\":0.95,\"evidence\":\"BEAT FREI\"},\"job_title\":{\"value\":\"Head of Sales\",\"confidence\":0.95,\"evidence\":\"Head of Sales\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Limmat Präzisionstechnik AG\",\"confidence\":0.95,\"evidence\":\"Limmat Präzisionstechnik AG\"},\"street\":{\"value\":\"Bahnhofstrasse 10\",\"confidence\":0.95,\"evidence\":\"Bahnhofstrasse 10\"},\"postal_code\":{\"value\":\"4051\",\"confidence\":0.9,\"evidence\":\"CH-4051 Basel\"},\"city\":{\"value\":\"Basel\",\"confidence\":0.95,\"evidence\":\"CH-4051 Basel\"},\"country\":{\"value\":\"CH\",\"confidence\":0.9,\"evidence\":\"CH-4051 Basel\"},\"website\":{\"value\":\"www.limmat-prazisio.example\",\"confidence\":0.9,\"evidence\":\"www.limmat-prazisio.example\"}},\"emails\":[{\"value\":\"b.frei@limmat-prazisio.example\",\"confidence\":0.9,\"evidence\":\"E-Mail b.frei@limmat-prazisio.example\"}],\"phones\":[{\"value\":\"+41 20 181 21 14\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +41 20 181 21 14\"},{\"value\":\"+41 25 856 76 04\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"Mobil +41 25 856 76 04\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1267,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1810
+ },
+ "recordedLatencyMs": 7936
+}

@@ -1,0 +1,29 @@
+# Self-hosted PowerSync (development: docker-compose.yml, servers: deploy/docker-compose.yml).
+# PowerSync Cloud works with the same sync rules. Values come from the environment (PS_* only).
+telemetry:
+  disable_telemetry_sharing: true
+
+replication:
+  connections:
+    - type: postgresql
+      uri: !env PS_DATA_SOURCE_URI
+      sslmode: disable
+
+storage:
+  type: postgresql
+  uri: !env PS_STORAGE_SOURCE_URI
+  sslmode: disable
+
+port: !env PS_PORT
+
+sync_rules:
+  path: sync-rules.yaml
+
+client_auth:
+  audience: [!env PS_JWT_AUDIENCE]
+  jwks:
+    keys:
+      - kty: oct
+        alg: HS256
+        kid: leadfair-sync
+        k: !env PS_JWT_SECRET_B64URL

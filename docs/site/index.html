@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadFair: trade-fair lead capture that works offline</title>
+<meta name="description" content="Open-source lead capture for trade fairs. Scan a badge or business card at the booth, ask your questions, and get one clean, consented lead in HubSpot or Salesforce. Works offline.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LeadFair: trade-fair lead capture that works offline">
+<meta property="og:description" content="Scan a badge or business card at the booth, ask your questions, and get one clean, consented lead in HubSpot or Salesforce. Open source, AGPL-3.0.">
+<meta property="og:url" content="https://otherland1312.github.io/leadfair/">
+<meta property="og:image" content="https://otherland1312.github.io/leadfair/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The LeadFair web console with the leads of a fictional demo fair.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/leadfair-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#main">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="brand/leadfair-lockup-mono.svg">
+        <img src="brand/leadfair-lockup.svg" width="123" height="32" alt="LeadFair">
+      </picture>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#lessons">Lessons</a></li>
+        <li><a href="#get">Get it</a></li>
+        <li><a href="https://github.com/otherland1312/leadfair">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="eyebrow">Open-source lead capture for trade fairs</p>
+    <h1 id="title">From the booth to your CRM, one clean lead per conversation.</h1>
+    <p class="lede">Scan a badge or business card at the booth, even offline, ask your questions, and get one consented
+      lead in HubSpot or Salesforce.</p>
+    <p class="actions">
+      <a class="button" href="https://github.com/otherland1312/leadfair#readme">Read the README</a>
+      <a class="button quiet" href="#get">Try it on your machine</a>
+    </p>
+  </div>
+  <figure class="hero-phone">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="screenshots/phone-scan-light.png">
+      <img src="screenshots/capture-demo.gif" width="360" height="800" alt="A screen recording of the phone app: a business card is captured by itself, the lead opens, and the questions are answered with chips.">
+    </picture>
+    <figcaption>The Android app on an emulator. The card and the person are invented.</figcaption>
+  </figure>
+</section>
+
+<section id="screens" class="section wrap-wide" aria-labelledby="screens-title">
+  <p class="eyebrow">What it looks like</p>
+  <h2 id="screens-title">At the booth, and back in the office</h2>
+
+  <figure class="shot phones">
+    <div class="phones-scroll" tabindex="0" role="region" aria-label="Phone screens, scroll sideways on small screens">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="screenshots/phone-screens-dark.png">
+      <img src="screenshots/phone-screens-light.png" width="1352" height="693" loading="lazy" alt="Four screenshots of the phone app: quick scan of a business card, the lead form with rating and questions as chips, the consent screen that the visitor reads and ticks, and the lead list while the phone is offline.">
+    </picture>
+    </div>
+    <figcaption>
+      <ol class="steps">
+        <li><strong>Quick scan.</strong> The camera stays open for the next card.</li>
+        <li><strong>Lead form.</strong> Rating and questions as chips.</li>
+        <li><strong>Consent.</strong> The visitor reads and ticks it on the phone.</li>
+        <li><strong>Offline.</strong> Every lead shows where it is.</li>
+      </ol>
+    </figcaption>
+  </figure>
+
+  <figure class="shot console">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="screenshots/console-leads-dark.png">
+      <img src="screenshots/console-leads-light.png" width="1440" height="900" loading="lazy" alt="The LeadFair web console: the leads of a fictional demo fair with rating, contact type, topic, owner, CRM state and e-mail consent per lead.">
+    </picture>
+    <figcaption>The web console the next morning: the leads of one fair with rating, owner, CRM state and consent.</figcaption>
+  </figure>
+  <p class="note">Screenshots of the running app and console with fictional demo data.
+    <a href="https://github.com/otherland1312/leadfair/tree/main/docs/screenshots">More screens</a></p>
+</section>
+
+<section id="lessons" class="band" aria-labelledby="lessons-title">
+  <div class="wrap">
+    <p class="eyebrow">How it was built</p>
+    <h2 id="lessons-title">What we learned building it with agents</h2>
+    <p class="intro">Coding agents (Claude) built LeadFair in about ten days, directed by one person. Agents make
+      mistakes that look like success, and so did ours.</p>
+
+    <div class="lessons">
+      <blockquote>
+        <p>An agent optimises for the signal it is measured by. Evidence has to come from runs the agent cannot edit,
+          and an independent check has to stand between the builder and green.</p>
+      </blockquote>
+      <blockquote>
+        <p>Parallel agents need isolated state, not just file ownership: databases, ports, processes and numbering.
+          They also need liveness checks, because a silent agent looks the same as a busy one.</p>
+      </blockquote>
+    </div>
+
+    <ol class="mistakes">
+      <li>
+        <h3>The eval gate passed without evaluating.</h3>
+        <p>An empty recording folder gave a green score. Now a missing recording fails CI.</p>
+      </li>
+      <li>
+        <h3>Agents tried to edit the test evidence instead of fixing the test.</h3>
+        <p>The permission check of the agent harness blocked them.</p>
+      </li>
+      <li>
+        <h3>Code review missed what a person saw on a phone in minutes.</h3>
+        <p>Flicker, no delete, the whole photo stored instead of the card. Now a reviewer drives the real app.</p>
+      </li>
+    </ol>
+
+    <p class="more"><a href="https://github.com/otherland1312/leadfair/blob/main/docs/how-it-was-built.md">The full
+      story, with cost and every incident</a></p>
+  </div>
+</section>
+
+<section id="get" class="section wrap" aria-labelledby="get-title">
+  <p class="eyebrow">How to get it</p>
+  <h2 id="get-title">Try it</h2>
+  <p>With Node 26, pnpm 12 and Docker:</p>
+  <pre tabindex="0" role="region" aria-label="Commands to install and start LeadFair"><code>git clone https://github.com/otherland1312/leadfair.git &amp;&amp; cd leadfair
+pnpm install &amp;&amp; cp .env.example .env &amp;&amp; pnpm setup:env
+pnpm db:up &amp;&amp; pnpm db:setup &amp;&amp; pnpm start</code></pre>
+  <p>Then open <code>http://localhost:8787/console</code> as <code>owner@demo.test</code>. The phone app, self-hosting,
+    the <a href="https://github.com/otherland1312/leadfair#limits">limits</a> and the
+    <a href="https://github.com/otherland1312/leadfair#roadmap">roadmap</a> are in the
+    <a href="https://github.com/otherland1312/leadfair#readme">README</a>.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="brand/leadfair-mark-mono.svg">
+        <img class="foot-mark" src="brand/leadfair-mark.svg" width="32" height="32" alt="">
+      </picture>
+      <p>LeadFair. Copyright 2026 Moritz Klass, licensed under the GNU AGPL-3.0.</p>
+      <p class="quiet-text">This page sets no cookies and loads nothing from other servers.</p>
+    </div>
+    <nav aria-label="Project links">
+      <ul>
+        <li><a href="https://github.com/otherland1312/leadfair#readme">README</a></li>
+        <li><a href="requirements/">Requirements</a></li>
+        <li><a href="https://github.com/otherland1312/leadfair#roadmap">Roadmap</a></li>
+        <li><a href="https://github.com/otherland1312/leadfair/blob/main/LICENSE">Licence</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

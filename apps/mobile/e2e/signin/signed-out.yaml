@@ -1,0 +1,117 @@
+# Signed out by the server: the server no longer knows the phone's session (401 on the sync token).
+# The app says "Signed out — sign in again" with the unsent count, keeps the lead on the phone, holds it for A
+# (another person signing in never sends it: "Not sent yet — A must sign in again"), and A's next sign-in, by an
+# e-mail link opened in the host form leadfair://l/<token>, uploads it as A (US-242 semantics). No 5 s loop.
+appId: app.leadfair.capture
+name: "US-122/AC5 US-331/AC3 US-242 signed out by the server: clear prompt, lead held for its author and named as not sent (never refused) in list and Settings, uploads as the author after the next sign-in (leadfair://l/ link)"
+tags:
+  - US-122/AC5
+  - US-331/AC3
+  - US-242
+  - e2e-device
+---
+- launchApp
+- setAirplaneMode: disabled
+- extendedWaitUntil:
+    visible:
+      id: "signed-out-title"
+      text: "Signed out — sign in again"
+    timeout: 15000
+- assertVisible:
+    id: "signed-out-body"
+    text: ".*1 lead not sent yet stays on this phone and uploads as yours after you sign in again."
+- takeScreenshot: results/s1-4-signed-out
+# still there after a restart (not a toast that times out)
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "signed-out-title"
+    timeout: 15000
+# B signs in on the same phone: A's lead is shown as A's, not sent as B's, never "Server refused"
+- openLink: "leadfair://login?invite=${INVITE2}"
+- extendedWaitUntil:
+    visible:
+      id: "signin-confirm"
+    timeout: 10000
+- tapOn:
+    id: "signin-go"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- tapOn:
+    id: "scan-close"
+- runFlow:
+    when:
+      notVisible:
+        id: "verdict-slot"
+    commands:
+      - tapOn:
+          id: "tab-index"
+- extendedWaitUntil:
+    visible: "Not sent yet — ${EMAIL} must sign in again to send it."
+    timeout: 15000
+- assertNotVisible: "Server refused.*"
+- assertVisible: "1 lead not sent yet: sign in again to send it."
+- assertNotVisible: ".*refused by the server.*"
+- takeScreenshot: results/s1-9-held-for-author
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings-verdict-signin"
+      text: "1 lead not sent yet: sign in again to send it."
+    timeout: 5000
+- tapOn:
+    id: "tab-index"
+- runScript:
+    file: leads-by.js
+    env:
+      HOST_API: ${HOST_API}
+      WHO: ${EMAIL2}
+      WAIT_MS: "3000"
+- assertTrue: ${output.count == 0}
+# B signs out (nothing of B's unsent), A signs in again with a fresh e-mail link in host form
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element: "Sign out"
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible:
+      id: "login-version"
+    timeout: 10000
+- runScript:
+    file: link-for.js
+    env:
+      HOST_API: ${HOST_API}
+      WHO: ${EMAIL}
+- openLink: "leadfair://l/${output.token}"
+- extendedWaitUntil:
+    visible:
+      id: "signin-confirm"
+    timeout: 10000
+- tapOn:
+    id: "signin-go"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- runScript:
+    file: leads-by.js
+    env:
+      HOST_API: ${HOST_API}
+      WHO: ${EMAIL}
+      WAIT_MS: "25000"
+- assertTrue: ${output.count == 1}
+- tapOn:
+    id: "scan-close"
+- runFlow:
+    when:
+      notVisible:
+        id: "verdict-slot"
+    commands:
+      - tapOn:
+          id: "tab-index"
+- extendedWaitUntil:
+    notVisible: "Not sent yet.*"
+    timeout: 15000

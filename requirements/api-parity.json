@@ -1,0 +1,127 @@
+{
+  "$comment": "UI-vs-OpenAPI parity (REQ-F-080, US-421/AC3). Built by apps/api/src/office/parity.ts, checked by tests/office/parity.int.test.ts. Every console write call (generated inventory) is in scope. mapped: a console /api write and the OpenAPI operation with the same permission. Console routes without a /v1 resource of their own have a /v1 operation that stands for them (x-console-route, apps/api/src/v1/console.ts); the per-role permission equality is tests/office/v1-console.int.test.ts. v1Permissions: the permission a console /v1 call needs; it must equal the operation's x-required-scope. gaps: console writes without an OpenAPI operation (may only shrink; empty today). devOnly: console calls of routes a production server does not have.",
+  "domains": [
+    [
+      "^\\w+ /v1/webhooks",
+      "webhooks"
+    ],
+    [
+      "^\\w+ /v1/leads",
+      "leads"
+    ],
+    [
+      "^\\w+ /v1/",
+      "v1-other"
+    ],
+    [
+      "^\\w+ /api/leads/:p/(follow-up|drafts)",
+      "follow-up"
+    ],
+    [
+      "^\\w+ /api/leads/:p/(review|retry)$",
+      "review-and-retry"
+    ],
+    [
+      "^\\w+ /api/leads/:p/owner$",
+      "routing"
+    ],
+    [
+      "^\\w+ /api/routing-rules$",
+      "routing"
+    ],
+    [
+      "^\\w+ /api/office/review/",
+      "review-and-retry"
+    ],
+    [
+      "^\\w+ /api/office/leads/delete$",
+      "leads"
+    ],
+    [
+      "^\\w+ /api/(events/:p/)?branding/",
+      "branding"
+    ],
+    [
+      "^\\w+ /api/events/:p/questionnaire$",
+      "questionnaires"
+    ],
+    [
+      "^\\w+ /api/events/:p/(badge-setup|setup|imports|follow-up-template)",
+      "event-setup"
+    ],
+    [
+      "^\\w+ /api/events(/:p(/clone)?)?$",
+      "events"
+    ],
+    [
+      "^\\w+ /api/integrations/:p/mappings",
+      "mappings"
+    ],
+    [
+      "^\\w+ /api/integrations",
+      "crm-connection"
+    ],
+    [
+      "^\\w+ /api/(review-items|sync-errors)",
+      "review-and-retry"
+    ],
+    [
+      "^\\w+ /api/imports",
+      "event-setup"
+    ],
+    [
+      "^\\w+ /api/(auth|dev|tenants|members|devices|workspace|me/photo)",
+      "identity"
+    ],
+    [
+      "^\\w+ /api/(billing)",
+      "billing"
+    ],
+    [
+      "^\\w+ /api/(privacy|consent-notices|mail|email-assets)",
+      "privacy-and-mail"
+    ],
+    [
+      "^\\w+ /api/events/:p/report",
+      "reports"
+    ],
+    [
+      "^\\w+ /api/teams/",
+      "teams"
+    ],
+    [
+      "^\\w+ /api/key-accounts/",
+      "key-accounts"
+    ]
+  ],
+  "scope": [
+    "billing",
+    "branding",
+    "crm-connection",
+    "event-setup",
+    "events",
+    "follow-up",
+    "identity",
+    "key-accounts",
+    "leads",
+    "mappings",
+    "privacy-and-mail",
+    "questionnaires",
+    "review-and-retry",
+    "routing",
+    "v1-other",
+    "webhooks"
+  ],
+  "reads": [],
+  "mapped": {
+    "POST /api/events": "createEvent"
+  },
+  "gaps": {},
+  "v1Permissions": {
+    "PATCH /v1/leads/:p": "lead.update",
+    "POST /v1/webhooks/:p/deliveries/:p/redeliver": "webhook.manage"
+  },
+  "devOnly": {
+    "POST /api/dev/login": "development sign-in (AUTH_MODE=dev only; production signs in through the company login or an e-mail link, /v1 through API keys and POST /v1/oauth/token); the route is not registered without the dev auth provider (parity test)"
+  }
+}

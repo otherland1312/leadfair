@@ -1,0 +1,60 @@
+# US-401 / REQ-F-102 on the phone: a card capture reaches the server (the toast carries no
+# rating since D24); a DSAR erasure in the console API removes the lead, and the phone
+# drops it with its encrypted card files (the fixture build's file counter) as soon as the sync delivers the deletion.
+# The counter is read before the capture (earlier flows leave files): it must grow with the capture and fall
+# back to at most its old value after the erasure (other captures of the same subject go too). The erasure runs on the host
+# (erase-subject.js, the API of run.sh); the headless twin is tests/e2e/card-consent-team-erasure.int.test.ts.
+appId: app.leadfair.capture
+name: "US-401 REQ-F-102 erasure removes the conversation and its card file from the phone"
+tags:
+  - US-401
+  - REQ-F-102
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- openLink: "leadfair://scan?fxmode=card"
+- extendedWaitUntil:
+    visible:
+      id: "en1-stats"
+      text: ".*files=[0-9]+ .*"
+    timeout: 10000
+- copyTextFrom:
+    id: "en1-stats"
+- evalScript: ${output.before = Number(/files=(\d+)/.exec(maestro.copiedText)[1])}
+- openLink: "leadfair://scan?fx=cards/fx-01.jpg&fxmode=card&fxms=6000"
+- extendedWaitUntil:
+    visible: "Captured: Maximilian Wagner"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "en1-stats"
+      text: ".*plaintext=0"
+    timeout: 10000
+- copyTextFrom:
+    id: "en1-stats"
+- assertTrue: ${Number(/files=(\d+)/.exec(maestro.copiedText)[1]) > output.before}
+# the capture goes up with the next upload (seconds): check-rating.js waits for it (the rating itself is not set here)
+- runScript:
+    file: check-rating.js
+    env:
+      LAST_NAME: "Wagner"
+- runScript:
+    file: erase-subject.js
+    env:
+      LAST_NAME: "Wagner"
+- assertTrue: ${output.erased >= 1}
+# the sync delivers the deletion; the camera sweeps the files of leads that left the phone
+- repeat:
+    times: 15
+    while:
+      true: ${output.after === undefined || output.after > output.before}
+    commands:
+      - extendedWaitUntil:
+          notVisible:
+            id: "event-pill"
+          timeout: 1500
+          optional: true
+      - copyTextFrom:
+          id: "en1-stats"
+      - evalScript: ${output.after = Number(/files=(\d+)/.exec(maestro.copiedText)[1])}
+- assertTrue: ${output.after <= output.before}

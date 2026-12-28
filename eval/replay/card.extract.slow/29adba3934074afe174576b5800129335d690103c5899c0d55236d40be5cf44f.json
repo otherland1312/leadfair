@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:48:31.975Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr.\",\"confidence\":0.97,\"evidence\":\"Dr. Simone Frei\"},\"given_name\":{\"value\":\"Simone\",\"confidence\":0.97,\"evidence\":\"Dr. Simone Frei\"},\"family_name\":{\"value\":\"Frei\",\"confidence\":0.97,\"evidence\":\"Dr. Simone Frei\"},\"full_name\":{\"value\":\"Dr. Simone Frei\",\"confidence\":0.95,\"evidence\":\"Dr. Simone Frei\"},\"job_title\":{\"value\":\"Leiter Technik\",\"confidence\":0.95,\"evidence\":\"Leiter Technik\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Säntis Automation AG\",\"confidence\":0.95,\"evidence\":\"Säntis Automation AG\"},\"street\":{\"value\":\"Bahnhofstrasse 10\",\"confidence\":0.95,\"evidence\":\"Bahnhofstrasse 10\"},\"postal_code\":{\"value\":\"4051\",\"confidence\":0.93,\"evidence\":\"CH-4051 Basel\"},\"city\":{\"value\":\"Basel\",\"confidence\":0.95,\"evidence\":\"CH-4051 Basel\"},\"country\":{\"value\":\"CH\",\"confidence\":0.85,\"evidence\":\"CH-4051 Basel\"},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[{\"value\":\"frei@santis-automati.example\",\"confidence\":0.8,\"evidence\":\"E-Mail frei@santis-automati.example\"}],\"phones\":[{\"value\":\"+41 20 640 69 59\",\"type\":\"landline\",\"confidence\":0.92,\"evidence\":\"Tel. +41 20 640 69 59\"},{\"value\":\"+41 25 382 86 72\",\"type\":\"mobile\",\"confidence\":0.92,\"evidence\":\"Mobil +41 25 382 86 72\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 854,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1649
+ },
+ "recordedLatencyMs": 7990
+}

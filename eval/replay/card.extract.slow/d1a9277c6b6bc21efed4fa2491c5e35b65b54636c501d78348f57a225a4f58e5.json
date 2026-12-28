@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:02:20.807Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"badge\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Alessandro\",\"confidence\":0.98,\"evidence\":\"Alessandro\"},\"family_name\":{\"value\":\"Romano\",\"confidence\":0.98,\"evidence\":\"Romano\"},\"full_name\":{\"value\":\"Alessandro Romano\",\"confidence\":0.98,\"evidence\":\"Alessandro Romano\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Lombarda Packaging SPA\",\"confidence\":0.97,\"evidence\":\"Lombarda Packaging SPA\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Italy\",\"confidence\":0.97,\"evidence\":\"Italy\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 613,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1695
+ },
+ "recordedLatencyMs": 4469
+}

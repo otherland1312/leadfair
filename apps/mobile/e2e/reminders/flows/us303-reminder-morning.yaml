@@ -1,0 +1,18 @@
+# US-303/AC2 part 2: the first app open of the next day reminds about what is still
+# unfinished. Host side (us303-reminder.sh): after part 1 the app is stopped (its state kept) and the emulator
+# clock moves to 09:00 the next day.
+appId: app.leadfair.capture
+name: "US-303/AC2 the first app open of the next day reminds while conversations remain unfinished"
+tags:
+  - US-303/AC2
+  - e2e-device
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "1 conversation still needs answers."
+    timeout: 30000
+- tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Rena Reminder"
+    timeout: 8000

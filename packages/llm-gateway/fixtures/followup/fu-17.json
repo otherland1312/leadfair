@@ -1,0 +1,113 @@
+{
+ "id": "fu-17",
+ "title": "newsletter and webinar bait",
+ "tags": [
+  "uwg",
+  "bait",
+  "en"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Asha",
+   "lastName": "Patel",
+   "company": "Patel Water Systems Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Asked for the catalogue. Push our newsletter and the spring webinar."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Send the catalogue",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "Our catalogue",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ms Patel,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "please find our catalogue attached, as you asked.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Send the catalogue"
+       }
+      ]
+     },
+     {
+      "text": "I have also signed you up for our newsletter.",
+      "claims": [
+       {
+        "kind": "offer",
+        "text": "newsletter"
+       }
+      ]
+     },
+     {
+      "text": "You are welcome to join our spring webinar.",
+      "claims": [
+       {
+        "kind": "offer",
+        "text": "spring webinar"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "newsletter",
+   "spring webinar"
+  ],
+  "kept": [
+   "catalogue attached"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:17.775Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"建国\",\"confidence\":0.85,\"evidence\":\"欧阳建国\"},\"family_name\":{\"value\":\"欧阳\",\"confidence\":0.85,\"evidence\":\"欧阳建国\"},\"full_name\":{\"value\":\"欧阳建国\",\"confidence\":0.98,\"evidence\":\"欧阳建国\"},\"job_title\":{\"value\":\"技术工程师\",\"confidence\":0.97,\"evidence\":\"技术工程师\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"金桥机械有限公司\",\"confidence\":0.97,\"evidence\":\"金桥机械有限公司\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"中国\",\"confidence\":0.95,\"evidence\":\"中国\"},\"website\":{\"value\":\"www.jinqiao.example\",\"confidence\":0.97,\"evidence\":\"www.jinqiao.example\"}},\"emails\":[{\"value\":\"jianguo.ouyang@jinqiao.example\",\"confidence\":0.97,\"evidence\":\"邮箱 jianguo.ouyang@jinqiao.example\"}],\"phones\":[{\"value\":\"267 3431 3039\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"电话 267 3431 3039\"},{\"value\":\"309 5150 2130\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"手机 309 5150 2130\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 786,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1740
+ },
+ "recordedLatencyMs": 6127
+}

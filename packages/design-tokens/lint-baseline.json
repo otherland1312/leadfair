@@ -1,0 +1,4 @@
+{
+  "$description": "Ratchet for the design-system lint (src/lint). Counts of existing findings per file and rule; a file may not gain findings, files not listed must be clean. Lower these as screens are polished; never raise them to make a change pass.",
+  "files": {}
+}

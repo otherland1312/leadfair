@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="Test Suite" tests="6" failures="0">
+    <testcase id="US-205/AC1 US-205/AC2 delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case" name="US-205/AC1 US-205/AC2 delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case" classname="US-205/AC1 US-205/AC2 delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case" file="apps/mobile/e2e/reminders/flows/us205-delete.yaml" time="112.861" timestamp="2026-11-28T23:44:56" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-205/AC1, US-205/AC2, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-206/AC1 US-206/AC3 no scan: short form, visitor types own details, no other lead shown, no image" name="US-206/AC1 US-206/AC3 no scan: short form, visitor types own details, no other lead shown, no image" classname="US-206/AC1 US-206/AC3 no scan: short form, visitor types own details, no other lead shown, no image" file="apps/mobile/e2e/reminders/flows/us206-noscan.yaml" time="48.948" timestamp="2026-11-28T23:46:53" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-206/AC1, US-206/AC3, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-211/AC1 US-303/AC1 unfinished sheet newest first, opening at the missing question; Needs you on top" name="US-211/AC1 US-303/AC1 unfinished sheet newest first, opening at the missing question; Needs you on top" classname="US-211/AC1 US-303/AC1 unfinished sheet newest first, opening at the missing question; Needs you on top" file="apps/mobile/e2e/reminders/flows/us211-us303-unfinished.yaml" time="32.031" timestamp="2026-11-28T23:47:45" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-211/AC1, US-303/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-213/AC1 type in: labelled entry, first name focused, 4 fields + More fields, saves as you type" name="US-213/AC1 type in: labelled entry, first name focused, 4 fields + More fields, saves as you type" classname="US-213/AC1 type in: labelled entry, first name focused, 4 fields + More fields, saves as you type" file="apps/mobile/e2e/reminders/flows/us213-typein.yaml" time="48.744" timestamp="2026-11-28T23:48:21" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-213/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-222/AC1 unsure fields marked, card shown on focus; thumbnails and provisional names in the list" name="US-222/AC1 unsure fields marked, card shown on focus; thumbnails and provisional names in the list" classname="US-222/AC1 unsure fields marked, card shown on focus; thumbnails and provisional names in the list" file="apps/mobile/e2e/reminders/flows/us222-check.yaml" time="37.909" timestamp="2026-11-28T23:50:04" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-222/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-331/AC1 US-331/AC2 US-207/AC2 US-207/AC3 verdict offline and online, Settings details, truthful toast" name="US-331/AC1 US-331/AC2 US-207/AC2 US-207/AC3 verdict offline and online, Settings details, truthful toast" classname="US-331/AC1 US-331/AC2 US-207/AC2 US-207/AC3 verdict offline and online, Settings details, truthful toast" file="apps/mobile/e2e/reminders/flows/us331-verdict.yaml" time="127.596" timestamp="2026-11-28T23:42:44" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-331/AC1, US-331/AC2, US-207/AC2, US-207/AC3, US-205/AC2, e2e-device" />
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

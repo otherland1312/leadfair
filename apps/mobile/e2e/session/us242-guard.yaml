@@ -1,0 +1,44 @@
+# US-242/AC1: with unsent leads, Sign out first says "{n} leads not sent yet" with "Send now" and
+# "Sign out anyway (they stay on this phone and upload as yours)".
+appId: app.leadfair.capture
+name: "US-242/AC1 sign-out guard with unsent leads"
+tags:
+  - US-242/AC1
+  - e2e-device
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- setAirplaneMode: enabled
+- openLink: "leadfair://scan?fx=cards/fx-03.jpg&fxmode=card&fxms=5000"
+- extendedWaitUntil:
+    visible:
+      id: "toast-.*"
+    timeout: 10000
+- tapOn:
+    id: "scan-done"
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element: "Sign out"
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "1 lead not sent yet"
+    timeout: 5000
+- assertVisible: "Send now"
+- assertVisible: "Sign out anyway \\(they upload as yours\\)"
+# offline: Send now says so plainly and keeps the choice
+- tapOn:
+    id: "signout-send"
+- extendedWaitUntil:
+    visible:
+      id: "signout-error"
+    timeout: 15000
+- tapOn:
+    id: "signout-anyway"
+- extendedWaitUntil:
+    visible:
+      id: "login-version"
+    timeout: 10000
+- setAirplaneMode: disabled

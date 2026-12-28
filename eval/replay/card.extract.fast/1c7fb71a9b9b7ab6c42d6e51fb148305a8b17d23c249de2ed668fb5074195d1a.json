@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T16:27:46.281Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"given_name\":{\"value\":\"太郎\",\"confidence\":0.95,\"evidence\":\"山本 太郎\"},\"family_name\":{\"value\":\"山本\",\"confidence\":0.95,\"evidence\":\"山本 太郎\"},\"full_name\":{\"value\":\"山本 太郎\",\"confidence\":0.95,\"evidence\":\"山本 太郎\"},\"job_title\":{\"value\":\"課長\",\"confidence\":0.95,\"evidence\":\"課長\"},\"department\":{\"value\":\"購買部\",\"confidence\":0.9,\"evidence\":\"購買部\"},\"company\":{\"value\":\"ミライ電子合同会社\",\"confidence\":0.95,\"evidence\":\"ミライ電子合同会社\"},\"street\":{\"value\":\"みなと国際展示場 ホールA-3\",\"confidence\":0.8,\"evidence\":\"みなと国際展示場 ホールA-3\"},\"postal_code\":{\"value\":\"530-0001\",\"confidence\":0.95,\"evidence\":\"〒530-0001 大阪市\"},\"city\":{\"value\":\"大阪市\",\"confidence\":0.9,\"evidence\":\"〒530-0001 大阪市\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.mirai.example\",\"confidence\":0.95,\"evidence\":\"www.mirai.example\"}},\"emails\":[{\"value\":\"t.yamamoto@mirai.example\",\"confidence\":0.95,\"evidence\":\"E-mail t.yamamoto@mirai.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1097,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 5424
+}

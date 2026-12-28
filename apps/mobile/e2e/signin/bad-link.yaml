@@ -1,0 +1,39 @@
+# An unknown deep link shows "This link is not valid" with a way back, never
+# expo-router's "Unmatched route"; a sign-in link with a broken token lands there too.
+appId: app.leadfair.capture
+name: "US-122/AC7 an unknown deep link shows a friendly 'This link is not valid' with a way back"
+tags:
+  - US-122/AC7
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- extendedWaitUntil:
+    visible:
+      id: "login-version"
+    timeout: 10000
+- openLink: "leadfair://no/such/page"
+- extendedWaitUntil:
+    visible:
+      id: "badlink"
+    timeout: 8000
+- assertVisible: "This link is not valid"
+- assertNotVisible: "Unmatched route"
+- takeScreenshot: results/bad-link
+- tapOn:
+    id: "empty-state-cta"
+- extendedWaitUntil:
+    visible:
+      id: "login-version"
+    timeout: 8000
+- openLink: "leadfair://l/lfl_broken"
+- extendedWaitUntil:
+    visible:
+      id: "badlink"
+    timeout: 8000
+- assertNotVisible: "Unmatched route"

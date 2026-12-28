@@ -1,0 +1,5 @@
+# the module sources live in android/ and ios/ (apps/mobile/.gitignore ignores the generated app projects)
+!android/
+!ios/
+android/build/
+android/.gradle/

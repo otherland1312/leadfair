@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:52:00.117Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"静\",\"confidence\":0.9,\"evidence\":\"张静\"},\"family_name\":{\"value\":\"张\",\"confidence\":0.9,\"evidence\":\"张静\"},\"full_name\":{\"value\":\"张静\",\"confidence\":0.98,\"evidence\":\"张静\"},\"job_title\":{\"value\":\"总经理\",\"confidence\":0.97,\"evidence\":\"总经理\"},\"department\":{\"value\":\"采购部\",\"confidence\":0.95,\"evidence\":\"采购部\"},\"company\":{\"value\":\"金桥自动化有限公司\",\"confidence\":0.98,\"evidence\":\"金桥自动化有限公司\"},\"street\":{\"value\":\"朝阳区建国路100号\",\"confidence\":0.95,\"evidence\":\"朝阳区建国路100号\"},\"postal_code\":{\"value\":\"201203\",\"confidence\":0.95,\"evidence\":\"上海市 201203\"},\"city\":{\"value\":\"上海市\",\"confidence\":0.95,\"evidence\":\"上海市 201203\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"jinqiao.example\",\"confidence\":0.9,\"evidence\":\"jinqiao.example\"}},\"emails\":[{\"value\":\"j.zhang@jinqiao.example\",\"confidence\":0.97,\"evidence\":\"邮箱 j.zhang@jinqiao.example\"}],\"phones\":[{\"value\":\"+86 262 7798 4683\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"电话 +86 262 7798 4683\"},{\"value\":\"+86 301 4184 8726\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"手机 +86 301 4184 8726\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 803,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1800
+ },
+ "recordedLatencyMs": 12803
+}

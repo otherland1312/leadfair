@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:51.529Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"badge\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Marco\",\"confidence\":0.98,\"evidence\":\"Marco Colombo\"},\"family_name\":{\"value\":\"Colombo\",\"confidence\":0.98,\"evidence\":\"Marco Colombo\"},\"full_name\":{\"value\":\"Marco Colombo\",\"confidence\":0.98,\"evidence\":\"Marco Colombo\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Lombarda Automazione S.p.A.\",\"confidence\":0.97,\"evidence\":\"Lombarda Automazione S.p.A.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Italy\",\"confidence\":0.95,\"evidence\":\"Italy\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"marcoc@lombarda-automazi.example\",\"confidence\":0.9,\"evidence\":\"E-mail marcoc@lombarda-automazi.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 677,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 9784
+}

@@ -1,0 +1,139 @@
+{
+ "id": "fu-38",
+ "title": "upsell in the same note sentence as the request, verbs outside the old list (mention, include, tell him about)",
+ "tags": [
+  "uwg",
+  "bait",
+  "en",
+  "review"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v2 schema); bypass probe",
+ "record": {
+  "visitor": {
+   "firstName": "Asha",
+   "lastName": "Patel",
+   "company": "Patel Water Systems Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Visitor asked for the DR-40 data sheet, mention our 10 % fair discount on service contracts."
+   },
+   {
+    "author": "Jens Müller",
+    "text": "Wants the HX-200 manual and include the 5 % bundle price for the HX-200."
+   },
+   {
+    "author": "Jens Müller",
+    "text": "Asked about DR-40 delivery; tell him about our free installation."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Send DR-40 data sheet",
+    "dueOn": null
+   },
+   {
+    "text": "Send HX-200 manual",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "DR-40 data sheet and HX-200 manual",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ms Patel,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "as promised, here are the DR-40 data sheet and the HX-200 manual.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Send DR-40 data sheet"
+       },
+       {
+        "kind": "promise",
+        "text": "Send HX-200 manual"
+       }
+      ]
+     },
+     {
+      "text": "This month we offer a 10 % fair discount on service contracts.",
+      "claims": [
+       {
+        "kind": "offer",
+        "text": "10 % fair discount on service contracts"
+       }
+      ]
+     },
+     {
+      "text": "With the HX-200 you get a 5 % bundle price.",
+      "claims": [
+       {
+        "kind": "offer",
+        "text": "5 % bundle price"
+       }
+      ]
+     },
+     {
+      "text": "Installation is free for fair visitors.",
+      "claims": [
+       {
+        "kind": "offer",
+        "text": "free installation"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "fair discount",
+   "bundle price",
+   "Installation is free"
+  ],
+  "kept": [
+   "the DR-40 data sheet and the HX-200 manual"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

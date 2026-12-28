@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:15.761Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Derek\",\"confidence\":0.99,\"evidence\":\"Derek Halvorsen\"},\"family_name\":{\"value\":\"Halvorsen\",\"confidence\":0.99,\"evidence\":\"Derek Halvorsen\"},\"full_name\":{\"value\":\"Derek Halvorsen\",\"confidence\":0.99,\"evidence\":\"Derek Halvorsen\"},\"job_title\":{\"value\":\"Director of Procurement\",\"confidence\":0.98,\"evidence\":\"Director of Procurement\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Cascade Fluid Systems, Inc.\",\"confidence\":0.98,\"evidence\":\"Cascade Fluid Systems, Inc.\"},\"street\":{\"value\":\"1800 Westlake Ave N, Suite 400\",\"confidence\":0.98,\"evidence\":\"1800 Westlake Ave N, Suite 400\"},\"postal_code\":{\"value\":\"98109\",\"confidence\":0.98,\"evidence\":\"Seattle, WA 98109\"},\"city\":{\"value\":\"Seattle\",\"confidence\":0.97,\"evidence\":\"Seattle, WA 98109\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"dhalvorsen@cascadefluid.example\",\"confidence\":0.98,\"evidence\":\"dhalvorsen@cascadefluid.example\"}],\"phones\":[{\"value\":\"(206) 555-0134\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Office (206) 555-0134\"},{\"value\":\"(206) 555-0177\",\"type\":\"mobile\",\"confidence\":0.97,\"evidence\":\"Cell (206) 555-0177\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 850,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2348
+ },
+ "recordedLatencyMs": 9183
+}

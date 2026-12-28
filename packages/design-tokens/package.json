@@ -1,0 +1,27 @@
+{
+  "name": "@leadfair/design-tokens",
+  "version": "0.2.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "description": "Single source of visual decisions for the Expo app and the web dashboard",
+  "exports": {
+    ".": "./dist/tokens.ts",
+    "./vocab": "./src/vocab.ts",
+    "./format": "./src/format.ts",
+    "./css": "./dist/tokens.css",
+    "./nativewind.css": "./dist/nativewind.css",
+    "./tailwind": "./dist/tailwind-preset.cjs",
+    "./tokens.json": "./tokens.json",
+    "./notes": "./src/notes.ts",
+    "./brand": "./src/brand.ts",
+    "./accent": "./src/accent.ts",
+    "./avatar": "./src/avatar.ts"
+  },
+  "scripts": {
+    "build": "node src/build.ts",
+    "check": "node src/build.ts --check",
+    "test": "node --test 'src/**/*.test.ts'",
+    "lint:ui": "node src/lint/cli.ts"
+  }
+}

@@ -1,0 +1,27 @@
+# PENDING (device-lab, run by hand on the reference phone): US-203b AC1 timing part.
+# Airplane mode, 20 printed cards held in front of the real camera; the run script reads the INS lines
+# (capture.shutter -> ocr.done) from logcat: name visible <= 1.5 s p95. Not run in CI (emulator only).
+appId: app.leadfair.capture
+name: "US-203b/AC1 device-lab: offline name <= 1.5 s p95 on the reference phone"
+tags:
+  - US-203b/AC1
+  - device-lab
+  - pending
+---
+- runFlow: ../flows/_camera.yaml
+- setAirplaneMode: enabled
+- tapOn:
+    id: "mode-card"
+# operator holds 20 cards one after the other; each must show "<name>? · checking" within 1.5 s
+- repeat:
+    times: 20
+    commands:
+      - extendedWaitUntil:
+          visible:
+            id: "toast-name-provisional"
+          timeout: 15000
+      - extendedWaitUntil:
+          notVisible:
+            id: "toast-name-provisional"
+          timeout: 15000
+- setAirplaneMode: disabled

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:52:19.412Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Tomasz\",\"confidence\":0.95,\"evidence\":\"Tomasz Szymańska\"},\"family_name\":{\"value\":\"Szymańska\",\"confidence\":0.95,\"evidence\":\"Tomasz Szymańska\"},\"full_name\":{\"value\":\"Tomasz Szymańska\",\"confidence\":0.95,\"evidence\":\"Tomasz Szymańska\"},\"job_title\":{\"value\":\"Kierownik Działu Zakupów\",\"confidence\":0.95,\"evidence\":\"Kierownik Działu Zakupów\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Wisła Systemy Sp. z o.o.\",\"confidence\":0.95,\"evidence\":\"Wisła Systemy Sp. z o.o.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.wisla-systemy.example\",\"confidence\":0.95,\"evidence\":\"www.wisla-systemy.example\"}},\"emails\":[{\"value\":\"t.szymanska@wisla-systemy.example\",\"confidence\":0.95,\"evidence\":\"e-mail t.szymanska@wisla-systemy.example\"}],\"phones\":[{\"value\":\"+48 206 081 538\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"tel. +48 206 081 538\"},{\"value\":\"+48 273 192 985\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"kom. +48 273 192 985\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1193,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 11654
+}

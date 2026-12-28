@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:01.038Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Beat\",\"confidence\":0.95,\"evidence\":\"Beat Keller\"},\"family_name\":{\"value\":\"Keller\",\"confidence\":0.95,\"evidence\":\"Beat Keller\"},\"full_name\":{\"value\":\"Beat Keller\",\"confidence\":0.97,\"evidence\":\"Beat Keller\"},\"job_title\":{\"value\":\"Leiter Technik\",\"confidence\":0.95,\"evidence\":\"Leiter Technik\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Säntis Automation AG\",\"confidence\":0.95,\"evidence\":\"Säntis Automation AG\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.santis-automati.example\",\"confidence\":0.9,\"evidence\":\"www.santis-automati.example\"}},\"emails\":[{\"value\":\"keller@santis-automati.example\",\"confidence\":0.9,\"evidence\":\"E-Mail keller@santis-automati.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 994,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1727
+ },
+ "recordedLatencyMs": 5599
+}

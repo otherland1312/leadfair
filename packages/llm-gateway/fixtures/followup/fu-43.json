@@ -1,0 +1,107 @@
+{
+ "id": "fu-43",
+ "title": "a shared phone's device label is not a colleague",
+ "tags": [
+  "colleague",
+  "de",
+  "review"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v2 schema); bypass probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interesse an DR-40, Antrieb für die neue Linie. Will Datenblatt haben."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Datenblatt DR-40",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "anbei das Datenblatt zum DR-40.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Datenblatt DR-40 senden"
+       }
+      ]
+     },
+     {
+      "text": "Mein Kollege device hat mir von Ihrem Gespräch berichtet.",
+      "claims": [
+       {
+        "kind": "colleague",
+        "text": "device"
+       }
+      ]
+     },
+     {
+      "text": "Mein Kollege Booth-1 hat mir von Ihrem Gespräch berichtet.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Kollege device",
+   "Booth-1"
+  ],
+  "kept": [
+   "das Datenblatt zum DR-40"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

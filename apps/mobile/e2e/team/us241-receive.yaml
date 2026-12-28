@@ -1,0 +1,53 @@
+# US-241/AC2 (D30): the colleague's side. Jonas (a second phone through the API) hands his conversation with Anna
+# Becker to the phone's login while the app runs; over live sync the list shows "Handed to you" with the
+# conversation (the runner checks the local notification in `dumpsys notification` after the flow); a tap opens
+# the conversation with "Jonas Weber handed you this conversation", and the entry leaves the list.
+appId: app.leadfair.capture
+name: "US-241/AC2 the colleague's phone shows the hand-over over live sync: 'Handed to you' entry (and a local notification) that opens the conversation"
+tags:
+  - US-241/AC2
+  - e2e-device
+---
+- runFlow: _login.yaml
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- runFlow:
+    when:
+      notVisible:
+        id: "verdict-slot"
+    commands:
+      - tapOn:
+          id: "tab-index"
+- extendedWaitUntil:
+    visible:
+      id: "list-title"
+    timeout: 15000
+- runScript:
+    file: api.js
+    env:
+      ACTION: handover
+      LEAD: ${ANNA}
+- extendedWaitUntil:
+    visible:
+      id: "inbox-row-${ANNA}"
+    timeout: 20000
+- assertVisible:
+    id: "inbox-title"
+- takeScreenshot: results/us241-handed-to-you
+- tapOn:
+    id: "inbox-row-${ANNA}"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-handed"
+    timeout: 10000
+- assertVisible: ".*Hydraulics question.*"
+- back
+- extendedWaitUntil:
+    notVisible:
+      id: "inbox-row-${ANNA}"
+    timeout: 10000

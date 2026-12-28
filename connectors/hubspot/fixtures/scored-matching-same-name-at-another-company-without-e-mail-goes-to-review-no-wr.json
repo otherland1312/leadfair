@@ -1,0 +1,362 @@
+{
+ "name": "hubspot: REQ-F-061 scored matching: same name at another company without e-mail goes to review, no write",
+ "source": "simulator",
+ "meta": {
+  "seed": "a8560907",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:53.225Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/oauth/v1/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "client_id": "sim-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code": "redacted-code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "token_type": "bearer",
+     "refresh_token": "redacted-refresh_token",
+     "access_token": "redacted-access_token",
+     "expires_in": 1800
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/account-info/v3/details"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "portalId": 4242,
+     "accountType": "DEVELOPER_TEST",
+     "timeZone": "Europe/Berlin",
+     "companyCurrency": "EUR",
+     "additionalCurrencies": [],
+     "utcOffset": "+01:00",
+     "utcOffsetMilliseconds": 3600000,
+     "uiDomain": "app-eu1.hubspot.com",
+     "dataHostingLocation": "eu1"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/contacts/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/contacts",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "contactinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/companies/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/companies",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "companyinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/contacts",
+    "body": {
+     "properties": {
+      "firstname": "Thomas",
+      "lastname": "Weber4",
+      "email": "ct-a8560907-4@tikilelokile-a856.example.org",
+      "company": "Former Employer AG",
+      "lifecyclestage": "lead"
+     }
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "id": "1001",
+     "properties": {
+      "hs_object_id": "1001",
+      "createdate": "2026-11-28T21:39:52.019Z",
+      "lastmodifieddate": "2026-11-28T21:39:52.019Z",
+      "firstname": "Thomas",
+      "lastname": "Weber4",
+      "email": "ct-a8560907-4@tikilelokile-a856.example.org",
+      "company": "Former Employer AG",
+      "lifecyclestage": "lead"
+     },
+     "createdAt": "2026-11-28T21:39:52.019Z",
+     "updatedAt": "2026-11-28T21:39:52.019Z",
+     "archived": false
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/contacts/search",
+    "body": {
+     "filterGroups": [
+      {
+       "filters": [
+        {
+         "propertyName": "lastname",
+         "operator": "EQ",
+         "value": "Weber4"
+        },
+        {
+         "propertyName": "company",
+         "operator": "CONTAINS_TOKEN",
+         "value": "Tikile"
+        }
+       ]
+      },
+      {
+       "filters": [
+        {
+         "propertyName": "lastname",
+         "operator": "EQ",
+         "value": "Weber4"
+        },
+        {
+         "propertyName": "firstname",
+         "operator": "EQ",
+         "value": "Thomas"
+        }
+       ]
+      },
+      {
+       "filters": [
+        {
+         "propertyName": "firstname",
+         "operator": "EQ",
+         "value": "Thomas"
+        },
+        {
+         "propertyName": "company",
+         "operator": "CONTAINS_TOKEN",
+         "value": "Tikile"
+        }
+       ]
+      }
+     ],
+     "properties": [
+      "firstname",
+      "lastname",
+      "email",
+      "company",
+      "jobtitle",
+      "phone",
+      "mobilephone",
+      "website",
+      "address",
+      "city",
+      "zip",
+      "country",
+      "lifecyclestage",
+      "hubspot_owner_id",
+      "leadfair_id"
+     ],
+     "limit": 20
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+     "total": 1,
+     "results": [
+      {
+       "id": "1001",
+       "properties": {
+        "hs_object_id": "1001",
+        "createdate": "2026-11-28T21:39:52.019Z",
+        "lastmodifieddate": "2026-11-28T21:39:52.019Z",
+        "firstname": "Thomas",
+        "lastname": "Weber4",
+        "email": "ct-a8560907-4@tikilelokile-a856.example.org",
+        "company": "Former Employer AG",
+        "jobtitle": null,
+        "phone": null,
+        "mobilephone": null,
+        "website": null,
+        "address": null,
+        "city": null,
+        "zip": null,
+        "country": null,
+        "lifecyclestage": "lead",
+        "hubspot_owner_id": null,
+        "leadfair_id": null
+       },
+       "createdAt": "2026-11-28T21:39:52.019Z",
+       "updatedAt": "2026-11-28T21:39:52.019Z",
+       "archived": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/crm/v3/objects/contacts/1001"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

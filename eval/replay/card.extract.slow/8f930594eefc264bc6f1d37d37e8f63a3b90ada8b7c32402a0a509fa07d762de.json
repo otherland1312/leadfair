@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:59.748Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Anna\",\"confidence\":0.98,\"evidence\":\"Anna Wagner\"},\"family_name\":{\"value\":\"Wagner\",\"confidence\":0.98,\"evidence\":\"Anna Wagner\"},\"full_name\":{\"value\":\"Anna Wagner\",\"confidence\":0.98,\"evidence\":\"Anna Wagner\"},\"job_title\":{\"value\":\"Projektingenieurin\",\"confidence\":0.97,\"evidence\":\"Projektingenieurin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Rhein Logistik G.m.b.H.\",\"confidence\":0.97,\"evidence\":\"Rhein Logistik G.m.b.H.\"},\"street\":{\"value\":\"Gewerbepark 21\",\"confidence\":0.97,\"evidence\":\"Gewerbepark 21\"},\"postal_code\":{\"value\":\"50667\",\"confidence\":0.98,\"evidence\":\"50667 Köln\"},\"city\":{\"value\":\"Köln\",\"confidence\":0.98,\"evidence\":\"50667 Köln\"},\"country\":{\"value\":\"Deutschland\",\"confidence\":0.97,\"evidence\":\"Deutschland\"},\"website\":{\"value\":\"rhein-logistik.example\",\"confidence\":0.95,\"evidence\":\"rhein-logistik.example\"}},\"emails\":[{\"value\":\"annaw@rhein-logistik.example\",\"confidence\":0.95,\"evidence\":\"E-Mail annaw@rhein-logistik.example\"}],\"phones\":[{\"value\":\"089 99998754\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tel. 089 99998754\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 793,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 6572
+}

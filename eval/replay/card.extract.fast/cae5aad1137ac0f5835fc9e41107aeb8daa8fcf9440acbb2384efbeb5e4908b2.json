@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:03.792Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.95,\"evidence\":\"Dr George Wilson\"},\"given_name\":{\"value\":\"George\",\"confidence\":0.97,\"evidence\":\"Dr George Wilson\"},\"family_name\":{\"value\":\"Wilson\",\"confidence\":0.97,\"evidence\":\"Dr George Wilson\"},\"full_name\":{\"value\":\"Dr George Wilson\",\"confidence\":0.97,\"evidence\":\"Dr George Wilson\"},\"job_title\":{\"value\":\"Business Development Manager\",\"confidence\":0.97,\"evidence\":\"Business Development Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Pennine Instruments Limited\",\"confidence\":0.97,\"evidence\":\"Pennine Instruments Limited\"},\"street\":{\"value\":\"14 Riverside Way\",\"confidence\":0.95,\"evidence\":\"14 Riverside Way\"},\"postal_code\":{\"value\":\"M1 1AE\",\"confidence\":0.95,\"evidence\":\"Manchester M1 1AE\"},\"city\":{\"value\":\"Manchester\",\"confidence\":0.95,\"evidence\":\"Manchester M1 1AE\"},\"country\":{\"value\":\"United Kingdom\",\"confidence\":0.95,\"evidence\":\"United Kingdom\"},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[{\"value\":\"george.wilson@pennine-instrume.example\",\"confidence\":0.8,\"evidence\":\"E george.wilson@pennine-instrume.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0048\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"T +44 20 7946 0048\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 833,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1667
+ },
+ "recordedLatencyMs": 4636
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:29.086Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Theresa\",\"confidence\":0.97,\"evidence\":\"Theresa Wagner\"},\"family_name\":{\"value\":\"Wagner\",\"confidence\":0.97,\"evidence\":\"Theresa Wagner\"},\"full_name\":{\"value\":\"Theresa Wagner\",\"confidence\":0.97,\"evidence\":\"Theresa Wagner\"},\"job_title\":{\"value\":\"Leiterin Qualitätsmanagement\",\"confidence\":0.95,\"evidence\":\"Leiterin Qualitätsmanagement\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Inn Messtechnik GmbH\",\"confidence\":0.97,\"evidence\":\"Inn Messtechnik GmbH\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.inn-messtech.example\",\"confidence\":0.9,\"evidence\":\"www.inn-messtech.example\"}},\"emails\":[{\"value\":\"theresa.wagner@inn-messtech.example\",\"confidence\":0.85,\"evidence\":\"E-Mail theresa.wagner@inn-messtech.example (printed across two lines as \\\"theresa.wagner@inn-\\\" / \\\"messtech.example\\\")\"}],\"phones\":[{\"value\":\"+43 20 445 4051\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tel. +43 20 445 4051\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1209,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 6903
+}

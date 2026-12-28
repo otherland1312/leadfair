@@ -1,0 +1,15 @@
+# Secret scan settings (gitleaks, run in CI on every push and pull request).
+# The default rules apply. Three test fixtures look like secrets but are not, so they are allowed by their exact value:
+# the ticket secret from the public pretix API documentation example, a made-up 64-hex APNs device token, and the
+# placeholder Stripe key that the console tests send to stripe-mock.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test fixtures that look like secrets"
+regexTarget = "match"
+regexes = [
+  '''z3fsn8jyufm5kpk768q69gkbyr5f4h6w''',
+  '''a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90''',
+  '''sk_test_e2econsole''',
+]

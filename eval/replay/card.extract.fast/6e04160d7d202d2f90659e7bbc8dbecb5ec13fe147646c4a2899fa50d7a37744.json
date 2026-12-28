@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:04.030Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"静\",\"confidence\":0.9,\"evidence\":\"王静\"},\"family_name\":{\"value\":\"王\",\"confidence\":0.9,\"evidence\":\"王静\"},\"full_name\":{\"value\":\"王静\",\"confidence\":0.95,\"evidence\":\"王静\"},\"job_title\":{\"value\":\"总经理\",\"confidence\":0.95,\"evidence\":\"总经理\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"宏达机械有限公司\",\"confidence\":0.95,\"evidence\":\"宏达机械有限公司\"},\"street\":{\"value\":\"天河区天河路385号\",\"confidence\":0.9,\"evidence\":\"天河区天河路385号\"},\"postal_code\":{\"value\":\"510620\",\"confidence\":0.9,\"evidence\":\"广州市 510620\"},\"city\":{\"value\":\"广州市\",\"confidence\":0.9,\"evidence\":\"广州市 510620\"},\"country\":{\"value\":\"中国\",\"confidence\":0.95,\"evidence\":\"中国\"},\"website\":{\"value\":\"hongda.example\",\"confidence\":0.9,\"evidence\":\"hongda.example\"}},\"emails\":[{\"value\":\"jing.wang@hongda.example\",\"confidence\":0.9,\"evidence\":\"邮箱 jing.wang@hongda.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1054,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 5255
+}

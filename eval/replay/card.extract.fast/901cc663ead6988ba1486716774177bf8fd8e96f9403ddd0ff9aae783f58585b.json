@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:22.693Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"花子\",\"confidence\":0.95,\"evidence\":\"中村 花子\"},\"family_name\":{\"value\":\"中村\",\"confidence\":0.95,\"evidence\":\"中村 花子\"},\"full_name\":{\"value\":\"中村 花子\",\"confidence\":0.95,\"evidence\":\"中村 花子\"},\"job_title\":{\"value\":\"主任技師\",\"confidence\":0.95,\"evidence\":\"主任技師\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"ミライシステムズ合同会社\",\"confidence\":0.95,\"evidence\":\"ミライシステムズ合同会社\"},\"street\":{\"value\":\"北区梅田3-1-1\",\"confidence\":0.9,\"evidence\":\"北区梅田3-1-1\"},\"postal_code\":{\"value\":\"105-0011\",\"confidence\":0.93,\"evidence\":\"〒105-0011 東京都\"},\"city\":{\"value\":\"東京都\",\"confidence\":0.85,\"evidence\":\"〒105-0011 東京都\"},\"country\":{\"value\":\"日本\",\"confidence\":0.9,\"evidence\":\"日本\"},\"website\":{\"value\":\"mirai.example\",\"confidence\":0.9,\"evidence\":\"mirai.example\"}},\"emails\":[{\"value\":\"h.nakamura@mirai.example\",\"confidence\":0.93,\"evidence\":\"E-mail h.nakamura@mirai.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1047,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1667
+ },
+ "recordedLatencyMs": 5069
+}

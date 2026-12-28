@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:19.900Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Élodie\",\"confidence\":0.98,\"evidence\":\"Élodie Lefèvre\"},\"family_name\":{\"value\":\"Lefèvre\",\"confidence\":0.98,\"evidence\":\"Élodie Lefèvre\"},\"full_name\":{\"value\":\"Élodie Lefèvre\",\"confidence\":0.98,\"evidence\":\"Élodie Lefèvre\"},\"job_title\":{\"value\":\"Responsable achats\",\"confidence\":0.97,\"evidence\":\"Responsable achats\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Lyonnaise Emballage SA\",\"confidence\":0.97,\"evidence\":\"Lyonnaise Emballage SA\"},\"street\":{\"value\":\"45 avenue des Champs\",\"confidence\":0.93,\"evidence\":\"45 avenue des Champs\"},\"postal_code\":{\"value\":\"75008\",\"confidence\":0.95,\"evidence\":\"75008 Paris\"},\"city\":{\"value\":\"Paris\",\"confidence\":0.97,\"evidence\":\"75008 Paris\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"lyonnaise-emballag.example\",\"confidence\":0.9,\"evidence\":\"lyonnaise-emballag.example\"}},\"emails\":[{\"value\":\"elodiel@lyonnaise-emballag.example\",\"confidence\":0.9,\"evidence\":\"Courriel elodiel@lyonnaise-emballag.example\"}],\"phones\":[{\"value\":\"+33 3 53 01 41 41\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tél. +33 3 53 01 41 41\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 816,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 8538
+}

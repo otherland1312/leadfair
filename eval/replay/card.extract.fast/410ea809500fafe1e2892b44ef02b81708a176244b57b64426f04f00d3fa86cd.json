@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:05.103Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Lena\",\"confidence\":0.97,\"evidence\":\"Lena Hoffmann\"},\"family_name\":{\"value\":\"Hoffmann\",\"confidence\":0.97,\"evidence\":\"Lena Hoffmann\"},\"full_name\":{\"value\":\"Lena Hoffmann\",\"confidence\":0.97,\"evidence\":\"Lena Hoffmann\"},\"job_title\":{\"value\":\"Marketing Managerin\",\"confidence\":0.95,\"evidence\":\"Marketing Managerin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"NORDLICHT\",\"confidence\":0.93,\"evidence\":\"NORDLICHT\"},\"street\":{\"value\":\"Brook 3\",\"confidence\":0.9,\"evidence\":\"Brook 3\"},\"postal_code\":{\"value\":\"20457\",\"confidence\":0.93,\"evidence\":\"20457 Hamburg\"},\"city\":{\"value\":\"Hamburg\",\"confidence\":0.95,\"evidence\":\"20457 Hamburg\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"nordlicht.example\",\"confidence\":0.93,\"evidence\":\"nordlicht.example\"}},\"emails\":[{\"value\":\"lena.hoffmann@nordlicht-group.example\",\"confidence\":0.92,\"evidence\":\"lena.hoffmann@nordlicht-group.example\"}],\"phones\":[{\"value\":\"+49 89 99998785\",\"type\":\"other\",\"confidence\":0.85,\"evidence\":\"+49 89 99998785\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 775,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2242
+ },
+ "recordedLatencyMs": 6047
+}

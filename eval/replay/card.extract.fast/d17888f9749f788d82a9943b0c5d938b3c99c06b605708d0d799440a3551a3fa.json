@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:08.092Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Theresa\",\"confidence\":0.97,\"evidence\":\"Theresa Wagner\"},\"family_name\":{\"value\":\"Wagner\",\"confidence\":0.97,\"evidence\":\"Theresa Wagner\"},\"full_name\":{\"value\":\"Theresa Wagner\",\"confidence\":0.97,\"evidence\":\"Theresa Wagner\"},\"job_title\":{\"value\":\"Leiterin Qualitätsmanagement\",\"confidence\":0.95,\"evidence\":\"Leiterin Qualitätsmanagement\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Donau Holztechnik AG\",\"confidence\":0.97,\"evidence\":\"Donau Holztechnik AG\"},\"street\":{\"value\":\"Industriezeile 8\",\"confidence\":0.93,\"evidence\":\"Industriezeile 8\"},\"postal_code\":{\"value\":\"4020\",\"confidence\":0.93,\"evidence\":\"A-4020 Linz\"},\"city\":{\"value\":\"Linz\",\"confidence\":0.95,\"evidence\":\"A-4020 Linz\"},\"country\":{\"value\":\"A\",\"confidence\":0.85,\"evidence\":\"A-4020 Linz\"},\"website\":{\"value\":\"donau-holztech.example\",\"confidence\":0.85,\"evidence\":\"donau-holztech.example\"}},\"emails\":[{\"value\":\"theresa.wagner@donau-holztech.example\",\"confidence\":0.85,\"evidence\":\"E-Mail theresa.wagner@donau-holztech.example\"}],\"phones\":[{\"value\":\"+43 20 847 5098\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +43 20 847 5098\"},{\"value\":\"+43 23 276 5265\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"Mobil +43 23 276 5265\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1383,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1805
+ },
+ "recordedLatencyMs": 7074
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:16.586Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jennifer\",\"confidence\":0.97,\"evidence\":\"Jennifer Williams\"},\"family_name\":{\"value\":\"Williams\",\"confidence\":0.97,\"evidence\":\"Jennifer Williams\"},\"full_name\":{\"value\":\"Jennifer Williams\",\"confidence\":0.97,\"evidence\":\"Jennifer Williams\"},\"job_title\":{\"value\":\"Purchasing Agent\",\"confidence\":0.96,\"evidence\":\"Purchasing Agent\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Liberty Technologies Corp.\",\"confidence\":0.96,\"evidence\":\"Liberty Technologies Corp.\"},\"street\":{\"value\":\"2500 Commerce Blvd, Suite 300\",\"confidence\":0.95,\"evidence\":\"2500 Commerce Blvd, Suite 300\"},\"postal_code\":{\"value\":\"78701\",\"confidence\":0.95,\"evidence\":\"Austin, TX 78701\"},\"city\":{\"value\":\"Austin, TX\",\"confidence\":0.9,\"evidence\":\"Austin, TX 78701\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.liberty-technolo.example\",\"confidence\":0.95,\"evidence\":\"www.liberty-technolo.example\"}},\"emails\":[{\"value\":\"jennifer.williams@liberty-technolo.example\",\"confidence\":0.93,\"evidence\":\"E jennifer.williams@liberty-technolo.example\"}],\"phones\":[{\"value\":\"+1 312 555 0121\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +1 312 555 0121\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 854,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1667
+ },
+ "recordedLatencyMs": 4287
+}

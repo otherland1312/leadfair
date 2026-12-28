@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:48.274Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Lea\",\"confidence\":0.97,\"evidence\":\"Lea Hoffmann\"},\"family_name\":{\"value\":\"Hoffmann\",\"confidence\":0.97,\"evidence\":\"Lea Hoffmann\"},\"full_name\":{\"value\":\"Lea Hoffmann\",\"confidence\":0.97,\"evidence\":\"Lea Hoffmann\"},\"job_title\":{\"value\":\"Produktmanagerin\",\"confidence\":0.95,\"evidence\":\"Produktmanagerin\"},\"department\":{\"value\":\"Beschaffung\",\"confidence\":0.9,\"evidence\":\"Abteilung Beschaffung\"},\"company\":{\"value\":\"Weser Maschinenbau SE\",\"confidence\":0.95,\"evidence\":\"Weser Maschinenbau SE\"},\"street\":{\"value\":\"Hauptstraße 87\",\"confidence\":0.95,\"evidence\":\"Hauptstraße 87\"},\"postal_code\":{\"value\":\"70173\",\"confidence\":0.95,\"evidence\":\"70173 Stuttgart\"},\"city\":{\"value\":\"Stuttgart\",\"confidence\":0.95,\"evidence\":\"70173 Stuttgart\"},\"country\":{\"value\":\"Deutschland\",\"confidence\":0.95,\"evidence\":\"Deutschland\"},\"website\":{\"value\":\"www.weser-maschine.example\",\"confidence\":0.9,\"evidence\":\"www.weser-maschine.example\"}},\"emails\":[{\"value\":\"leah@weser-maschine.example\",\"confidence\":0.8,\"evidence\":\"E-Mail leah@weser-maschine.example\"}],\"phones\":[{\"value\":\"+49 171 3920026\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"Mobil +49 171 3920026\"},{\"value\":\"+49 89 99986871\",\"type\":\"landline\",\"confidence\":0.6,\"evidence\":\"Tel. +49 89 99986871\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1850,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1802
+ },
+ "recordedLatencyMs": 8721
+}

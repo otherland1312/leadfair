@@ -1,0 +1,86 @@
+# US-248/AC4 (D36): booth staff set their own Teams address on the phone
+# (Settings → "My Teams address"): another address in the workspace's sign-in domain is saved; an address outside it
+# is refused with the app's sentence (an admin sets it in the console); back to the sign-in e-mail.
+appId: app.leadfair.capture
+name: "US-248/AC4 booth staff set their own Teams address in the phone settings; outside the sign-in domains only an admin can"
+tags:
+  - US-248/AC4
+  - e2e-device
+---
+- runFlow: _login.yaml
+# the login ends on the camera: close it, then Settings
+- tapOn:
+    id: "scan-close"
+- extendedWaitUntil:
+    notVisible:
+      id: "event-pill"
+    timeout: 8000
+- tapOn:
+    id: "tab-settings"
+- scrollUntilVisible:
+    element:
+      id: "settings-teams"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    id: "settings-teams-current"
+- tapOn:
+    id: "settings-teams-custom"
+- longPressOn:
+    id: "settings-teams-input"
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 60
+- inputText: "ceo@kessler-elsewhere.de"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "settings-teams-save"
+    centerElement: true
+- tapOn:
+    id: "settings-teams-save"
+- extendedWaitUntil:
+    visible:
+      id: "settings-teams-error"
+    timeout: 10000
+- assertVisible: ".*outside your company's sign-in domains.*"
+- takeScreenshot: results/us248-own-teams-refused
+# clear the field: the cursor lands where the tap was, so select everything first
+- longPressOn:
+    id: "settings-teams-input"
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 60
+- inputText: "lisa.teams@demo.test"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "settings-teams-save"
+    centerElement: true
+- tapOn:
+    id: "settings-teams-save"
+- extendedWaitUntil:
+    visible:
+      id: "settings-teams-saved"
+    timeout: 10000
+- assertVisible: "lisa.teams@demo.test"
+- takeScreenshot: results/us248-own-teams-saved
+- scrollUntilVisible:
+    element:
+      id: "settings-teams-default"
+    direction: UP
+    centerElement: true
+- tapOn:
+    id: "settings-teams-default"
+- scrollUntilVisible:
+    element:
+      id: "settings-teams-save"
+    centerElement: true
+- tapOn:
+    id: "settings-teams-save"
+- extendedWaitUntil:
+    visible:
+      id: "settings-teams-saved"
+    timeout: 10000

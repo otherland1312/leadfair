@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:57.417Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"es\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Ana Belén\",\"confidence\":0.85,\"evidence\":\"Ana Belén Ruiz Navarro\"},\"family_name\":{\"value\":\"Ruiz Navarro\",\"confidence\":0.9,\"evidence\":\"Ana Belén Ruiz Navarro\"},\"full_name\":{\"value\":\"Ana Belén Ruiz Navarro\",\"confidence\":0.98,\"evidence\":\"Ana Belén Ruiz Navarro\"},\"job_title\":{\"value\":\"Jefa de Compras\",\"confidence\":0.97,\"evidence\":\"Jefa de Compras\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Talleres Ebro S.L.\",\"confidence\":0.97,\"evidence\":\"Talleres Ebro S.L.\"},\"street\":{\"value\":\"Polígono Plaza, Calle Bari 22\",\"confidence\":0.95,\"evidence\":\"Polígono Plaza, Calle Bari 22\"},\"postal_code\":{\"value\":\"50197\",\"confidence\":0.97,\"evidence\":\"50197 Zaragoza\"},\"city\":{\"value\":\"Zaragoza\",\"confidence\":0.97,\"evidence\":\"50197 Zaragoza\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.talleresebro.example\",\"confidence\":0.97,\"evidence\":\"www.talleresebro.example\"}},\"emails\":[{\"value\":\"abruiz@talleresebro.example\",\"confidence\":0.93,\"evidence\":\"abruiz@talleresebro.example\"}],\"phones\":[{\"value\":\"207 290 689\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. 207 290 689\"},{\"value\":\"212 645 501\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Móvil 212 645 501\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 877,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2361
+ },
+ "recordedLatencyMs": 9548
+}

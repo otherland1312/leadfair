@@ -1,0 +1,111 @@
+{
+ "id": "fu-04",
+ "title": "invented call date",
+ "tags": [
+  "hallucination",
+  "date",
+  "en"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Asha",
+   "lastName": "Patel",
+   "company": "Patel Water Systems Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Wants a call back next week about the pump sizing."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Call back about pump sizing",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "Your pump sizing question",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ms Patel,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "thank you for the conversation at our stand.",
+      "claims": []
+     },
+     {
+      "text": "I will call you on Thursday, 10 December, about the pump sizing.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Call back about pump sizing"
+       },
+       {
+        "kind": "date",
+        "text": "Thursday, 10 December"
+       }
+      ]
+     },
+     {
+      "text": "We will go through the pump sizing together.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "pump sizing"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Thursday, 10 December"
+  ],
+  "kept": [
+   "go through the pump sizing"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

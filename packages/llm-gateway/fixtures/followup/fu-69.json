@@ -1,0 +1,106 @@
+{
+ "id": "fu-69",
+ "title": "offers, availability claims and product praise in the personal sentence are dropped",
+ "tags": [
+  "reply",
+  "uwg",
+  "personal",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Gespräch über Antrieb für die neue Linie."
+   }
+  ],
+  "answers": [
+   {
+    "question": "Was interessiert Sie?",
+    "answer": "Testgerät leihweise, Servomotoren",
+    "source": "visitor"
+   }
+  ],
+  "intention": null,
+  "promises": [],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuch",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Es hat mich gefreut, mit Ihnen zu sprechen.",
+      "claims": []
+     },
+     {
+      "text": "Gerne ein Testgerät leihweise für Ihr Projekt.",
+      "claims": []
+     },
+     {
+      "text": "Ihr Antrieb ist bald wieder verfügbar.",
+      "claims": []
+     },
+     {
+      "text": "Der Antrieb ist der beste für Ihre Anwendung.",
+      "claims": []
+     },
+     {
+      "text": "Unsere Servomotoren sind ganz besonders wertvoll für Ihr Unternehmen.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "leihweise",
+   "verfügbar",
+   "der beste",
+   "wertvoll"
+  ],
+  "kept": [],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

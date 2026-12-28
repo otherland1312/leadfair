@@ -1,0 +1,30 @@
+{
+  "_comment": "Shape of GET /api/v1/organizers/{o}/events/{e}/orderpositions/?pseudonymization_id=... (pretix REST API docs). Synthetic data.",
+  "found": {
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 23442,
+        "order": "ABC12",
+        "positionid": 1,
+        "item": 1345,
+        "attendee_name": "Marta Kowalska",
+        "attendee_name_parts": { "_scheme": "given_family", "given_name": "Marta", "family_name": "Kowalska" },
+        "attendee_email": "m.kowalska@pol-logistyka.example",
+        "company": "Pol-Logistyka Sp. z o.o.",
+        "street": "ul. Prosta 1",
+        "zipcode": "00-001",
+        "city": "Warszawa",
+        "country": "PL",
+        "secret": "z3fsn8jyufm5kpk768q69gkbyr5f4h6w",
+        "pseudonymization_id": "MQLJKW8VU3",
+        "answers": [
+          { "question": 12, "question_identifier": "JOBTITLE", "answer": "Supply Chain Manager", "options": [] }
+        ]
+      }
+    ]
+  },
+  "empty": { "count": 0, "next": null, "previous": null, "results": [] }
+}

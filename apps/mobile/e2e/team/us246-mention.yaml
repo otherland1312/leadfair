@@ -1,0 +1,70 @@
+# US-246/AC1: typing "@" in a conversation's notes opens the event team picker; the note carries the mention
+# (checked through the API). The other way: Jonas mentions the phone's login; the phone shows "Mentioned you" (and a
+# local notification, checked by the runner); a tap opens the conversation.
+appId: app.leadfair.capture
+name: "US-246/AC1 @mention picker from the event team while typing; a mention of me shows 'Mentioned you' (and a notification) and opens the conversation"
+tags:
+  - US-246/AC1
+  - e2e-device
+---
+- runFlow: _login.yaml
+- openLink: "leadfair://conversation/${EMMA}"
+- extendedWaitUntil:
+    visible:
+      id: "note-composer-input"
+    timeout: 30000
+- tapOn:
+    id: "note-composer-input"
+- inputText: "@Jo"
+- extendedWaitUntil:
+    visible:
+      id: "note-composer-mention-${JONAS_ID}"
+    timeout: 10000
+- tapOn:
+    id: "note-composer-mention-${JONAS_ID}"
+- inputText: "can you come to booth 3?"
+- tapOn:
+    id: "note-composer-send"
+- extendedWaitUntil:
+    visible: ".*@Jonas Weber can you come to booth 3.*"
+    timeout: 10000
+- runScript:
+    file: api.js
+    env:
+      ACTION: check-mention
+- hideKeyboard
+- back
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- runFlow:
+    when:
+      notVisible:
+        id: "verdict-slot"
+    commands:
+      - tapOn:
+          id: "tab-index"
+- runScript:
+    file: api.js
+    env:
+      ACTION: mention
+      LEAD: ${LEA}
+- extendedWaitUntil:
+    visible:
+      id: "mentions-title"
+    timeout: 20000
+- takeScreenshot: results/us246-mentioned-you
+- tapOn: ".*@Booth can you take this visitor over.*"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-header"
+    timeout: 10000
+- back
+- extendedWaitUntil:
+    notVisible:
+      id: "mentions-title"
+    timeout: 10000

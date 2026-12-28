@@ -1,0 +1,58 @@
+# US-206 a visitor who does not want to be scanned: "No scan" opens a short form (company, interest, optional
+# name/e-mail); the visitor types their own details on a screen that shows no other lead; no image is stored.
+appId: app.leadfair.capture
+name: "US-206/AC1 US-206/AC3 no scan: short form, visitor types own details, no other lead shown, no image"
+tags:
+  - US-206/AC1
+  - US-206/AC3
+  - e2e-device
+---
+- runFlow: _list.yaml
+- tapOn:
+    id: "list-noscan"
+- extendedWaitUntil:
+    visible:
+      id: "noscan-company"
+    timeout: 8000
+- inputText: "Quiet Visitor AG"
+- tapOn:
+    id: "noscan-interest-0"
+- tapOn:
+    id: "noscan-visitor-open"
+- extendedWaitUntil:
+    visible:
+      id: "noscan-visitor"
+    timeout: 5000
+# the visitor's room: no list, no other lead, no rating, no type chip
+- assertNotVisible:
+    id: "list-title"
+- assertNotVisible:
+    id: "verdict-slot"
+- assertNotVisible:
+    id: "lead-type"
+- assertNotVisible: "Tina Typein"
+# the visitor is told what happens to their data
+- assertVisible:
+    id: "noscan-visitor-notice"
+- inputText: "Vera"
+- tapOn:
+    id: "noscan-email"
+- inputText: "vera@quiet.test"
+- hideKeyboard
+- takeScreenshot: results/us206-visitor
+- tapOn:
+    id: "visitor-giveback"
+- tapOn:
+    id: "noscan-save"
+# a person now: the privacy notice + consent step follows and completes the conversation
+- extendedWaitUntil:
+    visible:
+      id: "noscan-consent"
+    timeout: 5000
+- tapOn:
+    id: "lead-complete"
+- extendedWaitUntil:
+    visible: "Vera"
+    timeout: 8000
+# marked as a no-scan conversation
+- assertVisible: ".*No scan.*"

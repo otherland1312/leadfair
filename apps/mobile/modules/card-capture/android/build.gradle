@@ -1,0 +1,45 @@
+// LeadFair card capture: CameraX analyser + card quad detection + perspective warp +
+// ML Kit text recognition v2 and barcode scanning, all bundled (no Play-services download, works
+// offline). CameraX matches expo-camera's version so both share one copy.
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.leadfair'
+version = '0.1.0'
+
+android {
+  namespace "app.leadfair.cardcapture"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+    consumerProguardFiles "proguard-rules.pro"
+  }
+  // fixture frame source: only in fixture builds (-PleadfairEn1=true); store builds do not contain
+  // the class at all. e2e/lib/build-android.sh verifies this on the built APK.
+  if ((findProperty('leadfairEn1') ?: 'false').toString() == 'true') {
+    sourceSets { main { java.srcDirs += 'src/en1/java' } }
+  }
+  testOptions {
+    unitTests.returnDefaultValues = true
+  }
+}
+
+configurations.configureEach {
+  resolutionStrategy.force "com.google.guava:listenablefuture:1.0"
+}
+
+dependencies {
+  def camerax_version = "1.6.0"
+  implementation "androidx.camera:camera-core:${camerax_version}"
+  implementation "androidx.camera:camera-camera2:${camerax_version}"
+  implementation "androidx.camera:camera-lifecycle:${camerax_version}"
+  implementation "androidx.camera:camera-view:${camerax_version}"
+  implementation "androidx.exifinterface:exifinterface:1.4.2"
+  implementation "androidx.appcompat:appcompat:1.7.1"
+  implementation "com.google.mlkit:text-recognition:16.0.1"
+  implementation "com.google.mlkit:barcode-scanning:17.3.0"
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+  testImplementation 'junit:junit:4.13.2'
+}

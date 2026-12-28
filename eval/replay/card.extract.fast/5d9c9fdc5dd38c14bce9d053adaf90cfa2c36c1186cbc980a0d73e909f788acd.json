@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:59.927Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.93,\"evidence\":\"Dr Isla Brown\"},\"given_name\":{\"value\":\"Isla\",\"confidence\":0.95,\"evidence\":\"Dr Isla Brown\"},\"family_name\":{\"value\":\"Brown\",\"confidence\":0.95,\"evidence\":\"Dr Isla Brown\"},\"full_name\":{\"value\":\"Isla Brown\",\"confidence\":0.95,\"evidence\":\"Dr Isla Brown\"},\"job_title\":{\"value\":\"Sales Director\",\"confidence\":0.95,\"evidence\":\"Sales Director\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Kestrel Components PLC\",\"confidence\":0.95,\"evidence\":\"Kestrel Components PLC\"},\"street\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.kestrel-componen.example\",\"confidence\":0.7,\"evidence\":\"www.kestrel-componen.example\"}},\"emails\":[{\"value\":\"i.brown@kestrel-componen.example\",\"confidence\":0.7,\"evidence\":\"E i.brown@kestrel-componen.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0456\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"T +44 20 7946 0456\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 790,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1667
+ },
+ "recordedLatencyMs": 5610
+}

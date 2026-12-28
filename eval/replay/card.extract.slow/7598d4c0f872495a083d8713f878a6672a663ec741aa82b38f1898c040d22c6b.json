@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:44.223Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Robert\",\"confidence\":0.99,\"evidence\":\"Robert Garcia\"},\"family_name\":{\"value\":\"Garcia\",\"confidence\":0.99,\"evidence\":\"Robert Garcia\"},\"full_name\":{\"value\":\"Robert Garcia\",\"confidence\":0.99,\"evidence\":\"Robert Garcia\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Liberty Robotics LLC\",\"confidence\":0.99,\"evidence\":\"Liberty Robotics LLC\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.liberty-robotics.example\",\"confidence\":0.97,\"evidence\":\"www.liberty-robotics.example\"}},\"emails\":[{\"value\":\"robert.garcia@liberty-robotics.example\",\"confidence\":0.95,\"evidence\":\"E robert.garcia@liberty-robotics.example\"}],\"phones\":[{\"value\":\"(312) 555-0113\",\"type\":\"landline\",\"confidence\":0.8,\"evidence\":\"T (312) 555-0113\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 731,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1731
+ },
+ "recordedLatencyMs": 6975
+}

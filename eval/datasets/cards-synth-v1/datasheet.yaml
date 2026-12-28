@@ -1,0 +1,112 @@
+name: cards-synth-v1
+split: dev (tuning allowed; never report as the headline)
+source: "synthetic: rendered from generated identities (REQ-NF-066 source b)"
+legal_basis: "synthetic data, no personal data: fictional names and companies;
+  every e-mail and web domain uses the reserved .example TLD (RFC 2606, RFC
+  6761), so no address resolves; phone numbers come from regulator ranges for
+  fiction where a country has them, otherwise from leading digits that no
+  national numbering plan allocates (see phone_sources)"
+count: 161
+licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for the card
+  images and labels; the generator code is AGPL-3.0-only like the rest of the
+  repository
+phone_sources:
+  - "DE: Bundesnetzagentur, Mitteilung 148/2021, Rufnummern für
+    Medienproduktionen (Drama Numbers), Amtsblatt 07/2021 of 14 April 2021"
+  - "FR: Arcep, Plan national de numérotation (decision 2018-0881, version of 1
+    January 2026), numéros pour œuvres audiovisuelles: 01 99 00, 02 61 91, 03 53
+    01, 04 65 71, 05 36 49, 06 39 98"
+  - "GB: Ofcom, Telephone numbers for use in TV and radio drama programmes
+    (https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-dr\
+    ama)"
+  - "NANPA: 555-0100 to 555-0199 are reserved for fictitious use (any area code)"
+  - "other countries (no regulator range found): leading digits outside every
+    allocated range of the national numbering plan according to the
+    libphonenumber-js 1.13.15 metadata; the number has the usual length and is
+    not assigned to any line (eval/src/generate/fictional-phones.ts)"
+date: 2026-12-28
+generator:
+  version: cards-synth-gen 1.1.0
+  seed: 20261127
+  script: eval/src/generate/main.ts
+  renderer: Chromium 151.0.7922.34 (playwright-core 1.65.1)
+  image: JPEG q78, 1024x768
+  fonts:
+    - Bitstream Vera Serif
+    - Cantarell
+    - DejaVu Math TeX Gyre
+    - DejaVu Sans
+    - DejaVu Sans Mono
+    - DejaVu Sans,DejaVu Sans Condensed
+    - DejaVu Sans,DejaVu Sans Light
+    - DejaVu Serif
+    - DejaVu Serif,DejaVu Serif Condensed
+    - Fira Sans
+    - Liberation Mono
+    - Liberation Sans
+    - Liberation Serif
+    - Noto Sans
+    - Noto Sans CJK JP
+    - Noto Sans CJK SC
+changes:
+  - "1.1.0: e-mail and web domains all use .example, phone numbers replaced by
+    fictional ones (phone_sources); every other field and random choice is
+    unchanged; replay fixtures re-recorded and the regression baseline
+    rewritten"
+  - "1.1.0: card-160 relabelled from unreadable to partially legible
+    (LABEL_FIXES in eval/src/generate/main.ts)"
+device_signals: deviceOcr is SIMULATED device OCR (printed lines with injected
+  character swaps and dropped lines), not Apple Vision / ML Kit output; deviceQr
+  is the decoded QR payload for vCard QR codes
+composition:
+  by_country:
+    AT: 16
+    CH: 16
+    CN: 15
+    DE: 16
+    FR: 18
+    GB: 17
+    IT: 16
+    JP: 16
+    PL: 16
+    US: 15
+  by_language:
+    de: 48
+    en: 32
+    fr: 18
+    it: 16
+    ja: 16
+    pl: 16
+    zh: 15
+  by_layout:
+    badge: 20
+    centered: 27
+    cjk: 12
+    classic: 31
+    logo-left: 34
+    split: 29
+    vertical: 8
+  by_tag:
+    blur: 33
+    caps: 26
+    dark: 27
+    faint-text: 5
+    glare: 34
+    heavy-blur-partial: 2
+    image-only: 10
+    injection: 15
+    logo-only: 5
+    ocr: 17
+    perspective: 55
+    qr: 20
+    rotated: 10
+    two-people: 6
+    unreadable: 3
+  with_device_ocr: 75
+known_gaps:
+  - no handwriting, no Cyrillic, no real camera noise; CSS
+    blur/glare/perspective approximate real photos
+  - benchmark target is 500 cards from 15+ countries (REQ-NF-005, ADR-007); this
+    set has 161 cards from 10 countries
+  - injection set here has 15 card images; REQ-NF-067 asks for >= 100 cases (the
+    text-level injection cases are unit tests in packages/extraction)

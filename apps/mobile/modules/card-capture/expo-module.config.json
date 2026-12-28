@@ -1,0 +1,5 @@
+{
+  "platforms": ["android", "apple"],
+  "android": { "modules": ["app.leadfair.cardcapture.CardCaptureModule"] },
+  "apple": { "modules": ["CardCaptureModule"] }
+}

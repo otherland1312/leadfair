@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:39.989Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"es\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"María José\",\"confidence\":0.85,\"evidence\":\"María José García López\"},\"family_name\":{\"value\":\"García López\",\"confidence\":0.9,\"evidence\":\"María José García López\"},\"full_name\":{\"value\":\"María José García López\",\"confidence\":0.98,\"evidence\":\"María José García López\"},\"job_title\":{\"value\":\"Directora de Compras\",\"confidence\":0.97,\"evidence\":\"Directora de Compras\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Industrias Levante S.L.\",\"confidence\":0.97,\"evidence\":\"Industrias Levante S.L.\"},\"street\":{\"value\":\"Calle de Colón 14, 3º\",\"confidence\":0.95,\"evidence\":\"Calle de Colón 14, 3º\"},\"postal_code\":{\"value\":\"46004\",\"confidence\":0.97,\"evidence\":\"46004 Valencia\"},\"city\":{\"value\":\"Valencia\",\"confidence\":0.97,\"evidence\":\"46004 Valencia\"},\"country\":{\"value\":\"España\",\"confidence\":0.97,\"evidence\":\"España\"},\"website\":{\"value\":\"industriaslevante.example\",\"confidence\":0.95,\"evidence\":\"industriaslevante.example\"}},\"emails\":[{\"value\":\"mjgarcia@industriaslevante.example\",\"confidence\":0.96,\"evidence\":\"mjgarcia@industriaslevante.example\"}],\"phones\":[{\"value\":\"+34 207 653 890\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. +34 207 653 890\"},{\"value\":\"+34 214 081 882\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Móvil +34 214 081 882\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 820,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2219
+ },
+ "recordedLatencyMs": 6284
+}

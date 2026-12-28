@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:25.935Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Ashley\",\"confidence\":0.97,\"evidence\":\"Ashley Martinez\"},\"family_name\":{\"value\":\"Martinez\",\"confidence\":0.97,\"evidence\":\"Ashley Martinez\"},\"full_name\":{\"value\":\"Ashley Martinez\",\"confidence\":0.97,\"evidence\":\"Ashley Martinez\"},\"job_title\":{\"value\":\"Purchasing Agent\",\"confidence\":0.96,\"evidence\":\"Purchasing Agent\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Summit Manufacturing LLC\",\"confidence\":0.97,\"evidence\":\"Summit Manufacturing LLC\"},\"street\":{\"value\":\"2500 Commerce Blvd, Suite 300\",\"confidence\":0.95,\"evidence\":\"2500 Commerce Blvd, Suite 300\"},\"postal_code\":{\"value\":\"78701\",\"confidence\":0.95,\"evidence\":\"Austin, TX 78701\"},\"city\":{\"value\":\"Austin, TX\",\"confidence\":0.9,\"evidence\":\"Austin, TX 78701\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"ashleym@summit-manufact.example\",\"confidence\":0.9,\"evidence\":\"E ashleym@summit-manufact.example\"}],\"phones\":[{\"value\":\"+1 312 555 0101\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +1 312 555 0101\"},{\"value\":\"+1 512 555 0114\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"M +1 512 555 0114\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 876,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 4389
+}

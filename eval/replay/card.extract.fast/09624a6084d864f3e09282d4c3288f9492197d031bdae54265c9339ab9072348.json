@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:37.316Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":2,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"由美\",\"confidence\":0.9,\"evidence\":\"田中 由美\"},\"family_name\":{\"value\":\"田中\",\"confidence\":0.9,\"evidence\":\"田中 由美\"},\"full_name\":{\"value\":\"田中 由美\",\"confidence\":0.92,\"evidence\":\"田中 由美\"},\"job_title\":{\"value\":\"部長\",\"confidence\":0.93,\"evidence\":\"部長\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"ミライ精機合同会社\",\"confidence\":0.92,\"evidence\":\"ミライ精機合同会社\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"日本\",\"confidence\":0.6,\"evidence\":\"日本\"},\"website\":{\"value\":\"www.mirai.example\",\"confidence\":0.93,\"evidence\":\"www.mirai.example\"}},\"emails\":[{\"value\":\"y.tanaka@mirai.example\",\"confidence\":0.93,\"evidence\":\"E-mail y.tanaka@mirai.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1199,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 6033
+}

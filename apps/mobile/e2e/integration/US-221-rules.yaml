@@ -1,0 +1,104 @@
+# Integration: the questionnaire rules on the phone, with the demo questionnaire
+# ("Budget confirmed?" shows only for "< 3 months"; interest and follow-up are required, timeline important).
+appId: app.leadfair.capture
+name: "US-221/AC1 US-221/AC2 a rule shows and hides a question in place and its hidden value is not sent; a missing required answer stops Next with 'Pick one to complete', an important one only warns"
+tags:
+  - US-221/AC1
+  - US-221/AC2
+env:
+  NAME_A: RulesA${RUN}
+  NAME_B: RulesB${RUN}
+---
+- runFlow: ../_harness/login-event.yaml
+# AC2 ------------------------------------------------------------------------------------------
+- tapOn:
+    id: "scan-typein"
+- tapOn:
+    id: "field-lastName"
+- inputText: ${NAME_A}
+- hideKeyboard
+- tapOn:
+    id: "lead-next"
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible: "Pick one to complete"
+    timeout: 5000
+- assertVisible: "Recommended: Purchase timeline"
+- tapOn:
+    id: "q-interest-0"
+- scrollUntilVisible:
+    element:
+      id: "q-followup-1"
+- tapOn:
+    id: "q-followup-1"
+- tapOn:
+    id: "lead-next"
+# the important timeline is still open: only a warning, the consent step comes
+- extendedWaitUntil:
+    visible:
+      id: "consent-no"
+    timeout: 5000
+- tapOn:
+    id: "consent-no"
+- tapOn:
+    id: "lead-complete"
+- runScript:
+    file: lead-of.js
+    env:
+      LAST_NAME: ${NAME_A}
+      HOST_API: ${HOST_API}
+      WANT_COMPLETED: "1"
+- assertTrue: ${output.found == "yes"}
+# AC1 ------------------------------------------------------------------------------------------
+- extendedWaitUntil:
+    visible:
+      id: "scan-typein"
+    timeout: 10000
+- tapOn:
+    id: "scan-typein"
+- tapOn:
+    id: "field-lastName"
+- inputText: ${NAME_B}
+- hideKeyboard
+- tapOn:
+    id: "lead-next"
+- assertNotVisible:
+    id: "q-budget"
+- tapOn:
+    id: "q-timeline-0"
+- extendedWaitUntil:
+    visible:
+      id: "q-budget"
+    timeout: 3000
+- tapOn:
+    id: "q-budget-0"
+- tapOn:
+    id: "q-timeline-1"
+- assertNotVisible:
+    id: "q-budget"
+- tapOn:
+    id: "q-interest-0"
+- scrollUntilVisible:
+    element:
+      id: "q-followup-1"
+- tapOn:
+    id: "q-followup-1"
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible:
+      id: "consent-no"
+    timeout: 5000
+- tapOn:
+    id: "consent-no"
+- tapOn:
+    id: "lead-complete"
+- runScript:
+    file: lead-of.js
+    env:
+      LAST_NAME: ${NAME_B}
+      HOST_API: ${HOST_API}
+      WANT_COMPLETED: "1"
+- assertTrue: ${output.found == "yes"}
+- assertTrue: ${output.exportedBudget == "empty"}

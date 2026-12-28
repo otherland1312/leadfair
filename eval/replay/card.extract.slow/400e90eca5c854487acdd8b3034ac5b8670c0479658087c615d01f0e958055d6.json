@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:46.547Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Katarzyna\",\"confidence\":0.98,\"evidence\":\"KATARZYNA SZYMAŃSKA\"},\"family_name\":{\"value\":\"Szymańska\",\"confidence\":0.98,\"evidence\":\"KATARZYNA SZYMAŃSKA\"},\"full_name\":{\"value\":\"KATARZYNA SZYMAŃSKA\",\"confidence\":0.98,\"evidence\":\"KATARZYNA SZYMAŃSKA\"},\"job_title\":{\"value\":\"Specjalista ds. Sprzedaży\",\"confidence\":0.97,\"evidence\":\"Specjalista ds. Sprzedaży\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tatry Systemy S.A.\",\"confidence\":0.98,\"evidence\":\"Tatry Systemy S.A.\"},\"street\":{\"value\":\"ul. Przemysłowa 5\",\"confidence\":0.97,\"evidence\":\"ul. Przemysłowa 5\"},\"postal_code\":{\"value\":\"00-950\",\"confidence\":0.97,\"evidence\":\"00-950 Warszawa\"},\"city\":{\"value\":\"Warszawa\",\"confidence\":0.98,\"evidence\":\"00-950 Warszawa\"},\"country\":{\"value\":\"Polska\",\"confidence\":0.97,\"evidence\":\"Polska\"},\"website\":{\"value\":\"www.tatry-systemy.example\",\"confidence\":0.95,\"evidence\":\"www.tatry-systemy.example\"}},\"emails\":[{\"value\":\"katarzyna.szymanska@tatry-systemy.example\",\"confidence\":0.95,\"evidence\":\"e-mail katarzyna.szymanska@tatry-systemy.example\"}],\"phones\":[{\"value\":\"+48 200 010 084\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"tel. +48 200 010 084\"},{\"value\":\"+48 275 381 561\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"kom. +48 275 381 561\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 924,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1793
+ },
+ "recordedLatencyMs": 6548
+}

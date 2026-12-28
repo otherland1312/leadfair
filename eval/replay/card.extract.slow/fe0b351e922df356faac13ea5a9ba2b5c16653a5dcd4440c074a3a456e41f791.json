@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:41:55.405Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"静\",\"confidence\":0.95,\"evidence\":\"王静\"},\"family_name\":{\"value\":\"王\",\"confidence\":0.95,\"evidence\":\"王静\"},\"full_name\":{\"value\":\"王静\",\"confidence\":0.98,\"evidence\":\"王静\"},\"job_title\":{\"value\":\"销售经理\",\"confidence\":0.97,\"evidence\":\"销售经理\"},\"department\":{\"value\":\"销售部\",\"confidence\":0.95,\"evidence\":\"销售部\"},\"company\":{\"value\":\"宏达自动化股份有限公司\",\"confidence\":0.97,\"evidence\":\"宏达自动化股份有限公司\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"j.wang@hongda.example\",\"confidence\":0.96,\"evidence\":\"邮箱 j.wang@hongda.example\"}],\"phones\":[{\"value\":\"262 4140 4810\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"电话 262 4140 4810\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 693,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1648
+ },
+ "recordedLatencyMs": 6570
+}

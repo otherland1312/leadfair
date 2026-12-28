@@ -1,0 +1,93 @@
+{
+ "id": "fu-12",
+ "title": "invented certification acronym",
+ "tags": [
+  "hallucination",
+  "acronym",
+  "en"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Asha",
+   "lastName": "Patel",
+   "company": "Patel Water Systems Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Needs pumps for a chemical plant."
+   }
+  ],
+  "answers": [],
+  "intention": "Pumps for a chemical plant",
+  "promises": [],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "Pumps for your chemical plant",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ms Patel,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "thank you for telling us about your chemical plant.",
+      "claims": [
+       {
+        "kind": "fact",
+        "text": "chemical plant"
+       }
+      ]
+     },
+     {
+      "text": "Our ATEX-certified version fits your plant.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "ATEX"
+  ],
+  "kept": [
+   "your chemical plant"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

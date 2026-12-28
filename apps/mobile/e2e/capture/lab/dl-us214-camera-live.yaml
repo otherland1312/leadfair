@@ -1,0 +1,25 @@
+# PENDING (device-lab): US-214 AC3 camera live <= 1 s warm, <= 1.5 s after 30 min in the background;
+# also badge throughput on the real camera (>= 20 badges/min). camera.ready INS (startMs) per resume.
+appId: app.leadfair.capture
+name: "US-214/AC3 device-lab: camera live warm and after 30 min in the background"
+tags:
+  - US-214/AC3
+  - device-lab
+  - pending
+---
+- runFlow: ../flows/_camera.yaml
+- pressKey: home
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 3000
+# the 30-minute background step is timed by the run script (adb shell sleep 1800), then:
+- pressKey: home
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 3000

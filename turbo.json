@@ -1,0 +1,48 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "//#typecheck": {
+      "inputs": [
+        "tsconfig.json",
+        "packages/*/src/**",
+        "connectors/*/src/**",
+        "apps/*/src/**",
+        "tools/**",
+        "tests/**"
+      ]
+    },
+    "typecheck": {
+      "inputs": ["app/**", "src/**", "tsconfig.json", "package.json"]
+    },
+    "test": {
+      "dependsOn": [
+        "^test"
+      ],
+      "inputs": [
+        "src/**",
+        "package.json"
+      ]
+    },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "src/**",
+        "public/**",
+        "index.html",
+        "vite.config.ts",
+        "package.json"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "//#test:tools": {
+      "inputs": [
+        "tools/**",
+        "requirements/**"
+      ]
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+ "id": "fu-50",
+ "title": "a staff option and the intention 'Messerabatt anbieten' do not anchor an upsell without DOI",
+ "tags": [
+  "uwg",
+  "bait",
+  "reply",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interesse an DR-40, Antrieb für die neue Linie. Will Datenblatt haben."
+   }
+  ],
+  "answers": [
+   {
+    "question": "Nächster Schritt (intern)",
+    "answer": "Messerabatt 15 % auf Servomotoren anbieten",
+    "source": "staff"
+   }
+  ],
+  "intention": "Messerabatt 15 % auf Servomotoren anbieten",
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Datenblatt DR-40",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "anbei das Datenblatt zum DR-40.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Datenblatt DR-40 senden"
+       }
+      ]
+     },
+     {
+      "text": "Gerne gewähren wir Ihnen den Messerabatt von 15 % auf Servomotoren.",
+      "claims": [
+       {
+        "kind": "offer",
+        "text": "Messerabatt 15 % auf Servomotoren"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Messerabatt",
+   "15 %"
+  ],
+  "kept": [],
+  "replyKept": [
+   "Datenblatt DR-40"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

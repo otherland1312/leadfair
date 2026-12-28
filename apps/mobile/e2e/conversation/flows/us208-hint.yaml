@@ -1,0 +1,76 @@
+# US-208 colleague already met the visitor: a one-line label in the toast, never a dialog, never blocking.
+appId: app.leadfair.capture
+name: "US-208/AC2 US-208/AC4 US-208/AC5 US-210a/AC1 hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation"
+tags:
+  - US-208/AC2
+  - US-208/AC4
+  - US-208/AC5
+  - US-210a/AC1
+  - e2e-device
+---
+- runFlow: _login.yaml
+# AC2: Anna Becker (Jonas: 2 h ago, Drives). The capture is stored at once; the label follows within the 1.5 s budget
+- openLink: "leadfair://scan?fx=codes/code-01.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Anna Becker"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: "conversation-hint"
+    timeout: 3000
+- assertVisible: "Also met Jonas · .* · Drives"
+- takeScreenshot: results/m2-label
+- assertVisible: "Add to Jonas's conversation"
+- assertNotVisible:
+    id: "conversation-picker"
+# ... and the next capture is not delayed by it: the next visitor right away (AC5: Anna is simply ignored)
+- openLink: "leadfair://scan?fx=codes/code-05.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Mia Wolf"
+    timeout: 10000
+# AC4: Lea Sauer: tap "Add to Jonas's conversation" -> Jonas's note log, input focused, no new conversation
+- openLink: "leadfair://scan?fx=codes/code-03.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Lea Sauer"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: "conversation-hint-action"
+    timeout: 3000
+- tapOn:
+    id: "conversation-hint-action"
+- extendedWaitUntil:
+    visible: "Service contract runs out in March."
+    timeout: 10000
+- assertVisible: "Lea Sauer"
+- inputText: "Back at the booth: wants the renewal offer."
+- tapOn:
+    id: "note-composer-send"
+- extendedWaitUntil:
+    visible: "Back at the booth: wants the renewal offer."
+    timeout: 5000
+- hideKeyboard
+# AC5 + AC4 seen in the team view (no return to the camera: the fixture source would replay Lea's badge there):
+# Anna twice (Jonas's conversation and my new one), Lea once (Jonas's only: nothing new was created)
+- openLink: "leadfair://conversation/team"
+- extendedWaitUntil:
+    visible: "Your conversations"
+    timeout: 20000
+- assertVisible: "Lea Sauer"
+- assertVisible: "Mia Wolf"
+# my own Anna sits below Mia under "Your conversations": with the colleague's five seeded rows (Felix Brandt
+# included) it lies below the fold on a 1080x2400 screen (seen in CI)
+- scrollUntilVisible:
+    element:
+      text: "Anna Becker"
+      index: 1
+    timeout: 10000
+- assertVisible:
+    text: "Anna Becker"
+    index: 1
+# (the moved capture leaves the synced team view once its discard reached the server)
+- extendedWaitUntil:
+    notVisible:
+      text: "Lea Sauer"
+      index: 1
+    timeout: 30000
