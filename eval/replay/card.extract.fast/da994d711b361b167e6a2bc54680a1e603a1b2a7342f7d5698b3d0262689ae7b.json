@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:48:23.756Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Corinne\",\"confidence\":0.95,\"evidence\":\"Corinne Frei\"},\"family_name\":{\"value\":\"Frei\",\"confidence\":0.95,\"evidence\":\"Corinne Frei\"},\"full_name\":{\"value\":\"Corinne Frei\",\"confidence\":0.95,\"evidence\":\"Corinne Frei\"},\"job_title\":{\"value\":\"Head of Sales\",\"confidence\":0.95,\"evidence\":\"Head of Sales\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Helvetia Medtech AG\",\"confidence\":0.95,\"evidence\":\"Helvetia Medtech AG\"},\"street\":{\"value\":\"Bahnhofstrasse 10\",\"confidence\":0.95,\"evidence\":\"Bahnhofstrasse 10\"},\"postal_code\":{\"value\":\"4051\",\"confidence\":0.9,\"evidence\":\"CH-4051 Basel\"},\"city\":{\"value\":\"Basel\",\"confidence\":0.95,\"evidence\":\"CH-4051 Basel\"},\"country\":{\"value\":\"Schweiz\",\"confidence\":0.9,\"evidence\":\"Schweiz\"},\"website\":{\"value\":\"www.helvetia-medtech.example\",\"confidence\":0.95,\"evidence\":\"www.helvetia-medtech.example\"}},\"emails\":[{\"value\":\"frei@helvetia-medtech.example\",\"confidence\":0.95,\"evidence\":\"E-Mail frei@helvetia-medtech.example\"}],\"phones\":[{\"value\":\"020 407 72 64\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. 020 407 72 64\"},{\"value\":\"025 018 43 53\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"Mobil 025 018 43 53\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 850,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 6620
+}

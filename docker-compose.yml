@@ -1,0 +1,107 @@
+# DEVELOPMENT stack: local ports only, dev sign-in allowed. For a server, use deploy/docker-compose.yml.
+# `pnpm setup:env` first; all credentials come from .env (git-ignored).
+#   docker compose up -d db                  Postgres 17 only (what tests and the API need)
+#   docker compose --profile idp up -d       + Zitadel (OIDC provider, ADR-013) on :8080
+#   docker compose --profile app up -d       + API/worker container built from Dockerfile
+#   docker compose --profile sync up -d      PowerSync sync service (ADR-003) on :8792; needs the
+#                                            db with wal_level=logical and `pnpm sync:setup` (README)
+#   docker compose --profile mail up -d      + Mailpit (follow-up e-mail in dev) on :1025 / :8025
+#   docker compose --profile billing up -d   + stripe-mock (hosted edition: Stripe contract) on :12111
+services:
+  db:
+    image: postgres:17-alpine
+    # logical replication for PowerSync (ADR-003). An existing volume keeps its old setting:
+    # run `ALTER SYSTEM SET wal_level = logical` once and restart (README, "Offline sync").
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_slot_wal_keep_size=2GB"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports: ["127.0.0.1:${PG_PORT:-55432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  zitadel:
+    profiles: [idp]
+    image: ghcr.io/zitadel/zitadel:v2.71.6
+    command: start-from-init --masterkeyFromEnv --tlsMode disabled
+    environment:
+      ZITADEL_MASTERKEY: ${ZITADEL_MASTERKEY:?set ZITADEL_MASTERKEY (32 chars) in .env}
+      ZITADEL_EXTERNALDOMAIN: localhost
+      ZITADEL_EXTERNALPORT: 8080
+      ZITADEL_EXTERNALSECURE: "false"
+      ZITADEL_DATABASE_POSTGRES_HOST: db
+      ZITADEL_DATABASE_POSTGRES_PORT: 5432
+      ZITADEL_DATABASE_POSTGRES_DATABASE: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_USERNAME: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_PASSWORD: ${ZITADEL_DB_PASSWORD:?set ZITADEL_DB_PASSWORD in .env}
+      ZITADEL_DATABASE_POSTGRES_USER_SSL_MODE: disable
+      ZITADEL_DATABASE_POSTGRES_ADMIN_USERNAME: postgres
+      ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD: ${POSTGRES_PASSWORD}
+      ZITADEL_DATABASE_POSTGRES_ADMIN_SSL_MODE: disable
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_USERNAME: ${ZITADEL_ADMIN_USER:-admin}
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD: ${ZITADEL_ADMIN_PASSWORD:?set ZITADEL_ADMIN_PASSWORD in .env}
+      # MFA policy for the instance (REQ-NF-045): second factor required, passkeys allowed.
+      ZITADEL_DEFAULTINSTANCE_LOGINPOLICY_FORCEMFA: "true"
+      ZITADEL_DEFAULTINSTANCE_LOGINPOLICY_PASSWORDLESSTYPE: 1
+      # Bootstrap machine user with a PAT (written to ./.zitadel/admin.pat, git-ignored) for scripted setup.
+      ZITADEL_FIRSTINSTANCE_PATPATH: /zitadel-bootstrap/admin.pat
+      ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_USERNAME: leadfair-bootstrap
+      ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_NAME: LeadFair bootstrap
+      ZITADEL_FIRSTINSTANCE_ORG_MACHINE_PAT_EXPIRATIONDATE: "2030-01-01T00:00:00Z"
+    user: "${UID:-1000}"
+    volumes: ["./.zitadel:/zitadel-bootstrap"]
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  app:
+    profiles: [app]
+    build: .
+    env_file: .env
+    environment:
+      NODE_ENV: development   # local only: allows AUTH_MODE=dev; production images run with NODE_ENV=production
+      HOST: 0.0.0.0           # inside the container; the port below is published on 127.0.0.1 only
+      DATABASE_URL: postgres://leadfair_app:${LEADFAIR_APP_PASSWORD}@db:5432/leadfair
+      DATABASE_OWNER_URL: postgres://leadfair_owner:${LEADFAIR_OWNER_PASSWORD}@db:5432/leadfair
+      DATABASE_JOBS_URL: postgres://leadfair_jobs:${LEADFAIR_JOBS_PASSWORD}@db:5432/leadfair
+      DATABASE_ADMIN_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/postgres
+    ports: ["127.0.0.1:8787:8787"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # PowerSync for the mobile app. Talks to Postgres through the host port, so it can run in its own
+  # compose project next to a shared db container (`docker compose -p <name> --profile sync up powersync`).
+  powersync:
+    profiles: [sync]
+    image: journeyapps/powersync-service:1.29.1
+    command: ["start", "-r", "unified"]
+    environment:
+      POWERSYNC_CONFIG_PATH: /config/powersync.yaml
+      # the sync database <db>_sync (projections only), as the PowerSync source role; never the main db
+      PS_DATA_SOURCE_URI: postgres://leadfair_ps_source:${LEADFAIR_SYNC_PASSWORD:?set LEADFAIR_SYNC_PASSWORD in .env}@host.docker.internal:${PG_PORT:-55432}/${LEADFAIR_DB:-leadfair}_sync
+      PS_STORAGE_SOURCE_URI: postgres://leadfair_ps_storage:${LEADFAIR_PS_STORAGE_PASSWORD:?set LEADFAIR_PS_STORAGE_PASSWORD in .env}@host.docker.internal:${PG_PORT:-55432}/${POWERSYNC_STORAGE_DB:-leadfair_powersync}
+      PS_JWT_SECRET_B64URL: ${POWERSYNC_JWT_SECRET:?set POWERSYNC_JWT_SECRET in .env}
+      PS_JWT_AUDIENCE: ${POWERSYNC_JWT_AUDIENCE:-leadfair-powersync}
+      PS_PORT: "8080"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:${POWERSYNC_PORT:-8792}:8080"]  # local only; production: TLS + private network
+    volumes: ["./infra/powersync:/config:ro"]
+
+  # dev mail catcher (SPEC-23): MAIL_PROVIDER=smtp SMTP_PORT=1025; web UI + API on :8025 (MAILPIT_URL)
+  mailpit:
+    profiles: [mail]
+    image: axllent/mailpit:v1.27.3
+    ports: ["127.0.0.1:${SMTP_PORT:-1025}:1025", "127.0.0.1:${MAILPIT_PORT:-8025}:8025"]
+
+  # Stripe API mock (SPEC-22, hosted edition): validates requests against Stripe's OpenAPI spec. STRIPE_API_BASE=http://localhost:12111
+  # with STRIPE_SECRET_KEY=sk_test_123; `pnpm contract:stripe:record` re-records the contract fixture against it.
+  stripe-mock:
+    profiles: [billing]
+    image: stripe/stripe-mock:v0.197.0
+    ports: ["127.0.0.1:${STRIPE_MOCK_PORT:-12111}:12111"]
+
+volumes:
+  pgdata:

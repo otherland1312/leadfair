@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:02:41.963Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Katarzyna\",\"confidence\":0.95,\"evidence\":\"Katarzyna Lewandowski\"},\"family_name\":{\"value\":\"Lewandowski\",\"confidence\":0.95,\"evidence\":\"Katarzyna Lewandowski\"},\"full_name\":{\"value\":\"Katarzyna Lewandowski\",\"confidence\":0.95,\"evidence\":\"Katarzyna Lewandowski\"},\"job_title\":{\"value\":\"Specjalista ds. Sprzedaży\",\"confidence\":0.95,\"evidence\":\"Specjalista ds. Sprzedaży\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Mazowia Systemy S.A.\",\"confidence\":0.95,\"evidence\":\"Mazowia Systemy S.A.\"},\"street\":{\"value\":\"ul. Marszałkowska 10\",\"confidence\":0.95,\"evidence\":\"ul. Marszałkowska 10\"},\"postal_code\":{\"value\":\"61-701\",\"confidence\":0.95,\"evidence\":\"61-701 Poznań\"},\"city\":{\"value\":\"Poznań\",\"confidence\":0.95,\"evidence\":\"61-701 Poznań\"},\"country\":{\"value\":\"Polska\",\"confidence\":0.9,\"evidence\":\"Polska\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"katarzynal@mazowia-systemy.example\",\"confidence\":0.93,\"evidence\":\"e-mail katarzynal@mazowia-systemy.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1079,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1765
+ },
+ "recordedLatencyMs": 5870
+}

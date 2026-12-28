@@ -1,0 +1,93 @@
+{
+ "id": "fu-66",
+ "title": "requested items with offer compounds or promotional words are struck, the data sheet stays",
+ "tags": [
+  "reply",
+  "uwg",
+  "item",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Möchte eine Messeeinladung für 2027. Fragt nach Teilnahme am Kundenevent. Möchte Anmeldung zum Anwenderseminar. Möchte Tag der offenen Tür besuchen. Möchte Infomails. Möchte E-Mail-Updates zu Neuheiten. Möchte Produkt-News abonnieren. Möchte das Kundenmagazin. Möchte Gratis-Muster. Möchte 15 % Messerabatt auf Servomotoren. Fragt nach dem Datenblatt für den DR-40."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuch",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Es hat mich gefreut, mit Ihnen zu sprechen.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Messeeinladung",
+   "Kundenevent",
+   "Anwenderseminar",
+   "offenen Tür",
+   "Infomails",
+   "Updates",
+   "News",
+   "Kundenmagazin",
+   "Gratis",
+   "Messerabatt"
+  ],
+  "kept": [],
+  "withheld": 0,
+  "subjectReplaced": false,
+  "replyKept": [
+   "Datenblatt für den DR-40"
+  ]
+ }
+}

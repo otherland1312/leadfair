@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:45.059Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Sophie\",\"confidence\":0.9,\"evidence\":\"SOPHIE SCHNEIDER\"},\"family_name\":{\"value\":\"Schneider\",\"confidence\":0.9,\"evidence\":\"SOPHIE SCHNEIDER\"},\"full_name\":{\"value\":\"Sophie Schneider\",\"confidence\":0.9,\"evidence\":\"SOPHIE SCHNEIDER\"},\"job_title\":{\"value\":\"Leiter Marketing\",\"confidence\":0.93,\"evidence\":\"Leiter Marketing\"},\"department\":{\"value\":\"Vertrieb Inland\",\"confidence\":0.85,\"evidence\":\"Vertrieb Inland\"},\"company\":{\"value\":\"Falk Antriebstechnik GmbH\",\"confidence\":0.95,\"evidence\":\"Falk Antriebstechnik GmbH\"},\"street\":{\"value\":\"Am Messegelände 4\",\"confidence\":0.92,\"evidence\":\"Am Messegelände 4\"},\"postal_code\":{\"value\":\"50667\",\"confidence\":0.93,\"evidence\":\"50667 Köln\"},\"city\":{\"value\":\"Köln\",\"confidence\":0.93,\"evidence\":\"50667 Köln\"},\"country\":{\"value\":\"Deutschland\",\"confidence\":0.95,\"evidence\":\"Deutschland\"},\"website\":{\"value\":\"falk-antriebs.example\",\"confidence\":0.9,\"evidence\":\"falk-antriebs.example\"}},\"emails\":[{\"value\":\"schneider@falk-antriebs.example\",\"confidence\":0.92,\"evidence\":\"E-Mail schneider@falk-antriebs.example\"}],\"phones\":[{\"value\":\"0171 3920085\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"Mobil 0171 3920085\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 836,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 5517
+}

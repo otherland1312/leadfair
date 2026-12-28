@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:50.960Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Birgit\",\"confidence\":0.97,\"evidence\":\"Birgit Meyer\"},\"family_name\":{\"value\":\"Meyer\",\"confidence\":0.97,\"evidence\":\"Birgit Meyer\"},\"full_name\":{\"value\":\"Birgit Meyer\",\"confidence\":0.97,\"evidence\":\"Birgit Meyer\"},\"job_title\":{\"value\":\"Geschäftsführer\",\"confidence\":0.95,\"evidence\":\"Geschäftsführer\"},\"department\":{\"value\":\"Forschung & Entwicklung\",\"confidence\":0.7,\"evidence\":\"Forschung & Entwicklung\"},\"company\":{\"value\":\"Hansa Verpackung G.m.b.H.\",\"confidence\":0.93,\"evidence\":\"Hansa Verpackung G.m.b.H.\"},\"street\":{\"value\":\"Am Messegelände 4\",\"confidence\":0.95,\"evidence\":\"Am Messegelände 4\"},\"postal_code\":{\"value\":\"04109\",\"confidence\":0.95,\"evidence\":\"04109 Leipzig\"},\"city\":{\"value\":\"Leipzig\",\"confidence\":0.95,\"evidence\":\"04109 Leipzig\"},\"country\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"website\":{\"value\":\"www.hansa-verpacku.example\",\"confidence\":0.6,\"evidence\":\"www.hansa-verpacku.example\"}},\"emails\":[{\"value\":\"birgitm@hansa-verpacku.example\",\"confidence\":0.7,\"evidence\":\"E-Mail birgitm@hansa-verpacku.example\"}],\"phones\":[{\"value\":\"+49 30 23125583\",\"type\":\"landline\",\"confidence\":0.8,\"evidence\":\"Tel. +49 30 23125583\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 871,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 4489
+}

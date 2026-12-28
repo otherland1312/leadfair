@@ -1,0 +1,49 @@
+# US-212 import: 3 "shared" photos (the fixture build's files stand in for the share sheet, which Maestro
+# cannot drive) become 3 leads with cropped cards and fields; desk mode stores 20 cards in a row.
+appId: app.leadfair.capture
+name: "US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards (no picker)"
+tags:
+  - US-212/AC1
+  - US-212/AC2
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- openLink: "leadfair://import?fx=cards/fx-09.jpg,cards/fx-10.jpg,cards/fx-11.jpg"
+- assertVisible: "Import 3 photos to Demo Messe 2027?"
+- tapOn:
+    id: "import-go"
+- extendedWaitUntil:
+    visible: "3 leads added"
+    timeout: 30000
+# no system notification prompt after adding photos (it once swallowed this step)
+- assertNotVisible: ".*send you notifications.*"
+- takeScreenshot: results/m7-import-no-prompt
+# back on the camera with the result, then the list shows the imported cards
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 10000
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible: "George Wilson"
+    timeout: 15000
+- tapOn:
+    id: "tab-scan"
+# AC2: desk quick-scan: 20 cards laid down one after the other (card, empty table, card, ...)
+- openLink: "leadfair://scan?fxmode=batch&fxms=1200&fx=cards/fx-01.jpg,empty/empty-1.jpg,cards/fx-02.jpg,empty/empty-2.jpg,cards/fx-03.jpg,empty/empty-3.jpg,cards/fx-04.jpg,empty/empty-4.jpg,cards/fx-05.jpg,empty/empty-1.jpg,cards/fx-06.jpg,empty/empty-2.jpg,cards/fx-07.jpg,empty/empty-3.jpg,cards/fx-08.jpg,empty/empty-4.jpg,cards/fx-09.jpg,empty/empty-1.jpg,cards/fx-10.jpg,empty/empty-2.jpg,cards/fx-11.jpg,empty/empty-3.jpg,cards/fx-12.jpg,empty/empty-4.jpg,cards/fx-13.jpg,empty/empty-1.jpg,cards/fx-14.jpg,empty/empty-2.jpg,cards/fx-15.jpg,empty/empty-3.jpg,cards/fx-16.jpg,empty/empty-4.jpg,cards/fx-17.jpg,empty/empty-1.jpg,cards/fx-18.jpg,empty/empty-2.jpg,cards/fx-19.jpg,empty/empty-3.jpg,cards/fx-20.jpg,empty/empty-4.jpg"
+# visitors met earlier in this harness (us202-wipe: fx-03 Jessica Williams; us203/us202-card/us203b: fx-01/02/05)
+# come back in the pile. Desk mode opens no return-visit picker (it once hid the count and needed a
+# workaround here); such a capture gets a "known" badge and the list offers the match. One wait, no branches.
+- extendedWaitUntil:
+    visible:
+      id: "batch-count"
+      text: "20 cards"
+    timeout: 150000
+- assertNotVisible:
+    id: "picker-new"
+- assertVisible:
+    id: "batch-count"
+    text: "20 cards"
+- assertNotVisible:
+    id: "toast-capture"

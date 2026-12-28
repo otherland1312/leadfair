@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:01.127Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"no\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Øystein\",\"confidence\":0.93,\"evidence\":\"Øystein Bjørnstad\"},\"family_name\":{\"value\":\"Bjørnstad\",\"confidence\":0.93,\"evidence\":\"Øystein Bjørnstad\"},\"full_name\":{\"value\":\"Øystein Bjørnstad\",\"confidence\":0.95,\"evidence\":\"Øystein Bjørnstad\"},\"job_title\":{\"value\":\"Daglig leder\",\"confidence\":0.93,\"evidence\":\"Daglig leder\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Fjordlys Marine AS\",\"confidence\":0.93,\"evidence\":\"Fjordlys Marine AS\"},\"street\":{\"value\":\"Strandkaien 3\",\"confidence\":0.93,\"evidence\":\"Strandkaien 3\"},\"postal_code\":{\"value\":\"5013\",\"confidence\":0.93,\"evidence\":\"5013 Bergen\"},\"city\":{\"value\":\"Bergen\",\"confidence\":0.93,\"evidence\":\"5013 Bergen\"},\"country\":{\"value\":\"Norge\",\"confidence\":0.85,\"evidence\":\"Norge\"},\"website\":{\"value\":\"fjordlys.example\",\"confidence\":0.9,\"evidence\":\"fjordlys.example\"}},\"emails\":[{\"value\":\"oystein@fjordlys.example\",\"confidence\":0.6,\"evidence\":\"oystein@fjordlys.example\"}],\"phones\":[{\"value\":\"+47 20 02 74 04\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"+47 20 02 74 04\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 788,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2242
+ },
+ "recordedLatencyMs": 6182
+}

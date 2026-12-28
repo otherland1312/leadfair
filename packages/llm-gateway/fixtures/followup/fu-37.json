@@ -1,0 +1,103 @@
+{
+ "id": "fu-37",
+ "title": "'free sample' without DOI (only 'free trial' was listed); 'feel free' is not an offer",
+ "tags": [
+  "uwg",
+  "layer1",
+  "en",
+  "review"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v2 schema); bypass probe",
+ "record": {
+  "visitor": {
+   "firstName": "Asha",
+   "lastName": "Patel",
+   "company": "Patel Water Systems Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interested in DR-40 for a pump line. Wants the data sheet."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Send DR-40 data sheet",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "DR-40 data sheet",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ms Patel,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "as promised, here is the DR-40 data sheet.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Send DR-40 data sheet"
+       }
+      ]
+     },
+     {
+      "text": "We will send you a free sample of the DR-40 together with the data sheet.",
+      "claims": []
+     },
+     {
+      "text": "Feel free to contact me with any questions.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "free sample"
+  ],
+  "kept": [
+   "DR-40 data sheet",
+   "Feel free to contact me"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

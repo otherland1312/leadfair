@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:53.209Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"建国\",\"confidence\":0.9,\"evidence\":\"杨建国\"},\"family_name\":{\"value\":\"杨\",\"confidence\":0.92,\"evidence\":\"杨建国\"},\"full_name\":{\"value\":\"杨建国\",\"confidence\":0.98,\"evidence\":\"杨建国\"},\"job_title\":{\"value\":\"销售经理\",\"confidence\":0.97,\"evidence\":\"销售经理\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"博远电子科技有限公司\",\"confidence\":0.97,\"evidence\":\"博远电子科技有限公司\"},\"street\":{\"value\":\"天河区天河路385号\",\"confidence\":0.93,\"evidence\":\"天河区天河路385号\"},\"postal_code\":{\"value\":\"201203\",\"confidence\":0.95,\"evidence\":\"上海市 201203\"},\"city\":{\"value\":\"上海市\",\"confidence\":0.95,\"evidence\":\"上海市 201203\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"jianguo.yang@boyuan.example\",\"confidence\":0.96,\"evidence\":\"邮箱 jianguo.yang@boyuan.example\"}],\"phones\":[{\"value\":\"262 1489 9400\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"电话 262 1489 9400\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 734,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 9632
+}

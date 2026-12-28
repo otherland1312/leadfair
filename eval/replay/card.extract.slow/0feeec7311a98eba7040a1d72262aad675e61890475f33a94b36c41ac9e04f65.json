@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:40.297Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jean-Luc\",\"confidence\":0.97,\"evidence\":\"Jean-Luc MOREAU-DUVAL\"},\"family_name\":{\"value\":\"MOREAU-DUVAL\",\"confidence\":0.97,\"evidence\":\"Jean-Luc MOREAU-DUVAL\"},\"full_name\":{\"value\":\"Jean-Luc MOREAU-DUVAL\",\"confidence\":0.98,\"evidence\":\"Jean-Luc MOREAU-DUVAL\"},\"job_title\":{\"value\":\"Responsable Grands Comptes\",\"confidence\":0.97,\"evidence\":\"Responsable Grands Comptes\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Groupe Aquitaine Fluides SAS\",\"confidence\":0.95,\"evidence\":\"Groupe Aquitaine Fluides SAS\"},\"street\":{\"value\":\"18 quai des Chartrons\",\"confidence\":0.97,\"evidence\":\"18 quai des Chartrons\"},\"postal_code\":{\"value\":\"33000\",\"confidence\":0.97,\"evidence\":\"33000 Bordeaux\"},\"city\":{\"value\":\"Bordeaux\",\"confidence\":0.97,\"evidence\":\"33000 Bordeaux\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"jl.moreau-duval@aquitaine-fluides.example\",\"confidence\":0.95,\"evidence\":\"jl.moreau-duval@aquitaine-fluides.example\"}],\"phones\":[{\"value\":\"02 61 91 06 31\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tél. 02 61 91 06 31\"},{\"value\":\"06 39 98 59 24\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Port. 06 39 98 59 24\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 911,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 6434
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:49.860Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"志强\",\"confidence\":0.9,\"evidence\":\"周 志强\"},\"family_name\":{\"value\":\"周\",\"confidence\":0.95,\"evidence\":\"周 志强\"},\"full_name\":{\"value\":\"周 志强\",\"confidence\":0.97,\"evidence\":\"周 志强\"},\"job_title\":{\"value\":\"技术总监\",\"confidence\":0.97,\"evidence\":\"技术总监\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"深圳华拓智能装备有限公司\",\"confidence\":0.97,\"evidence\":\"深圳华拓智能装备有限公司\"},\"street\":{\"value\":\"科技园路18号\",\"confidence\":0.8,\"evidence\":\"广东省深圳市南山区科技园路18号\"},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":\"深圳市\",\"confidence\":0.85,\"evidence\":\"广东省深圳市南山区科技园路18号\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"zhou.zq@huatuo-ie.example\",\"confidence\":0.95,\"evidence\":\"zhou.zq@huatuo-ie.example\"}],\"phones\":[{\"value\":\"+86 266 5347 9941\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"+86 266 5347 9941\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 752,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 7523
+}

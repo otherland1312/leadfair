@@ -1,0 +1,779 @@
+{
+ "name": "hubspot: TST-032 REQ-F-062 a lost create response is not repeated: the retry finds and links the record",
+ "source": "simulator",
+ "meta": {
+  "seed": "3c5f1730",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.014Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/oauth/v1/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "client_id": "sim-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code": "redacted-code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "token_type": "bearer",
+     "refresh_token": "redacted-refresh_token",
+     "access_token": "redacted-access_token",
+     "expires_in": 1800
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/account-info/v3/details"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "portalId": 4242,
+     "accountType": "DEVELOPER_TEST",
+     "timeZone": "Europe/Berlin",
+     "companyCurrency": "EUR",
+     "additionalCurrencies": [],
+     "utcOffset": "+01:00",
+     "utcOffsetMilliseconds": 3600000,
+     "uiDomain": "app-eu1.hubspot.com",
+     "dataHostingLocation": "eu1"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/contacts/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/contacts",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "contactinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/properties/companies/leadfair_id"
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Unable to find property leadfair_id",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/properties/companies",
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "groupName": "companyinformation",
+     "hasUniqueValue": true,
+     "formField": false
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "name": "leadfair_id",
+     "label": "LeadFair id",
+     "type": "string",
+     "fieldType": "text",
+     "options": [],
+     "hasUniqueValue": true,
+     "calculated": false,
+     "hidden": false,
+     "modificationMetadata": {
+      "archivable": true,
+      "readOnlyDefinition": false,
+      "readOnlyValue": false
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/objects/contacts/ct-3c5f1730-2%40nefefedifefe-3c5f.example.org",
+    "query": {
+     "idProperty": "email",
+     "properties": "firstname,lastname,email,company,jobtitle,phone,mobilephone,website,address,city,zip,country,lifecyclestage,hubspot_owner_id,leadfair_id"
+    }
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Object not found.  objectId are usually numeric.",
+     "correlationId": "sim-3",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/contacts/search",
+    "body": {
+     "filterGroups": [
+      {
+       "filters": [
+        {
+         "propertyName": "lastname",
+         "operator": "EQ",
+         "value": "Wagner2"
+        },
+        {
+         "propertyName": "company",
+         "operator": "CONTAINS_TOKEN",
+         "value": "Nefefe"
+        }
+       ]
+      },
+      {
+       "filters": [
+        {
+         "propertyName": "lastname",
+         "operator": "EQ",
+         "value": "Wagner2"
+        },
+        {
+         "propertyName": "firstname",
+         "operator": "EQ",
+         "value": "Lukas"
+        }
+       ]
+      },
+      {
+       "filters": [
+        {
+         "propertyName": "firstname",
+         "operator": "EQ",
+         "value": "Lukas"
+        },
+        {
+         "propertyName": "company",
+         "operator": "CONTAINS_TOKEN",
+         "value": "Nefefe"
+        }
+       ]
+      }
+     ],
+     "properties": [
+      "firstname",
+      "lastname",
+      "email",
+      "company",
+      "jobtitle",
+      "phone",
+      "mobilephone",
+      "website",
+      "address",
+      "city",
+      "zip",
+      "country",
+      "lifecyclestage",
+      "hubspot_owner_id",
+      "leadfair_id"
+     ],
+     "limit": 20
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+     "total": 0,
+     "results": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/companies/search",
+    "body": {
+     "filterGroups": [
+      {
+       "filters": [
+        {
+         "propertyName": "name",
+         "operator": "CONTAINS_TOKEN",
+         "value": "Nefefe"
+        }
+       ]
+      },
+      {
+       "filters": [
+        {
+         "propertyName": "domain",
+         "operator": "EQ",
+         "value": "nefefedifefe-3c5f.example.org"
+        }
+       ]
+      }
+     ],
+     "properties": [
+      "name",
+      "domain",
+      "website",
+      "city",
+      "country",
+      "leadfair_id"
+     ],
+     "limit": 20
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+     "total": 0,
+     "results": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/companies",
+    "body": {
+     "properties": {
+      "name": "Nefefe Difefe 3c5f AG",
+      "domain": "nefefedifefe-3c5f.example.org",
+      "website": "https://www.nefefedifefe-3c5f.example.org",
+      "city": "Hannover",
+      "country": "Germany",
+      "leadfair_id": "3c5f1730-0000-4000-8000-000000000002"
+     }
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "id": "1001",
+     "properties": {
+      "hs_object_id": "1001",
+      "createdate": "2026-11-28T21:39:52.012Z",
+      "lastmodifieddate": "2026-11-28T21:39:52.012Z",
+      "name": "Nefefe Difefe 3c5f AG",
+      "domain": "nefefedifefe-3c5f.example.org",
+      "website": "https://www.nefefedifefe-3c5f.example.org",
+      "city": "Hannover",
+      "country": "Germany",
+      "leadfair_id": "3c5f1730-0000-4000-8000-000000000002"
+     },
+     "createdAt": "2026-11-28T21:39:52.012Z",
+     "updatedAt": "2026-11-28T21:39:52.012Z",
+     "archived": false
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/objects/contacts/ct-3c5f1730-2%40nefefedifefe-3c5f.example.org",
+    "query": {
+     "idProperty": "email",
+     "properties": "firstname,lastname,email,company,jobtitle,phone,mobilephone,website,address,city,zip,country,lifecyclestage,hubspot_owner_id,leadfair_id"
+    }
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "status": "error",
+     "message": "Object not found.  objectId are usually numeric.",
+     "correlationId": "sim-4",
+     "category": "OBJECT_NOT_FOUND"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/contacts/search",
+    "body": {
+     "filterGroups": [
+      {
+       "filters": [
+        {
+         "propertyName": "lastname",
+         "operator": "EQ",
+         "value": "Wagner2"
+        },
+        {
+         "propertyName": "company",
+         "operator": "CONTAINS_TOKEN",
+         "value": "Nefefe"
+        }
+       ]
+      },
+      {
+       "filters": [
+        {
+         "propertyName": "lastname",
+         "operator": "EQ",
+         "value": "Wagner2"
+        },
+        {
+         "propertyName": "firstname",
+         "operator": "EQ",
+         "value": "Lukas"
+        }
+       ]
+      },
+      {
+       "filters": [
+        {
+         "propertyName": "firstname",
+         "operator": "EQ",
+         "value": "Lukas"
+        },
+        {
+         "propertyName": "company",
+         "operator": "CONTAINS_TOKEN",
+         "value": "Nefefe"
+        }
+       ]
+      }
+     ],
+     "properties": [
+      "firstname",
+      "lastname",
+      "email",
+      "company",
+      "jobtitle",
+      "phone",
+      "mobilephone",
+      "website",
+      "address",
+      "city",
+      "zip",
+      "country",
+      "lifecyclestage",
+      "hubspot_owner_id",
+      "leadfair_id"
+     ],
+     "limit": 20
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+     "total": 0,
+     "results": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/objects/companies/3c5f1730-0000-4000-8000-000000000002",
+    "query": {
+     "idProperty": "leadfair_id",
+     "properties": "name,domain,website,city,country,leadfair_id"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "id": "1001",
+     "properties": {
+      "hs_object_id": "1001",
+      "createdate": "2026-11-28T21:39:52.012Z",
+      "lastmodifieddate": "2026-11-28T21:39:52.012Z",
+      "name": "Nefefe Difefe 3c5f AG",
+      "domain": "nefefedifefe-3c5f.example.org",
+      "website": "https://www.nefefedifefe-3c5f.example.org",
+      "city": "Hannover",
+      "country": "Germany",
+      "leadfair_id": "3c5f1730-0000-4000-8000-000000000002"
+     },
+     "createdAt": "2026-11-28T21:39:52.012Z",
+     "updatedAt": "2026-11-28T21:39:52.012Z",
+     "archived": false
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/companies/search",
+    "body": {
+     "filterGroups": [
+      {
+       "filters": [
+        {
+         "propertyName": "name",
+         "operator": "CONTAINS_TOKEN",
+         "value": "Nefefe"
+        }
+       ]
+      },
+      {
+       "filters": [
+        {
+         "propertyName": "domain",
+         "operator": "EQ",
+         "value": "nefefedifefe-3c5f.example.org"
+        }
+       ]
+      }
+     ],
+     "properties": [
+      "name",
+      "domain",
+      "website",
+      "city",
+      "country",
+      "leadfair_id"
+     ],
+     "limit": 20
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+     "total": 0,
+     "results": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/contacts",
+    "body": {
+     "properties": {
+      "firstname": "Lukas",
+      "lastname": "Wagner2",
+      "email": "ct-3c5f1730-2@nefefedifefe-3c5f.example.org",
+      "company": "Nefefe Difefe 3c5f AG",
+      "jobtitle": "Head of Engineering",
+      "website": "https://www.nefefedifefe-3c5f.example.org",
+      "city": "Hannover",
+      "country": "Germany",
+      "lifecyclestage": "lead",
+      "leadfair_id": "3c5f1730-0000-4000-8000-000000000002"
+     },
+     "associations": [
+      {
+       "to": {
+        "id": "1001"
+       },
+       "types": [
+        {
+         "associationCategory": "HUBSPOT_DEFINED",
+         "associationTypeId": 279
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "id": "1002",
+     "properties": {
+      "hs_object_id": "1002",
+      "createdate": "2026-11-28T21:39:52.013Z",
+      "lastmodifieddate": "2026-11-28T21:39:52.013Z",
+      "firstname": "Lukas",
+      "lastname": "Wagner2",
+      "email": "ct-3c5f1730-2@nefefedifefe-3c5f.example.org",
+      "company": "Nefefe Difefe 3c5f AG",
+      "jobtitle": "Head of Engineering",
+      "website": "https://www.nefefedifefe-3c5f.example.org",
+      "city": "Hannover",
+      "country": "Germany",
+      "lifecyclestage": "lead",
+      "leadfair_id": "3c5f1730-0000-4000-8000-000000000002"
+     },
+     "createdAt": "2026-11-28T21:39:52.013Z",
+     "updatedAt": "2026-11-28T21:39:52.013Z",
+     "archived": false
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/crm/v3/objects/notes",
+    "body": {
+     "properties": {
+      "hs_timestamp": "2026-11-28T21:39:52.000Z",
+      "hs_note_body": "<p><strong>Trade show lead: Contract Messe [lc-64e7e5f5c005]</strong></p><p>Lead captured at Contract Messe (2026-11-28) by booth-1, source: card<br>Lead score: 80/100<br>Marketing email consent: yes (2026-11-28T21:39:52.000Z, notice v1)<br><br>Interest: Drives, Sensors<br>Budget approved: yes<br>Timeline: &lt; 3 months<br><br>Ref: lc-64e7e5f5c005</p>"
+     },
+     "associations": [
+      {
+       "to": {
+        "id": "1002"
+       },
+       "types": [
+        {
+         "associationCategory": "HUBSPOT_DEFINED",
+         "associationTypeId": 202
+        }
+       ]
+      },
+      {
+       "to": {
+        "id": "1001"
+       },
+       "types": [
+        {
+         "associationCategory": "HUBSPOT_DEFINED",
+         "associationTypeId": 190
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "id": "1003",
+     "properties": {
+      "hs_object_id": "1003",
+      "createdate": "2026-11-28T21:39:52.014Z",
+      "lastmodifieddate": "2026-11-28T21:39:52.014Z",
+      "hs_timestamp": "2026-11-28T21:39:52.000Z",
+      "hs_note_body": "<p><strong>Trade show lead: Contract Messe [lc-64e7e5f5c005]</strong></p><p>Lead captured at Contract Messe (2026-11-28) by booth-1, source: card<br>Lead score: 80/100<br>Marketing email consent: yes (2026-11-28T21:39:52.000Z, notice v1)<br><br>Interest: Drives, Sensors<br>Budget approved: yes<br>Timeline: &lt; 3 months<br><br>Ref: lc-64e7e5f5c005</p>"
+     },
+     "createdAt": "2026-11-28T21:39:52.014Z",
+     "updatedAt": "2026-11-28T21:39:52.014Z",
+     "archived": false
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/crm/v3/objects/contacts/ct-3c5f1730-2%40nefefedifefe-3c5f.example.org",
+    "query": {
+     "idProperty": "email",
+     "properties": "email"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": {
+     "id": "1002",
+     "properties": {
+      "hs_object_id": "1002",
+      "createdate": "2026-11-28T21:39:52.013Z",
+      "lastmodifieddate": "2026-11-28T21:39:52.013Z",
+      "email": "ct-3c5f1730-2@nefefedifefe-3c5f.example.org"
+     },
+     "createdAt": "2026-11-28T21:39:52.013Z",
+     "updatedAt": "2026-11-28T21:39:52.013Z",
+     "archived": false
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/crm/v3/objects/companies/1001"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/crm/v3/objects/contacts/1002"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "x-hubspot-ratelimit-daily": "250000",
+     "x-hubspot-ratelimit-daily-remaining": "249000",
+     "x-hubspot-ratelimit-interval-milliseconds": "10000",
+     "x-hubspot-ratelimit-max": "100",
+     "x-hubspot-ratelimit-remaining": "100"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

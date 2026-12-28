@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:40.493Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"一郎\",\"confidence\":0.95,\"evidence\":\"鈴木一郎\"},\"family_name\":{\"value\":\"鈴木\",\"confidence\":0.95,\"evidence\":\"鈴木一郎\"},\"full_name\":{\"value\":\"鈴木一郎\",\"confidence\":0.98,\"evidence\":\"鈴木一郎\"},\"job_title\":{\"value\":\"部長\",\"confidence\":0.9,\"evidence\":\"営業部 部長\"},\"department\":{\"value\":\"営業部\",\"confidence\":0.9,\"evidence\":\"営業部 部長\"},\"company\":{\"value\":\"株式会社ヤマト精密\",\"confidence\":0.97,\"evidence\":\"株式会社ヤマト精密\"},\"street\":{\"value\":\"梅田1-2-3\",\"confidence\":0.85,\"evidence\":\"〒530-0001 大阪市北区梅田1-2-3\"},\"postal_code\":{\"value\":\"530-0001\",\"confidence\":0.97,\"evidence\":\"〒530-0001\"},\"city\":{\"value\":\"大阪市北区\",\"confidence\":0.88,\"evidence\":\"大阪市北区梅田1-2-3\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"i.suzuki@yamato-seimitsu.example\",\"confidence\":0.96,\"evidence\":\"i.suzuki@yamato-seimitsu.example\"}],\"phones\":[{\"value\":\"040-2265-4179\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"TEL 040-2265-4179\"},{\"value\":\"081-0074-5986\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"携帯 081-0074-5986\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 838,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2220
+ },
+ "recordedLatencyMs": 6571
+}

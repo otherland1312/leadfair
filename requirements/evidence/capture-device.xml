@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="Test Suite" tests="14" failures="0">
+    <testcase id="US-133/AC1 one coach mark on first launch, never again" name="US-133/AC1 one coach mark on first launch, never again" classname="US-133/AC1 one coach mark on first launch, never again" file="apps/mobile/e2e/capture/flows/us133-coachmark.yaml" time="33.228" timestamp="2026-11-28T20:56:10" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-133/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" name="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" classname="US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode" file="apps/mobile/e2e/capture/flows/us201-badge-codes.yaml" time="49.121" timestamp="2026-11-28T20:48:52" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC1, US-201/AC4, US-201/AC6, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-201/AC2 ID-only badge: name follows from the provider without a rescan" name="US-201/AC2 ID-only badge: name follows from the provider without a rescan" classname="US-201/AC2 ID-only badge: name follows from the provider without a rescan" file="apps/mobile/e2e/capture/flows/us201-id-only.yaml" time="12.338" timestamp="2026-11-28T20:49:45" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC2, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-201/AC5 40 codes at 3/s: none dropped" name="US-201/AC5 40 codes at 3/s: none dropped" classname="US-201/AC5 40 codes at 3/s: none dropped" file="apps/mobile/e2e/capture/flows/us201-throughput.yaml" time="23.804" timestamp="2026-11-28T20:55:42" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-201/AC5, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" name="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" classname="US-202/AC1 US-202/AC2 auto-capture crop and the no-edges path" file="apps/mobile/e2e/capture/flows/us202-card.yaml" time="17.727" timestamp="2026-11-28T20:50:02" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-202/AC2, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" name="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" classname="US-202/AC1 card gate: no capture of a phone; a badge in Card mode is read as a code" file="apps/mobile/e2e/capture/flows/us202-gate.yaml" time="12.313" timestamp="2026-11-28T20:50:23" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-201/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-202/AC1 US-203b/AC1 upside-down and sideways cards" name="US-202/AC1 US-203b/AC1 upside-down and sideways cards" classname="US-202/AC1 US-203b/AC1 upside-down and sideways cards" file="apps/mobile/e2e/capture/flows/us202-orientation.yaml" time="13.022" timestamp="2026-11-28T20:50:40" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, US-203b/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-202/AC1 card files encrypted at rest and deleted on sign-out" name="US-202/AC1 card files encrypted at rest and deleted on sign-out" classname="US-202/AC1 card files encrypted at rest and deleted on sign-out" file="apps/mobile/e2e/capture/flows/us202-wipe.yaml" time="49.218" timestamp="2026-11-28T20:50:57" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-202/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-203/AC2 name and company on the toast and list row online" name="US-203/AC2 name and company on the toast and list row online" classname="US-203/AC2 name and company on the toast and list row online" file="apps/mobile/e2e/capture/flows/us203-online-name.yaml" time="14.228" timestamp="2026-11-28T20:52:06" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-203/AC2, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-203b/AC1 offline name from on-device OCR, marked provisional" name="US-203b/AC1 offline name from on-device OCR, marked provisional" classname="US-203b/AC1 offline name from on-device OCR, marked provisional" file="apps/mobile/e2e/capture/flows/us203b-offline.yaml" time="11.731" timestamp="2026-11-28T20:51:50" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-203b/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" name="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" classname="US-204/AC1 US-204/AC2 M3 undo from the toast and from the stack, the undone row stays in place" file="apps/mobile/e2e/capture/flows/us204-undo.yaml" time="22.895" timestamp="2026-11-28T20:52:24" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-204/AC1, US-204/AC2, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards" name="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards" classname="US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards" file="apps/mobile/e2e/capture/flows/us212-import.yaml" time="68.497" timestamp="2026-11-28T20:52:51" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-212/AC1, US-212/AC2, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-212/AC1 B1 share from Google Photos after &gt; 30 s in the background" name="US-212/AC1 B1 share from Google Photos after &gt; 30 s in the background" classname="US-212/AC1 B1 share from Google Photos after &gt; 30 s in the background" file="apps/mobile/e2e/capture/flows/us212-share.yaml" time="67.038" timestamp="2026-11-28T20:54:05" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-212/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-401 REQ-F-102 erasure removes the conversation and its card file from the phone" name="US-401 REQ-F-102 erasure removes the conversation and its card file from the phone" classname="US-401 REQ-F-102 erasure removes the conversation and its card file from the phone" file="apps/mobile/e2e/capture/flows/us401-erasure-card.yaml" time="25.77" timestamp="2026-11-28T20:56:47" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-401, US-219, REQ-F-102, e2e-device" />
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

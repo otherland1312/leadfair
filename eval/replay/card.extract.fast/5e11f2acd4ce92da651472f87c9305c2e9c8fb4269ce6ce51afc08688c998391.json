@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T16:27:58.845Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"nl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Ing.\",\"confidence\":0.95,\"evidence\":\"Ing. Pieter van den Berg\"},\"given_name\":{\"value\":\"Pieter\",\"confidence\":0.95,\"evidence\":\"Ing. Pieter van den Berg\"},\"family_name\":{\"value\":\"van den Berg\",\"confidence\":0.9,\"evidence\":\"Ing. Pieter van den Berg\"},\"full_name\":{\"value\":\"Pieter van den Berg\",\"confidence\":0.95,\"evidence\":\"Ing. Pieter van den Berg\"},\"job_title\":{\"value\":\"Sales Engineer\",\"confidence\":0.95,\"evidence\":\"Sales Engineer\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Deltaveld Pompen B.V.\",\"confidence\":0.95,\"evidence\":\"Deltaveld Pompen B.V.\"},\"street\":{\"value\":\"Postbus 1234\",\"confidence\":0.9,\"evidence\":\"Postbus 1234\"},\"postal_code\":{\"value\":\"3000 BA\",\"confidence\":0.95,\"evidence\":\"3000 BA Rotterdam\"},\"city\":{\"value\":\"Rotterdam\",\"confidence\":0.95,\"evidence\":\"3000 BA Rotterdam\"},\"country\":{\"value\":\"Nederland\",\"confidence\":0.9,\"evidence\":\"Nederland\"},\"website\":{\"value\":\"www.deltaveldpompen.example\",\"confidence\":0.95,\"evidence\":\"www.deltaveldpompen.example\"}},\"emails\":[{\"value\":\"p.vandenberg@deltaveldpompen.example\",\"confidence\":0.95,\"evidence\":\"p.vandenberg@deltaveldpompen.example\"}],\"phones\":[{\"value\":\"+31 21 250 4839\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"T +31 21 250 4839\"},{\"value\":\"+31 60 267 5023\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"M +31 60 267 5023\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 900,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2382
+ },
+ "recordedLatencyMs": 4483
+}

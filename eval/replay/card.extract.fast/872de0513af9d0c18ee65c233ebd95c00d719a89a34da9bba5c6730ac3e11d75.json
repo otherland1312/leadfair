@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:51.943Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"美穂\",\"confidence\":0.93,\"evidence\":\"小林 美穂\"},\"family_name\":{\"value\":\"小林\",\"confidence\":0.93,\"evidence\":\"小林 美穂\"},\"full_name\":{\"value\":\"小林 美穂\",\"confidence\":0.94,\"evidence\":\"小林 美穂\"},\"job_title\":{\"value\":\"課長\",\"confidence\":0.93,\"evidence\":\"品質保証部 課長\"},\"department\":{\"value\":\"品質保証部\",\"confidence\":0.93,\"evidence\":\"品質保証部 課長\"},\"company\":{\"value\":\"株式会社トキワ精工\",\"confidence\":0.96,\"evidence\":\"株式会社トキワ精工\"},\"street\":{\"value\":\"栄3-15-1\",\"confidence\":0.85,\"evidence\":\"名古屋市中区栄3-15-1\"},\"postal_code\":{\"value\":\"460-0008\",\"confidence\":0.95,\"evidence\":\"〒460-0008\"},\"city\":{\"value\":\"名古屋市中区\",\"confidence\":0.85,\"evidence\":\"名古屋市中区栄3-15-1\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"m.kobayashi@tokiwa-seiko.example\",\"confidence\":0.95,\"evidence\":\"m.kobayashi@tokiwa-seiko.example\"}],\"phones\":[{\"value\":\"040-1394-4580\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"TEL 040-1394-4580\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1269,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2242
+ },
+ "recordedLatencyMs": 9970
+}

@@ -1,0 +1,33 @@
+# US-229 (D36): the account owner who opens the key-account alert sees "Your customer Müller Hydraulik
+# GmbH · Nadine is talking to them" with one tap "Call Nadine Kraft" (her own number, US-248) and "I'm coming", which
+# tells Nadine (her line turns into "… is coming") and adds a note. The push's "I'm coming" action lands on the same card.
+appId: app.leadfair.capture
+name: "US-229/AC4 the owner calls the colleague or answers I am coming with one tap"
+tags:
+  - US-229/AC4
+  - e2e-device
+---
+- runFlow: _dev.yaml
+- runFlow:
+    file: _login_as.yaml
+    env:
+      LOGIN: "jonas.weber@demo.test"
+- openLink: "leadfair://conversation/${MCONV}?entry=account"
+- extendedWaitUntil:
+    visible:
+      id: "account-owner-card"
+    timeout: 30000
+- assertVisible: "Your customer Müller Hydraulik GmbH · Nadine is talking to them"
+- assertVisible: "Call Nadine Kraft"
+- takeScreenshot: results/us229-owner-card
+- tapOn:
+    id: "account-coming"
+- extendedWaitUntil:
+    visible:
+      id: "account-coming-done"
+    timeout: 15000
+- assertVisible: "Nadine( Kraft)? knows you are coming."
+- runScript:
+    file: api.js
+    env: { ACTION: check-coming }
+- takeScreenshot: results/us229-owner-coming

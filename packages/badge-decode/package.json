@@ -1,0 +1,17 @@
+{
+  "name": "@leadfair/badge-decode",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "description": "Platform-free QR and badge decoder: vCard, MeCard, admin patterns, URLs (runs on the phone and the server)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@leadfair/domain": "workspace:*"
+  }
+}

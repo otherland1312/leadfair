@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:40.638Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Johanna\",\"confidence\":0.97,\"evidence\":\"Johanna Pichler\"},\"family_name\":{\"value\":\"Pichler\",\"confidence\":0.97,\"evidence\":\"Johanna Pichler\"},\"full_name\":{\"value\":\"Johanna Pichler\",\"confidence\":0.97,\"evidence\":\"Johanna Pichler\"},\"job_title\":{\"value\":\"Prokuristin\",\"confidence\":0.93,\"evidence\":\"Prokuristin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Donau Messtechnik GmbH\",\"confidence\":0.97,\"evidence\":\"Donau Messtechnik GmbH\"},\"street\":{\"value\":\"Industriezeile 8\",\"confidence\":0.95,\"evidence\":\"Industriezeile 8\"},\"postal_code\":{\"value\":\"1060\",\"confidence\":0.93,\"evidence\":\"A-1060 Wien\"},\"city\":{\"value\":\"Wien\",\"confidence\":0.95,\"evidence\":\"A-1060 Wien\"},\"country\":{\"value\":\"A\",\"confidence\":0.85,\"evidence\":\"A-1060 Wien\"},\"website\":{\"value\":\"www.donau-messtech.example\",\"confidence\":0.5,\"evidence\":\"www.donau-messtech.example\"}},\"emails\":[{\"value\":\"johannap@donau-messtech.example\",\"confidence\":0.9,\"evidence\":\"E-Mail johannap@donau-messtech.example\"}],\"phones\":[{\"value\":\"+43 20 785 2239\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. +43 20 785 2239\"},{\"value\":\"+43 23 679 0500\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Mobil +43 23 679 0500\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 890,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 6951
+}

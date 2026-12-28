@@ -1,0 +1,18 @@
+node_modules
+dist
+.data
+.env
+.turbo
+.zitadel
+.schemathesis/
+__pycache__/
+junit-*.xml
+eval-replay-*.json
+trace-report.md
+# layout check run output: probes, crops, report
+apps/mobile/e2e/layout/results/
+# test run output: never committed (CI keeps it as artefacts)
+**/e2e/**/results/
+docs/evidence/*.log
+test-results/
+.e2e-logs/

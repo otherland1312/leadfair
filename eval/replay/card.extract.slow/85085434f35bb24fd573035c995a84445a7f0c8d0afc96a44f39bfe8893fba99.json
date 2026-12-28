@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:24.977Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"娜娜\",\"confidence\":0.8,\"evidence\":\"欧阳娜娜\"},\"family_name\":{\"value\":\"欧阳\",\"confidence\":0.85,\"evidence\":\"欧阳娜娜\"},\"full_name\":{\"value\":\"欧阳娜娜\",\"confidence\":0.98,\"evidence\":\"欧阳娜娜\"},\"job_title\":{\"value\":\"销售经理\",\"confidence\":0.97,\"evidence\":\"销售经理\"},\"department\":{\"value\":\"销售部\",\"confidence\":0.95,\"evidence\":\"销售部\"},\"company\":{\"value\":\"东方电子科技有限公司\",\"confidence\":0.97,\"evidence\":\"东方电子科技有限公司\"},\"street\":{\"value\":\"天河区天河路385号\",\"confidence\":0.95,\"evidence\":\"天河区天河路385号\"},\"postal_code\":{\"value\":\"510620\",\"confidence\":0.97,\"evidence\":\"广州市 510620\"},\"city\":{\"value\":\"广州市\",\"confidence\":0.96,\"evidence\":\"广州市 510620\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.dongfang.example\",\"confidence\":0.97,\"evidence\":\"www.dongfang.example\"}},\"emails\":[{\"value\":\"nana.ouyang@dongfang.example\",\"confidence\":0.97,\"evidence\":\"邮箱 nana.ouyang@dongfang.example\"}],\"phones\":[{\"value\":\"+86 262 8443 1105\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"电话 +86 262 8443 1105\"},{\"value\":\"+86 302 6733 6081\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"手机 +86 302 6733 6081\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 835,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1768
+ },
+ "recordedLatencyMs": 6484
+}

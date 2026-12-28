@@ -1,0 +1,26 @@
+# An ID-only badge the badge service cannot resolve (code-40, HM27-408841: unknown to the
+# dev "fake" provider) says so on the list while the visitor is still there: take the card or type the name.
+appId: app.leadfair.capture
+name: "US-201/AC2 an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'"
+tags:
+  - US-201/AC2
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- openLink: "leadfair://scan?fx=codes/code-40.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Badge saved · name follows"
+    timeout: 10000
+- tapOn:
+    id: "scan-done"
+- runFlow:
+    when:
+      visible:
+        id: "unfinished-sheet-close"
+    commands:
+      - tapOn:
+          id: "unfinished-sheet-close"
+- extendedWaitUntil:
+    visible: "Badge not found. Scan the card or type the name."
+    timeout: 45000
+- takeScreenshot: results/m4-badge-not-found

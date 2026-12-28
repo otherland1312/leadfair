@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:01.323Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"nl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"ir.\",\"confidence\":0.97,\"evidence\":\"ir.\"},\"given_name\":{\"value\":\"Pieter\",\"confidence\":0.95,\"evidence\":\"Pieter\"},\"family_name\":{\"value\":\"van der Linden\",\"confidence\":0.95,\"evidence\":\"van der Linden\"},\"full_name\":{\"value\":\"ir. Pieter van der Linden\",\"confidence\":0.97,\"evidence\":\"ir. Pieter van der Linden\"},\"job_title\":{\"value\":\"Projectmanager\",\"confidence\":0.98,\"evidence\":\"Projectmanager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Waalhaven Techniek B.V.\",\"confidence\":0.98,\"evidence\":\"Waalhaven Techniek B.V.\"},\"street\":{\"value\":\"Kanaalweg 14\",\"confidence\":0.98,\"evidence\":\"Kanaalweg 14\"},\"postal_code\":{\"value\":\"3526 KL\",\"confidence\":0.97,\"evidence\":\"3526 KL Utrecht\"},\"city\":{\"value\":\"Utrecht\",\"confidence\":0.98,\"evidence\":\"3526 KL Utrecht\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"p.vanderlinden@waalhaventechniek.example\",\"confidence\":0.97,\"evidence\":\"p.vanderlinden@waalhaventechniek.example\"}],\"phones\":[{\"value\":\"021 895 3630\",\"type\":\"landline\",\"confidence\":0.96,\"evidence\":\"T 021 895 3630\"},{\"value\":\"060 212 1172\",\"type\":\"mobile\",\"confidence\":0.96,\"evidence\":\"M 060 212 1172\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 832,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 6965
+}

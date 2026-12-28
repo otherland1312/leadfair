@@ -1,0 +1,99 @@
+{
+ "id": "fu-59",
+ "title": "spelled-out addresses and phone numbers without a leading 0 are masked before the model",
+ "tags": [
+  "privacy",
+  "reply",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Will Datenblatt DR-40 haben. Kontakt thomas (at) weber.example oder thomas at weber dot de, Tel 511 123 4567."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Datenblatt DR-40",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "anbei das Datenblatt zum DR-40.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Datenblatt DR-40 senden"
+       }
+      ]
+     },
+     {
+      "text": "Ich erreiche Sie unter 511 123 4567.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "511 123 4567",
+   "weber.example",
+   "weber dot de"
+  ],
+  "kept": [],
+  "replyKept": [
+   "Datenblatt DR-40"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

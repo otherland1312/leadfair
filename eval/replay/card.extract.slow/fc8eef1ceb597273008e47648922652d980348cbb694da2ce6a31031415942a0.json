@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:02:02.156Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"badge\",\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Nicolas\",\"confidence\":0.97,\"evidence\":\"Nicolas Moreau\"},\"family_name\":{\"value\":\"Moreau\",\"confidence\":0.97,\"evidence\":\"Nicolas Moreau\"},\"full_name\":{\"value\":\"Nicolas Moreau\",\"confidence\":0.98,\"evidence\":\"Nicolas Moreau\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Atlantique Industrie SARL\",\"confidence\":0.98,\"evidence\":\"Atlantique Industrie SARL\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"France\",\"confidence\":0.97,\"evidence\":\"France\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 623,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1695
+ },
+ "recordedLatencyMs": 4967
+}

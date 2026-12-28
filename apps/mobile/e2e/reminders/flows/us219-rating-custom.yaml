@@ -1,0 +1,106 @@
+# D29: the event uses a custom scale (three levels, best first). The conversation step shows its labels (no A / B / C
+# captions), the list badge shows the level's short label (the initial of a long label), the picker offers the same
+# levels; switching the rating off afterwards removes the badge from the list while the app is open.
+appId: app.leadfair.capture
+name: "US-219/AC8 US-219/AC7 a custom scale: its labels in the conversation step, the list badge and the picker; switched off, the badge goes"
+tags:
+  - US-219/AC8
+  - US-219/AC7
+  - e2e-device
+---
+- runScript:
+    file: set-rating.js
+    env:
+      RATING: '{"enabled":true,"scale":"custom","levels":[{"key":"now","label_de":"Sofort anrufen","label_en":"Call now","crm_value":"Hot","tone":"strong"},{"key":"later","label_de":"Später","label_en":"Later","crm_value":"Warm","tone":"normal"},{"key":"info","label_de":"Nur Info","label_en":"Info only","crm_value":"Cold","tone":"quiet"}]}'
+- assertTrue: ${output.rating.indexOf("200") === 0}
+- launchApp:
+    clearState: true
+- runFlow: _list.yaml
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Cora"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Custom"
+- hideKeyboard
+- tapOn:
+    id: "lead-next"
+# the conversation step: the event's levels with their labels, best first; no letter captions
+- extendedWaitUntil:
+    visible:
+      id: "lead-rating-block"
+    timeout: 5000
+- assertVisible:
+    id: "lead-rating-now"
+- assertVisible: "Call now"
+- assertVisible: "Later"
+- assertVisible: "Info only"
+- assertNotVisible:
+    id: "lead-rating-hot"
+- assertNotVisible:
+    id: "lead-rating-now-caption"
+- tapOn:
+    id: "lead-rating-later"
+- assertVisible:
+    id: "lead-rating-later"
+    selected: true
+- takeScreenshot: results/us219-custom-step
+- tapOn:
+    id: "lead-type"
+- extendedWaitUntil:
+    visible:
+      id: "type-sheet"
+    timeout: 3000
+- tapOn:
+    id: "type-competitor"
+- extendedWaitUntil:
+    visible:
+      id: "lead-nonsales"
+    timeout: 3000
+- tapOn:
+    id: "lead-done"
+- extendedWaitUntil:
+    visible: "Cora Custom"
+    timeout: 8000
+# the list badge: the level's short label ("Later" has five letters: its initial)
+- assertVisible:
+    id: "row-rating-.*-later"
+    text: "L"
+- tapOn:
+    id: "row-rating-.*-later"
+- extendedWaitUntil:
+    visible:
+      id: "rating-picker"
+    timeout: 3000
+- assertVisible:
+    id: "rating-picker-rating-later"
+    selected: true
+- assertVisible: "Call now"
+- takeScreenshot: results/us219-custom-picker
+- tapOn:
+    id: "rating-picker-rating-now"
+- extendedWaitUntil:
+    notVisible:
+      id: "rating-picker"
+    timeout: 3000
+- assertVisible:
+    id: "row-rating-.*-now"
+    text: "C"
+- takeScreenshot: results/us219-custom-row
+# switched off while the app is open: the badge goes with the next sync of the event
+- runScript:
+    file: set-rating.js
+    env:
+      RATING: '{"enabled":false,"scale":"custom","levels":[{"key":"now","label_de":"Sofort anrufen","label_en":"Call now","crm_value":"Hot","tone":"strong"},{"key":"later","label_de":"Später","label_en":"Later","crm_value":"Warm","tone":"normal"},{"key":"info","label_de":"Nur Info","label_en":"Info only","crm_value":"Cold","tone":"quiet"}]}'
+- extendedWaitUntil:
+    notVisible:
+      id: "row-rating-.*"
+    timeout: 20000
+- runScript:
+    file: set-rating.js
+    env:
+      RATING: '{}'

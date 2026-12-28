@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:25.841Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Michael\",\"confidence\":0.97,\"evidence\":\"Michael Brandt\"},\"family_name\":{\"value\":\"Brandt\",\"confidence\":0.97,\"evidence\":\"Michael Brandt\"},\"full_name\":{\"value\":\"Michael Brandt\",\"confidence\":0.97,\"evidence\":\"Michael Brandt\"},\"job_title\":{\"value\":\"VP Business Development\",\"confidence\":0.95,\"evidence\":\"VP Business Development\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Halvorsen Marine AS\",\"confidence\":0.95,\"evidence\":\"Halvorsen Marine AS\"},\"street\":{\"value\":\"Strandkaien 6\",\"confidence\":0.95,\"evidence\":\"Strandkaien 6\"},\"postal_code\":{\"value\":\"5013\",\"confidence\":0.93,\"evidence\":\"5013 Bergen\"},\"city\":{\"value\":\"Bergen\",\"confidence\":0.95,\"evidence\":\"5013 Bergen\"},\"country\":{\"value\":\"Norway\",\"confidence\":0.95,\"evidence\":\"Norway\"},\"website\":{\"value\":\"halvorsen-marine.example\",\"confidence\":0.93,\"evidence\":\"halvorsen-marine.example\"}},\"emails\":[{\"value\":\"m.brandt@halvorsen-marine.example\",\"confidence\":0.92,\"evidence\":\"m.brandt@halvorsen-marine.example\"}],\"phones\":[{\"value\":\"+47 20 54 54 54\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"+47 20 54 54 54\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1211,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2352
+ },
+ "recordedLatencyMs": 12920
+}

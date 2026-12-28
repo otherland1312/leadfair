@@ -1,0 +1,45 @@
+# US-209/AC2: a card scan whose fields came after the scan. seed.mjs with SAMEP=1 adds a card
+# capture of Jonas Krause from another phone of mine (today); the server linked it to my conversation of yesterday
+# (same e-mail, compatible names: one person). The list offers "Same person as Jonas Krause? Link"; Link opens
+# my earlier conversation with the note input focused and says the scan stays its own conversation.
+appId: app.leadfair.capture
+name: "US-209/AC2 a card scan linked on sync: the list suggests 'Same person as Jonas Krause? Link', Link opens my earlier conversation"
+tags:
+  - US-209/AC2
+  - e2e-device
+---
+- runFlow: _login.yaml
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible:
+      id: "samep-hint"
+    timeout: 30000
+- assertVisible: "Same person as Jonas Krause?"
+- assertVisible:
+    id: "samep-dismiss"
+- tapOn:
+    id: "samep-hint-action"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-header"
+    timeout: 10000
+- assertVisible: "Sensors"
+- assertVisible: "Your new scan stays as its own conversation in your lead list: nothing was lost."
+# the note input is focused: typing without a tap
+- inputText: "Day 3: card scan linked."
+- tapOn:
+    id: "note-composer-send"
+- extendedWaitUntil:
+    visible: "Day 3: card scan linked."
+    timeout: 5000
+- hideKeyboard
+- back
+# decided: not offered again; both conversations stay in the lead list
+- extendedWaitUntil:
+    notVisible:
+      id: "samep-hint"
+    timeout: 5000
+- assertVisible:
+    text: "Jonas Krause"
+    index: 1

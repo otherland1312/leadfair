@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:53:54.867Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"da\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Mette\",\"confidence\":0.95,\"evidence\":\"Mette\"},\"family_name\":{\"value\":\"Kjærgaard\",\"confidence\":0.95,\"evidence\":\"Kjærgaard\"},\"full_name\":{\"value\":\"Mette Kjærgaard\",\"confidence\":0.95,\"evidence\":\"Mette Kjærgaard\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Øresund Automation ApS\",\"confidence\":0.95,\"evidence\":\"Øresund Automation ApS\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Danmark\",\"confidence\":0.9,\"evidence\":\"Danmark\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 648,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2241
+ },
+ "recordedLatencyMs": 3445
+}

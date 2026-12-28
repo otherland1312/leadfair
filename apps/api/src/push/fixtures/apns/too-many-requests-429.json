@@ -1,0 +1,38 @@
+{
+  "name": "too-many-requests-429",
+  "source": "Shapes from Apple's 'Handling notification responses from APNs' (status codes, reason strings); ids and tokens are placeholders.",
+  "request": {
+    "method": "POST",
+    "path": "/3/device/a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+    "headers": {
+      "apns-topic": "app.leadfair.capture",
+      "apns-push-type": "alert",
+      "apns-priority": "10",
+      "apns-collapse-id": "help:2f1c0b9e-0000-4000-8000-000000000001"
+    },
+    "body": {
+      "aps": {
+        "alert": {
+          "title": "Müller GmbH: Lisa needs help at the booth",
+          "body": "Hydraulics"
+        },
+        "sound": "default",
+        "category": "help"
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "retry-after": "5"
+      },
+      "body": "{\"reason\": \"TooManyRequests\"}"
+    }
+  ],
+  "expect": {
+    "status": "retry",
+    "error": "TooManyRequests",
+    "retryAfterMs": 5000
+  }
+}

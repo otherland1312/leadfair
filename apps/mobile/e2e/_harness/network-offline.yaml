@@ -1,0 +1,4 @@
+# Helper: airplane mode on (the "offline" hall profile, EXPERIENCE-GOALS reference conditions).
+appId: app.leadfair.capture
+---
+- setAirplaneMode: enabled

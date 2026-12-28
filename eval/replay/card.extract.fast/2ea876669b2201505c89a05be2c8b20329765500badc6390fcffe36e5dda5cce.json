@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:52:09.449Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"given_name\":{\"value\":\"Chloé\",\"confidence\":0.95,\"evidence\":\"Chloé Martin\"},\"family_name\":{\"value\":\"Martin\",\"confidence\":0.95,\"evidence\":\"Chloé Martin\"},\"full_name\":{\"value\":\"Chloé Martin\",\"confidence\":0.95,\"evidence\":\"Chloé Martin\"},\"job_title\":{\"value\":\"Responsable achats\",\"confidence\":0.95,\"evidence\":\"Responsable achats\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Provence Électronique SARL\",\"confidence\":0.95,\"evidence\":\"Provence Électronique SARL\"},\"street\":{\"value\":\"3 boulevard Pasteur\",\"confidence\":0.93,\"evidence\":\"3 boulevard Pasteur\"},\"postal_code\":{\"value\":\"69002\",\"confidence\":0.93,\"evidence\":\"69002 Lyon\"},\"city\":{\"value\":\"Lyon\",\"confidence\":0.93,\"evidence\":\"69002 Lyon\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.provence-electron.example\",\"confidence\":0.93,\"evidence\":\"www.provence-electron.example\"}},\"emails\":[{\"value\":\"martin@provence-electron.example\",\"confidence\":0.93,\"evidence\":\"Courriel martin@provence-electron.example\"}],\"phones\":[{\"value\":\"+33 1 99 00 67 42\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tél. +33 1 99 00 67 42\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1108,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 9317
+}

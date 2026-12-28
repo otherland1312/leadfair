@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:48:56.206Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Léa\",\"confidence\":0.95,\"evidence\":\"Léa Moreau\"},\"family_name\":{\"value\":\"Moreau\",\"confidence\":0.95,\"evidence\":\"Léa Moreau\"},\"full_name\":{\"value\":\"Léa Moreau\",\"confidence\":0.95,\"evidence\":\"Léa Moreau\"},\"job_title\":{\"value\":\"Directrice commerciale\",\"confidence\":0.95,\"evidence\":\"Directrice commerciale\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Atlantique Électronique S.A.S.\",\"confidence\":0.95,\"evidence\":\"Atlantique Électronique S.A.S.\"},\"street\":{\"value\":\"45 avenue des Champs\",\"confidence\":0.95,\"evidence\":\"45 avenue des Champs\"},\"postal_code\":{\"value\":\"69002\",\"confidence\":0.95,\"evidence\":\"69002 Lyon\"},\"city\":{\"value\":\"Lyon\",\"confidence\":0.95,\"evidence\":\"69002 Lyon\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"l.moreau@atlantique-electron.example\",\"confidence\":0.95,\"evidence\":\"Courriel l.moreau@atlantique-electron.example\"}],\"phones\":[{\"value\":\"+33 3 53 01 07 95\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tél. +33 3 53 01 07 95\"},{\"value\":\"+33 6 39 98 56 29\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Port. +33 6 39 98 56 29\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 879,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1785
+ },
+ "recordedLatencyMs": 6385
+}

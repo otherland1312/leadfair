@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:41.411Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":0,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"given_name\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"family_name\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"full_name\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"job_title\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"company\":{\"value\":\"Azur Électronique\",\"confidence\":0.95,\"evidence\":\"Azur Électronique\"},\"street\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":1,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 545,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1667
+ },
+ "recordedLatencyMs": 3392
+}

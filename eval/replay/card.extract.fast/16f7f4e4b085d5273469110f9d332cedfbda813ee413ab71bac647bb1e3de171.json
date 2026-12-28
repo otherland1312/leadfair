@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:41:52.538Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"大輔\",\"confidence\":0.9,\"evidence\":\"伊藤 大輔\"},\"family_name\":{\"value\":\"伊藤\",\"confidence\":0.9,\"evidence\":\"伊藤 大輔\"},\"full_name\":{\"value\":\"伊藤 大輔\",\"confidence\":0.95,\"evidence\":\"伊藤 大輔\"},\"job_title\":{\"value\":\"部長\",\"confidence\":0.95,\"evidence\":\"部長\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"ミライ精機合同会社\",\"confidence\":0.95,\"evidence\":\"ミライ精機合同会社\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.mirai.example\",\"confidence\":0.95,\"evidence\":\"www.mirai.example\"}},\"emails\":[{\"value\":\"daisukei@mirai.example\",\"confidence\":0.93,\"evidence\":\"E-mail daisukei@mirai.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 677,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1771
+ },
+ "recordedLatencyMs": 4115
+}

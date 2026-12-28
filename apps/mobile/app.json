@@ -1,0 +1,95 @@
+{
+  "expo": {
+    "name": "LeadFair",
+    "slug": "leadfair",
+    "scheme": "leadfair",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/brand/icon.png",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "app.leadfair.capture",
+      "supportsTablet": true,
+      "icon": "./assets/brand/icon.png"
+    },
+    "android": {
+      "package": "app.leadfair.capture",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/adaptive-foreground.png",
+        "monochromeImage": "./assets/brand/adaptive-monochrome.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-localization",
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a profile photo that your colleagues see in the team strip.",
+          "cameraPermission": "Take a profile photo that your colleagues see in the team strip.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/brand/notification-icon.png",
+          "color": "#1A2547"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF",
+          "dark": {
+            "image": "./assets/brand/splash-icon-dark.png",
+            "backgroundColor": "#0A0F14"
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "LeadFair uses the camera to scan business cards, badges and QR codes.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      "./modules/card-capture/app.plugin.js",
+      "./plugins/withTextMeasureParity.js",
+      "./plugins/withContactAppQueries.js",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "../../packages/design-tokens/fonts/NotoSerif-Regular.ttf",
+            "../../packages/design-tokens/fonts/NotoSerif-Bold.ttf",
+            "../../packages/design-tokens/fonts/NotoSerifDisplay-Medium.ttf",
+            "../../packages/design-tokens/fonts/NotoSerifDisplay-Light.ttf",
+            "../../packages/design-tokens/fonts/FiraSansCondensed-ExtraBold.ttf",
+            "../../packages/design-tokens/fonts/FiraSans-Light.ttf",
+            "../../packages/design-tokens/fonts/Inter-Regular.ttf",
+            "../../packages/design-tokens/fonts/Inter-Medium.ttf",
+            "../../packages/design-tokens/fonts/Inter-SemiBold.ttf",
+            "../../packages/design-tokens/fonts/Inter-Bold.ttf",
+            "../../packages/design-tokens/fonts/JetBrainsMono-Medium.ttf"
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# US-201 badge and QR loop through the fixture build's frames.
+appId: app.leadfair.capture
+name: "US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode"
+tags:
+  - US-201/AC1
+  - US-201/AC4
+  - US-201/AC6
+  - e2e-device
+---
+- runFlow: _camera.yaml
+# AC1: a vCard badge (code-01 = Anna Becker on a printed badge) -> stored, toast with the name
+- openLink: "leadfair://scan?fx=codes/code-01.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Anna Becker"
+    timeout: 10000
+- assertVisible:
+    id: "toast-capture"
+# AC4: a vCard QR on a visitor's phone screen (code-05 is shown on a phone) -> captured like a badge
+- openLink: "leadfair://scan?fx=codes/code-05.jpg&fxmode=qr&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Mia Wolf"
+    timeout: 10000
+# AC6: the shutter in badge mode never shows a success toast; the hint is neutral
+- openLink: "leadfair://scan?fx=empty/empty-1.jpg&fxmode=badge&fxms=4000"
+- tapOn:
+    id: "scan-button"
+- assertVisible:
+    id: "toast-info"
+- assertNotVisible:
+    id: "toast-capture"
+# AC6: the camera reopens in the last used mode (chosen by hand: Card)
+- tapOn:
+    id: "mode-card"
+- tapOn:
+    id: "scan-done"
+- tapOn:
+    id: "tab-scan"
+- assertVisible:
+    id: "mode-card"
+    selected: true

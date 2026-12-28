@@ -1,0 +1,134 @@
+# D18/D22 default path: staff reads the published question in the visitor's language and records the
+# spoken answer with one tap; the notice QR is one tap away; Complete never needs a signature. The server
+# record (host script) carries method spoken, the DE text version id the phone showed, language de, the
+# recorder, and a pending double opt-in (the DOI mail itself: tests/mail/doi.int.test.ts).
+appId: app.leadfair.capture
+name: "US-230/AC1 US-230/AC4 US-233/AC1 spoken consent with one tap, published wording, notice QR; Complete without a signature"
+tags:
+  - US-230/AC1
+  - US-230/AC4
+  - US-233/AC1
+  - REQ-F-100
+  - REQ-F-101
+  - e2e-device
+env:
+  LAST_NAME: "Spoken${STAMP}"
+  EMAIL: "spoken${STAMP}@kessler.example"
+---
+- runFlow: _lead.yaml
+# The consent step has no score card any more (staff may turn the phone)
+- assertNotVisible:
+    id: "lead-score"
+# US-230/AC1: the published wording in the visitor's language, Yes / No, Show the visitor
+- tapOn:
+    id: "consent-lang-de"
+# staff read a short question (built-in until the DPO publishes one), the agreed text below it
+- assertVisible:
+    id: "consent-question"
+    text: "Dürfen wir Ihnen das Angebot.*\\?.*"
+- assertVisible:
+    id: "consent-wording"
+    text: ${TEXT_DE}
+- assertVisible:
+    id: "consent-version"
+    text: "Published wording ${VER}.*Standard question.*"
+- assertVisible:
+    id: "consent-show"
+- assertVisible:
+    id: "consent-no"
+- tapOn:
+    id: "consent-lang-en"
+# Switching the visitor language switches the published text word for word
+- assertVisible:
+    id: "consent-wording"
+    text: ${TEXT_EN}
+- tapOn:
+    id: "consent-lang-de"
+# US-230/AC1 one tap records the answer
+- tapOn:
+    id: "consent-yes"
+- assertVisible:
+    id: "consent-note"
+    text: "The visitor gets an e-mail to confirm."
+- assertVisible:
+    id: "consent-yes"
+    checked: true
+# US-233/AC1: the notice QR with one tap, linking the privacy page of the published notice
+- tapOn:
+    id: "consent-notice"
+- assertVisible:
+    id: "notice-qr"
+- assertVisible:
+    id: "notice-host"
+    text: "demo.example"
+- tapOn:
+    id: "notice-sheet-close"
+# opening the notice changed nothing
+- assertVisible:
+    id: "consent-yes"
+    checked: true
+# after the spoken yes the visitor screen shows the answer as a sentence and an UNticked box
+- tapOn:
+    id: "consent-show"
+- extendedWaitUntil:
+    visible:
+      id: "visitor-frame"
+    timeout: 5000
+- assertVisible:
+    id: "visitor-spoken"
+    text: "Sie haben unserem Team gesagt: ja.*"
+- assertVisible:
+    id: "visitor-box-marketingEmail"
+    checked: false
+- assertVisible:
+    id: "visitor-decline"
+# given back without touching anything: the spoken yes stands (no withdrawal, no "no answer")
+- tapOn:
+    id: "visitor-giveback"
+- extendedWaitUntil:
+    visible:
+      id: "consent-quote"
+    timeout: 5000
+- assertVisible:
+    id: "consent-note"
+    text: "The visitor gets an e-mail to confirm."
+# US-230/AC4: Complete without any signature
+- tapOn:
+    id: "lead-complete"
+# the toast lives 1.2 s before the form closes (slow emulator: not gating; the server record below is)
+- extendedWaitUntil:
+    visible: "Lead complete.*"
+    timeout: 3000
+    optional: true
+# On the server: the recorded consent method and the wording version
+- runScript:
+    file: check-consent.js
+    env:
+      LAST_NAME: ${LAST_NAME}
+      WANT_METHOD: "spoken"
+- assertTrue: ${output.method == "spoken"}
+- assertTrue: ${output.language == "de"}
+- assertTrue: ${output.textVersionId == ID_DE}
+- assertTrue: ${output.version == VER}
+- assertTrue: ${output.given == "true"}
+- assertTrue: ${output.recordedBy != "none" && output.recordedBy != "null"}
+- assertTrue: ${output.doi == "pending"}
+- assertTrue: ${output.signature == "false"}
+- assertTrue: ${output.visitorLanguage == "de"}
+# um7 / m7: after Complete, withdrawal is one tap on the consent step and says "withdraw"
+- openLink: "leadfair://lead/consent?id=${output.leadId}"
+- extendedWaitUntil:
+    visible:
+      id: "consent-withdraw"
+    timeout: 10000
+- tapOn:
+    id: "consent-withdraw"
+- extendedWaitUntil:
+    visible: "Withdrawn: no e-mails."
+    timeout: 5000
+- runScript:
+    file: check-consent.js
+    env:
+      LAST_NAME: ${LAST_NAME}
+      WANT_GIVEN: "false"
+- assertTrue: ${output.given == "false"}

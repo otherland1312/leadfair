@@ -1,0 +1,207 @@
+{
+ "name": "salesforce-lead: batch: one e-mail lookup and one create call for many leads",
+ "source": "simulator",
+ "meta": {
+  "seed": "10502178",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.015Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992014"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/composite/sobjects",
+    "body": {
+     "allOrNone": false,
+     "records": [
+      {
+       "attributes": {
+        "type": "Lead"
+       },
+       "FirstName": "Thomas",
+       "LastName": "Weber6",
+       "Email": "ct-10502178-6@dumoperumope-1050.example.org",
+       "Company": "Dumope Rumope 1050 KG",
+       "Title": "Head of Engineering",
+       "Website": "https://www.dumoperumope-1050.example.org",
+       "City": "Hannover",
+       "Country": "Germany",
+       "LeadSource": "Trade Show"
+      },
+      {
+       "attributes": {
+        "type": "Lead"
+       },
+       "FirstName": "Ömer",
+       "LastName": "Yılmaz7",
+       "Email": "ct-10502178-7@sunesekapese-1050.example.org",
+       "Company": "Sunese Kapese 1050 SE",
+       "Title": "Head of Engineering",
+       "Website": "https://www.sunesekapese-1050.example.org",
+       "City": "Hannover",
+       "Country": "Germany",
+       "LeadSource": "Trade Show"
+      },
+      {
+       "attributes": {
+        "type": "Lead"
+       },
+       "FirstName": "Sophie",
+       "LastName": "Fischer8",
+       "Email": "ct-10502178-8@larutezarute-1050.example.org",
+       "Company": "Larute Zarute 1050 GmbH",
+       "Title": "Head of Engineering",
+       "Website": "https://www.larutezarute-1050.example.org",
+       "City": "Hannover",
+       "Country": "Germany",
+       "LeadSource": "Trade Show"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=1/15000"
+    },
+    "body": [
+     {
+      "id": "00Q000000000001AAA",
+      "success": true,
+      "errors": []
+     },
+     {
+      "id": "00Q000000000002AAA",
+      "success": true,
+      "errors": []
+     },
+     {
+      "id": "00Q000000000003AAA",
+      "success": true,
+      "errors": []
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, Email FROM Lead WHERE Email IN ('ct-10502178-6@dumoperumope-1050.example.org', 'ct-10502178-7@sunesekapese-1050.example.org', 'ct-10502178-8@larutezarute-1050.example.org', 'absent@example.org') AND IsConverted = false LIMIT 2000"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=2/15000"
+    },
+    "body": {
+     "totalSize": 3,
+     "done": true,
+     "records": [
+      {
+       "attributes": {
+        "type": "Lead",
+        "url": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+       },
+       "Id": "00Q000000000001AAA",
+       "Email": "ct-10502178-6@dumoperumope-1050.example.org"
+      },
+      {
+       "attributes": {
+        "type": "Lead",
+        "url": "/services/data/v62.0/sobjects/Lead/00Q000000000002AAA"
+       },
+       "Id": "00Q000000000002AAA",
+       "Email": "ct-10502178-7@sunesekapese-1050.example.org"
+      },
+      {
+       "attributes": {
+        "type": "Lead",
+        "url": "/services/data/v62.0/sobjects/Lead/00Q000000000003AAA"
+       },
+       "Id": "00Q000000000003AAA",
+       "Email": "ct-10502178-8@larutezarute-1050.example.org"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Lead/00Q000000000003AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=3/15000"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Lead/00Q000000000002AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=4/15000"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=5/15000"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

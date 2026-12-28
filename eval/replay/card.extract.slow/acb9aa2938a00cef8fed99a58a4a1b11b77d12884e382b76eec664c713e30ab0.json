@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:15.196Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Johanna\",\"confidence\":0.98,\"evidence\":\"JOHANNA BAUER\"},\"family_name\":{\"value\":\"Bauer\",\"confidence\":0.98,\"evidence\":\"JOHANNA BAUER\"},\"full_name\":{\"value\":\"JOHANNA BAUER\",\"confidence\":0.98,\"evidence\":\"JOHANNA BAUER\"},\"job_title\":{\"value\":\"Leiterin Qualitätsmanagement\",\"confidence\":0.97,\"evidence\":\"Leiterin Qualitätsmanagement\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Inn Messtechnik GmbH\",\"confidence\":0.98,\"evidence\":\"Inn Messtechnik GmbH\"},\"street\":{\"value\":\"Industriezeile 8\",\"confidence\":0.97,\"evidence\":\"Industriezeile 8\"},\"postal_code\":{\"value\":\"4020\",\"confidence\":0.95,\"evidence\":\"A-4020 Linz\"},\"city\":{\"value\":\"Linz\",\"confidence\":0.97,\"evidence\":\"A-4020 Linz\"},\"country\":{\"value\":\"Österreich\",\"confidence\":0.97,\"evidence\":\"Österreich\"},\"website\":{\"value\":\"www.inn-messtech.example\",\"confidence\":0.95,\"evidence\":\"www.inn-messtech.example\"}},\"emails\":[{\"value\":\"johanna.bauer@inn-messtech.example\",\"confidence\":0.96,\"evidence\":\"E-Mail johanna.bauer@inn-messtech.example\"}],\"phones\":[{\"value\":\"020 310 9608\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. 020 310 9608\"},{\"value\":\"023 556 9517\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Mobil 023 556 9517\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 871,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 10135
+}

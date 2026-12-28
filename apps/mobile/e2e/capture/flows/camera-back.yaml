@@ -1,0 +1,41 @@
+# The Android back on the camera never leaves the app. Back returns to
+# the previous screen; when the camera is the first screen (an event just chosen, a cold start with an active event,
+# D26) it goes to the lead list. Params: DEVICE_KEY, API.
+appId: app.leadfair.capture
+name: "US-214 system back on the camera returns to the previous screen or the lead list, never out of the app"
+tags:
+  - US-214
+---
+- runFlow: ../../_harness/login-event.yaml
+# choosing the event opened the camera as the only screen: back -> the lead list
+- back
+- extendedWaitUntil:
+    visible:
+      id: "list-title"
+    timeout: 10000
+# camera from the tab bar: back -> the list it came from
+- tapOn:
+    id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 10000
+- back
+- extendedWaitUntil:
+    visible:
+      id: "list-title"
+    timeout: 10000
+# cold start with an active event opens the camera (D26); back -> the lead list, the app stays open
+- runFlow: ../../_harness/restart-app.yaml
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- back
+- extendedWaitUntil:
+    visible:
+      id: "list-title"
+    timeout: 10000
+- assertVisible:
+    id: "verdict-slot"
+- takeScreenshot: results/camera-back-to-list

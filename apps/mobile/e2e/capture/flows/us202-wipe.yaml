@@ -1,0 +1,41 @@
+# Card images are encrypted at rest and deleted on sign-out (the fixture build's stats show the stored files).
+appId: app.leadfair.capture
+name: "US-202/AC1 card files encrypted at rest and deleted on sign-out"
+tags:
+  - US-202/AC1
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- openLink: "leadfair://scan?fx=cards/fx-03.jpg&fxmode=card&fxms=5000"
+- extendedWaitUntil:
+    visible:
+      id: "en1-stats"
+      text: ".*files=[1-9][0-9]* .*plaintext=0"
+    timeout: 10000
+- tapOn:
+    id: "scan-done"
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element: "Sign out"
+- tapOn: "Sign out"
+- runFlow:
+    when:
+      visible: "Sign out"
+    commands:
+      - tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "or device key"
+    timeout: 15000
+- runFlow: _login.yaml
+- runFlow:
+    when:
+      notVisible:
+        id: "event-pill"
+    commands:
+      - tapOn:
+          id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "en1-stats"
+      text: ".*files=0 .*"
+    timeout: 10000

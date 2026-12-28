@@ -1,0 +1,61 @@
+# US-247/AC1: "Need help" from the Team tab with a topic to everyone on duty; Jonas answers "On my way" (API)
+# and the phone shows "Jonas Weber is on the way". The other way: Jonas asks for help; the phone shows the request
+# over every screen (and a notification, checked by the runner); "On my way" closes it (checked through the API).
+appId: app.leadfair.capture
+name: "US-247/AC1 'Need help' with a topic to everyone on duty; the first 'On my way' is shown to the sender; a colleague's request offers 'On my way'"
+tags:
+  - US-247/AC1
+  - e2e-device
+---
+- runFlow: _login.yaml
+- openLink: "leadfair://conversation/team"
+- extendedWaitUntil:
+    visible:
+      id: "team-help"
+    timeout: 30000
+- tapOn:
+    id: "team-help"
+- assertVisible:
+    id: "help-all"
+- tapOn:
+    id: "help-topic"
+- inputText: "Hydraulics expert needed"
+- hideKeyboard
+- tapOn:
+    id: "help-send"
+- extendedWaitUntil:
+    visible:
+      id: "help-waiting"
+    timeout: 15000
+- runScript:
+    file: api.js
+    env:
+      ACTION: answer
+- extendedWaitUntil:
+    visible:
+      id: "help-onway"
+    timeout: 20000
+- assertVisible: "Jonas Weber is on the way"
+- takeScreenshot: results/us247-on-the-way
+- tapOn:
+    id: "help-onway-ok"
+- runScript:
+    file: api.js
+    env:
+      ACTION: help
+- extendedWaitUntil:
+    visible:
+      id: "help-banner"
+    timeout: 20000
+- assertVisible: "Visitor asks for pricing"
+- takeScreenshot: results/us247-request
+- tapOn:
+    id: "help-onmyway"
+- extendedWaitUntil:
+    notVisible:
+      id: "help-banner"
+    timeout: 20000
+- runScript:
+    file: api.js
+    env:
+      ACTION: check-help-answered

@@ -1,0 +1,8 @@
+# A short wait (Maestro has no sleep): wait for an element that never exists, optional.
+appId: app.leadfair.capture
+---
+- extendedWaitUntil:
+    visible:
+      id: "never-there"
+    timeout: ${MS}
+    optional: true

@@ -1,0 +1,54 @@
+# "Send me a new link" while the server cannot be reached says "No connection to the
+# server — try again" and never "sent"; with the connection back the same button says "Sent".
+appId: app.leadfair.capture
+name: "US-122/AC6 a sign-in link request without a connection to the server is not reported as sent"
+tags:
+  - US-122/AC6
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- extendedWaitUntil:
+    visible:
+      id: "login-email"
+    timeout: 10000
+- setAirplaneMode: enabled
+- tapOn:
+    id: "login-email"
+- inputText: "${EMAIL}"
+- hideKeyboard
+- tapOn:
+    id: "login-link"
+- extendedWaitUntil:
+    visible:
+      id: "login-link-error"
+      text: "No connection to the server — try again."
+    timeout: 15000
+- assertNotVisible:
+    id: "login-sent"
+- takeScreenshot: results/link-offline
+- setAirplaneMode: disabled
+- extendedWaitUntil:
+    visible:
+      id: "login-link"
+    timeout: 3000
+- repeat:
+    times: 5
+    while:
+      notVisible:
+        id: "login-sent"
+    commands:
+      - tapOn:
+          id: "login-link"
+      - extendedWaitUntil:
+          visible:
+            id: "login-sent"
+          timeout: 6000
+          optional: true
+- assertVisible:
+    id: "login-sent"

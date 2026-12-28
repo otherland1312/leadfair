@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:04:34.913Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jessica\",\"confidence\":0.8,\"evidence\":\"JESSICA MARTINEZ\"},\"family_name\":{\"value\":\"Martinez\",\"confidence\":0.8,\"evidence\":\"JESSICA MARTINEZ\"},\"full_name\":{\"value\":\"JESSICA MARTINEZ\",\"confidence\":0.8,\"evidence\":\"JESSICA MARTINEZ\"},\"job_title\":{\"value\":\"Regional Manager\",\"confidence\":0.5,\"evidence\":\"Regional Manager (small gold text, heavily blurred)\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Fallbrook Technologies Inc.\",\"confidence\":0.55,\"evidence\":\"Fallbrook Technologies Inc. (blurred)\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1278,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 8100
+}

@@ -1,0 +1,107 @@
+# US-125: booth@demo.test picks a profile photo from the gallery (the system square crop), sees the preview and
+# uses it; the team strip then shows the own photo and the colleague Jonas's photo (set from his phone through the
+# API by run.sh). Offline after a restart (airplane mode), both photos still show from the phone's cache. Removing the
+# photo brings back the fallback (the person icon for me).
+appId: app.leadfair.capture
+name: "US-125/AC1 US-125/AC2 pick a profile photo (square crop, preview, use); own and colleague's photos in the team strip, cached offline after a restart; remove brings the fallback back"
+tags:
+  - US-125/AC1
+  - US-125/AC2
+  - e2e-device
+---
+- runFlow: ../conversation/flows/_login.yaml
+- openLink: "leadfair://settings"
+- scrollUntilVisible:
+    element:
+      id: "settings-photo-pick"
+    timeout: 20000
+- assertNotVisible:
+    id: "settings-photo-avatar-photo"
+- tapOn:
+    id: "settings-photo-pick"
+# the system photo picker: the one picture run.sh put into the gallery
+- extendedWaitUntil:
+    visible: "Photo taken on.*"
+    timeout: 20000
+- tapOn: "Photo taken on.*"
+# the system crop screen (square, expo-image-picker allowsEditing + aspect 1:1): confirm
+- extendedWaitUntil:
+    visible: "(?i)crop"
+    timeout: 20000
+- takeScreenshot: results/us125-crop
+- tapOn: "(?i)crop"
+- extendedWaitUntil:
+    visible:
+      id: "settings-photo-preview"
+    timeout: 20000
+- takeScreenshot: results/us125-preview
+- tapOn:
+    id: "settings-photo-use"
+- extendedWaitUntil:
+    visible:
+      id: "settings-photo-msg-ok"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: "settings-photo-avatar-photo"
+    timeout: 15000
+- takeScreenshot: results/us125-settings
+# the team strip: my photo and Jonas's photo
+- openLink: "leadfair://conversation/team"
+- extendedWaitUntil:
+    visible:
+      id: "team-strip"
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: "team-member-me-avatar-photo"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: "team-member-${JONAS_ID}-avatar-photo"
+    timeout: 20000
+- takeScreenshot: results/us125-strip
+# offline: airplane mode, force-stop, relaunch: both photos from the phone's cache
+- setAirplaneMode: enabled
+- stopApp
+- launchApp:
+    clearState: false
+# the app reopens on the camera (the booth default); then the team view
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 20000
+- openLink: "leadfair://conversation/team"
+- extendedWaitUntil:
+    visible:
+      id: "team-strip"
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: "team-member-me-avatar-photo"
+    timeout: 15000
+- assertVisible:
+    id: "team-member-${JONAS_ID}-avatar-photo"
+- takeScreenshot: results/us125-strip-offline
+# back online: remove the photo; the fallback shows again
+- setAirplaneMode: disabled
+- openLink: "leadfair://settings"
+- scrollUntilVisible:
+    element:
+      id: "settings-photo-remove"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: "settings-photo-remove"
+      enabled: true
+    timeout: 30000
+- tapOn:
+    id: "settings-photo-remove"
+- extendedWaitUntil:
+    visible:
+      id: "settings-photo-msg-ok"
+    timeout: 20000
+- extendedWaitUntil:
+    notVisible:
+      id: "settings-photo-avatar-photo"
+    timeout: 10000

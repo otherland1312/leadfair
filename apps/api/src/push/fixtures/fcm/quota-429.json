@@ -1,0 +1,48 @@
+{
+  "name": "quota-429",
+  "source": "Shapes from the FCM HTTP v1 reference (projects.messages.send, ErrorCode); ids and tokens are placeholders, no real credentials.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/projects/leadfair-test/messages:send",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "message": {
+        "token": "fcm-token-placeholder-0001",
+        "android": {
+          "priority": "HIGH",
+          "ttl": "300s",
+          "collapse_key": "handover:lead-1.1764600000000"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "retry-after": "30"
+      },
+      "body": {
+        "error": {
+          "code": 429,
+          "message": "Quota exceeded.",
+          "status": "RESOURCE_EXHAUSTED",
+          "details": [
+            {
+              "@type": "type.googleapis.com/google.firebase.fcm.v1.FcmError",
+              "errorCode": "QUOTA_EXCEEDED"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "status": "retry",
+    "error": "QUOTA_EXCEEDED",
+    "retryAfterMs": 30000
+  },
+  "tokenRequests": 1
+}

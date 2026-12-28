@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:52.177Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"it\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Chiara\",\"confidence\":0.97,\"evidence\":\"Chiara Bianchi\"},\"family_name\":{\"value\":\"Bianchi\",\"confidence\":0.97,\"evidence\":\"Chiara Bianchi\"},\"full_name\":{\"value\":\"Chiara Bianchi\",\"confidence\":0.97,\"evidence\":\"Chiara Bianchi\"},\"job_title\":{\"value\":\"Responsabile Acquisti\",\"confidence\":0.95,\"evidence\":\"Responsabile Acquisti\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Lombarda Meccanica S.p.A.\",\"confidence\":0.96,\"evidence\":\"Lombarda Meccanica S.p.A.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Italia\",\"confidence\":0.9,\"evidence\":\"Italia\"},\"website\":{\"value\":\"lombarda-meccanic.example\",\"confidence\":0.9,\"evidence\":\"lombarda-meccanic.example\"}},\"emails\":[{\"value\":\"chiara.bianchi@lombarda-meccanic.example\",\"confidence\":0.9,\"evidence\":\"E-mail chiara.bianchi@lombarda-meccanic.example\"}],\"phones\":[{\"value\":\"+39 209 046 5123\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +39 209 046 5123\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1272,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 7286
+}

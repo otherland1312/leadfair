@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:52:30.259Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":false,\"kind\":\"business_card\",\"people_count\":0,\"script\":\"cjk\",\"language\":null,\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"given_name\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"family_name\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"full_name\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"job_title\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"company\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"street\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 931,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 9462
+}

@@ -1,0 +1,6 @@
+# Helper: force-stop and relaunch without clearing state (US-207 "survive a force-stop").
+appId: app.leadfair.capture
+---
+- stopApp
+- launchApp:
+    clearState: false

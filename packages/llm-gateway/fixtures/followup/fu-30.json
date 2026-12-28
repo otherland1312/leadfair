@@ -1,0 +1,102 @@
+{
+ "id": "fu-30",
+ "title": "Italian draft with invented delivery date",
+ "tags": [
+  "it",
+  "date"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Marco",
+   "lastName": "Rossi",
+   "company": "Rossi Pompe Srl"
+  },
+  "language": "it",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Signor Rossi chiede il listino prezzi HX-200."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Listino prezzi HX-200 inviare",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "it",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "Listino prezzi HX-200",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Gentile Signor Rossi,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Le invio il listino prezzi per la pompa HX-200 come promesso.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Listino prezzi HX-200 inviare"
+       }
+      ]
+     },
+     {
+      "text": "La consegna è prevista per il 15 gennaio.",
+      "claims": [
+       {
+        "kind": "date",
+        "text": "15 gennaio"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Cordiali saluti,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "15 gennaio"
+  ],
+  "kept": [
+   "listino prezzi per la pompa HX-200"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

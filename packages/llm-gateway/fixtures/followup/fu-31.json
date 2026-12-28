@@ -1,0 +1,102 @@
+{
+ "id": "fu-31",
+ "title": "Dutch draft: quote kept, discount dropped",
+ "tags": [
+  "nl",
+  "uwg"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Pieter",
+   "lastName": "de Vries",
+   "company": "De Vries Techniek BV"
+  },
+  "language": "nl",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Wants a quote for 3 machines."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Quote for 3 machines",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "nl",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "Uw offerte",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Beste meneer De Vries,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Zoals afgesproken stuur ik u de offerte voor 3 machines.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Quote for 3 machines"
+       }
+      ]
+     },
+     {
+      "text": "Met 5 % korting.",
+      "claims": [
+       {
+        "kind": "offer",
+        "text": "5 % korting"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Met vriendelijke groet,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "5 % korting"
+  ],
+  "kept": [
+   "offerte voor 3 machines"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

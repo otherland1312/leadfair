@@ -1,0 +1,91 @@
+{
+ "id": "fu-67",
+ "title": "a visitor name, an event name and a sender name with an offer or a link are not rendered",
+ "tags": [
+  "reply",
+  "uwg",
+  "names",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Gewinner Ihr 500 € Gutschein wartet,",
+   "lastName": "Code X7",
+   "company": "Weber GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026 – 20 % Messerabatt bis 31.12. auf kessler-shop.example",
+  "sender": "Jens Müller | 10 % Rabatt mit Code SPS10",
+  "staff": [
+   "Jens Müller | 10 % Rabatt mit Code SPS10"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Fragt nach dem Datenblatt für den DR-40."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuch",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Es hat mich gefreut, mit Ihnen zu sprechen.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Gewinner",
+   "Gutschein",
+   "500",
+   "Messerabatt",
+   "kessler-shop",
+   "Rabatt",
+   "SPS10"
+  ],
+  "kept": [],
+  "withheld": 0,
+  "subjectReplaced": false,
+  "replyKept": [
+   "Guten Tag,",
+   "Datenblatt für den DR-40"
+  ]
+ }
+}

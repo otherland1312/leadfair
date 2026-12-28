@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:35.356Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"given_name\":{\"value\":\"Priya\",\"confidence\":0.97,\"evidence\":\"Priya Raman, P.Eng.\"},\"family_name\":{\"value\":\"Raman\",\"confidence\":0.97,\"evidence\":\"Priya Raman, P.Eng.\"},\"full_name\":{\"value\":\"Priya Raman, P.Eng.\",\"confidence\":0.95,\"evidence\":\"Priya Raman, P.Eng.\"},\"job_title\":{\"value\":\"Senior Applications Engineer\",\"confidence\":0.97,\"evidence\":\"Senior Applications Engineer\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Laurentian Controls Corp.\",\"confidence\":0.97,\"evidence\":\"Laurentian Controls Corp.\"},\"street\":{\"value\":\"2200 Rue Peel\",\"confidence\":0.95,\"evidence\":\"2200 Rue Peel, Montréal QC H3A 1W8\"},\"postal_code\":{\"value\":\"H3A 1W8\",\"confidence\":0.95,\"evidence\":\"2200 Rue Peel, Montréal QC H3A 1W8\"},\"city\":{\"value\":\"Montréal\",\"confidence\":0.95,\"evidence\":\"2200 Rue Peel, Montréal QC H3A 1W8\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[{\"value\":\"priya.raman@laurentiancontrols.example\",\"confidence\":0.6,\"evidence\":\"priya.raman@laurentiancontrols.example\"},{\"value\":\"sales@laurentiancontrols.example\",\"confidence\":0.95,\"evidence\":\"sales@laurentiancontrols.example\"}],\"phones\":[{\"value\":\"+1 514 555 0162\",\"type\":\"other\",\"confidence\":0.95,\"evidence\":\"+1 514 555 0162\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 886,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2242
+ },
+ "recordedLatencyMs": 8090
+}

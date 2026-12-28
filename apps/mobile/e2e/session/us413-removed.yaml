@@ -1,0 +1,44 @@
+# US-413/AC1: a removed member's phone sends what it holds, then leaves the camera for the sign-in screen
+# with a notice that survives a restart.
+appId: app.leadfair.capture
+name: "US-413/AC1 removed member: signed out with a notice"
+tags:
+  - US-413/AC1
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- openLink: "leadfair://login?invite=${INVITE}"
+- extendedWaitUntil:
+    visible:
+      id: "signin-confirm"
+    timeout: 10000
+- tapOn:
+    id: "signin-go"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 10000
+- runScript:
+    file: remove-member.js
+    env:
+      API: ${API_HOST}
+      OWNER: ${OWNER}
+      EMAIL: ${EMAIL}
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Your access for this event has ended. Your leads were sent."
+    timeout: 20000
+- assertVisible:
+    id: "login-version"
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Your access for this event has ended. Your leads were sent."
+    timeout: 10000

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:55.980Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Callum\",\"confidence\":0.97,\"evidence\":\"Callum Fraser\"},\"family_name\":{\"value\":\"Fraser\",\"confidence\":0.97,\"evidence\":\"Callum Fraser\"},\"full_name\":{\"value\":\"Callum Fraser\",\"confidence\":0.97,\"evidence\":\"Callum Fraser\"},\"job_title\":{\"value\":\"Technical Sales Manager\",\"confidence\":0.95,\"evidence\":\"Technical Sales Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tayside Valves Limited\",\"confidence\":0.95,\"evidence\":\"Tayside Valves Limited\"},\"street\":{\"value\":\"4 Riverside Drive\",\"confidence\":0.95,\"evidence\":\"4 Riverside Drive\"},\"postal_code\":{\"value\":\"DD1 4NY\",\"confidence\":0.93,\"evidence\":\"Dundee DD1 4NY\"},\"city\":{\"value\":\"Dundee\",\"confidence\":0.95,\"evidence\":\"Dundee DD1 4NY\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"callum.fraser@tayysidevalves.example\",\"confidence\":0,\"evidence\":null}],\"phones\":[{\"value\":\"+44 1632 960 210\",\"type\":\"other\",\"confidence\":0.8,\"evidence\":\"+44 1632 960 210\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 758,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2242
+ },
+ "recordedLatencyMs": 6045
+}

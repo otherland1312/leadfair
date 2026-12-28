@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T16:28:15.668Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"badge\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Konstantin\",\"confidence\":0.97,\"evidence\":\"Konstantin\"},\"family_name\":{\"value\":\"Wieland-Schäfer\",\"confidence\":0.97,\"evidence\":\"Wieland-Schäfer\"},\"full_name\":{\"value\":\"Konstantin Wieland-Schäfer\",\"confidence\":0.97,\"evidence\":\"Konstantin Wieland-Schäfer\"},\"job_title\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Rheinauen Stahlbau KG\",\"confidence\":0.97,\"evidence\":\"Rheinauen Stahlbau KG\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 639,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 8696
+}

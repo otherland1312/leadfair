@@ -1,0 +1,55 @@
+# US-211 scan now, qualify later + US-303 quiet slots: three badge captures in a row (no questions); the list
+# groups them under "Needs you (n)" with "needs n answers"; "Today, unfinished" lists them newest first and
+# opens each at its first missing step (the questions); the Leads tab carries the count.
+appId: app.leadfair.capture
+name: "US-211/AC1 US-303/AC1 unfinished sheet newest first, opening at the missing question; Needs you on top"
+tags:
+  - US-211/AC1
+  - US-303/AC1
+  - e2e-device
+---
+- runFlow: _list.yaml
+- tapOn:
+    id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+# visitors of its own: us211-done (same run, same day, state kept) already captured code-05..07, and a rescan of a
+# visitor met today is a return visit (the conversation picker), not a new capture with a toast
+- openLink: "leadfair://scan?fx=codes/code-09.jpg,codes/code-10.jpg,codes/code-14.jpg&fxmode=badge&fxms=1500"
+- extendedWaitUntil:
+    visible:
+      id: "toast-action"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 6000
+- tapOn:
+    id: "scan-close"
+- extendedWaitUntil:
+    visible:
+      id: "group-needs"
+    timeout: 10000
+- assertVisible: "Needs you \\(\\d+\\)"
+- assertVisible: ".*needs \\d+ answers.*"
+- assertVisible:
+    id: "tab-index-count"
+- takeScreenshot: results/us303-needs-group
+- tapOn:
+    id: "list-unfinished"
+- extendedWaitUntil:
+    visible:
+      id: "unfinished-sheet"
+    timeout: 3000
+- assertVisible: "Unfinished"
+- assertVisible:
+    id: "unfinished-row-2"
+- takeScreenshot: results/us211-unfinished
+- tapOn:
+    id: "unfinished-row-0"
+# opens at the first missing step: the questions
+- extendedWaitUntil:
+    visible:
+      id: "q-interest"
+    timeout: 5000
+- assertVisible: "Step 2 of 3.*"

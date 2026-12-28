@@ -1,0 +1,74 @@
+// A small reader and writer for the StrictDoc (.sdoc) files in docs/requirements. The trace tools read the
+// requirement, test, story and decision records from there, so CI needs no Python and no StrictDoc install.
+// Only the subset of the format that these files use is supported: [[SECTION]] blocks, nodes such as
+// [REQUIREMENT], single-line fields, multi-line fields between >>> and <<<, and Parent relations.
+
+export interface SdocNode {
+  tag: string;
+  fields: Record<string, string>;
+  parents: string[];
+  /** titles of the enclosing sections, outermost first */
+  sections: string[];
+}
+
+export function parseSdoc(text: string): SdocNode[] {
+  const lines = text.split("\n");
+  const nodes: SdocNode[] = [];
+  const sections: string[] = [];
+  let cur: SdocNode | null = null;
+  let inGrammar = false;
+  let pendingSection = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]!;
+    if (line === "[[SECTION]]") {
+      cur = null;
+      inGrammar = false;
+      pendingSection = true;
+      continue;
+    }
+    if (line === "[[/SECTION]]") {
+      sections.pop();
+      cur = null;
+      continue;
+    }
+    const tag = /^\[([A-Z_]+)\]$/.exec(line);
+    if (tag) {
+      pendingSection = false;
+      inGrammar = tag[1] === "GRAMMAR" || tag[1] === "DOCUMENT";
+      cur = inGrammar ? null : { tag: tag[1]!, fields: {}, parents: [], sections: [...sections] };
+      if (cur) nodes.push(cur);
+      continue;
+    }
+    if (pendingSection) {
+      const t = /^TITLE: (.*)$/.exec(line);
+      if (t) {
+        sections.push(t[1]!);
+        pendingSection = false;
+      }
+      continue;
+    }
+    if (!cur || inGrammar) continue;
+    if (line === "RELATIONS:") {
+      for (; i + 1 < lines.length && /^[- ] /.test(lines[i + 1]!); i++) {
+        const v = /^\s+VALUE: (.*)$/.exec(lines[i + 1]!);
+        if (v) cur.parents.push(v[1]!.trim());
+      }
+      continue;
+    }
+    const f = /^([A-Z_]+): (.*)$/.exec(line);
+    if (!f) continue;
+    if (f[2] === ">>>") {
+      const body: string[] = [];
+      for (i++; i < lines.length && lines[i] !== "<<<"; i++) body.push(lines[i]!);
+      cur.fields[f[1]!] = body.join("\n");
+    } else cur.fields[f[1]!] = f[2]!;
+  }
+  return nodes;
+}
+
+/** One field line: multi-line text (or text that would break a single line) goes between >>> and <<<. */
+export function sdocField(key: string, value: string, multi = false): string {
+  const v = value.trim();
+  if (multi || v.includes("\n") || v.length > 100) return `${key}: >>>\n${v}\n<<<`;
+  return `${key}: ${v}`;
+}

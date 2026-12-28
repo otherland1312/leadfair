@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:18.832Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"it\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Sara\",\"confidence\":0.97,\"evidence\":\"Sara Esposito\"},\"family_name\":{\"value\":\"Esposito\",\"confidence\":0.97,\"evidence\":\"Sara Esposito\"},\"full_name\":{\"value\":\"Sara Esposito\",\"confidence\":0.97,\"evidence\":\"Sara Esposito\"},\"job_title\":{\"value\":\"Direttore Commerciale\",\"confidence\":0.95,\"evidence\":\"Direttore Commerciale\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tirrena Automazione SpA\",\"confidence\":0.96,\"evidence\":\"Tirrena Automazione SpA\"},\"street\":{\"value\":\"Via Roma 21\",\"confidence\":0.95,\"evidence\":\"Via Roma 21\"},\"postal_code\":{\"value\":\"40121\",\"confidence\":0.95,\"evidence\":\"40121 Bologna\"},\"city\":{\"value\":\"Bologna\",\"confidence\":0.95,\"evidence\":\"40121 Bologna\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"tirrena-automazi.example\",\"confidence\":0.8,\"evidence\":\"tirrena-automazi.example\"}},\"emails\":[{\"value\":\"s.esposito@tirrena-automazi.example\",\"confidence\":0.85,\"evidence\":\"E-mail s.esposito@tirrena-automazi.example\"}],\"phones\":[{\"value\":\"+39 202 973 6445\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tel. +39 202 973 6445\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 828,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 11766
+}

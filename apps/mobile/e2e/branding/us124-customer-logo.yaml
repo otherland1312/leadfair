@@ -1,0 +1,85 @@
+# US-124 on the phone: the workspace's logo (put there by logo.mjs before the run) replaces the LeadFair lockup
+# in the lead list header and opens the visitor screen; the file is downloaded once and served from the phone, so it
+# is still there after a restart in airplane mode. Params: EVENT (seed.mjs), LOGO (wide | tall, for the screenshots).
+appId: app.leadfair.capture
+name: "US-124/AC2 customer logo in the lead list header and on the visitor screen, cached for offline use"
+tags:
+  - US-124/AC2
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+- runFlow: ../conversation/flows/_login.yaml
+- extendedWaitUntil:
+    visible:
+      id: "scan-button"
+    timeout: 15000
+- tapOn:
+    id: "scan-close"
+# the list header: the customer's logo (an image), not the LeadFair lockup; it keeps the header's accessible name
+- extendedWaitUntil:
+    visible:
+      id: "list-title-image"
+    timeout: 30000
+- takeScreenshot: results/us124-list-${LOGO}
+# the visitor screen: a typed-in lead up to the consent step, then "show the visitor"
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Lina"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Logo"
+- pressKey: back
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible:
+      id: "q-topic-0"
+    timeout: 5000
+- tapOn:
+    id: "q-topic-0"
+- scrollUntilVisible:
+    element:
+      id: "lead-next"
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible:
+      id: "consent-show"
+    timeout: 8000
+- tapOn:
+    id: "consent-show"
+- extendedWaitUntil:
+    visible:
+      id: "visitor-frame"
+    timeout: 5000
+- assertVisible:
+    id: "visitor-customer-logo"
+- assertVisible:
+    id: "visitor-header"
+- takeScreenshot: results/us124-visitor-${LOGO}
+- tapOn:
+    id: "visitor-giveback"
+# offline: restart without a network; the logo comes from the phone's own copy
+- setAirplaneMode: enabled
+- stopApp
+- launchApp
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- extendedWaitUntil:
+    visible:
+      id: "list-title-image"
+    timeout: 20000
+- takeScreenshot: results/us124-list-offline-${LOGO}
+- setAirplaneMode: disabled

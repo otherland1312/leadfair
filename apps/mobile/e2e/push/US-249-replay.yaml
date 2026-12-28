@@ -1,0 +1,77 @@
+# US-249/AC6 (D36): a tapped push is routed once. After sign-out and another person's sign-in on the same
+# phone, the app opens the camera, not the previous person's conversation; the previous person's notifications are
+# gone from the shade (run.sh checks).
+appId: app.leadfair.capture
+name: "US-249/AC6 no replay of the previous person's push after sign-in"
+tags:
+  - US-249/AC6
+  - e2e-device
+---
+- runFlow: _dev.yaml
+- runFlow: ../team/_login.yaml
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- runScript:
+    file: api.js
+    env: { ACTION: pi, KIND: handover, LEAD: "${JCONV}", SOURCE: "${JCONV}.7", TITLE: "Neumann Pumpen GmbH", BODY: "Jonas handed you the conversation", DELAY: "5" }
+- openLink: ${output.link}
+- pressKey: Home
+- runScript:
+    file: api.js
+    env: { ACTION: wait, MS: "8000" }
+- swipe:
+    start: "50%, 1%"
+    end: "50%, 85%"
+- extendedWaitUntil:
+    visible: "Jonas handed you the conversation"
+    timeout: 15000
+- tapOn: "Jonas handed you the conversation"
+# the tap opened the conversation (the injected push carries no real hand-over, so no "handed to you" banner)
+- extendedWaitUntil:
+    visible: "Mara Neumann"
+    timeout: 20000
+# back to the list: the next screen after sign-in must come from the app, not from the navigation stack
+- pressKey: Back
+# a second, untapped notification of this person stays in the shade until sign-out
+- runScript:
+    file: api.js
+    env: { ACTION: pi, KIND: mention, LEAD: "${JCONV}", SOURCE: "replay-left", TITLE: "Neumann Pumpen GmbH", BODY: "Left behind", DELAY: "4" }
+- openLink: ${output.link}
+- pressKey: Home
+- runScript:
+    file: api.js
+    env: { ACTION: wait, MS: "6000" }
+- openLink: "leadfair:///settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings-details"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: "settings-signout"
+- tapOn:
+    id: "settings-signout"
+- runFlow:
+    when:
+      visible: "Sign out anyway"
+    commands:
+      - tapOn: "Sign out anyway"
+- extendedWaitUntil:
+    visible:
+      id: "login-email"
+    timeout: 20000
+- runFlow:
+    file: _login_as.yaml
+    env:
+      LOGIN: "jonas.weber@demo.test"
+- extendedWaitUntil:
+    visible:
+      id: "tab-index"
+    timeout: 20000
+- assertNotVisible: "Add a note.*"
+- takeScreenshot: results/us249-no-replay

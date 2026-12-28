@@ -1,0 +1,27 @@
+{
+  "provenance": "constructed from the Messages API reference; not recorded live",
+  "expect": {
+    "url": "https://bedrock-mantle.eu-central-1.api.aws/anthropic/v1/messages",
+    "method": "POST",
+    "signingScope": "/eu-central-1/bedrock-mantle/aws4_request",
+    "body": {
+      "model": "anthropic.claude-haiku-5-5",
+      "thinking": { "type": "disabled" },
+      "output_config": { "effort": "low" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "content-type": "application/json", "request-id": "req_fixture_haiku" },
+    "body": {
+      "id": "msg_fixture_haiku",
+      "type": "message",
+      "role": "assistant",
+      "model": "anthropic.claude-haiku-5-5",
+      "content": [{ "type": "text", "text": "{\"ok\":true}" }],
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "usage": { "input_tokens": 412, "output_tokens": 37, "cache_read_input_tokens": 1180, "cache_creation_input_tokens": 0 }
+    }
+  }
+}

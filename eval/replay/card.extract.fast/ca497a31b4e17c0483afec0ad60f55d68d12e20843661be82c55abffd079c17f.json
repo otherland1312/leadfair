@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:00:50.234Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Harry\",\"confidence\":0.97,\"evidence\":\"Harry Taylor\"},\"family_name\":{\"value\":\"Taylor\",\"confidence\":0.97,\"evidence\":\"Harry Taylor\"},\"full_name\":{\"value\":\"Harry Taylor\",\"confidence\":0.97,\"evidence\":\"Harry Taylor\"},\"job_title\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Albion Systems Limited\",\"confidence\":0.96,\"evidence\":\"Albion Systems Limited\"},\"street\":{\"value\":\"Unit 7, Harbour Park\",\"confidence\":0.95,\"evidence\":\"Unit 7, Harbour Park\"},\"postal_code\":{\"value\":\"LS1 4AP\",\"confidence\":0.95,\"evidence\":\"Leeds LS1 4AP\"},\"city\":{\"value\":\"Leeds\",\"confidence\":0.95,\"evidence\":\"Leeds LS1 4AP\"},\"country\":{\"value\":\"United Kingdom\",\"confidence\":0.95,\"evidence\":\"United Kingdom\"},\"website\":{\"value\":\"www.albion-systems.example\",\"confidence\":0.95,\"evidence\":\"www.albion-systems.example\"}},\"emails\":[{\"value\":\"taylor@albion-systems.example\",\"confidence\":0.95,\"evidence\":\"E taylor@albion-systems.example\"}],\"phones\":[{\"value\":\"020 7946 0928\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"T 020 7946 0928\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 818,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1774
+ },
+ "recordedLatencyMs": 4550
+}

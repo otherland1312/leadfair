@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:22.961Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Siobhán\",\"confidence\":0.97,\"evidence\":\"Siobhán O'Connell\"},\"family_name\":{\"value\":\"O'Connell\",\"confidence\":0.97,\"evidence\":\"Siobhán O'Connell\"},\"full_name\":{\"value\":\"Siobhán O'Connell\",\"confidence\":0.98,\"evidence\":\"Siobhán O'Connell\"},\"job_title\":{\"value\":\"Head of Operations\",\"confidence\":0.97,\"evidence\":\"Head of Operations\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Liffey Robotics Ltd\",\"confidence\":0.97,\"evidence\":\"Liffey Robotics Ltd\"},\"street\":{\"value\":\"Unit 12, Grange Business Park\",\"confidence\":0.95,\"evidence\":\"Unit 12, Grange Business Park\"},\"postal_code\":{\"value\":\"D24 X9T2\",\"confidence\":0.95,\"evidence\":\"Dublin D24 X9T2\"},\"city\":{\"value\":\"Dublin\",\"confidence\":0.97,\"evidence\":\"Dublin D24 X9T2\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"siobhan.oconnell@liffeyrobotics.example\",\"confidence\":0.96,\"evidence\":\"siobhan.oconnell@liffeyrobotics.example\"}],\"phones\":[{\"value\":\"(020) 101 6046\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tel (020) 101 6046\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 806,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 7229
+}

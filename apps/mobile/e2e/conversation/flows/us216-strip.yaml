@@ -1,0 +1,48 @@
+# D28 / US-216/AC5: the Team tab starts with a compact strip of the event team's members (initials, display name,
+# role) above the conversation list; a tap shows that colleague's conversations today, a second tap everyone again.
+# The demo workspace has per-person numbers switched off: no counts in the strip.
+appId: app.leadfair.capture
+name: "US-216/AC5 Team tab member strip (initials, name, role) above the list; tap filters to that colleague today; no per-person counts unless switched on"
+tags:
+  - US-216/AC5
+  - e2e-device
+---
+- runFlow: _login.yaml
+- openLink: "leadfair://conversation/team"
+- extendedWaitUntil:
+    visible:
+      id: "team-strip"
+    timeout: 30000
+- assertVisible:
+    id: "team-member-me"
+- extendedWaitUntil:
+    visible:
+      id: "team-member-[0-9a-f-]+-name"
+      text: "Jonas Weber"
+    timeout: 20000
+- assertVisible:
+    id: "team-member-[0-9a-f-]+-sub"
+    text: "Booth staff"
+# Per-person numbers off: none shown
+- assertNotVisible: ".*[0-9]+ today.*"
+- takeScreenshot: results/us216-strip
+# the strip sits above the list
+- assertVisible: "Anna Becker"
+# tap Jonas: only his conversations today
+- tapOn:
+    id: "team-member-[0-9a-f-]+-name"
+    text: "Jonas Weber"
+- assertVisible: "Anna Becker"
+- assertVisible: "Lea Sauer"
+- assertNotVisible:
+    id: "team-group-me"
+# tap me: not Jonas's
+- tapOn:
+    id: "team-member-me"
+- assertNotVisible: "Anna Becker"
+# tap me again: everyone
+- tapOn:
+    id: "team-member-me"
+- extendedWaitUntil:
+    visible: "Anna Becker"
+    timeout: 3000

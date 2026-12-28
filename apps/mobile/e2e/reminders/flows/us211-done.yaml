@@ -1,0 +1,49 @@
+# US-211/AC1 from the camera: after three badge captures, "Done" shows today's
+# unfinished conversations, newest first, docked above the tab bar (the tab bar stays visible and usable);
+# each row opens at its first missing step.
+appId: app.leadfair.capture
+name: "US-211/AC1 camera Done: today's unfinished conversations newest first above the tab bar, opening at the missing step"
+tags:
+  - US-211/AC1
+  - e2e-device
+---
+- runFlow: _list.yaml
+- tapOn:
+    id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- openLink: "leadfair://scan?fx=codes/code-05.jpg,codes/code-06.jpg,codes/code-07.jpg&fxmode=badge&fxms=1500"
+- extendedWaitUntil:
+    visible:
+      id: "toast-action"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 6000
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible:
+      id: "unfinished-sheet"
+    timeout: 8000
+- assertVisible: "Unfinished"
+- assertVisible:
+    id: "unfinished-row-2"
+# newest first: Emma Roth (the last scan) on top
+- assertVisible:
+    id: "unfinished-row-0"
+    text: ".*Emma Roth.*"
+# the tab bar is not covered
+- assertVisible:
+    id: "tab-index"
+- assertVisible:
+    id: "tab-settings"
+- takeScreenshot: results/us211-done
+- tapOn:
+    id: "unfinished-row-0"
+- extendedWaitUntil:
+    visible:
+      id: "q-interest"
+    timeout: 5000
+- assertVisible: "Step 2 of 3.*"

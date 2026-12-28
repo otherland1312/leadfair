@@ -1,0 +1,176 @@
+# Layout tour: every main screen and sheet once, in the theme THEME and the app language UI_LANG,
+# with a layout-check step on each (tools/layout/run.ts runs it once per theme x language and serves LAYOUT_URL).
+# Data: the conversation fixture (apps/mobile/e2e/conversation/seed.mjs): EVENT with the colleague's conversations.
+# Params: EVENT, THEME (studio studio-dark light dark contrast editorial fair nocturne nordic), UI_LANG (en de), LAYOUT_URL.
+appId: app.leadfair.capture
+name: "layout tour"
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+- runFlow: ../conversation/flows/_login.yaml
+# theme + language first (Settings), so every later screen renders in them. Choosing the event opens the camera
+# (camera first); close it once it is really in front
+- extendedWaitUntil:
+    visible:
+      id: "scan-button"
+    timeout: 15000
+- tapOn:
+    id: "scan-close"
+- extendedWaitUntil:
+    notVisible:
+      id: "event-pill"
+    timeout: 8000
+- tapOn:
+    id: "tab-settings"
+- scrollUntilVisible:
+    element:
+      id: "lang-${UI_LANG}"
+    centerElement: true
+- tapOn:
+    id: "lang-${UI_LANG}"
+# centred: an item at the bottom edge lies under the raised scan button of the tab bar (a tap would open the camera)
+- scrollUntilVisible:
+    element:
+      id: "theme-${THEME}"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "theme-${THEME}"
+- extendedWaitUntil:
+    visible:
+      id: "theme-${THEME}-selected"
+    timeout: 5000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: theme-picker } }
+- scrollUntilVisible:
+    element:
+      id: "settings-details"
+    direction: UP
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: settings } }
+# list + row sheet
+- tapOn:
+    id: "tab-index"
+- extendedWaitUntil:
+    visible:
+      id: "row-more-.*"
+    timeout: 20000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: list } }
+- tapOn:
+    id: "row-more-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "row-sheet"
+    timeout: 5000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: row-sheet } }
+- tapOn:
+    id: "row-sheet-close"
+# team, search, conversation, note sheet
+- tapOn:
+    id: "tab-team"
+- extendedWaitUntil:
+    visible: "Jonas Weber"
+    timeout: 30000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: team } }
+- tapOn:
+    id: "team-search"
+- inputText: "sauer"
+- hideKeyboard
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: team-search } }
+# no hideKeyboard here: with the keyboard already gone it would press Back and leave the tab
+- tapOn:
+    id: "team-search-clear"
+- scrollUntilVisible:
+    element: "Anna Becker"
+    centerElement: true
+- tapOn: "Anna Becker"
+- extendedWaitUntil:
+    visible:
+      id: "note-composer-input"
+    timeout: 10000
+- inputText: "Layout check note."
+- tapOn:
+    id: "note-composer-send"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Layout check note."
+    timeout: 5000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: conversation } }
+- tapOn: "Layout check note."
+- extendedWaitUntil:
+    visible:
+      id: "note-menu"
+    timeout: 5000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: note-sheet } }
+- tapOn:
+    id: "note-menu-close"
+- back
+# camera
+- tapOn:
+    id: "tab-scan"
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: camera } }
+- tapOn:
+    id: "scan-close"
+# type-in lead: form, questions, more sheet, consent
+- tapOn:
+    id: "tab-index"
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Lina"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Layout"
+# the keyboard is open (the field has focus): Back closes it, nothing else (hideKeyboard fails on this form)
+- pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "lead-more"
+    timeout: 5000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: lead-form } }
+- tapOn:
+    id: "lead-more"
+- extendedWaitUntil:
+    visible:
+      id: "lead-menu"
+    timeout: 5000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: lead-sheet } }
+- tapOn:
+    id: "lead-menu-close"
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible:
+      id: "q-topic-0"
+    timeout: 5000
+- tapOn:
+    id: "q-topic-0"
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: lead-questions } }
+- scrollUntilVisible:
+    element:
+      id: "lead-next"
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible:
+      id: "consent-quote"
+    timeout: 8000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: consent } }
+# customer logo: the visitor screen (VisitorFrame), which carries the customer's logo when the workspace has one
+- tapOn:
+    id: "consent-show"
+- extendedWaitUntil:
+    visible:
+      id: "visitor-frame"
+    timeout: 5000
+- runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: visitor } }
+- tapOn:
+    id: "visitor-giveback"

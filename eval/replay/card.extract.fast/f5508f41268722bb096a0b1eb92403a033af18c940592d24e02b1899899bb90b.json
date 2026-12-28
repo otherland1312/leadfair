@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:24.109Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Beat\",\"confidence\":0.9,\"evidence\":\"BEAT ZIMMERMANN\"},\"family_name\":{\"value\":\"Zimmermann\",\"confidence\":0.9,\"evidence\":\"BEAT ZIMMERMANN\"},\"full_name\":{\"value\":\"Beat Zimmermann\",\"confidence\":0.9,\"evidence\":\"BEAT ZIMMERMANN\"},\"job_title\":{\"value\":\"Head of Sales\",\"confidence\":0.95,\"evidence\":\"Head of Sales\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Rigi Präzisionstechnik AG\",\"confidence\":0.93,\"evidence\":\"Rigi Präzisionstechnik AG\"},\"street\":{\"value\":\"Bahnhofstrasse 10\",\"confidence\":0.93,\"evidence\":\"Bahnhofstrasse 10\"},\"postal_code\":{\"value\":\"4051\",\"confidence\":0.9,\"evidence\":\"CH-4051 Basel\"},\"city\":{\"value\":\"Basel\",\"confidence\":0.93,\"evidence\":\"CH-4051 Basel\"},\"country\":{\"value\":\"CH\",\"confidence\":0.9,\"evidence\":\"CH-4051 Basel\"},\"website\":{\"value\":\"www.rigi-prazisio.example\",\"confidence\":0.7,\"evidence\":\"www.rigi-prazisio.example\"}},\"emails\":[{\"value\":\"beatz@rigi-prazisio.example\",\"confidence\":0.7,\"evidence\":\"E-Mail beatz@rigi-prazisio.example\"}],\"phones\":[{\"value\":\"020 124 47 45\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tel. 020 124 47 45\"},{\"value\":\"025 163 42 75\",\"type\":\"mobile\",\"confidence\":0.85,\"evidence\":\"Mobil 025 163 42 75\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 925,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1666
+ },
+ "recordedLatencyMs": 4505
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:14.124Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Isla\",\"confidence\":0.98,\"evidence\":\"ISLA WILSON\"},\"family_name\":{\"value\":\"Wilson\",\"confidence\":0.98,\"evidence\":\"ISLA WILSON\"},\"full_name\":{\"value\":\"ISLA WILSON\",\"confidence\":0.98,\"evidence\":\"ISLA WILSON\"},\"job_title\":{\"value\":\"Business Development Manager\",\"confidence\":0.98,\"evidence\":\"Business Development Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Albion Instruments plc\",\"confidence\":0.97,\"evidence\":\"Albion Instruments plc\"},\"street\":{\"value\":\"Unit 7, Harbour Park\",\"confidence\":0.95,\"evidence\":\"Unit 7, Harbour Park\"},\"postal_code\":{\"value\":\"LS1 4AP\",\"confidence\":0.95,\"evidence\":\"Leeds LS1 4AP\"},\"city\":{\"value\":\"Leeds\",\"confidence\":0.97,\"evidence\":\"Leeds LS1 4AP\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"albion-instrume.example\",\"confidence\":0.93,\"evidence\":\"albion-instrume.example\"}},\"emails\":[{\"value\":\"wilson@albion-instrume.example\",\"confidence\":0.95,\"evidence\":\"E wilson@albion-instrume.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0819\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +44 20 7946 0819\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 792,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1756
+ },
+ "recordedLatencyMs": 5396
+}

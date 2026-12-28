@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:04:12.378Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.95,\"evidence\":\"Dr Oliver Walker\"},\"given_name\":{\"value\":\"Oliver\",\"confidence\":0.97,\"evidence\":\"Dr Oliver Walker\"},\"family_name\":{\"value\":\"Walker\",\"confidence\":0.97,\"evidence\":\"Dr Oliver Walker\"},\"full_name\":{\"value\":\"Dr Oliver Walker\",\"confidence\":0.97,\"evidence\":\"Dr Oliver Walker\"},\"job_title\":{\"value\":\"Head of Engineering\",\"confidence\":0.95,\"evidence\":\"Head of Engineering\"},\"department\":{\"value\":\"Aerospace Division\",\"confidence\":0.85,\"evidence\":\"Aerospace Division\"},\"company\":{\"value\":\"Harbour Components plc\",\"confidence\":0.9,\"evidence\":\"Harbour Components plc\"},\"street\":{\"value\":\"14 Riverside Way\",\"confidence\":0.95,\"evidence\":\"14 Riverside Way\"},\"postal_code\":{\"value\":\"EC1A 1BB\",\"confidence\":0.95,\"evidence\":\"London EC1A 1BB\"},\"city\":{\"value\":\"London\",\"confidence\":0.95,\"evidence\":\"London EC1A 1BB\"},\"country\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0,\"evidence\":null}},\"emails\":[{\"value\":\"o.walker@harbour-componen.example\",\"confidence\":0.85,\"evidence\":\"E o.walker@harbour-componen.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0569\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +44 20 7946 0569\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1218,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1828
+ },
+ "recordedLatencyMs": 5998
+}

@@ -1,0 +1,82 @@
+# US-209 the visitor comes back: my earlier conversations (yesterday, from my other phone) with Continue / New.
+appId: app.leadfair.capture
+name: "US-209/AC1 return visit: picker with Continue (note input focused) and New conversation"
+tags:
+  - US-209/AC1
+  - e2e-device
+---
+- runFlow: _login.yaml
+# my earlier conversations are on this phone (own_leads)
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible: "Emma Roth"
+    timeout: 30000
+- assertVisible: "Jonas Krause"
+- tapOn:
+    id: "tab-scan"
+# Emma Roth again: "New conversation" (the primary, safe action) keeps a second conversation of mine
+- openLink: "leadfair://scan?fx=codes/code-07.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-picker"
+    timeout: 10000
+- tapOn:
+    id: "picker-new"
+# Jonas Krause again: the picker lists my conversation (Sensors, yesterday) and Jonas Weber's (Service, today)
+- openLink: "leadfair://scan?fx=codes/code-02.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-picker"
+    timeout: 10000
+- assertVisible: "You talked to Jonas Krause before"
+# the choice does not block the camera: shutter area and Done stay on screen and usable
+- assertVisible:
+    id: "scan-done"
+- takeScreenshot: results/m5-picker-docked
+- assertVisible: "Sensors"
+- extendedWaitUntil:
+    visible: "Service"
+    timeout: 3000
+- assertVisible: "Your conversation · Jonas Krause"
+- assertVisible: "Jonas Weber's conversation · Jonas Krause"
+- assertVisible: "New conversation"
+- assertVisible: "Continue: this scan is added to your earlier conversation."
+# Continue: my conversation opens with the note input focused (typing without a tap)
+- tapOn:
+    id: "picker-continue"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-header"
+    timeout: 10000
+- assertVisible: "Sensors"
+- inputText: "Day 3: back for the sensor quote."
+- tapOn:
+    id: "note-composer-send"
+- extendedWaitUntil:
+    visible: "Day 3: back for the sensor quote."
+    timeout: 5000
+- hideKeyboard
+# check in the team view (back on the camera the fixture source would replay the badge): Continue created
+# nothing (Jonas Krause: mine + Jonas Weber's), New kept a second Emma Roth
+- tapOn:
+    id: "conversation-team"
+- tapOn:
+    id: "team-search"
+- inputText: "krause"
+- extendedWaitUntil:
+    visible:
+      text: "Jonas Krause"
+      index: 1
+    timeout: 20000
+- assertNotVisible:
+    text: "Jonas Krause"
+    index: 2
+- tapOn:
+    id: "team-search-clear"
+- inputText: "roth"
+- extendedWaitUntil:
+    visible:
+      text: "Emma Roth"
+      index: 1
+    timeout: 20000

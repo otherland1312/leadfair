@@ -1,0 +1,8 @@
+# Helper: check the layout invariants of the screen in front (no-op without LAYOUT_URL). Not a test.
+#   - runFlow: { file: ../_harness/layout-check.yaml, env: { SCREEN: team } }
+appId: app.leadfair.capture
+---
+- runScript:
+    file: layout-check.js
+    env:
+      SCREEN: ${SCREEN}

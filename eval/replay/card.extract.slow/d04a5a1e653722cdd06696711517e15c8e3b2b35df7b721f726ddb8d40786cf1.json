@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:12.684Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"伟\",\"confidence\":0.9,\"evidence\":\"张伟\"},\"family_name\":{\"value\":\"张\",\"confidence\":0.9,\"evidence\":\"张伟\"},\"full_name\":{\"value\":\"张伟\",\"confidence\":0.98,\"evidence\":\"张伟\"},\"job_title\":{\"value\":\"销售总监\",\"confidence\":0.97,\"evidence\":\"销售总监\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"深圳市华拓电子有限公司\",\"confidence\":0.95,\"evidence\":\"深圳市华拓电子有限公司\"},\"street\":{\"value\":\"南山区科技南路8号\",\"confidence\":0.95,\"evidence\":\"南山区科技南路8号\"},\"postal_code\":{\"value\":\"518057\",\"confidence\":0.97,\"evidence\":\"深圳市 518057\"},\"city\":{\"value\":\"深圳市\",\"confidence\":0.95,\"evidence\":\"深圳市 518057\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.huatuo-tech.example\",\"confidence\":0.97,\"evidence\":\"www.huatuo-tech.example\"}},\"emails\":[{\"value\":\"zhangwei@huatuo-tech.example\",\"confidence\":0.97,\"evidence\":\"zhangwei@huatuo-tech.example\"}],\"phones\":[{\"value\":\"263 2940 7008\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"电话 263 2940 7008\"},{\"value\":\"307 3689 1245\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"手机 307 3689 1245\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 806,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 11980
+}

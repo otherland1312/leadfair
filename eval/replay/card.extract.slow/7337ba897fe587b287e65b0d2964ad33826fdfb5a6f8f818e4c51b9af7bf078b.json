@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:03.521Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dipl.-Ing.\",\"confidence\":0.97,\"evidence\":\"Dipl.-Ing. Anna Richter\"},\"given_name\":{\"value\":\"Anna\",\"confidence\":0.98,\"evidence\":\"Anna Richter\"},\"family_name\":{\"value\":\"Richter\",\"confidence\":0.98,\"evidence\":\"Anna Richter\"},\"full_name\":{\"value\":\"Anna Richter\",\"confidence\":0.9,\"evidence\":\"Dipl.-Ing. Anna Richter\"},\"job_title\":{\"value\":\"Vertriebsleiter\",\"confidence\":0.97,\"evidence\":\"Vertriebsleiter\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Eichen Elektronik Gmbh\",\"confidence\":0.95,\"evidence\":\"Eichen Elektronik Gmbh\"},\"street\":{\"value\":\"Hauptstraße 87\",\"confidence\":0.97,\"evidence\":\"Hauptstraße 87\"},\"postal_code\":{\"value\":\"50667\",\"confidence\":0.97,\"evidence\":\"50667 Köln\"},\"city\":{\"value\":\"Köln\",\"confidence\":0.97,\"evidence\":\"50667 Köln\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"eichen-elektron.example\",\"confidence\":0.5,\"evidence\":\"eichen-elektron.example\"}},\"emails\":[{\"value\":\"a.richter@eichen-elektron.example\",\"confidence\":0.6,\"evidence\":\"E-Mail a.richter@eichen-elektron.example\"}],\"phones\":[{\"value\":\"030 23125317\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. 030 23125317\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 815,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1759
+ },
+ "recordedLatencyMs": 7071
+}

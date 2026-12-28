@@ -1,0 +1,45 @@
+# US-303/AC2 part 1: a local reminder fires at the configured time while a conversation is
+# unfinished. Host side (us303-reminder.sh): the emulator clock is set to 11:57:30 first, so 12:00 lies ahead.
+appId: app.leadfair.capture
+name: "US-303/AC2 a local reminder fires at the configured time while conversations still miss answers"
+tags:
+  - US-303/AC2
+  - e2e-device
+---
+- runFlow: _list.yaml
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Rena"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Reminder"
+- hideKeyboard
+# left unfinished (saves as you type)
+- tapOn:
+    id: "lead-draft"
+- extendedWaitUntil:
+    visible: "Rena Reminder"
+    timeout: 8000
+- tapOn:
+    id: "tab-settings"
+- scrollUntilVisible:
+    element:
+      id: "reminder-12:00"
+- tapOn:
+    id: "reminder-12:00"
+- assertVisible:
+    id: "reminder-12:00"
+    selected: true
+- assertNotVisible: "1 conversation still needs answers."
+# 12:00 on the emulator clock: the reminder shows (over whatever screen is open) with "Open"
+- extendedWaitUntil:
+    visible: "1 conversation still needs answers."
+    timeout: 200000
+- tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Rena Reminder"
+    timeout: 8000

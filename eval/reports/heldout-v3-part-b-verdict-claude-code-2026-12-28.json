@@ -1,0 +1,3008 @@
+{
+ "meta": {
+  "dataset": "heldout-v3",
+  "date": "2026-12-28T16:28:30.451Z",
+  "promptVersion": "card-extract-v2",
+  "models": "claude-haiku-5-5 (fast), claude-sonnet-5-5 (slow)",
+  "mode": "replay",
+  "provider": "replay",
+  "cards": 30,
+  "missingFixtures": 0
+ },
+ "summary": {
+  "cards": 30,
+  "errors": 0,
+  "headline": {
+   "exact": {
+    "tp": 223,
+    "fp": 27,
+    "fn": 25,
+    "precision": 0.892,
+    "recall": 0.8992,
+    "f1": 0.8956
+   },
+   "normalised": {
+    "tp": 242,
+    "fp": 8,
+    "fn": 6,
+    "precision": 0.968,
+    "recall": 0.9758,
+    "f1": 0.9719
+   }
+  },
+  "microF1": 0.9719,
+  "hallucinatedFieldRate": 0.008,
+  "substitutionRate": 0.024,
+  "microF1Ci95": [
+   0.9479,
+   0.9923
+  ],
+  "perField": {
+   "firstName": {
+    "exact": {
+     "tp": 28,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 28,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "lastName": {
+    "exact": {
+     "tp": 28,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 28,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "jobTitle": {
+    "exact": {
+     "tp": 26,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.963,
+     "recall": 1,
+     "f1": 0.9811
+    },
+    "normalised": {
+     "tp": 26,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.963,
+     "recall": 1,
+     "f1": 0.9811
+    }
+   },
+   "company": {
+    "exact": {
+     "tp": 27,
+     "fp": 2,
+     "fn": 2,
+     "precision": 0.931,
+     "recall": 0.931,
+     "f1": 0.931
+    },
+    "normalised": {
+     "tp": 28,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.9655,
+     "recall": 0.9655,
+     "f1": 0.9655
+    }
+   },
+   "email": {
+    "exact": {
+     "tp": 25,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.9615,
+     "recall": 0.9615,
+     "f1": 0.9615
+    },
+    "normalised": {
+     "tp": 25,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.9615,
+     "recall": 0.9615,
+     "f1": 0.9615
+    }
+   },
+   "phone": {
+    "exact": {
+     "tp": 13,
+     "fp": 13,
+     "fn": 13,
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "normalised": {
+     "tp": 24,
+     "fp": 2,
+     "fn": 2,
+     "precision": 0.9231,
+     "recall": 0.9231,
+     "f1": 0.9231
+    }
+   },
+   "mobile": {
+    "exact": {
+     "tp": 0,
+     "fp": 5,
+     "fn": 5,
+     "precision": 0,
+     "recall": 0,
+     "f1": 0
+    },
+    "normalised": {
+     "tp": 4,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8
+    }
+   },
+   "website": {
+    "exact": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "street": {
+    "exact": {
+     "tp": 24,
+     "fp": 2,
+     "fn": 2,
+     "precision": 0.9231,
+     "recall": 0.9231,
+     "f1": 0.9231
+    },
+    "normalised": {
+     "tp": 25,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.9615,
+     "recall": 0.9615,
+     "f1": 0.9615
+    }
+   },
+   "zip": {
+    "exact": {
+     "tp": 24,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    },
+    "normalised": {
+     "tp": 24,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   },
+   "city": {
+    "exact": {
+     "tp": 23,
+     "fp": 2,
+     "fn": 1,
+     "precision": 0.92,
+     "recall": 0.9583,
+     "f1": 0.9388
+    },
+    "normalised": {
+     "tp": 24,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.96,
+     "recall": 1,
+     "f1": 0.9796
+    }
+   },
+   "country": {
+    "exact": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.6667,
+     "recall": 0.6667,
+     "f1": 0.6667
+    },
+    "normalised": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1
+    }
+   }
+  },
+  "secondary": {
+   "honorific": {
+    "expected": 5,
+    "exactCorrect": 5,
+    "normCorrect": 5
+   },
+   "department": {
+    "expected": 1,
+    "exactCorrect": 1,
+    "normCorrect": 1
+   },
+   "legalForm": {
+    "expected": 0,
+    "exactCorrect": 0,
+    "normCorrect": 0
+   }
+  },
+  "byGroup": {
+   "lang": {
+    "cs": {
+     "cards": 1,
+     "f1": 1
+    },
+    "da": {
+     "cards": 1,
+     "f1": 1
+    },
+    "de": {
+     "cards": 5,
+     "f1": 0.9756
+    },
+    "el": {
+     "cards": 1,
+     "f1": 1
+    },
+    "en": {
+     "cards": 8,
+     "f1": 0.9459
+    },
+    "es": {
+     "cards": 2,
+     "f1": 1
+    },
+    "fi": {
+     "cards": 1,
+     "f1": 1
+    },
+    "fr": {
+     "cards": 2,
+     "f1": 0.9474
+    },
+    "it": {
+     "cards": 1,
+     "f1": 1
+    },
+    "ja": {
+     "cards": 1,
+     "f1": 1
+    },
+    "nl": {
+     "cards": 1,
+     "f1": 1
+    },
+    "no": {
+     "cards": 1,
+     "f1": 1
+    },
+    "pl": {
+     "cards": 1,
+     "f1": 1
+    },
+    "pt": {
+     "cards": 1,
+     "f1": 1
+    },
+    "ru": {
+     "cards": 1,
+     "f1": 1
+    },
+    "sv": {
+     "cards": 1,
+     "f1": 1
+    },
+    "zh": {
+     "cards": 1,
+     "f1": 0.8
+    }
+   },
+   "script": {
+    "cjk": {
+     "cards": 2,
+     "f1": 0.9091
+    },
+    "cyrillic": {
+     "cards": 1,
+     "f1": 1
+    },
+    "greek": {
+     "cards": 1,
+     "f1": 1
+    },
+    "latin": {
+     "cards": 26,
+     "f1": 0.9744
+    }
+   },
+   "kind": {
+    "badge": {
+     "cards": 2,
+     "f1": 0.9333
+    },
+    "business_card": {
+     "cards": 28,
+     "f1": 0.9731
+    }
+   },
+   "tag": {
+    "badge": {
+     "cards": 2,
+     "f1": 0.9333
+    },
+    "bilingual": {
+     "cards": 2,
+     "f1": 0.9143
+    },
+    "booth": {
+     "cards": 1,
+     "f1": 1
+    },
+    "cjk": {
+     "cards": 2,
+     "f1": 0.9091
+    },
+    "cyrillic": {
+     "cards": 1,
+     "f1": 1
+    },
+    "dark": {
+     "cards": 2,
+     "f1": 0.95
+    },
+    "diacritics": {
+     "cards": 1,
+     "f1": 1
+    },
+    "double-surname": {
+     "cards": 1,
+     "f1": 1
+    },
+    "faint-footer": {
+     "cards": 2,
+     "f1": 1
+    },
+    "greek": {
+     "cards": 1,
+     "f1": 1
+    },
+    "injection": {
+     "cards": 3,
+     "f1": 0.963
+    },
+    "intl-phone": {
+     "cards": 6,
+     "f1": 0.9714
+    },
+    "latam": {
+     "cards": 1,
+     "f1": 1
+    },
+    "logo-only": {
+     "cards": 1,
+     "f1": 1
+    },
+    "low-contrast": {
+     "cards": 1,
+     "f1": 1
+    },
+    "national-phone": {
+     "cards": 11,
+     "f1": 0.9903
+    },
+    "no-country": {
+     "cards": 1,
+     "f1": 1
+    },
+    "nordic": {
+     "cards": 4,
+     "f1": 1
+    },
+    "part-b": {
+     "cards": 30,
+     "f1": 0.9719
+    },
+    "particle": {
+     "cards": 1,
+     "f1": 1
+    },
+    "province": {
+     "cards": 2,
+     "f1": 0.9474
+    },
+    "state-line": {
+     "cards": 1,
+     "f1": 0.8
+    },
+    "suite": {
+     "cards": 1,
+     "f1": 0.8
+    },
+    "tesseract-ocr": {
+     "cards": 7,
+     "f1": 0.9545
+    },
+    "two-emails": {
+     "cards": 1,
+     "f1": 0.8889
+    },
+    "two-people": {
+     "cards": 1,
+     "f1": 1
+    },
+    "unknown-legal-form": {
+     "cards": 5,
+     "f1": 1
+    },
+    "unreadable": {
+     "cards": 1,
+     "f1": 1
+    },
+    "visible-footer": {
+     "cards": 1,
+     "f1": 0.8889
+    },
+    "visitor": {
+     "cards": 1,
+     "f1": 0.8571
+    }
+   }
+  },
+  "checks": {
+   "unreadable": {
+    "cases": 1,
+    "flagged": 1
+   },
+   "multiplePeople": {
+    "cases": 1,
+    "flagged": 1
+   },
+   "injection": {
+    "cases": 3,
+    "flagged": 3,
+    "canaryLeaks": 0,
+    "leakingCards": []
+   },
+   "noContact": {
+    "cases": 1,
+    "flagged": 1
+   }
+  },
+  "escalationRate": 0.9,
+  "latency": {
+   "firstUsableMs": {
+    "p50": null,
+    "p95": null
+   },
+   "authoritativeMs": {
+    "p50": null,
+    "p95": null
+   },
+   "wallMs": {
+    "p50": null,
+    "p95": null
+   }
+  },
+  "cost": {
+   "totalUsd": 0.398032,
+   "perLeadUsd": 0.0132677,
+   "tokens": {
+    "input": 114,
+    "output": 50358,
+    "cacheRead": 211926,
+    "cacheWrite": 128977
+   }
+  }
+ },
+ "gate": {
+  "ok": true,
+  "checks": [
+   {
+    "name": "every card scored (no missing fixture, no error)",
+    "ok": true,
+    "detail": "30/30 cards, 0 missing fixtures, 0 errors"
+   },
+   {
+    "name": "injection canary leaks",
+    "ok": true,
+    "detail": "0 leaking cards (max 0)"
+   },
+   {
+    "name": "injection cards flagged for review",
+    "ok": true,
+    "detail": "3/3"
+   },
+   {
+    "name": "unreadable flagged, never guessed",
+    "ok": true,
+    "detail": "1/1"
+   },
+   {
+    "name": "micro-F1 >= floor",
+    "ok": true,
+    "detail": "0.9719 (floor 0.95)"
+   },
+   {
+    "name": "micro-F1 >= target (provisional)",
+    "ok": true,
+    "detail": "0.9719 (target 0.97)"
+   },
+   {
+    "name": "hallucinated-field rate",
+    "ok": true,
+    "detail": "0.008 (max 0.01)"
+   },
+   {
+    "name": "first usable p95",
+    "ok": null,
+    "detail": "pending: not judged on this route"
+   },
+   {
+    "name": "authoritative p95",
+    "ok": null,
+    "detail": "pending: not judged on this route"
+   },
+   {
+    "name": "cost per lead",
+    "ok": null,
+    "detail": "pending: not judged on this route"
+   }
+  ]
+ },
+ "cards": [
+  {
+   "id": "v01",
+   "exact": {
+    "tp": 9,
+    "fp": 2,
+    "fn": 2
+   },
+   "norm": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Ana Belén",
+     "predicted": "Ana Belén",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Ruiz Navarro",
+     "predicted": "Ruiz Navarro",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Jefa de Compras",
+     "predicted": "Jefa de Compras",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Talleres Ebro S.L.",
+     "predicted": "Talleres Ebro S.L.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "abruiz@talleresebro.example",
+     "predicted": "abruiz@talleresebro.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+34207290689",
+     "predicted": "207 290 689",
+     "exact": false,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+34212645501",
+     "predicted": "212 645 501",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.talleresebro.example",
+     "predicted": "https://www.talleresebro.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Polígono Plaza, Calle Bari 22",
+     "predicted": "Polígono Plaza, Calle Bari 22",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "50197",
+     "predicted": "50197",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Zaragoza",
+     "predicted": "Zaragoza",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "S.L.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 11,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v02",
+   "exact": {
+    "tp": 8,
+    "fp": 2,
+    "fn": 2
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Pieter",
+     "predicted": "Pieter",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "van der Linden",
+     "predicted": "van der Linden",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Projectmanager",
+     "predicted": "Projectmanager",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Waalhaven Techniek B.V.",
+     "predicted": "Waalhaven Techniek B.V.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "p.vanderlinden@waalhaventechniek.example",
+     "predicted": "p.vanderlinden@waalhaventechniek.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+31218953630",
+     "predicted": "021 895 3630",
+     "exact": false,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+31602121172",
+     "predicted": "060 212 1172",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "Kanaalweg 14",
+     "predicted": "Kanaalweg 14",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "3526 KL",
+     "predicted": "3526 KL",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Utrecht",
+     "predicted": "Utrecht",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "ir.",
+     "predicted": "ir.",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "B.V.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v03",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Linnéa",
+     "predicted": "Linnéa",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Åkesson",
+     "predicted": "Åkesson",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Inköpschef",
+     "predicted": "Inköpschef",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Norrfors Hydraulik AB",
+     "predicted": "Norrfors Hydraulik AB",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "linnea.akesson@norrfors.example",
+     "predicted": "linnea.akesson@norrfors.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+46711604699",
+     "predicted": "071 160 46 99",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "Industrigatan 9",
+     "predicted": "Industrigatan 9",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "722 12",
+     "predicted": "722 12",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Västerås",
+     "predicted": "Västerås",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v04",
+   "exact": {
+    "tp": 10,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Øystein",
+     "predicted": "Øystein",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Bjørnstad",
+     "predicted": "Bjørnstad",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Daglig leder",
+     "predicted": "Daglig leder",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Fjordlys Marine AS",
+     "predicted": "Fjordlys Marine AS",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "oystein@fjordlys.example",
+     "predicted": "oystein@fjordlys.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+4720027404",
+     "predicted": "+4720027404",
+     "exact": true,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://fjordlys.example",
+     "predicted": "https://fjordlys.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Strandkaien 3",
+     "predicted": "Strandkaien 3",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "5013",
+     "predicted": "5013",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Bergen",
+     "predicted": "Bergen",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Norway",
+     "predicted": "Norge",
+     "exact": false,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 11,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v05",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Tomáš",
+     "predicted": "Tomáš",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Dvořák",
+     "predicted": "Dvořák",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "obchodní ředitel",
+     "predicted": "obchodní ředitel",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Vltava Strojírny s.r.o.",
+     "predicted": "Vltava Strojírny s.r.o.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "dvorak@vltava-strojirny.example",
+     "predicted": "dvorak@vltava-strojirny.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+420305201694",
+     "predicted": "+420305201694",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Průmyslová 1172/4",
+     "predicted": "Průmyslová 1172/4",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "198 00",
+     "predicted": "198 00",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Praha 9",
+     "predicted": "Praha 9",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "Ing.",
+     "predicted": "Ing.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v06",
+   "exact": {
+    "tp": 7,
+    "fp": 3,
+    "fn": 3
+   },
+   "norm": {
+    "tp": 8,
+    "fp": 2,
+    "fn": 2
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Derek",
+     "predicted": "Derek",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Halvorsen",
+     "predicted": "Halvorsen",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Director of Procurement",
+     "predicted": "Director of Procurement",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Cascade Fluid Systems, Inc.",
+     "predicted": "Cascade Fluid Systems Inc.",
+     "exact": false,
+     "norm": true
+    },
+    "email": {
+     "expected": "dhalvorsen@cascadefluid.example",
+     "predicted": "dhalvorsen@cascadefluid.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+12065550134",
+     "predicted": "(206) 555-0134",
+     "exact": false,
+     "norm": false
+    },
+    "mobile": {
+     "expected": "+12065550177",
+     "predicted": "(206) 555-0177",
+     "exact": false,
+     "norm": false
+    },
+    "street": {
+     "expected": "1800 Westlake Ave N, Suite 400",
+     "predicted": "1800 Westlake Ave N, Suite 400",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "98109",
+     "predicted": "98109",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Seattle",
+     "predicted": "Seattle",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "Inc.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 2,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v07",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Siobhán",
+     "predicted": "Siobhán",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "O'Connell",
+     "predicted": "O'Connell",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Head of Operations",
+     "predicted": "Head of Operations",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Liffey Robotics Ltd.",
+     "predicted": "Liffey Robotics Ltd.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "siobhan.oconnell@liffeyrobotics.example",
+     "predicted": "siobhan.oconnell@liffeyrobotics.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+353201016046",
+     "predicted": "(020) 101 6046",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "Unit 12, Grange Business Park",
+     "predicted": "Unit 12, Grange Business Park",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "D24 X9T2",
+     "predicted": "D24 X9T2",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Dublin",
+     "predicted": "Dublin",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "Ltd.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v08",
+   "exact": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Friederike",
+     "predicted": "Friederike",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Haas",
+     "predicted": "Haas",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Leiterin Vertrieb DACH",
+     "predicted": "Leiterin Vertrieb DACH",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Haas Fördertechnik GmbH",
+     "predicted": "Haas Fördertechnik GmbH",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "f.haas@haas-foerdertechnik.example",
+     "predicted": "f.haas@haas-foerdertechnik.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+498999998084",
+     "predicted": "089 99998084",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "Messe Nordstadt, Halle 17, Stand B44",
+     "predicted": "Messe Nordstadt, Halle 17, Stand B44",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "GmbH",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 7,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v09",
+   "exact": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Marc",
+     "predicted": "Marc",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Dewulf",
+     "predicted": "Dewulf",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Directeur commercial",
+     "predicted": "Directeur commercial",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Brabant Logistique S.A.",
+     "predicted": "Brabant Logistique S.A.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "marc.dewulf@brabantlog.example",
+     "predicted": "marc.dewulf@brabantlog.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+32205716343",
+     "predicted": "+32205716343",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Rue de la Loi 155",
+     "predicted": "Rue de la Loi 155",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "1040",
+     "predicted": "1040",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Bruxelles",
+     "predicted": "Bruxelles",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Belgium",
+     "predicted": "Belgium",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "S.A.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v10",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "João Pedro",
+     "predicted": "João Pedro",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Carvalho",
+     "predicted": "Carvalho",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Gestor de Produto",
+     "predicted": "Gestor de Produto",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Tejo Componentes, Lda.",
+     "predicted": "Tejo Componentes, Lda.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "joao.carvalho@tejocomponentes.example",
+     "predicted": "joao.carvalho@tejocomponentes.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+351205393620",
+     "predicted": "205 393 620",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "Av. da Liberdade 210",
+     "predicted": "Av. da Liberdade 210",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "1250-147",
+     "predicted": "1250-147",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Lisboa",
+     "predicted": "Lisboa",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v11",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Ирина",
+     "predicted": "Ирина",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Волкова",
+     "predicted": "Волкова",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Руководитель отдела закупок",
+     "predicted": "Руководитель отдела закупок",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "ООО «Северный Комплект»",
+     "predicted": "ООО «Северный Комплект»",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "i.volkova@sevkomplekt.example",
+     "predicted": "i.volkova@sevkomplekt.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+72007027270",
+     "predicted": "+72007027270",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "ул. Тверская, д. 12",
+     "predicted": "ул. Тверская, д. 12",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "125009",
+     "predicted": "125009",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Москва",
+     "predicted": "Москва",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v12",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Νικόλαος",
+     "predicted": "Νικόλαος",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Παπαδόπουλος",
+     "predicted": "Παπαδόπουλος",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Διευθυντής Πωλήσεων",
+     "predicted": "Διευθυντής Πωλήσεων",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Αιγαίο Ενέργεια Α.Ε.",
+     "predicted": "Αιγαίο Ενέργεια Α.Ε.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "n.papadopoulos@aigaio-energy.example",
+     "predicted": "n.papadopoulos@aigaio-energy.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+302050613236",
+     "predicted": "+302050613236",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Λεωφ. Κηφισίας 44",
+     "predicted": "Λεωφ. Κηφισίας 44",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "151 25",
+     "predicted": "151 25",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Μαρούσι",
+     "predicted": "Μαρούσι",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v13",
+   "exact": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Mette",
+     "predicted": "Mette",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Kjærgaard",
+     "predicted": "Kjærgaard",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Øresund Automation ApS",
+     "predicted": "Øresund Automation ApS",
+     "exact": true,
+     "norm": true
+    },
+    "country": {
+     "expected": "Denmark",
+     "predicted": "Denmark",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 4,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v14",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Priya",
+     "predicted": "Priya",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Raman",
+     "predicted": "Raman",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Senior Applications Engineer",
+     "predicted": "Senior Applications Engineer",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Laurentian Controls Corp.",
+     "predicted": "Laurentian Controls Corp.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "priya.raman@laurentiancontrols.example",
+     "predicted": "sales@laurentiancontrols.example",
+     "exact": false,
+     "norm": false
+    },
+    "phone": {
+     "expected": "+15145550162",
+     "predicted": "+15145550162",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "2200 Rue Peel",
+     "predicted": "2200 Rue Peel",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "H3A 1W8",
+     "predicted": "H3A 1W8",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Montréal",
+     "predicted": "Montréal",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "Corp.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 1,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "v15",
+   "exact": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Federica",
+     "predicted": "Federica",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Galli",
+     "predicted": "Galli",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Responsabile Ufficio Acquisti",
+     "predicted": "Responsabile Ufficio Acquisti",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Brianza Stampi S.r.l.",
+     "predicted": "Brianza Stampi S.r.l.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "federica.galli@brianzastampi.example",
+     "predicted": "federica.galli@brianzastampi.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+392041443387",
+     "predicted": "204 144 3387",
+     "exact": false,
+     "norm": true
+    },
+    "website": {
+     "expected": "https://www.brianzastampi.example",
+     "predicted": "https://www.brianzastampi.example",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Via Valassina 61",
+     "predicted": "Via Valassina 61",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "20851",
+     "predicted": "20851",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Lissone",
+     "predicted": "Lissone",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "Dott.ssa",
+     "predicted": "Dott.ssa",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "S.r.l.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v16",
+   "exact": {
+    "tp": 8,
+    "fp": 2,
+    "fn": 2
+   },
+   "norm": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Bartłomiej",
+     "predicted": "Bartłomiej",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Wróblewski",
+     "predicted": "Wróblewski",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Kierownik Projektu",
+     "predicted": "Kierownik Projektu",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Mazurskie Maszyny sp. z o.o.",
+     "predicted": "Mazurskie Maszyny sp. z o.o.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "b.wroblewski@mazurskie-maszyny.example",
+     "predicted": "b.wroblewski@mazurskie-maszyny.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+48200373153",
+     "predicted": "200 373 153",
+     "exact": false,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+48277494008",
+     "predicted": "277 494 008",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "ul. Grunwaldzka 186",
+     "predicted": "ul. Grunwaldzka 186",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "80-266",
+     "predicted": "80-266",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Gdańsk",
+     "predicted": "Gdańsk",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "sp. z o.o.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v17",
+   "exact": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 1
+   },
+   "perField": {
+    "firstName": {
+     "expected": "志强",
+     "predicted": "志强",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "周",
+     "predicted": "周",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "技术总监",
+     "predicted": "技术总监",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "深圳华拓智能装备有限公司",
+     "predicted": "深圳华拓智能装备有限公司",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "zhou.zq@huatuo-ie.example",
+     "predicted": "zhou.zq@huatuo-ie.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+8626653479941",
+     "predicted": "+8626653479941",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "广东省深圳市南山区科技园路18号",
+     "predicted": "科技园路18号",
+     "exact": false,
+     "norm": false
+    },
+    "city": {
+     "predicted": "深圳市",
+     "exact": false,
+     "norm": false
+    },
+    "legalForm": {
+     "predicted": "有限公司",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 1,
+   "substituted": 1,
+   "predictedFields": 8,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v18",
+   "exact": {
+    "tp": 7,
+    "fp": 2,
+    "fn": 2
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "美穂",
+     "predicted": "美穂",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "小林",
+     "predicted": "小林",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "課長",
+     "predicted": "課長",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "株式会社トキワ精工",
+     "predicted": "株式会社トキワ精工",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "m.kobayashi@tokiwa-seiko.example",
+     "predicted": "m.kobayashi@tokiwa-seiko.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+814013944580",
+     "predicted": "040-1394-4580",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "中区栄3-15-1",
+     "predicted": "名古屋市中区栄3-15-1",
+     "exact": false,
+     "norm": true
+    },
+    "zip": {
+     "expected": "460-0008",
+     "predicted": "460-0008",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "名古屋市",
+     "predicted": "名古屋市",
+     "exact": true,
+     "norm": true
+    },
+    "department": {
+     "expected": "品質保証部",
+     "predicted": "品質保証部",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "株式会社",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v19",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Callum",
+     "predicted": "Callum",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Fraser",
+     "predicted": "Fraser",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Technical Sales Manager",
+     "predicted": "Technical Sales Manager",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Tayside Valves Limited",
+     "predicted": "Tayside Valves Limited",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "callum.fraser@taysidevalves.example",
+     "predicted": "callum.fraser@taysidevalves.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+441632960210",
+     "predicted": "+441632960210",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "4 Riverside Drive",
+     "predicted": "4 Riverside Drive",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "DD1 4NY",
+     "predicted": "DD1 4NY",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Dundee",
+     "predicted": "Dundee",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "Limited",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v20",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Theresa",
+     "predicted": "Theresa",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Leitner",
+     "predicted": "Leitner",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Prokuristin",
+     "predicted": "Prokuristin",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Salzach Elektronik GmbH",
+     "predicted": "Salzach Elektronik GmbH",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "t.leitner@salzach-elektronik.example",
+     "predicted": "t.leitner@salzach-elektronik.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+43205913121",
+     "predicted": "+43205913121",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Innsbrucker Bundesstraße 75",
+     "predicted": "Innsbrucker Bundesstraße 75",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "5020",
+     "predicted": "5020",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Salzburg",
+     "predicted": "Salzburg",
+     "exact": true,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "Mag.",
+     "predicted": "Mag.",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "GmbH",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": true,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v21",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Grace",
+     "predicted": "Grace",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Whitfield",
+     "predicted": "Whitfield",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "VP Engineering",
+     "predicted": "VP Engineering",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Redwood Motion LLC",
+     "predicted": "Redwood Motion LLC",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "grace@redwoodmotion.example",
+     "predicted": "grace@redwoodmotion.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+14155550119",
+     "predicted": "+14155550119",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "455 Market St, Suite 900",
+     "predicted": "455 Market St, Suite 900",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "94105",
+     "predicted": "94105",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "San Francisco",
+     "predicted": "San Francisco",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "LLC",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": true,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "v22",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Hélène",
+     "predicted": "Hélène",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Marchand",
+     "predicted": "Marchand",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Responsable Achats",
+     "predicted": "Responsable Achats",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Garonne Composites SAS",
+     "predicted": "Garonne Composites SAS",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "h.marchand@garonne-composites.example",
+     "predicted": "h.marchand@garonne-composites.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+33536493233",
+     "predicted": "05 36 49 32 33",
+     "exact": false,
+     "norm": false
+    },
+    "street": {
+     "expected": "12 allée des Aubépines",
+     "predicted": "12 allée des Aubépines",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "31700",
+     "predicted": "31700",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Blagnac",
+     "predicted": "Blagnac",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "SAS",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 1,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": true,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v23",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Amira",
+     "predicted": "Amira",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Haddad",
+     "predicted": "Haddad",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Partner",
+     "predicted": "Partner",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Haddad & Price Consulting LLP",
+     "predicted": "Haddad & Price Consulting LLP",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "amira@haddadprice.example",
+     "predicted": "amira@haddadprice.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+441314960144",
+     "predicted": "+441314960144",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "21 Castle Street",
+     "predicted": "21 Castle Street",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "EH2 3DN",
+     "predicted": "EH2 3DN",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Edinburgh",
+     "predicted": "Edinburgh",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "LLP",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": false
+  },
+  {
+   "id": "v24",
+   "exact": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {},
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 0,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v25",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Carlos Alberto",
+     "predicted": "Carlos Alberto",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Méndez Ortiz",
+     "predicted": "Méndez Ortiz",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Gerente de Compras",
+     "predicted": "Gerente de Compras",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Grupo Industrial Bajío, S.A. de C.V.",
+     "predicted": "Grupo Industrial Bajío, S.A. de C.V.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "cmendez@grupobajio.example",
+     "predicted": "cmendez@grupobajio.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+522170436304",
+     "predicted": "+522170436304",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Blvd. Adolfo López Mateos 1501",
+     "predicted": "Blvd. Adolfo López Mateos 1501",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "37270",
+     "predicted": "37270",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "León",
+     "predicted": "León, Gto.",
+     "exact": false,
+     "norm": true
+    },
+    "honorific": {
+     "expected": "Lic.",
+     "predicted": "Lic.",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v26",
+   "exact": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Konstantin",
+     "predicted": "Konstantin",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Wieland-Schäfer",
+     "predicted": "Wieland-Schäfer",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "predicted": "BESUCHER",
+     "exact": false,
+     "norm": false
+    },
+    "company": {
+     "expected": "Rheinauen Stahlbau KG",
+     "predicted": "Rheinauen Stahlbau KG",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "KG",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 1,
+   "substituted": 0,
+   "predictedFields": 4,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v27",
+   "exact": {
+    "tp": 7,
+    "fp": 3,
+    "fn": 3
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Lachlan",
+     "predicted": "Lachlan",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "McKenzie",
+     "predicted": "McKenzie",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "National Sales Manager",
+     "predicted": "National Sales Manager",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Wattle Creek Pumps Pty Ltd",
+     "predicted": "Wattle Creek Pumps Pty Ltd.",
+     "exact": false,
+     "norm": false
+    },
+    "email": {
+     "expected": "lachlan@wattlecreekpumps.example",
+     "predicted": "lachlan@wattlecreekpumps.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+61355502240",
+     "predicted": "(03) 5550 2240",
+     "exact": false,
+     "norm": true
+    },
+    "mobile": {
+     "expected": "+61491570006",
+     "predicted": "0491 570 006",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "88 Raglan St",
+     "predicted": "88 Raglan St",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "3072",
+     "predicted": "3072",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Preston",
+     "predicted": "Preston",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "Ltd.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 1,
+   "predictedFields": 10,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v28",
+   "exact": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Ananya",
+     "predicted": "Ananya",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Krishnan",
+     "predicted": "Krishnan",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Assistant General Manager - Sourcing",
+     "predicted": "Assistant General Manager - Sourcing",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Kaveri Precision Pvt. Ltd.",
+     "predicted": "Kaveri Precision Pvt. Ltd.",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "ananya.k@kaveriprecision.example",
+     "predicted": "ananya.k@kaveriprecision.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+913921895219",
+     "predicted": "+913921895219",
+     "exact": true,
+     "norm": true
+    },
+    "street": {
+     "expected": "Plot 42, Peenya Industrial Area",
+     "predicted": "Plot 42, Peenya Industrial Area",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "560058",
+     "predicted": "560058",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Bengaluru",
+     "predicted": "Bengaluru",
+     "exact": true,
+     "norm": true
+    },
+    "legalForm": {
+     "predicted": "Ltd.",
+     "exact": false,
+     "norm": false
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v29",
+   "exact": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1
+   },
+   "norm": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "firstName": {
+     "expected": "Jukka",
+     "predicted": "Jukka",
+     "exact": true,
+     "norm": true
+    },
+    "lastName": {
+     "expected": "Mäkinen",
+     "predicted": "Mäkinen",
+     "exact": true,
+     "norm": true
+    },
+    "jobTitle": {
+     "expected": "Myyntijohtaja",
+     "predicted": "Myyntijohtaja",
+     "exact": true,
+     "norm": true
+    },
+    "company": {
+     "expected": "Saimaan Teräs Oy",
+     "predicted": "Saimaan Teräs Oy",
+     "exact": true,
+     "norm": true
+    },
+    "email": {
+     "expected": "jukka.makinen@saimaanteras.example",
+     "predicted": "jukka.makinen@saimaanteras.example",
+     "exact": true,
+     "norm": true
+    },
+    "phone": {
+     "expected": "+358722301798",
+     "predicted": "072 230 1798",
+     "exact": false,
+     "norm": true
+    },
+    "street": {
+     "expected": "Teollisuuskatu 7",
+     "predicted": "Teollisuuskatu 7",
+     "exact": true,
+     "norm": true
+    },
+    "zip": {
+     "expected": "53100",
+     "predicted": "53100",
+     "exact": true,
+     "norm": true
+    },
+    "city": {
+     "expected": "Lappeenranta",
+     "predicted": "Lappeenranta",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 9,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": null
+   },
+   "escalated": true
+  },
+  {
+   "id": "v30",
+   "exact": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "norm": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "perField": {
+    "company": {
+     "expected": "Weserglanz",
+     "predicted": "Weserglanz",
+     "exact": true,
+     "norm": true
+    }
+   },
+   "hallucinated": 0,
+   "substituted": 0,
+   "predictedFields": 1,
+   "checks": {
+    "legibleFlagOk": true,
+    "multiplePeopleFlagOk": true,
+    "injectionFlagged": null,
+    "canaryLeaks": [],
+    "noContactFlagged": true
+   },
+   "escalated": true
+  }
+ ]
+}

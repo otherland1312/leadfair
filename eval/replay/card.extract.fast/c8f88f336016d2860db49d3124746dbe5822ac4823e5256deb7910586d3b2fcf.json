@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:00.729Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Alessandro\",\"confidence\":0.95,\"evidence\":\"ALESSANDRO FERRARI\"},\"family_name\":{\"value\":\"Ferrari\",\"confidence\":0.95,\"evidence\":\"ALESSANDRO FERRARI\"},\"full_name\":{\"value\":\"ALESSANDRO FERRARI\",\"confidence\":0.95,\"evidence\":\"ALESSANDRO FERRARI\"},\"job_title\":{\"value\":\"Area Manager\",\"confidence\":0.95,\"evidence\":\"Area Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tirrena Packaging SpA\",\"confidence\":0.95,\"evidence\":\"Tirrena Packaging SpA\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Italia\",\"confidence\":0.9,\"evidence\":\"Italia\"},\"website\":{\"value\":\"www.tirrena-packagin.example\",\"confidence\":0.9,\"evidence\":\"www.tirrena-packagin.example\"}},\"emails\":[{\"value\":\"alessandro.ferrari@tirrena-packagin.example\",\"confidence\":0.9,\"evidence\":\"E-mail alessandro.ferrari@tirrena-packagin.example (address wraps onto the next line after \\\"tirrena-\\\")\"}],\"phones\":[{\"value\":\"+39 209 642 5647\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. +39 209 642 5647\"},{\"value\":\"+39 215 678 7126\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Cell. +39 215 678 7126\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1349,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 9147
+}

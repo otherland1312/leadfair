@@ -1,0 +1,46 @@
+{
+  "name": "@leadfair/api",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@leadfair/badge": "workspace:*",
+    "@leadfair/connector-hubspot": "workspace:*",
+    "@leadfair/connector-salesforce": "workspace:*",
+    "@leadfair/connector-sdk": "workspace:*",
+    "@leadfair/db": "workspace:*",
+    "@leadfair/design-tokens": "workspace:*",
+    "@leadfair/domain": "workspace:*",
+    "@leadfair/egress": "workspace:*",
+    "@leadfair/extraction": "workspace:*",
+    "@leadfair/jobs": "workspace:*",
+    "@leadfair/llm-gateway": "workspace:*",
+    "@leadfair/policy": "workspace:*",
+    "@leadfair/questionnaire-engine": "workspace:*",
+    "@leadfair/sync-core": "workspace:*",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
+    "@opentelemetry/instrumentation": "^0.301.2",
+    "@opentelemetry/instrumentation-http": "^0.301.2",
+    "@opentelemetry/instrumentation-pg": "^0.78.0",
+    "@opentelemetry/sdk-node": "^0.301.2",
+    "@opentelemetry/sdk-trace-base": "^2.12.0",
+    "hono": "^4.13.28",
+    "jose": "^6.2.18",
+    "pg": "^8.23.1",
+    "qrcode": "1.5.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "1.5.5"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'",
+    "dev": "node --env-file-if-exists=../../.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=../../.env src/server.ts",
+    "worker": "node --env-file-if-exists=../../.env src/worker.ts"
+  }
+}

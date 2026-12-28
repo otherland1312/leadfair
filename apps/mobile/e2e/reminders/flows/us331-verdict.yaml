@@ -1,0 +1,108 @@
+# End of day (US-331, US-207 AC2/AC3): offline, the verdict says how many are still on
+# the phone and what to do; the banner lays over the verdict slot (the list does not move); Settings shows the
+# same sentence with the technical lines under "Details"; the completion toast tells the truth and sits above
+# the dock; back online the verdict reads "in the CRM"; deleting a lead already in the CRM says so.
+# Precondition (run.sh): the demo tenant starts the day with no leads.
+appId: app.leadfair.capture
+name: "US-331/AC1 US-331/AC2 US-207/AC2 US-207/AC3 US-205/AC2 verdict offline and online, Settings details, truthful toast"
+tags:
+  - US-331/AC1
+  - US-331/AC2
+  - US-207/AC2
+  - US-207/AC3
+  - US-205/AC2
+  - e2e-device
+---
+- runFlow: _list.yaml
+- assertVisible:
+    id: "verdict-empty"
+- setAirplaneMode: enabled
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Ina"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Endofday"
+- tapOn:
+    id: "field-company"
+- inputText: "Evening GmbH"
+- hideKeyboard
+- tapOn:
+    id: "lead-draft"
+# offline (after the 3 s debounce): ONE sentence in the reserved slot, the banner's words, singular
+- extendedWaitUntil:
+    visible:
+      id: "verdict-offline"
+      text: "Offline. 1 lead is safe on this phone.*"
+    timeout: 10000
+- assertNotVisible:
+    id: "banner-offline"
+- assertNotVisible: ".*open the app on Wi-Fi.*"
+- takeScreenshot: results/us331-offline-verdict
+# Settings: the same sentence; the technical lines only under Details
+- tapOn:
+    id: "tab-settings"
+# the same verdict as the list
+- assertVisible:
+    id: "settings-verdict-offline"
+- assertVisible: "Offline. 1 lead is safe on this phone.*"
+- assertNotVisible: "Clock offset.*"
+- assertNotVisible: ".*changes waiting to upload"
+- tapOn:
+    id: "settings-details"
+- assertVisible: "Clock offset to server.*"
+- assertVisible: ".*changes waiting to upload"
+- takeScreenshot: results/us331-settings
+- tapOn:
+    id: "tab-index"
+# complete it offline: the toast says "on this phone", above the dock (not cut off)
+- tapOn: "Ina Endofday"
+- extendedWaitUntil:
+    visible:
+      id: "lead-next"
+    timeout: 5000
+- tapOn:
+    id: "lead-next"
+- tapOn:
+    id: "q-interest-1"
+- tapOn:
+    id: "q-timeline-0"
+- tapOn:
+    id: "q-budget-0"
+- scrollUntilVisible:
+    element:
+      id: "q-followup-1"
+- tapOn:
+    id: "q-followup-1"
+- tapOn:
+    id: "lead-next"
+- tapOn:
+    id: "lead-complete"
+- extendedWaitUntil:
+    visible: "Lead saved on this phone. It sends by itself."
+    timeout: 3000
+- assertNotVisible: "Syncs when online"
+- takeScreenshot: results/us331-complete-toast
+# back online: sent and in the CRM
+- setAirplaneMode: disabled
+- extendedWaitUntil:
+    visible:
+      id: "verdict-allcrm"
+    timeout: 90000
+- assertVisible: "The lead is in the CRM."
+- takeScreenshot: results/us331-allcrm
+# The "already in the CRM" case
+- tapOn:
+    id: "row-more-.*"
+    index: 0
+- tapOn:
+    id: "row-sheet-delete"
+- extendedWaitUntil:
+    visible: "Already in the CRM: removed here and from the event. The CRM record stays \\(your admin can remove it\\)."
+    timeout: 3000
+- tapOn:
+    id: "delete-confirm-cancel"

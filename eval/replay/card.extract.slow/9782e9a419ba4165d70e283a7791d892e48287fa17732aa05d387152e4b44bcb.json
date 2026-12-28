@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:47.439Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"it\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"given_name\":{\"value\":\"Chiara\",\"confidence\":0.98,\"evidence\":\"Chiara Russo\"},\"family_name\":{\"value\":\"Russo\",\"confidence\":0.98,\"evidence\":\"Chiara Russo\"},\"full_name\":{\"value\":\"Chiara Russo\",\"confidence\":0.98,\"evidence\":\"Chiara Russo\"},\"job_title\":{\"value\":\"Direttore Commerciale\",\"confidence\":0.97,\"evidence\":\"Direttore Commerciale\"},\"department\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"company\":{\"value\":\"Adriatica Automazione SpA\",\"confidence\":0.95,\"evidence\":\"Adriatica Automazione SpA\"},\"street\":{\"value\":\"Corso Venezia 8\",\"confidence\":0.97,\"evidence\":\"Corso Venezia 8\"},\"postal_code\":{\"value\":\"40121\",\"confidence\":0.97,\"evidence\":\"40121 Bologna\"},\"city\":{\"value\":\"Bologna\",\"confidence\":0.97,\"evidence\":\"40121 Bologna\"},\"country\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":1,\"evidence\":null}},\"emails\":[{\"value\":\"c.russo@adriatica-automazi.example\",\"confidence\":0.93,\"evidence\":\"E-mail c.russo@adriatica-automazi.example\"}],\"phones\":[{\"value\":\"202 441 4098\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"Tel. 202 441 4098\"},{\"value\":\"211 487 5405\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Cell. 211 487 5405\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 806,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1764
+ },
+ "recordedLatencyMs": 7285
+}

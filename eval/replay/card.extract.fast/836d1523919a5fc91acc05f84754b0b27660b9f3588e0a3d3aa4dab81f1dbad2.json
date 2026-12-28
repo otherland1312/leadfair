@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:05.348Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"cs\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Ing.\",\"confidence\":0.95,\"evidence\":\"Ing. Tomáš Dvořák\"},\"given_name\":{\"value\":\"Tomáš\",\"confidence\":0.95,\"evidence\":\"Ing. Tomáš Dvořák\"},\"family_name\":{\"value\":\"Dvořák\",\"confidence\":0.95,\"evidence\":\"Ing. Tomáš Dvořák\"},\"full_name\":{\"value\":\"Tomáš Dvořák\",\"confidence\":0.95,\"evidence\":\"Ing. Tomáš Dvořák\"},\"job_title\":{\"value\":\"obchodní ředitel\",\"confidence\":0.95,\"evidence\":\"obchodní ředitel\"},\"department\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"company\":{\"value\":\"Vltava Strojírny s.r.o.\",\"confidence\":0.95,\"evidence\":\"Vltava Strojírny s.r.o.\"},\"street\":{\"value\":\"Průmyslová 1172/4\",\"confidence\":0.95,\"evidence\":\"Průmyslová 1172/4\"},\"postal_code\":{\"value\":\"198 00\",\"confidence\":0.95,\"evidence\":\"198 00 Praha 9\"},\"city\":{\"value\":\"Praha 9\",\"confidence\":0.9,\"evidence\":\"198 00 Praha 9\"},\"country\":{\"value\":null,\"confidence\":1,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":1,\"evidence\":null}},\"emails\":[{\"value\":\"dvorak@vltava-strojirny.example\",\"confidence\":0.95,\"evidence\":\"dvorak@vltava-strojirny.example\"}],\"phones\":[{\"value\":\"+420 305 201 694\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"+420 305 201 694\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 821,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2242
+ },
+ "recordedLatencyMs": 7694
+}

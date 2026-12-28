@@ -1,0 +1,44 @@
+# Helper (shared harness): sign in with a booth device key and open an event. Not a test on its own (no US tag).
+# Params: DEVICE_KEY, API (e.g. http://10.0.2.2:8891), EVENT_NAME (default "Demo Messe 2027").
+appId: app.leadfair.capture
+env:
+  EVENT_NAME: Demo Messe 2027
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "login-key"
+- inputText: ${DEVICE_KEY}
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "login-server"
+- tapOn:
+    id: "login-server"
+- eraseText
+- inputText: ${API}
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "login-submit"
+- tapOn:
+    id: "login-submit"
+# the event list may hold many events (shared dev databases: the conversation seed's "Conversation Messe …" events push the
+# demo event below the fold): wait for the list, then scroll to the event
+- extendedWaitUntil:
+    visible:
+      id: "event-.*"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      text: ${EVENT_NAME}
+    direction: DOWN
+    timeout: 30000
+    visibilityPercentage: 100
+    centerElement: true
+- tapOn: ${EVENT_NAME}
+# camera first: choosing the event opens the camera
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000

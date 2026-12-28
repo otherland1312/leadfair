@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:53.216Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Priya\",\"confidence\":0.97,\"evidence\":\"Priya Raghunathan\"},\"family_name\":{\"value\":\"Raghunathan\",\"confidence\":0.97,\"evidence\":\"Priya Raghunathan\"},\"full_name\":{\"value\":\"Priya Raghunathan\",\"confidence\":0.97,\"evidence\":\"Priya Raghunathan\"},\"job_title\":{\"value\":\"Head of Procurement\",\"confidence\":0.95,\"evidence\":\"Head of Procurement\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Kestrel Aerostructures Ltd\",\"confidence\":0.95,\"evidence\":\"Kestrel Aerostructures Ltd\"},\"street\":{\"value\":\"Unit 4, Barnwood Point\",\"confidence\":0.9,\"evidence\":\"Unit 4, Barnwood Point\"},\"postal_code\":{\"value\":\"GL4 3HX\",\"confidence\":0.9,\"evidence\":\"Gloucester GL4 3HX\"},\"city\":{\"value\":\"Gloucester\",\"confidence\":0.95,\"evidence\":\"Gloucester GL4 3HX\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"kestrel-aero.example\",\"confidence\":0.93,\"evidence\":\"kestrel-aero.example\"}},\"emails\":[{\"value\":\"priya.r@kestrel-aero.example\",\"confidence\":0.93,\"evidence\":\"priya.r@kestrel-aero.example\"}],\"phones\":[{\"value\":\"01632 960 112\",\"type\":\"landline\",\"confidence\":0.92,\"evidence\":\"t: 01632 960 112\"},{\"value\":\"07700 900708\",\"type\":\"mobile\",\"confidence\":0.92,\"evidence\":\"m: 07700 900708\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 856,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2222
+ },
+ "recordedLatencyMs": 8483
+}

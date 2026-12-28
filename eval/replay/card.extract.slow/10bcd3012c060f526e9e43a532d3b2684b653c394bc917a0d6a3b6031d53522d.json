@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:20.522Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"it\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Giulia\",\"confidence\":0.98,\"evidence\":\"Giulia Russo\"},\"family_name\":{\"value\":\"Russo\",\"confidence\":0.98,\"evidence\":\"Giulia Russo\"},\"full_name\":{\"value\":\"Giulia Russo\",\"confidence\":0.98,\"evidence\":\"Giulia Russo\"},\"job_title\":{\"value\":\"Responsabile Acquisti\",\"confidence\":0.97,\"evidence\":\"Responsabile Acquisti\"},\"department\":{\"value\":\"Direzione Vendite\",\"confidence\":0.9,\"evidence\":\"Direzione Vendite\"},\"company\":{\"value\":\"Tirrena Meccanica SPA\",\"confidence\":0.97,\"evidence\":\"Tirrena Meccanica SPA\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Italia\",\"confidence\":0.95,\"evidence\":\"Italia\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"giuliar@tirrena-meccanic.example\",\"confidence\":0.93,\"evidence\":\"E-mail giuliar@tirrena-meccanic.example\"}],\"phones\":[{\"value\":\"209 326 0679\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. 209 326 0679\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 758,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1749
+ },
+ "recordedLatencyMs": 8572
+}

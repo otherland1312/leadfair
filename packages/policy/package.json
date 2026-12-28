@@ -1,0 +1,14 @@
+{
+  "name": "@leadfair/policy",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "description": "Authorization policy: role x action x event scope inside a tenant. Pure",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'"
+  }
+}

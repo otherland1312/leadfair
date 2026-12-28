@@ -1,0 +1,114 @@
+# US-249/AC6 (D36): a push tapped in the notification shade opens the conversation at the right place: the hand-over
+# entry, the mentioned note, the help request with "On my way". The pushes are injected through the test harness
+# (a dev-build link that shows a local notification carrying a remote push's data, after the app went to the
+# background). With the app running a push is suppressed and the live-sync notification / in-app entry shows: the
+# runner checks after the flow that the foreground-injected push is not in the shade.
+appId: app.leadfair.capture
+name: "US-249/AC6 tapping a push opens the conversation at the hand-over, the mentioned note or the help request; with the app running the push is suppressed"
+tags:
+  - US-249/AC6
+  - e2e-device
+---
+- runFlow: _dev.yaml
+- runFlow: ../team/_login.yaml
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- runFlow:
+    when:
+      notVisible:
+        id: "verdict-slot"
+    commands:
+      - tapOn:
+          id: "tab-index"
+# app running: the hand-over arrives over live sync as the in-app entry; a push injected now is not presented
+- runScript:
+    file: api.js
+    env:
+      ACTION: handover
+- extendedWaitUntil:
+    visible:
+      id: "inbox-row-${JCONV}"
+    timeout: 30000
+- runScript:
+    file: api.js
+    env: { ACTION: pi, KIND: mention, LEAD: "${JCONV}", SOURCE: "fg-check-1", TITLE: "Foreground check", BODY: "must not be shown", DELAY: "0" }
+- openLink: ${output.link}
+- runScript:
+    file: api.js
+    env: { ACTION: wait, MS: "3000" }
+# 1. hand-over: the push arrives while the app is in the background; the tap opens the hand-over
+- runScript:
+    file: api.js
+    env: { ACTION: pi, KIND: handover, LEAD: "${JCONV}", SOURCE: "${JCONV}.1", TITLE: "Neumann Pumpen GmbH", BODY: "Jonas handed you the conversation", DELAY: "6" }
+- openLink: ${output.link}
+- pressKey: Home
+- runScript:
+    file: api.js
+    env: { ACTION: wait, MS: "9000" }
+- swipe:
+    start: "50%, 1%"
+    end: "50%, 85%"
+- extendedWaitUntil:
+    visible: "Jonas handed you the conversation"
+    timeout: 15000
+- takeScreenshot: results/us249-shade-handover
+- tapOn: "Jonas handed you the conversation"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-handed"
+    timeout: 20000
+- takeScreenshot: results/us249-open-handover
+# 2. mention: the tap opens the conversation with the mentioned note
+- runScript:
+    file: api.js
+    env: { ACTION: mention }
+- runScript:
+    file: api.js
+    env: { ACTION: pi, KIND: mention, LEAD: "${JCONV}", SOURCE: "${output.note}", TITLE: "Neumann Pumpen GmbH", BODY: "Jonas mentioned you in a note", DELAY: "6" }
+- openLink: ${output.link}
+- pressKey: Home
+- runScript:
+    file: api.js
+    env: { ACTION: wait, MS: "9000" }
+- swipe:
+    start: "50%, 1%"
+    end: "50%, 85%"
+- extendedWaitUntil:
+    visible: "Jonas mentioned you in a note"
+    timeout: 15000
+- tapOn: "Jonas mentioned you in a note"
+- extendedWaitUntil:
+    visible: "@Booth the pump question is yours"
+    timeout: 20000
+- takeScreenshot: results/us249-open-mention
+# 3. help: the tap opens the conversation with the request and "On my way"
+- runScript:
+    file: api.js
+    env: { ACTION: help }
+- runScript:
+    file: api.js
+    env: { ACTION: pi, KIND: help, LEAD: "${JCONV}", SOURCE: "${output.help}", TITLE: "Neumann Pumpen GmbH", BODY: "Jonas needs help at booth B3", DELAY: "6" }
+- openLink: ${output.link}
+- pressKey: Home
+- runScript:
+    file: api.js
+    env: { ACTION: wait, MS: "9000" }
+- swipe:
+    start: "50%, 1%"
+    end: "50%, 85%"
+- extendedWaitUntil:
+    visible: "Jonas needs help at booth B3"
+    timeout: 15000
+- tapOn: "Jonas needs help at booth B3"
+- extendedWaitUntil:
+    visible:
+      id: "help-onmyway"
+    timeout: 20000
+# the banner names the company itself (it covers the conversation header)
+- assertVisible: "Neumann Pumpen GmbH · Pump pricing"
+- takeScreenshot: results/us249-open-help

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:13.838Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Magdalena\",\"confidence\":0.95,\"evidence\":\"MAGDALENA NOWAK\"},\"family_name\":{\"value\":\"Nowak\",\"confidence\":0.95,\"evidence\":\"MAGDALENA NOWAK\"},\"full_name\":{\"value\":\"Magdalena Nowak\",\"confidence\":0.95,\"evidence\":\"MAGDALENA NOWAK\"},\"job_title\":{\"value\":\"Specjalista ds. Sprzedaży\",\"confidence\":0.95,\"evidence\":\"Specjalista ds. Sprzedaży\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tatry Technika Sp. z o.o.\",\"confidence\":0.95,\"evidence\":\"Tatry Technika Sp. z o.o.\"},\"street\":{\"value\":\"ul. Marszałkowska 10\",\"confidence\":0.95,\"evidence\":\"ul. Marszałkowska 10\"},\"postal_code\":{\"value\":\"31-002\",\"confidence\":0.95,\"evidence\":\"31-002 Kraków\"},\"city\":{\"value\":\"Kraków\",\"confidence\":0.95,\"evidence\":\"31-002 Kraków\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.tatry-technika.example\",\"confidence\":0.9,\"evidence\":\"www.tatry-technika.example\"}},\"emails\":[{\"value\":\"magdalena.nowak@tatry-technika.example\",\"confidence\":0.95,\"evidence\":\"e-mail magdalena.nowak@tatry-technika.example\"}],\"phones\":[{\"value\":\"+48 206 612 254\",\"type\":\"landline\",\"confidence\":0.8,\"evidence\":\"tel. +48 206 612 254\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 842,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1804
+ },
+ "recordedLatencyMs": 6469
+}

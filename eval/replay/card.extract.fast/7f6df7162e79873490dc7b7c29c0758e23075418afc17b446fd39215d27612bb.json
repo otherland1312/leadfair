@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:04:05.075Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"cjk\",\"language\":\"ja\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"翔太\",\"confidence\":0.93,\"evidence\":\"高橋 翔太\"},\"family_name\":{\"value\":\"高橋\",\"confidence\":0.93,\"evidence\":\"高橋 翔太\"},\"full_name\":{\"value\":\"高橋 翔太\",\"confidence\":0.95,\"evidence\":\"高橋 翔太\"},\"job_title\":{\"value\":\"課長\",\"confidence\":0.93,\"evidence\":\"課長\"},\"department\":{\"value\":\"技術部\",\"confidence\":0.9,\"evidence\":\"技術部\"},\"company\":{\"value\":\"株式会社サンプル電子\",\"confidence\":0.95,\"evidence\":\"株式会社サンプル電子\"},\"street\":{\"value\":\"港区芝公園1-2-3\",\"confidence\":0.9,\"evidence\":\"港区芝公園1-2-3\"},\"postal_code\":{\"value\":\"105-0011\",\"confidence\":0.93,\"evidence\":\"〒105-0011 東京都\"},\"city\":{\"value\":\"東京都\",\"confidence\":0.8,\"evidence\":\"〒105-0011 東京都\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"sample.example\",\"confidence\":0.9,\"evidence\":\"sample.example\"}},\"emails\":[{\"value\":\"shotat@sample.example\",\"confidence\":0.93,\"evidence\":\"E-mail shotat@sample.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1034,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1787
+ },
+ "recordedLatencyMs": 6121
+}

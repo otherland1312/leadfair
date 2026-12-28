@@ -1,0 +1,89 @@
+# Settings tells the truth within seconds of going offline (one network source and
+# one debounce for list and Settings), and a real CRM outage (the demo CRM switched off through the dev API; backend
+# with CRM_INCIDENT_THRESHOLD_MS=3000) gives the calm "CRM is paused" verdict, then "in the CRM" when it is back.
+appId: app.leadfair.capture
+name: "US-331/AC1 US-331/AC2 Settings says offline within seconds, a CRM outage reads 'CRM is paused', then in the CRM"
+tags:
+  - US-331/AC1
+  - US-331/AC2
+  - e2e-device
+---
+- runFlow: _list.yaml
+- setAirplaneMode: enabled
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Paula"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Pause"
+- tapOn:
+    id: "field-company"
+- inputText: "Outage GmbH"
+- hideKeyboard
+- tapOn:
+    id: "lead-draft"
+- tapOn:
+    id: "tab-settings"
+# never "being sent" while offline; the offline sentence within the 3-s debounce (+ margin)
+- extendedWaitUntil:
+    visible:
+      id: "settings-verdict-offline"
+    timeout: 6000
+- assertNotVisible: ".*being sent.*"
+- takeScreenshot: results/m6-settings-offline
+- setAirplaneMode: disabled
+- runScript:
+    file: crm-outage.js
+    env:
+      DOWN: "503"
+      API: ${API}
+- tapOn:
+    id: "tab-index"
+- tapOn: "Paula Pause"
+- extendedWaitUntil:
+    visible:
+      id: "lead-next"
+    timeout: 8000
+- tapOn:
+    id: "lead-next"
+- tapOn:
+    id: "q-interest-1"
+- tapOn:
+    id: "q-timeline-0"
+- tapOn:
+    id: "q-budget-0"
+- scrollUntilVisible:
+    element:
+      id: "q-followup-1"
+- tapOn:
+    id: "q-followup-1"
+- tapOn:
+    id: "lead-next"
+- tapOn:
+    id: "lead-complete"
+# the CRM is down longer than the threshold: the calm paused verdict, never an error
+- extendedWaitUntil:
+    visible:
+      id: "verdict-paused"
+    timeout: 60000
+- assertVisible: "CRM is paused. Your leads are safe; we send automatically."
+- takeScreenshot: results/t10-verdict-paused
+- tapOn:
+    id: "tab-settings"
+- assertVisible:
+    id: "settings-verdict-paused"
+- tapOn:
+    id: "tab-index"
+- runScript:
+    file: crm-outage.js
+    env:
+      DOWN: "none"
+      API: ${API}
+- extendedWaitUntil:
+    visible:
+      id: "verdict-allcrm"
+    timeout: 90000

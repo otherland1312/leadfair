@@ -1,0 +1,48 @@
+# US-213 type a lead by hand fast: a labelled "Type in" on the list opens a form with the first name focused,
+# name, company and e-mail first, the rest folded under "More fields"; it saves as you type.
+appId: app.leadfair.capture
+name: "US-213/AC1 type in: labelled entry, first name focused, 4 fields + More fields, saves as you type"
+tags:
+  - US-213/AC1
+  - e2e-device
+---
+- runFlow: _list.yaml
+- assertVisible: "Type in"
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+# no system notification prompt in front of the visitor (fresh install: the OS could still ask)
+- assertNotVisible: ".*send you notifications.*"
+- takeScreenshot: results/m7-typein-no-prompt
+# no tap: the keyboard is already in the first-name field
+- inputText: "Tina"
+- assertVisible:
+    id: "field-firstName"
+    text: "Tina"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Typein"
+- tapOn:
+    id: "field-company"
+- inputText: "Fast GmbH"
+- tapOn:
+    id: "field-email"
+- inputText: "tina@fast.test"
+- hideKeyboard
+- assertNotVisible:
+    id: "field-phone"
+- tapOn:
+    id: "lead-more-fields"
+- scrollUntilVisible:
+    element:
+      id: "field-phone"
+- takeScreenshot: results/us213-typein
+# saves as you type: leave without "Next"
+- tapOn:
+    id: "lead-draft"
+- extendedWaitUntil:
+    visible: "Tina Typein"
+    timeout: 8000

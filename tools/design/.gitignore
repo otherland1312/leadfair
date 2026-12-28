@@ -1,0 +1,4 @@
+.out/
+.deps/
+# screenshot runs (QA matrices, audits); the curated set lives in docs/screenshots
+out/

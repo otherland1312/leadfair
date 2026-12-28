@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:02:38.648Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Anna\",\"confidence\":0.95,\"evidence\":\"Anna Wójcik\"},\"family_name\":{\"value\":\"Wójcik\",\"confidence\":0.95,\"evidence\":\"Anna Wójcik\"},\"full_name\":{\"value\":\"Anna Wójcik\",\"confidence\":0.95,\"evidence\":\"Anna Wójcik\"},\"job_title\":{\"value\":\"Specjalista ds. Sprzedaży\",\"confidence\":0.92,\"evidence\":\"Specjalista ds. Sprzedaży\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Tatry Technika S.A.\",\"confidence\":0.95,\"evidence\":\"Tatry Technika S.A.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Poland\",\"confidence\":0.9,\"evidence\":\"Poland\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 650,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 3446
+}

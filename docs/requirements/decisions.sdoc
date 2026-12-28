@@ -1,0 +1,209 @@
+[DOCUMENT]
+MID: 4c1f0d7e2a9b4e51b6f3a8d2c7e90004
+TITLE: LeadFair product decisions
+OPTIONS:
+  VIEW_STYLE: Table
+  NODE_IN_TOC: True
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: TEXT
+  FIELDS:
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: DECISION
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: EFFECT
+    TYPE: String
+    REQUIRED: False
+
+[TEXT]
+STATEMENT: >>>
+Product decisions that requirements and user stories refer to (D ids). Architecture decisions are separate: see
+docs/adr. Only the decisions that the published requirements and stories cite are listed here. The numbering has gaps
+because the other decisions were about planning, not about the product.
+
+A user story that leaves round "now" must name one of these decisions (field DECIDED_BY in stories.sdoc). The story
+gate checks that the id exists in this file.
+<<<
+
+[[SECTION]]
+TITLE: Decisions
+
+[DECISION]
+UID: D5
+TITLE: Legal basis of capture and of marketing e-mail
+STATEMENT: >>>
+Capture at the booth relies on legitimate interest (GDPR Art. 6(1)(f)) with an Art. 14 notice. Marketing e-mail needs
+prior consent (German UWG §7). Whether requested material may be sent once without double opt-in is not decided, so
+that feature stays deferred.
+<<<
+EFFECT: US-236 is deferred.
+
+[DECISION]
+UID: D10
+TITLE: Setup starts with the event, the CRM step can wait
+STATEMENT: >>>
+The setup checklist starts with the event. Connecting the CRM is a step that can be skipped and done later, with CSV
+export as the fallback, so an event manager can start without waiting for the CRM admin or IT.
+<<<
+EFFECT: REQ-F-006 amended.
+
+[DECISION]
+UID: D13
+TITLE: The sync engine reads a projection, not the base tables
+STATEMENT: >>>
+PowerSync reads a dedicated sync projection that holds only the columns a device may see, kept current by triggers,
+instead of the base tables.
+<<<
+EFFECT: See ADR-003.
+
+[DECISION]
+UID: D15
+TITLE: On-device text recognition, card crop and image import
+STATEMENT: >>>
+A native module recognises text on the device (ML Kit on Android, Apple Vision on iOS) to pre-fill fields offline and to
+capture automatically when the card is sharp. The OCR text is sent with the image to the server pipeline. The app finds
+the card's edges, crops and straightens it, so a lead stores only the card. Photos taken earlier can be imported from
+the gallery or the share sheet.
+<<<
+EFFECT: SPEC-02 and ADR-007.
+
+[DECISION]
+UID: D18
+TITLE: Consent tick box plus double opt-in instead of a mandatory signature
+STATEMENT: >>>
+Marketing follow-up follows the German standard: a consent tick box in the booth app with the notice in the visitor's
+language (a signature is optional extra evidence), then a double opt-in e-mail after the fair. Marketing e-mail goes out
+only after the confirmation click. Anti-abuse rules stay: a daily cap per workspace, unsubscribe and suppression list,
+and no sending from unpaid or brand-new accounts.
+<<<
+
+[DECISION]
+UID: D20
+TITLE: The person is deduplicated, the conversation is not
+STATEMENT: >>>
+The same visitor can have several conversations with different intentions. The person (contact) is deduplicated, the
+conversation (lead or visit report with questionnaire, intention, owner and follow-up) is not. Scanning a known person
+shows "already talked to X at T about Y" with "add to that conversation" or "new conversation". The server never merges
+two conversations by itself. In the CRM: one contact (only empty fields are filled), one activity per conversation and
+optionally one deal per intention.
+<<<
+
+[DECISION]
+UID: D21
+TITLE: Notes are a running log
+STATEMENT: >>>
+Colleagues add notes to a conversation as a running log, like a chat: append-only entries with author, time and text.
+Authors edit or delete only their own entries, which are then shown as edited. Concurrent entries made offline both
+survive. The CRM gets each entry with author and time. There is no shared text field and no real-time co-editing.
+<<<
+
+[DECISION]
+UID: D22
+TITLE: Story review decisions
+STATEMENT: >>>
+(1) Phones of the same event team see colleagues' conversations minimally: person name, company, owner, topic and notes,
+never scores, consent signatures or card images, plus an online server lookup for the duplicate hint. (2) Badges at
+large fairs: first the import of the organiser's lead export plus generic QR and vCard codes. A live organiser lead
+service follows later, pretix serves small events. (3) The standard consent flow is spoken consent recorded by staff
+plus double opt-in, the visitor's signature is optional. (4) A one-tap gut rating next to the computed score. (5) Light
+territory routing: the CRM owner comes from a territory rule. Report-back from field reps comes later. (6) Contact type
+(customer, prospect, competitor, applicant, press). (7) Per-person statistics are off by default, only team level
+figures are shown, and the customer can switch this (works council, German BetrVG §87). (8) Stories have target rounds
+now, R+1, pilot and later, and "now" must be met before a merge. (9) A shared counter tablet and a triage mode for hosts
+come in round R+1.
+<<<
+
+[DECISION]
+UID: D24
+TITLE: The rating moves to the end of the conversation
+STATEMENT: >>>
+The gut rating is no longer on the capture toast, because capture often starts a conversation and the toast got
+crowded. The rating is the first item on the conversation screen, before Complete, with short neutral captions, and it
+can be set with one tap per row in the lead list. The capture toast shows the name, Undo and the colleague label only.
+<<<
+EFFECT: Amended by D27 and D29.
+
+[DECISION]
+UID: D25
+TITLE: Security testing before the first customer
+STATEMENT: >>>
+Before the first production customer a documented penetration test is run in-house against a staging deployment,
+structured on OWASP ASVS, the OWASP API Top 10 and MASVS, with a report of scope, method, findings, fixes and retest.
+An external penetration test follows on customer demand or before scaling.
+<<<
+
+[DECISION]
+UID: D26
+TITLE: Returning to the app keeps the screen
+STATEMENT: >>>
+Returning to the app shows the screen that was active when it was left (lead form, list, settings), not the camera.
+The camera opens by itself only on a cold start with an active event, and it stays one tap away in the tab bar.
+<<<
+
+[DECISION]
+UID: D27
+TITLE: Contact type next to the rating, a quiet rating badge in the list
+STATEMENT: >>>
+The contact type also moves off the capture toast, next to the rating at the end of the conversation. In the lead list
+the rating is a small, quiet badge on each row (nothing when unrated), and tapping it opens a compact picker.
+<<<
+
+[DECISION]
+UID: D28
+TITLE: The Team tab shows the team members
+STATEMENT: >>>
+The Team tab also shows the event team's members in a compact strip (initials or photo, name, role, tap to filter to
+that colleague). Per-person numbers stay behind the works-council switch.
+<<<
+
+[DECISION]
+UID: D29
+TITLE: The manual rating is optional and defined per event
+STATEMENT: >>>
+The event manager switches the manual rating on or off and defines the scale: Hot, Warm, Cold (the default, it matches
+the Salesforce lead rating), A, B, C, or custom levels (2 to 5, labels in German and English, order, colour role and
+CRM value per level). When it is off the phone shows no rating control and only the computed score is used.
+<<<
+
+[DECISION]
+UID: D30
+TITLE: Hand conversations to colleagues
+STATEMENT: >>>
+Booth staff can hand a conversation to a colleague from the phone with an optional note, admins can reassign all
+conversations of a member who left, and the new owner is notified. The notification first runs over the app's live
+sync, remote push follows.
+<<<
+
+[DECISION]
+UID: D34
+TITLE: The "via LeadFair" mark stays
+STATEMENT: >>>
+Wherever a customer logo is shown, the "via LeadFair" mark stays and cannot be removed for now.
+<<<
+
+[DECISION]
+UID: D36
+TITLE: Team channels, follow-up drafts, management report, push and key accounts
+STATEMENT: >>>
+(a) Microsoft Teams channel cards through a webhook the customer creates, as pointers only (company, rating, link, no
+visitor contact data), for top leads, help requests at the booth, handovers, key-account arrivals and an evening team
+digest, with failure detection and a warning to admins. (b) A follow-up e-mail draft written by an EU-hosted LLM from
+the conversation, opened in the owner's own mail program through a compose link and never sent automatically. (c) A
+management report with cost per lead and lead quality figures. (d) Remote push and recognition of existing customers
+with a key-account alert. Sign-in with Microsoft Entra ID, photos and addresses from Microsoft Graph and a deeper
+revenue attribution come later.
+<<<
+
+[[/SECTION]]

@@ -1,0 +1,42 @@
+# US-210/AC2 (D36): the phone keeps the team's top accounts for offline use (downloaded the evening before and on
+# demand: Settings "Update customer list", which says how many customers are on the phone); offline, a
+# conversation whose e-mail domain is a cached account shows "Customer Petra Kunde AG · P. Schulz" from the cache.
+appId: app.leadfair.capture
+name: "US-210/AC2 offline, the cached top accounts are searched: the conversation shows 'Customer · owner'"
+tags:
+  - US-210/AC2
+  - e2e-device
+---
+- runFlow: _dev.yaml
+- runFlow: ../team/_login.yaml
+- runFlow:
+    when:
+      visible:
+        id: "scan-close"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- openLink: "leadfair:///settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings-details"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: "accounts-refresh"
+- tapOn:
+    id: "accounts-refresh"
+- extendedWaitUntil:
+    visible:
+      id: "accounts-refresh-ok"
+    timeout: 20000
+- assertVisible: "[0-9]+ customers on this phone · updated .*"
+- runFlow: ../_harness/network-offline.yaml
+- openLink: "leadfair://conversation/${KEYCONV}"
+- extendedWaitUntil:
+    visible:
+      id: "account-label"
+    timeout: 20000
+- assertVisible: "Customer Petra Kunde AG · P. Schulz"
+- takeScreenshot: results/us210-offline-label
+- runFlow: ../_harness/network-online.yaml

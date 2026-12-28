@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:36.240Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr.-Ing.\",\"confidence\":0.97,\"evidence\":\"Dr.-Ing. Hans-Jürgen von der Heide\"},\"given_name\":{\"value\":\"Hans-Jürgen\",\"confidence\":0.95,\"evidence\":\"Dr.-Ing. Hans-Jürgen von der Heide\"},\"family_name\":{\"value\":\"von der Heide\",\"confidence\":0.9,\"evidence\":\"Dr.-Ing. Hans-Jürgen von der Heide\"},\"full_name\":{\"value\":\"Dr.-Ing. Hans-Jürgen von der Heide\",\"confidence\":0.95,\"evidence\":\"Dr.-Ing. Hans-Jürgen von der Heide\"},\"job_title\":{\"value\":\"Leiter Konstruktion\",\"confidence\":0.95,\"evidence\":\"Leiter Konstruktion\"},\"department\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"company\":{\"value\":\"Weserbergland Antriebe GmbH & Co. KG\",\"confidence\":0.95,\"evidence\":\"Weserbergland Antriebe GmbH & Co. KG\"},\"street\":{\"value\":\"Am Hafen 7-9\",\"confidence\":0.9,\"evidence\":\"Am Hafen 7–9\"},\"postal_code\":{\"value\":\"31785\",\"confidence\":0.97,\"evidence\":\"31785 Hameln\"},\"city\":{\"value\":\"Hameln\",\"confidence\":0.97,\"evidence\":\"31785 Hameln\"},\"country\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"website\":{\"value\":\"www.wba-antriebe.example\",\"confidence\":0.95,\"evidence\":\"www.wba-antriebe.example\"}},\"emails\":[{\"value\":\"h.vonderheide@wba-antriebe.example\",\"confidence\":0.95,\"evidence\":\"h.vonderheide@wba-antriebe.example\"}],\"phones\":[{\"value\":\"030 23125-120\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. 030 23125-120\"},{\"value\":\"030 23125-199\",\"type\":\"fax\",\"confidence\":0.95,\"evidence\":\"Fax 030 23125-199\"},{\"value\":\"0171 3920048\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"Mobil 0171 3920048\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1606,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2403
+ },
+ "recordedLatencyMs": 6861
+}

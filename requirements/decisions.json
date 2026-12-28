@@ -1,0 +1,25 @@
+{
+ "source": {
+  "file": "docs/requirements/decisions.sdoc",
+  "sha256": "2ffd8f29ad12081b92e087fc617efb17c7a4f8c4720a98cc7c7be01b0c6c4f17"
+ },
+ "ids": [
+  "D5",
+  "D10",
+  "D13",
+  "D15",
+  "D18",
+  "D20",
+  "D21",
+  "D22",
+  "D24",
+  "D25",
+  "D26",
+  "D27",
+  "D28",
+  "D29",
+  "D30",
+  "D34",
+  "D36"
+ ]
+}

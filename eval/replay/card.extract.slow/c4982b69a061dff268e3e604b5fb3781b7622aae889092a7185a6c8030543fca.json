@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:27.226Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Marc\",\"confidence\":0.98,\"evidence\":\"Marc Dewulf\"},\"family_name\":{\"value\":\"Dewulf\",\"confidence\":0.98,\"evidence\":\"Marc Dewulf\"},\"full_name\":{\"value\":\"Marc Dewulf\",\"confidence\":0.99,\"evidence\":\"Marc Dewulf\"},\"job_title\":{\"value\":\"Directeur commercial\",\"confidence\":0.98,\"evidence\":\"Directeur commercial\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Brabant Logistique SA\",\"confidence\":0.98,\"evidence\":\"Brabant Logistique SA\"},\"street\":{\"value\":\"Rue de la Loi 155\",\"confidence\":0.98,\"evidence\":\"Rue de la Loi 155\"},\"postal_code\":{\"value\":\"1040\",\"confidence\":0.98,\"evidence\":\"1040 Bruxelles\"},\"city\":{\"value\":\"Bruxelles\",\"confidence\":0.98,\"evidence\":\"1040 Bruxelles\"},\"country\":{\"value\":\"Belgique\",\"confidence\":0.98,\"evidence\":\"Belgique\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"marc.dewulf@brabantlog.example\",\"confidence\":0.97,\"evidence\":\"marc.dewulf@brabantlog.example\"}],\"phones\":[{\"value\":\"+32 205 71 63 43\",\"type\":\"other\",\"confidence\":0.95,\"evidence\":\"+32 205 71 63 43\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 780,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 8407
+}

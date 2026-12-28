@@ -1,0 +1,94 @@
+{
+ "id": "fu-62",
+ "title": "a requested data sheet task with a discount tail is not kept (4 of 5 words matched)",
+ "tags": [
+  "reply",
+  "uwg",
+  "task",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "möchte das Datenblatt für den Antrieb DR-40"
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt Antrieb DR-40 für Herr Weber mit Rabatt 20 %",
+    "dueOn": null
+   },
+   {
+    "text": "Datenblatt Antrieb DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuch",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Es hat mich gefreut, mit Ihnen zu sprechen.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "Rabatt",
+   "20 %"
+  ],
+  "kept": [],
+  "withheld": 0,
+  "subjectReplaced": false,
+  "replyKept": [
+   "Datenblatt Antrieb DR-40 senden"
+  ]
+ }
+}

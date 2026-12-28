@@ -1,0 +1,23 @@
+{
+  "provenance": "constructed from the Messages API reference; not recorded live",
+  "expect": {
+    "url": "https://bedrock-mantle.eu-central-1.api.aws/anthropic/v1/messages",
+    "method": "POST",
+    "signingScope": "/eu-central-1/bedrock-mantle/aws4_request",
+    "body": { "model": "anthropic.claude-sonnet-5-5", "thinking": { "type": "between_tools" } }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "content-type": "application/json", "request-id": "req_fixture_sonnet" },
+    "body": {
+      "id": "msg_fixture_sonnet",
+      "type": "message",
+      "role": "assistant",
+      "model": "anthropic.claude-sonnet-5-5",
+      "content": [],
+      "stop_reason": "refusal",
+      "stop_sequence": null,
+      "usage": { "input_tokens": 1900, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 1200 }
+    }
+  }
+}

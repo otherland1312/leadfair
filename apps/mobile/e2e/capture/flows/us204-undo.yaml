@@ -1,0 +1,52 @@
+# US-204 undo: from the toast within 5 s (lead gone, stack count drops), and from the stack within 60 s
+# after a newer capture replaced the toast.
+appId: app.leadfair.capture
+name: "US-204/AC1 US-204/AC2 undo from the toast and from the stack, the undone row stays in place"
+tags:
+  - US-204/AC1
+  - US-204/AC2
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- openLink: "leadfair://scan?fx=codes/code-02.jpg&fxmode=badge&fxms=3000"
+- extendedWaitUntil:
+    visible:
+      id: "toast-action"
+    timeout: 8000
+- copyTextFrom:
+    id: "stack-count"
+- evalScript: ${output.before = Number(maestro.copiedText)}
+- tapOn:
+    id: "toast-action"
+- assertVisible: ".* removed. It will not sync."
+- extendedWaitUntil:
+    visible:
+      id: "stack-count"
+      text: ${String(output.before - 1)}
+    timeout: 5000
+# AC2: two captures; the first is undone from the stack sheet
+- openLink: "leadfair://scan?fx=codes/code-03.jpg,codes/code-04.jpg&fxmode=badge&fxms=1500"
+- extendedWaitUntil:
+    visible: "Badge saved · name follows"
+    timeout: 8000
+- copyTextFrom:
+    id: "stack-count"
+- evalScript: ${output.two = Number(maestro.copiedText)}
+- tapOn:
+    id: "stack-button"
+- assertVisible:
+    id: "stack-undo-1"
+- tapOn:
+    id: "stack-undo-1"
+# the undone row stays in place with "Restore" (rows never move under the finger)
+- assertVisible:
+    id: "stack-restore-1"
+- assertVisible:
+    id: "stack-undo-0"
+- tapOn:
+    id: "stack-sheet-scrim"
+- extendedWaitUntil:
+    visible:
+      id: "stack-count"
+      text: ${String(output.two - 1)}
+    timeout: 5000

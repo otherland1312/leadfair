@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:57.543Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":\"Mag.\",\"confidence\":0.97,\"evidence\":\"Mag. Theresa Leitner\"},\"given_name\":{\"value\":\"Theresa\",\"confidence\":0.95,\"evidence\":\"Mag. Theresa Leitner\"},\"family_name\":{\"value\":\"Leitner\",\"confidence\":0.95,\"evidence\":\"Mag. Theresa Leitner\"},\"full_name\":{\"value\":\"Theresa Leitner\",\"confidence\":0.95,\"evidence\":\"Mag. Theresa Leitner\"},\"job_title\":{\"value\":\"Prokuristin\",\"confidence\":0.95,\"evidence\":\"Prokuristin\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Salzach Elektronik GmbH\",\"confidence\":0.95,\"evidence\":\"Salzach Elektronik GmbH\"},\"street\":{\"value\":\"Innsbrucker Bundesstraße 75\",\"confidence\":0.93,\"evidence\":\"Innsbrucker Bundesstraße 75\"},\"postal_code\":{\"value\":\"5020\",\"confidence\":0.95,\"evidence\":\"5020 Salzburg\"},\"city\":{\"value\":\"Salzburg\",\"confidence\":0.95,\"evidence\":\"5020 Salzburg\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[{\"value\":\"t.leitner@salzach-elektronik.example\",\"confidence\":0.95,\"evidence\":\"t.leitner@salzach-elektronik.example\"}],\"phones\":[{\"value\":\"+43 20 591 3121\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"+43 20 591 3121\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1374,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2399
+ },
+ "recordedLatencyMs": 7268
+}

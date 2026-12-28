@@ -1,0 +1,627 @@
+{
+ "name": "salesforce-lead: REQ-F-061 a duplicate-rule response is scored: a strong match is linked, a weak one goes to review",
+ "source": "simulator",
+ "meta": {
+  "seed": "b78e1933",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.021Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992017"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Lead",
+    "body": {
+     "FirstName": "Lukas",
+     "LastName": "Wagner31x",
+     "Company": "Other Holding AG",
+     "Phone": "+495117654321"
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=1/15000"
+    },
+    "body": {
+     "id": "00Q000000000001AAA",
+     "success": true,
+     "errors": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName, LastName, Email, Company, Title, Phone, MobilePhone, Website, Street, City, PostalCode, Country, LeadSource, Rating, OwnerId, Leadfair_Id__c FROM Lead WHERE (Email = 'ct-b78e1933-31@fananusananu-b78e.example.org' OR (LastName = 'Wagner31' AND Company LIKE 'Fananu%') OR (LastName = 'Wagner31' AND FirstName = 'Lukas') OR (FirstName = 'Lukas' AND Company LIKE 'Fananu%')) AND IsConverted = false LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=2/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, Email, FirstName, LastName, Phone, MobilePhone FROM Contact WHERE (Email = 'ct-b78e1933-31@fananusananu-b78e.example.org' OR (LastName = 'Wagner31' AND FirstName = 'Lukas')) LIMIT 10"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=3/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/composite",
+    "body": {
+     "allOrNone": true,
+     "compositeRequest": [
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Lead",
+       "referenceId": "person",
+       "body": {
+        "FirstName": "Lukas",
+        "LastName": "Wagner31",
+        "Email": "ct-b78e1933-31@fananusananu-b78e.example.org",
+        "Company": "Fananu Sananu b78e AG",
+        "Title": "Head of Engineering",
+        "Phone": "+495117654321",
+        "Website": "https://www.fananusananu-b78e.example.org",
+        "City": "Hannover",
+        "Country": "Germany",
+        "LeadSource": "Trade Show",
+        "Leadfair_Id__c": "b78e1933-0000-4000-8000-000000000031"
+       }
+      },
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Task",
+       "referenceId": "activity",
+       "body": {
+        "Subject": "Trade show lead: Contract Messe [lc-e746669d9637]",
+        "Description": "Lead captured at Contract Messe (2026-11-28) by booth-1, source: card\nLead score: 80/100\nMarketing email consent: yes (2026-11-28T21:39:52.000Z, notice v1)\n\nInterest: Drives, Sensors\nBudget approved: yes\nTimeline: < 3 months\n\nRef: lc-e746669d9637",
+        "WhoId": "@{person.id}",
+        "ActivityDate": "2026-11-28",
+        "Status": "Completed",
+        "Priority": "Normal"
+       }
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=4/15000"
+    },
+    "body": {
+     "compositeResponse": [
+      {
+       "body": [
+        {
+         "message": "Use one of these records?",
+         "errorCode": "DUPLICATES_DETECTED",
+         "fields": [],
+         "duplicateResult": {
+          "allowSave": false,
+          "duplicateRule": "Standard_Lead_Duplicate_Rule",
+          "duplicateRuleEntityType": "Lead",
+          "errorMessage": "You're creating a duplicate record. We recommend you use an existing record instead.",
+          "matchResults": [
+           {
+            "entityType": "Lead",
+            "errors": [],
+            "matchEngine": "FuzzyMatchEngine",
+            "matchRecords": [
+             {
+              "additionalInformation": [],
+              "fieldDiffs": [],
+              "matchConfidence": 88,
+              "record": {
+               "attributes": {
+                "type": "Lead",
+                "url": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+               },
+               "Id": "00Q000000000001AAA"
+              }
+             }
+            ],
+            "rule": "Standard_Lead_Match_Rule_v1_1",
+            "size": 1,
+            "success": true
+           }
+          ]
+         }
+        }
+       ],
+       "httpHeaders": {},
+       "httpStatusCode": 400,
+       "referenceId": "person"
+      },
+      {
+       "body": [
+        {
+         "errorCode": "PROCESSING_HALTED",
+         "message": "The transaction was rolled back since another operation in the same transaction failed."
+        }
+       ],
+       "httpHeaders": {},
+       "httpStatusCode": 400,
+       "referenceId": "activity"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Lead",
+    "body": {
+     "FirstName": "Lukas",
+     "LastName": "Wagner31",
+     "Email": "ct-b78e1933-31@fananusananu-b78e.example.org",
+     "Company": "Fananu Sananu b78e AG",
+     "Title": "Head of Engineering",
+     "Phone": "+495117654321",
+     "Website": "https://www.fananusananu-b78e.example.org",
+     "City": "Hannover",
+     "Country": "Germany",
+     "LeadSource": "Trade Show",
+     "Leadfair_Id__c": "b78e1933-0000-4000-8000-000000000031"
+    }
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=5/15000"
+    },
+    "body": [
+     {
+      "message": "Use one of these records?",
+      "errorCode": "DUPLICATES_DETECTED",
+      "fields": [],
+      "duplicateResult": {
+       "allowSave": false,
+       "duplicateRule": "Standard_Lead_Duplicate_Rule",
+       "duplicateRuleEntityType": "Lead",
+       "errorMessage": "You're creating a duplicate record. We recommend you use an existing record instead.",
+       "matchResults": [
+        {
+         "entityType": "Lead",
+         "errors": [],
+         "matchEngine": "FuzzyMatchEngine",
+         "matchRecords": [
+          {
+           "additionalInformation": [],
+           "fieldDiffs": [],
+           "matchConfidence": 88,
+           "record": {
+            "attributes": {
+             "type": "Lead",
+             "url": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+            },
+            "Id": "00Q000000000001AAA"
+           }
+          }
+         ],
+         "rule": "Standard_Lead_Match_Rule_v1_1",
+         "size": 1,
+         "success": true
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA",
+    "query": {
+     "fields": "Id,FirstName,LastName,Email,Company,Title,Phone,MobilePhone,Website,Street,City,PostalCode,Country,LeadSource,Rating,OwnerId,Leadfair_Id__c"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=6/15000"
+    },
+    "body": {
+     "attributes": {
+      "type": "Lead",
+      "url": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+     },
+     "Id": "00Q000000000001AAA",
+     "FirstName": "Lukas",
+     "LastName": "Wagner31x",
+     "Email": null,
+     "Company": "Other Holding AG",
+     "Title": null,
+     "Phone": "+495117654321",
+     "MobilePhone": null,
+     "Website": null,
+     "Street": null,
+     "City": null,
+     "PostalCode": null,
+     "Country": null,
+     "LeadSource": null,
+     "Rating": null,
+     "OwnerId": null,
+     "Leadfair_Id__c": null
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "PATCH",
+    "path": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA",
+    "body": {
+     "Email": "ct-b78e1933-31@fananusananu-b78e.example.org",
+     "Title": "Head of Engineering",
+     "Website": "https://www.fananusananu-b78e.example.org",
+     "City": "Hannover",
+     "Country": "Germany"
+    }
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=7/15000"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Task",
+    "body": {
+     "Subject": "Trade show lead: Contract Messe [lc-e746669d9637]",
+     "Description": "Lead captured at Contract Messe (2026-11-28) by booth-1, source: card\nLead score: 80/100\nMarketing email consent: yes (2026-11-28T21:39:52.000Z, notice v1)\n\nInterest: Drives, Sensors\nBudget approved: yes\nTimeline: < 3 months\n\nRef: lc-e746669d9637",
+     "WhoId": "00Q000000000001AAA",
+     "ActivityDate": "2026-11-28",
+     "Status": "Completed",
+     "Priority": "Normal"
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=8/15000"
+    },
+    "body": {
+     "id": "00T000000000002AAA",
+     "success": true,
+     "errors": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName, LastName, Email, Company, Title, Phone, MobilePhone, Website, Street, City, PostalCode, Country, LeadSource, Rating, OwnerId, Leadfair_Id__c FROM Lead WHERE (Email = 'ct-b78e1933-32@tapopulepopu-b78e.example.org' OR (LastName = 'Quantz' AND Company LIKE 'Tapopu%') OR (LastName = 'Quantz' AND FirstName = 'Zacharias') OR (FirstName = 'Zacharias' AND Company LIKE 'Tapopu%')) AND IsConverted = false LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=9/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, Email, FirstName, LastName, Phone, MobilePhone FROM Contact WHERE (Email = 'ct-b78e1933-32@tapopulepopu-b78e.example.org' OR (LastName = 'Quantz' AND FirstName = 'Zacharias')) LIMIT 10"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=10/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/composite",
+    "body": {
+     "allOrNone": true,
+     "compositeRequest": [
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Lead",
+       "referenceId": "person",
+       "body": {
+        "FirstName": "Zacharias",
+        "LastName": "Quantz",
+        "Email": "ct-b78e1933-32@tapopulepopu-b78e.example.org",
+        "Company": "Tapopu Lepopu b78e GmbH",
+        "Title": "Head of Engineering",
+        "Phone": "+495117654321",
+        "Website": "https://www.tapopulepopu-b78e.example.org",
+        "City": "Hannover",
+        "Country": "Germany",
+        "LeadSource": "Trade Show",
+        "Leadfair_Id__c": "b78e1933-0000-4000-8000-000000000032"
+       }
+      },
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Task",
+       "referenceId": "activity",
+       "body": {
+        "Subject": "Trade show lead: Contract Messe [lc-45693d540017]",
+        "Description": "Lead captured at Contract Messe (2026-11-28) by booth-1, source: card\nLead score: 80/100\nMarketing email consent: yes (2026-11-28T21:39:52.000Z, notice v1)\n\nInterest: Drives, Sensors\nBudget approved: yes\nTimeline: < 3 months\n\nRef: lc-45693d540017",
+        "WhoId": "@{person.id}",
+        "ActivityDate": "2026-11-28",
+        "Status": "Completed",
+        "Priority": "Normal"
+       }
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=11/15000"
+    },
+    "body": {
+     "compositeResponse": [
+      {
+       "body": [
+        {
+         "message": "Use one of these records?",
+         "errorCode": "DUPLICATES_DETECTED",
+         "fields": [],
+         "duplicateResult": {
+          "allowSave": false,
+          "duplicateRule": "Standard_Lead_Duplicate_Rule",
+          "duplicateRuleEntityType": "Lead",
+          "errorMessage": "You're creating a duplicate record. We recommend you use an existing record instead.",
+          "matchResults": [
+           {
+            "entityType": "Lead",
+            "errors": [],
+            "matchEngine": "FuzzyMatchEngine",
+            "matchRecords": [
+             {
+              "additionalInformation": [],
+              "fieldDiffs": [],
+              "matchConfidence": 88,
+              "record": {
+               "attributes": {
+                "type": "Lead",
+                "url": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+               },
+               "Id": "00Q000000000001AAA"
+              }
+             }
+            ],
+            "rule": "Standard_Lead_Match_Rule_v1_1",
+            "size": 1,
+            "success": true
+           }
+          ]
+         }
+        }
+       ],
+       "httpHeaders": {},
+       "httpStatusCode": 400,
+       "referenceId": "person"
+      },
+      {
+       "body": [
+        {
+         "errorCode": "PROCESSING_HALTED",
+         "message": "The transaction was rolled back since another operation in the same transaction failed."
+        }
+       ],
+       "httpHeaders": {},
+       "httpStatusCode": 400,
+       "referenceId": "activity"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Lead",
+    "body": {
+     "FirstName": "Zacharias",
+     "LastName": "Quantz",
+     "Email": "ct-b78e1933-32@tapopulepopu-b78e.example.org",
+     "Company": "Tapopu Lepopu b78e GmbH",
+     "Title": "Head of Engineering",
+     "Phone": "+495117654321",
+     "Website": "https://www.tapopulepopu-b78e.example.org",
+     "City": "Hannover",
+     "Country": "Germany",
+     "LeadSource": "Trade Show",
+     "Leadfair_Id__c": "b78e1933-0000-4000-8000-000000000032"
+    }
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=12/15000"
+    },
+    "body": [
+     {
+      "message": "Use one of these records?",
+      "errorCode": "DUPLICATES_DETECTED",
+      "fields": [],
+      "duplicateResult": {
+       "allowSave": false,
+       "duplicateRule": "Standard_Lead_Duplicate_Rule",
+       "duplicateRuleEntityType": "Lead",
+       "errorMessage": "You're creating a duplicate record. We recommend you use an existing record instead.",
+       "matchResults": [
+        {
+         "entityType": "Lead",
+         "errors": [],
+         "matchEngine": "FuzzyMatchEngine",
+         "matchRecords": [
+          {
+           "additionalInformation": [],
+           "fieldDiffs": [],
+           "matchConfidence": 88,
+           "record": {
+            "attributes": {
+             "type": "Lead",
+             "url": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+            },
+            "Id": "00Q000000000001AAA"
+           }
+          }
+         ],
+         "rule": "Standard_Lead_Match_Rule_v1_1",
+         "size": 1,
+         "success": true
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA",
+    "query": {
+     "fields": "Id,FirstName,LastName,Email,Company,Title,Phone,MobilePhone,Website,Street,City,PostalCode,Country,LeadSource,Rating,OwnerId,Leadfair_Id__c"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=13/15000"
+    },
+    "body": {
+     "attributes": {
+      "type": "Lead",
+      "url": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+     },
+     "Id": "00Q000000000001AAA",
+     "FirstName": "Lukas",
+     "LastName": "Wagner31x",
+     "Email": "ct-b78e1933-31@fananusananu-b78e.example.org",
+     "Company": "Other Holding AG",
+     "Title": "Head of Engineering",
+     "Phone": "+495117654321",
+     "MobilePhone": null,
+     "Website": "https://www.fananusananu-b78e.example.org",
+     "Street": null,
+     "City": "Hannover",
+     "PostalCode": null,
+     "Country": "Germany",
+     "LeadSource": null,
+     "Rating": null,
+     "OwnerId": null,
+     "Leadfair_Id__c": null
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Lead/00Q000000000001AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=14/15000"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

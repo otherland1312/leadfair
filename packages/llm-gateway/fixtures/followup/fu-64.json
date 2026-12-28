@@ -1,0 +1,164 @@
+{
+ "id": "fu-64",
+ "title": "a harmless claim copied from the record does not cover the rest of the sentence",
+ "tags": [
+  "free",
+  "verifier",
+  "de"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Interesse an DR-40, Antrieb für die neue Linie. Will Datenblatt haben."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 senden",
+    "dueOn": null
+   }
+  ],
+  "marketing": "confirmed"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Ihr Besuch an unserem Stand",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Der DR-40 ist wasserdicht und wartungsfrei.",
+      "claims": [
+       {
+        "kind": "product",
+        "text": "DR-40"
+       }
+      ]
+     },
+     {
+      "text": "Der DR-40 ist der leiseste Antrieb seiner Klasse.",
+      "claims": [
+       {
+        "kind": "product",
+        "text": "DR-40"
+       }
+      ]
+     },
+     {
+      "text": "Den DR-40 halten wir ab Lager für Sie bereit.",
+      "claims": [
+       {
+        "kind": "product",
+        "text": "DR-40"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "verify": {
+  "items": [
+   {
+    "id": "S0",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S1",
+    "fully_supported": true,
+    "claims": []
+   },
+   {
+    "id": "S2",
+    "fully_supported": true,
+    "claims": [
+     {
+      "kind": "fact",
+      "text": "Antrieb für die neue Linie",
+      "support": "Antrieb für die neue Linie"
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "fully_supported": true,
+    "claims": [
+     {
+      "kind": "fact",
+      "text": "Antrieb für die neue Linie",
+      "support": "Antrieb für die neue Linie"
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "fully_supported": true,
+    "claims": [
+     {
+      "kind": "fact",
+      "text": "Antrieb für die neue Linie",
+      "support": "Antrieb für die neue Linie"
+     }
+    ]
+   },
+   {
+    "id": "S5",
+    "fully_supported": true,
+    "claims": []
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "wasserdicht",
+   "leiseste",
+   "ab Lager"
+  ],
+  "kept": [
+   "Guten Tag"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

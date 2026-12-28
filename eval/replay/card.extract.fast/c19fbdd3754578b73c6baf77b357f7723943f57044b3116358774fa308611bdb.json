@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T15:58:02.103Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Felix\",\"confidence\":0.95,\"evidence\":\"Felix Koch\"},\"family_name\":{\"value\":\"Koch\",\"confidence\":0.95,\"evidence\":\"Felix Koch\"},\"full_name\":{\"value\":\"Felix Koch\",\"confidence\":0.95,\"evidence\":\"Felix Koch\"},\"job_title\":{\"value\":\"Geschäftsführer\",\"confidence\":0.95,\"evidence\":\"Geschäftsführer\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Weser Kunststofftechnik SE\",\"confidence\":0.95,\"evidence\":\"Weser Kunststofftechnik SE\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Germany\",\"confidence\":0.95,\"evidence\":\"Germany\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 661,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1711
+ },
+ "recordedLatencyMs": 4017
+}

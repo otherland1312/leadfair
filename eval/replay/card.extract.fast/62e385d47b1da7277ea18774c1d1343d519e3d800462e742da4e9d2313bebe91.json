@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:54.188Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"cjk\",\"language\":\"ja\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"健\",\"confidence\":0.9,\"evidence\":\"佐藤 健\"},\"family_name\":{\"value\":\"佐藤\",\"confidence\":0.9,\"evidence\":\"佐藤 健\"},\"full_name\":{\"value\":\"佐藤 健\",\"confidence\":0.92,\"evidence\":\"佐藤 健\"},\"job_title\":{\"value\":\"部長\",\"confidence\":0.92,\"evidence\":\"部長\"},\"department\":{\"value\":\"技術部\",\"confidence\":0.92,\"evidence\":\"技術部\"},\"company\":{\"value\":\"トーワ電子株式会社\",\"confidence\":0.95,\"evidence\":\"トーワ電子株式会社\"},\"street\":{\"value\":\"中央区日本橋2-5-1\",\"confidence\":0.9,\"evidence\":\"中央区日本橋2-5-1\"},\"postal_code\":{\"value\":\"530-0001\",\"confidence\":0.92,\"evidence\":\"〒530-0001 大阪市\"},\"city\":{\"value\":\"大阪市\",\"confidence\":0.92,\"evidence\":\"〒530-0001 大阪市\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"k.sato@towa.example\",\"confidence\":0.93,\"evidence\":\"E-mail k.sato@towa.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1053,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 9726
+}

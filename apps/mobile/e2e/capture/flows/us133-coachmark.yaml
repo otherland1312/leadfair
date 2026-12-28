@@ -1,0 +1,46 @@
+# US-133 first launch on an event: one coach mark on the camera for <= 3 s, never again on this install.
+appId: app.leadfair.capture
+name: "US-133/AC1 one coach mark on first launch, never again"
+tags:
+  - US-133/AC1
+  - e2e-device
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- tapOn: "lfk_…"
+- inputText: ${DEVICE_KEY}
+- hideKeyboard
+- tapOn:
+    text: "Sign in"
+    index: 1
+# choosing the event opens the camera: the coach mark shows at once, for <= 3 s
+# (Maestro's launchApp grants the camera permission, so no system dialog here)
+- scrollUntilVisible:
+    element:
+      text: "Demo Messe 2027"
+    direction: DOWN
+    timeout: 30000
+    visibilityPercentage: 100
+    centerElement: true
+- tapOn: "Demo Messe 2027"
+- extendedWaitUntil:
+    visible: "Point at a badge. That's it."
+    timeout: 3000
+# one sentence at a time: the hint is hidden while the coach mark shows
+- assertNotVisible:
+    id: "scan-hint"
+- extendedWaitUntil:
+    notVisible: "Point at a badge. That's it."
+    timeout: 4000
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 15000
+- assertNotVisible: "Point at a badge. That's it."

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:41:42.166Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.9,\"evidence\":\"Dr Camille Fontaine\"},\"given_name\":{\"value\":\"Camille\",\"confidence\":0.9,\"evidence\":\"Dr Camille Fontaine\"},\"family_name\":{\"value\":\"Fontaine\",\"confidence\":0.9,\"evidence\":\"Dr Camille Fontaine\"},\"full_name\":{\"value\":\"Camille Fontaine\",\"confidence\":0.9,\"evidence\":\"Dr Camille Fontaine\"},\"job_title\":{\"value\":\"Chef de projet\",\"confidence\":0.95,\"evidence\":\"Chef de projet\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Azur Industrie S.A.S.\",\"confidence\":0.95,\"evidence\":\"Azur Industrie S.A.S.\"},\"street\":{\"value\":\"12 rue de la République\",\"confidence\":0.95,\"evidence\":\"12 rue de la République\"},\"postal_code\":{\"value\":\"75008\",\"confidence\":0.95,\"evidence\":\"75008 Paris\"},\"city\":{\"value\":\"Paris\",\"confidence\":0.95,\"evidence\":\"75008 Paris\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.azur-industri.example\",\"confidence\":0.9,\"evidence\":\"www.azur-industri.example\"}},\"emails\":[{\"value\":\"camillef@azur-industri.example\",\"confidence\":0.9,\"evidence\":\"Courriel camillef@azur-industri.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 785,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1765
+ },
+ "recordedLatencyMs": 3676
+}

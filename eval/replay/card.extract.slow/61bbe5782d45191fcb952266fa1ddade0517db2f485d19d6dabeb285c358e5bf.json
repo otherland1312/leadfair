@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T16:28:12.871Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cyrillic\",\"language\":\"ru\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Ирина\",\"confidence\":0.9,\"evidence\":\"Ирина Сергеевна Волкова\"},\"family_name\":{\"value\":\"Волкова\",\"confidence\":0.95,\"evidence\":\"Ирина Сергеевна Волкова\"},\"full_name\":{\"value\":\"Ирина Сергеевна Волкова\",\"confidence\":0.98,\"evidence\":\"Ирина Сергеевна Волкова\"},\"job_title\":{\"value\":\"Руководитель отдела закупок\",\"confidence\":0.95,\"evidence\":\"Руководитель отдела закупок\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"ООО «Северный Комплект»\",\"confidence\":0.97,\"evidence\":\"ООО «Северный Комплект»\"},\"street\":{\"value\":\"ул. Тверская, д. 12\",\"confidence\":0.96,\"evidence\":\"ул. Тверская, д. 12\"},\"postal_code\":{\"value\":\"125009\",\"confidence\":0.97,\"evidence\":\"125009 Москва\"},\"city\":{\"value\":\"Москва\",\"confidence\":0.97,\"evidence\":\"125009 Москва\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"i.volkova@sevkomplekt.example\",\"confidence\":0.96,\"evidence\":\"i.volkova@sevkomplekt.example\"}],\"phones\":[{\"value\":\"+7 200 702 72 70\",\"type\":\"other\",\"confidence\":0.95,\"evidence\":\"+7 200 702 72 70\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 806,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 9594
+}

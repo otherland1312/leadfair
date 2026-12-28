@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:48:23.511Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Simone\",\"confidence\":0.95,\"evidence\":\"Simone Baumann\"},\"family_name\":{\"value\":\"Baumann\",\"confidence\":0.95,\"evidence\":\"Simone Baumann\"},\"full_name\":{\"value\":\"Simone Baumann\",\"confidence\":0.95,\"evidence\":\"Simone Baumann\"},\"job_title\":{\"value\":\"Leiter Technik\",\"confidence\":0.95,\"evidence\":\"Leiter Technik\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Rigi Medtech GmbH\",\"confidence\":0.95,\"evidence\":\"Rigi Medtech GmbH\"},\"street\":{\"value\":\"Bahnhofstrasse 10\",\"confidence\":0.95,\"evidence\":\"Bahnhofstrasse 10\"},\"postal_code\":{\"value\":\"8001\",\"confidence\":0.9,\"evidence\":\"CH-8001 Zürich\"},\"city\":{\"value\":\"Zürich\",\"confidence\":0.95,\"evidence\":\"CH-8001 Zürich\"},\"country\":{\"value\":\"CH\",\"confidence\":0.9,\"evidence\":\"CH-8001 Zürich\"},\"website\":{\"value\":\"rigi-medtech.example\",\"confidence\":0.85,\"evidence\":\"rigi-medtech.example\"}},\"emails\":[{\"value\":\"baumann@rigi-medtech.example\",\"confidence\":0.9,\"evidence\":\"E-Mail baumann@rigi-medtech.example\"}],\"phones\":[{\"value\":\"+41 20 570 30 42\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tel. +41 20 570 30 42\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 848,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1775
+ },
+ "recordedLatencyMs": 7551
+}

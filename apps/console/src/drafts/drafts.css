@@ -1,0 +1,22 @@
+/* US-346 follow-up draft panel: options row, the draft with removed sentences struck through in place (XG-CL-3) */
+.draft-options { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--lc-space-3); border: 0; padding: 0; margin: 0; }
+.draft-check { display: inline-flex; align-items: center; gap: var(--lc-space-1); min-height: var(--lc-touch-min); }
+.draft-address { display: inline-flex; gap: var(--lc-space-3); }
+.draft-progress { color: var(--lc-color-brand-text); font-weight: var(--lc-font-weight-semibold); }
+.draft-ai { margin: 0; padding: var(--lc-space-2) var(--lc-space-3); border-radius: var(--lc-radius-md); background: var(--lc-color-brand-subtle); }
+.draft-review { border: var(--lc-border-width-hairline) solid var(--lc-color-border); border-radius: var(--lc-radius-md); padding: var(--lc-space-3); background: var(--lc-color-surface); white-space: pre-line; }
+.draft-review p { margin: 0 0 var(--lc-space-3); }
+.draft-review p:last-child { margin-bottom: 0; }
+/* struck text in the normal text colour (contrast in both themes), the red line carries the meaning */
+.draft-flagged del, .draft-removed del { color: var(--lc-color-text); text-decoration-color: var(--lc-color-danger); text-decoration-thickness: var(--lc-border-width-focus); }
+.draft-why { display: inline-block; margin-left: var(--lc-space-1); padding: 0 var(--lc-space-1); border-radius: var(--lc-radius-sm); background: var(--lc-color-warning-subtle); color: var(--lc-color-text); font-size: var(--lc-type-console-caption); }
+.draft-text { min-height: calc(var(--lc-space-16) * 3); white-space: pre-wrap; }
+.draft-actions a.btn { text-decoration: none; }
+.draft-head { display: flex; align-items: center; justify-content: space-between; gap: var(--lc-space-2); }
+.draft-head .h3 { margin: 0; }
+.draft-ai p { margin: 0; }
+.draft-subject-row { flex-wrap: nowrap; }
+.draft-subject-row .input { flex: 1 1 auto; min-width: 0; }
+.draft-removed-item { align-items: center; justify-content: space-between; }
+.draft-link-note { font-weight: var(--lc-font-weight-regular); }
+.followup-template { border-top: var(--lc-border-width-hairline) solid var(--lc-color-border); padding-top: var(--lc-space-3); }

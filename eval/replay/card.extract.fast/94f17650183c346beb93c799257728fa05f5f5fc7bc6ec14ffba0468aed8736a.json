@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:48:29.345Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr.\",\"confidence\":0.97,\"evidence\":\"Dr. Simone Frei\"},\"given_name\":{\"value\":\"Simone\",\"confidence\":0.95,\"evidence\":\"Dr. Simone Frei\"},\"family_name\":{\"value\":\"Frei\",\"confidence\":0.95,\"evidence\":\"Dr. Simone Frei\"},\"full_name\":{\"value\":\"Dr. Simone Frei\",\"confidence\":0.97,\"evidence\":\"Dr. Simone Frei\"},\"job_title\":{\"value\":\"Leiter Technik\",\"confidence\":0.95,\"evidence\":\"Leiter Technik\"},\"department\":{\"value\":\"Business Unit Medtech\",\"confidence\":0.7,\"evidence\":\"Business Unit Medtech\"},\"company\":{\"value\":\"Rigi Präzisionstechnik AG\",\"confidence\":0.95,\"evidence\":\"Rigi Präzisionstechnik AG\"},\"street\":{\"value\":\"Bahnhofstrasse 10\",\"confidence\":0.95,\"evidence\":\"Bahnhofstrasse 10\"},\"postal_code\":{\"value\":\"4051\",\"confidence\":0.95,\"evidence\":\"CH-4051 Basel\"},\"city\":{\"value\":\"Basel\",\"confidence\":0.95,\"evidence\":\"CH-4051 Basel\"},\"country\":{\"value\":\"CH\",\"confidence\":0.9,\"evidence\":\"CH-4051 Basel\"},\"website\":{\"value\":\"www.rigi-prazisio.example\",\"confidence\":0.9,\"evidence\":\"www.rigi-prazisio.example\"}},\"emails\":[{\"value\":\"simonef@rigi-prazisio.example\",\"confidence\":0.9,\"evidence\":\"E-Mail simonef@rigi-prazisio.example\"}],\"phones\":[{\"value\":\"+41 20 408 38 02\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tel. +41 20 408 38 02\"},{\"value\":\"+41 25 620 80 22\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"Mobil +41 25 620 80 22\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 960,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1822
+ },
+ "recordedLatencyMs": 9351
+}

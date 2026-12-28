@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:01.054Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Sophie\",\"confidence\":0.98,\"evidence\":\"Sophie Krüger\"},\"family_name\":{\"value\":\"Krüger\",\"confidence\":0.98,\"evidence\":\"Sophie Krüger\"},\"full_name\":{\"value\":\"Sophie Krüger\",\"confidence\":0.98,\"evidence\":\"Sophie Krüger\"},\"job_title\":{\"value\":\"Produktmanagerin\",\"confidence\":0.97,\"evidence\":\"Produktmanagerin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Alpen Maschinenbau GmbH & Co KG\",\"confidence\":0.97,\"evidence\":\"Alpen Maschinenbau GmbH & Co KG\"},\"street\":{\"value\":\"Messegelände, Halle B-12, Stand C04\",\"confidence\":0.85,\"evidence\":\"Messegelände, Halle B-12, Stand C04\"},\"postal_code\":{\"value\":\"04109\",\"confidence\":0.97,\"evidence\":\"04109 Leipzig\"},\"city\":{\"value\":\"Leipzig\",\"confidence\":0.97,\"evidence\":\"04109 Leipzig\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"s.kruger@alpen-maschine.example\",\"confidence\":0.93,\"evidence\":\"E-Mail s.kruger@alpen-maschine.example\"}],\"phones\":[{\"value\":\"089 99998378\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"Tel. 089 99998378\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 807,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 8162
+}

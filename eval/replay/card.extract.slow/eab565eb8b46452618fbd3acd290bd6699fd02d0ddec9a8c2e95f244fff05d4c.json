@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:27.878Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr\",\"confidence\":0.97,\"evidence\":\"Dr Nicolas Dubois\"},\"given_name\":{\"value\":\"Nicolas\",\"confidence\":0.98,\"evidence\":\"Dr Nicolas Dubois\"},\"family_name\":{\"value\":\"Dubois\",\"confidence\":0.98,\"evidence\":\"Dr Nicolas Dubois\"},\"full_name\":{\"value\":\"Dr Nicolas Dubois\",\"confidence\":0.97,\"evidence\":\"Dr Nicolas Dubois\"},\"job_title\":{\"value\":\"Responsable achats\",\"confidence\":0.97,\"evidence\":\"Responsable achats\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Azur Emballage SA\",\"confidence\":0.98,\"evidence\":\"Azur Emballage SA\"},\"street\":{\"value\":\"45 avenue des Champs\",\"confidence\":0.95,\"evidence\":\"45 avenue des Champs\"},\"postal_code\":{\"value\":\"69002\",\"confidence\":0.97,\"evidence\":\"69002 Lyon\"},\"city\":{\"value\":\"Lyon\",\"confidence\":0.97,\"evidence\":\"69002 Lyon\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.azur-emballag.example\",\"confidence\":0.93,\"evidence\":\"www.azur-emballag.example\"}},\"emails\":[{\"value\":\"dubois@azur-emballag.example\",\"confidence\":0.95,\"evidence\":\"Courriel dubois@azur-emballag.example\"}],\"phones\":[{\"value\":\"+33 3 53 01 24 49\",\"type\":\"landline\",\"confidence\":0.96,\"evidence\":\"Tél. +33 3 53 01 24 49\"},{\"value\":\"+33 6 39 98 12 77\",\"type\":\"mobile\",\"confidence\":0.96,\"evidence\":\"Port. +33 6 39 98 12 77\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 875,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 9524
+}

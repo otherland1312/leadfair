@@ -1,0 +1,20 @@
+node_modules/
+dist/
+test-results/
+pnpm-lock.yaml
+apps/mobile/android/
+apps/mobile/ios/
+docs/
+requirements/
+eval/datasets/
+eval/replay/
+eval/reports/
+packages/design-tokens/src/brand-wordmark.ts
+**/*.md
+# console CSS keeps one rule per line: the design-system lint reads its ds-lint-allow comments per line
+**/*.css
+**/*.json
+**/*.yaml
+**/*.yml
+**/*.html
+tools/design/.out/

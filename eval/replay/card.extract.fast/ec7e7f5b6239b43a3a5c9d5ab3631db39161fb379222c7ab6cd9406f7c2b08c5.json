@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:11.116Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"David\",\"confidence\":0.95,\"evidence\":\"DAVID MILLER\"},\"family_name\":{\"value\":\"Miller\",\"confidence\":0.95,\"evidence\":\"DAVID MILLER\"},\"full_name\":{\"value\":\"David Miller\",\"confidence\":0.95,\"evidence\":\"DAVID MILLER\"},\"job_title\":{\"value\":\"Regional Manager\",\"confidence\":0.95,\"evidence\":\"Regional Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Summit Robotics Inc.\",\"confidence\":0.95,\"evidence\":\"Summit Robotics Inc.\"},\"street\":{\"value\":\"100 Main Street\",\"confidence\":0.95,\"evidence\":\"100 Main Street\"},\"postal_code\":{\"value\":\"78701\",\"confidence\":0.95,\"evidence\":\"Austin, TX 78701\"},\"city\":{\"value\":\"Austin\",\"confidence\":0.95,\"evidence\":\"Austin, TX 78701\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"d.miller@summit-robotics.example\",\"confidence\":0.95,\"evidence\":\"E d.miller@summit-robotics.example\"}],\"phones\":[{\"value\":\"(312) 555-0185\",\"type\":\"landline\",\"confidence\":0.8,\"evidence\":\"T (312) 555-0185\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1165,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1761
+ },
+ "recordedLatencyMs": 10030
+}

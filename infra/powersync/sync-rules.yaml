@@ -1,0 +1,73 @@
+# PowerSync sync rules (ADR-003, SPEC-05 read path). REQ-NF-046: a strict subset of RLS + policy.
+# Every bucket is keyed by the tenant id from the API-issued token (claim `tid`), and by event ids
+# the API put into the token from the same policy that guards the REST routes (`evs`: events in
+# the caller's scope, `mevs`: events whose leads the caller sees in full = managers only).
+# The device never chooses its own buckets. Card images are never downloaded (data minimisation).
+# Source tables are the sync projections (decision D13, ADR-021):
+# sync.event_v / sync.lead_v hold only the device-visible columns and no tombstoned rows. PowerSync
+# reads them in the separate sync database `<db>_sync` (ADR-021), the only database its role can
+# connect to; grants alone would not do (a REPLICATION role decodes every table of the database it
+# is in). Sync Streams are not adopted yet (ADR-003).
+# Contract test: tests/sync/sync-rules.int.test.ts runs these queries against Postgres and compares
+# the result with the RLS-visible rows for a role x event matrix (TST-073).
+# Frozen contract (docs/sync-contract.md, @leadfair/sync-core contract.ts): buckets, tables and
+# columns below change only with a new contract version (ADR-023). Team view (D22): `tevs` = events whose team view
+# the caller receives (team.read, users only). It never carries score, rating, contact type, consent,
+# signature, card image, e-mail, phone or answers (tests/sync/team-view.int.test.ts).
+bucket_definitions:
+  # The events the user may capture for, with the questionnaire definition.
+  event_config:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id, value AS event_id FROM json_each(request.jwt() -> 'evs')
+    data:
+      - SELECT id, tenant_id, slug, name, starts_on, ends_on, questionnaire, questionnaire_version_id, camera_default, rating, branding FROM sync.event_v AS events WHERE tenant_id = bucket.tenant_id AND id = bucket.event_id
+
+  # Booth staff and devices: the leads they captured themselves, per event in scope.
+  own_leads:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id, request.user_id() AS owner, value AS event_id FROM json_each(request.jwt() -> 'evs')
+    data:
+      - SELECT id, tenant_id, event_id, status, source, captured_by, captured_at, completed_at, consent, notes, raw_qr, answers, first_name, last_name, email, company, job_title, phone, mobile, website, street, city, zip, country, score, score_version, crm_status, crm_reason, conflicts, field_hlc, updated_at, person_id, rating, contact_type, intention, owner_user_id, owner_label, visitor_language FROM sync.lead_v AS leads WHERE tenant_id = bucket.tenant_id AND event_id = bucket.event_id AND captured_by_principal = bucket.owner
+
+  # Managers (owner, admin, event_manager): every lead of the events in their scope.
+  event_leads:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id, value AS event_id FROM json_each(request.jwt() -> 'mevs')
+    data:
+      - SELECT id, tenant_id, event_id, status, source, captured_by, captured_at, completed_at, consent, notes, raw_qr, answers, first_name, last_name, email, company, job_title, phone, mobile, website, street, city, zip, country, score, score_version, crm_status, crm_reason, conflicts, field_hlc, updated_at, person_id, rating, contact_type, intention, owner_user_id, owner_label, visitor_language FROM sync.lead_v AS leads WHERE tenant_id = bucket.tenant_id AND event_id = bucket.event_id
+
+  # Team view (D22): the event team's minimal view of every live conversation of the event.
+  # 1.6 (D30): + the last hand-over (who, when, its note entry), so the new owner's phone notifies.
+  team_view:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id, value AS event_id FROM json_each(request.jwt() -> 'tevs')
+    data:
+      - SELECT id, tenant_id, event_id, person_id, person_name, company, owner_user_id, owner_label, intention, captured_at, updated_at, handed_by_user_id, handed_by_label, handed_at, handover_note_id FROM sync.team_conversation_v AS team_conversations WHERE tenant_id = bucket.tenant_id AND event_id = bucket.event_id
+
+  # Note log (D21): the shared entries of the event's team-visible conversations, for the event team
+  # (legacy notes stay owner-only).
+  team_notes:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id, value AS event_id FROM json_each(request.jwt() -> 'tevs')
+    data:
+      - SELECT id, tenant_id, lead_id, event_id, author_user_id, author_label, body, created_at, hlc, edited_at, updated_at, mentions FROM sync.note_entry_v AS note_entries WHERE tenant_id = bucket.tenant_id AND event_id = bucket.event_id AND audience = 'team'
+
+  # Managers get every entry of their events (incl. owner-only legacy notes and discarded conversations).
+  event_notes:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id, value AS event_id FROM json_each(request.jwt() -> 'mevs')
+    data:
+      - SELECT id, tenant_id, lead_id, event_id, author_user_id, author_label, body, created_at, hlc, edited_at, updated_at, mentions FROM sync.note_entry_v AS note_entries WHERE tenant_id = bucket.tenant_id AND event_id = bucket.event_id
+
+  # Note log (D21): the note log of the caller's own conversations (also booth device keys, which have no team view).
+  own_notes:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id, request.user_id() AS owner, value AS event_id FROM json_each(request.jwt() -> 'evs')
+    data:
+      - SELECT id, tenant_id, lead_id, event_id, author_user_id, author_label, body, created_at, hlc, edited_at, updated_at, mentions FROM sync.note_entry_v AS note_entries WHERE tenant_id = bucket.tenant_id AND event_id = bucket.event_id AND conversation_principal = bucket.owner
+
+  # 1.6 (US-247): the event team's "Need help at the booth" requests
+  # (the phone shows open ones; targets decide who is notified).
+  team_help:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id, value AS event_id FROM json_each(request.jwt() -> 'tevs')
+    data:
+      - SELECT id, tenant_id, event_id, lead_id, requester_user_id, requester_label, topic, targets, created_at, expires_at, answered_by_user_id, answered_by_label, answered_at FROM sync.help_request_v AS help_requests WHERE tenant_id = bucket.tenant_id AND event_id = bucket.event_id
+
+  # US-117: the published consent / notice texts of the workspace (every version with its valid_from).
+  consent_texts:
+    parameters: SELECT request.jwt() ->> 'tid' AS tenant_id
+    data:
+      - SELECT id, tenant_id, purpose, language, version, body, valid_from, privacy_url FROM sync.consent_text_v AS consent_texts WHERE tenant_id = bucket.tenant_id

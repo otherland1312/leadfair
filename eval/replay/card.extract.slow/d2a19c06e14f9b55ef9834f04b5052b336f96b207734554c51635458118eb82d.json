@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:21.395Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"es\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Lic.\",\"confidence\":0.97,\"evidence\":\"Lic.\"},\"given_name\":{\"value\":\"Carlos Alberto\",\"confidence\":0.9,\"evidence\":\"Carlos Alberto Méndez Ortiz\"},\"family_name\":{\"value\":\"Méndez Ortiz\",\"confidence\":0.9,\"evidence\":\"Méndez Ortiz\"},\"full_name\":{\"value\":\"Lic. Carlos Alberto Méndez Ortiz\",\"confidence\":0.95,\"evidence\":\"Lic. Carlos Alberto Méndez Ortiz\"},\"job_title\":{\"value\":\"Gerente de Compras\",\"confidence\":0.97,\"evidence\":\"Gerente de Compras\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Grupo Industrial Bajío, S.A. de C.V.\",\"confidence\":0.97,\"evidence\":\"Grupo Industrial Bajío, S.A. de C.V.\"},\"street\":{\"value\":\"Blvd. Adolfo López Mateos 1501\",\"confidence\":0.97,\"evidence\":\"Blvd. Adolfo López Mateos 1501\"},\"postal_code\":{\"value\":\"37270\",\"confidence\":0.97,\"evidence\":\"37270 León, Gto.\"},\"city\":{\"value\":\"León, Gto.\",\"confidence\":0.9,\"evidence\":\"37270 León, Gto.\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"cmendez@grupobajio.example\",\"confidence\":0.97,\"evidence\":\"cmendez@grupobajio.example\"}],\"phones\":[{\"value\":\"+52 217 043 6304\",\"type\":\"other\",\"confidence\":0.95,\"evidence\":\"+52 217 043 6304\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 854,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2219
+ },
+ "recordedLatencyMs": 7792
+}

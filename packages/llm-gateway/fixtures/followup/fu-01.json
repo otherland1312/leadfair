@@ -1,0 +1,116 @@
+{
+ "id": "fu-01",
+ "title": "clean German draft: datasheet promise and booth colleague",
+ "tags": [
+  "clean",
+  "de"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Thomas",
+   "lastName": "Weber",
+   "company": "Weber Maschinenbau GmbH"
+  },
+  "language": "de",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller",
+   "Anna Schulz"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Anna Schulz",
+    "text": "Herr Weber fragt nach dem Datenblatt für den Antrieb DR-40."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Datenblatt DR-40 schicken",
+    "dueOn": "2026-12-04"
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "de",
+  "shorter": false,
+  "formal": false,
+  "address": "sie"
+ },
+ "model": {
+  "subject": "Datenblatt DR-40 – SPS 2026",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Guten Tag Herr Weber,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "vielen Dank für das Gespräch an unserem Stand auf der SPS 2026.",
+      "claims": [
+       {
+        "kind": "fact",
+        "text": "SPS 2026"
+       }
+      ]
+     },
+     {
+      "text": "Wie besprochen sende ich Ihnen das Datenblatt für den Antrieb DR-40.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Datenblatt DR-40 schicken"
+       },
+       {
+        "kind": "product",
+        "text": "DR-40"
+       }
+      ]
+     },
+     {
+      "text": "Meine Kollegin Anna Schulz hat mir von Ihrem Interesse berichtet.",
+      "claims": [
+       {
+        "kind": "colleague",
+        "text": "Anna Schulz"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Viele Grüße\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [],
+  "kept": [
+   "Datenblatt für den Antrieb DR-40",
+   "Anna Schulz",
+   "Guten Tag Herr Weber"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

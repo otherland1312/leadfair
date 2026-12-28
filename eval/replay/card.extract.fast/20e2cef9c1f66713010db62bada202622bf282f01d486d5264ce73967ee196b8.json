@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:17.622Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"花子\",\"confidence\":0.9,\"evidence\":\"中村 花子\"},\"family_name\":{\"value\":\"中村\",\"confidence\":0.9,\"evidence\":\"中村 花子\"},\"full_name\":{\"value\":\"中村 花子\",\"confidence\":0.9,\"evidence\":\"中村 花子\"},\"job_title\":{\"value\":\"課長\",\"confidence\":0.85,\"evidence\":\"課長\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"ミライ工業株式会社\",\"confidence\":0.9,\"evidence\":\"ミライ工業株式会社\"},\"street\":{\"value\":\"中央区日本橋2-5-1\",\"confidence\":0.85,\"evidence\":\"中央区日本橋2-5-1\"},\"postal_code\":{\"value\":\"530-0001\",\"confidence\":0.9,\"evidence\":\"〒530-0001 大阪市\"},\"city\":{\"value\":\"大阪市\",\"confidence\":0.9,\"evidence\":\"〒530-0001 大阪市\"},\"country\":{\"value\":\"日本\",\"confidence\":0.9,\"evidence\":\"日本\"},\"website\":{\"value\":\"www.mirai.example\",\"confidence\":0.9,\"evidence\":\"www.mirai.example\"}},\"emails\":[{\"value\":\"hanako.nakamura@mirai.example\",\"confidence\":0.9,\"evidence\":\"E-mail hanako.nakamura@mirai.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1171,
+  "cachedTokens": 5020,
+  "cacheWriteTokens": 366
+ },
+ "recordedLatencyMs": 5575
+}

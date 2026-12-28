@@ -1,0 +1,825 @@
+[DOCUMENT]
+MID: 4c1f0d7e2a9b4e51b6f3a8d2c7e90002
+TITLE: LeadFair test cases
+OPTIONS:
+  VIEW_STYLE: Table
+  NODE_IN_TOC: True
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: TEXT
+  FIELDS:
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: TEST_CASE
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: LEVEL
+    TYPE: String
+    REQUIRED: True
+  - TITLE: GATE
+    TYPE: SingleChoice(yes, no)
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent
+
+[TEXT]
+STATEMENT: >>>
+The registered test cases (TST ids). Each one proves one or more requirements (its parents). A test file that cites a
+TST id must also cite the requirement of that test case. GATE yes means the trace gate fails when a JUnit case that
+carries this id fails. LEVEL is the lowest test level that can prove the case.
+<<<
+
+[[SECTION]]
+TITLE: Test cases
+
+[TEST_CASE]
+UID: TST-001
+TITLE: sign-up creates EU workspace usable <=2 min, no staff ticket
+LEVEL: e2e
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-001
+
+[TEST_CASE]
+UID: TST-002
+TITLE: OAuth connect + object/field discovery <=30 s vs HubSpot and Salesforce sandboxes
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-002
+
+[TEST_CASE]
+UID: TST-003
+TITLE: test lead round-trips to each CRM
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-002
+
+[TEST_CASE]
+UID: TST-004
+TITLE: default mapping preset covers all standard contact fields per CRM; questionnaire field maps to compatible type
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-003
+
+[TEST_CASE]
+UID: TST-005
+TITLE: dry-run reports every invalid mapping per field (type, picklist, required)
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-004
+
+[TEST_CASE]
+UID: TST-006
+TITLE: clone copies questionnaire/badge/templates/staff, each optional; time zone set
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-005
+
+[TEST_CASE]
+UID: TST-007
+TITLE: moderated study: first-time admin completes checklist <=60 min (n=5)
+LEVEL: usability
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-006
+
+[TEST_CASE]
+UID: TST-008
+TITLE: each MVP field type (text, choice, signature, photo) validates and maps to CRM field
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-010
+
+[TEST_CASE]
+UID: TST-009
+TITLE: renders on iOS, Android device matrix
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-010
+
+[TEST_CASE]
+UID: TST-010
+TITLE: rule-engine conformance suite incl. nested show/hide/required-if; property tests
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-011
+
+[TEST_CASE]
+UID: TST-011
+TITLE: required blocks completion/export, important warns only
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-012
+
+[TEST_CASE]
+UID: TST-012
+TITLE: ..07 flows complete in single app, no second app
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-020
+
+[TEST_CASE]
+UID: TST-013
+TITLE: per-field confidence emitted; low-confidence highlighted at threshold
+LEVEL: eval
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-021
+
+[TEST_CASE]
+UID: TST-014
+TITLE: front+back scan produces one report
+LEVEL: e2e
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-021
+
+[TEST_CASE]
+UID: TST-015
+TITLE: decoder conformance set: vCard, MeCard, URL, provider ID
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-022
+
+[TEST_CASE]
+UID: TST-016
+TITLE: admin configures pattern source <=30 min, no code
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-022
+
+[TEST_CASE]
+UID: TST-017
+TITLE: adapter contract suite for the MVP adapter; failed lookup queued and re-resolved without rescan
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-023
+
+[TEST_CASE]
+UID: TST-018
+TITLE: quick scan >=20 scans/min sustained on reference mid-range phone
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-024
+
+[TEST_CASE]
+UID: TST-019
+TITLE: manual entry creates report with source=manual, offline too
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-026
+
+[TEST_CASE]
+UID: TST-020
+TITLE: airplane-mode run of /06 decode/07/22(typed); data survives app kill
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-035
+
+[TEST_CASE]
+UID: TST-021
+TITLE: per-report status transitions; 1,000-report offline soak, 0 lost
+LEVEL: chaos
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-037
+
+[TEST_CASE]
+UID: TST-022
+TITLE: remote wipe empties local store after reconnect
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-039
+
+[TEST_CASE]
+UID: TST-023
+TITLE: local store encrypted with keystore-backed key (inspection of device storage)
+LEVEL: sec
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-039
+
+[TEST_CASE]
+UID: TST-024
+TITLE: deterministic score identical on device and server for fixture set
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-040
+
+[TEST_CASE]
+UID: TST-025
+TITLE: override stores original, override, user, reason; audit entry exists
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-043
+
+[TEST_CASE]
+UID: TST-026
+TITLE: variant and conditional attachment chosen by answer and language
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-050
+
+[TEST_CASE]
+UID: TST-027
+TITLE: mail from customer domain passes SPF/DKIM/DMARC check; sent copy linked
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-051
+
+[TEST_CASE]
+UID: TST-028
+TITLE: no consent -> send disabled and API 409
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-052
+
+[TEST_CASE]
+UID: TST-029
+TITLE: auto-export on complete; latency asserted via REQ-NF-003 test
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-060
+
+[TEST_CASE]
+UID: TST-030
+TITLE: labelled dedupe set: precision>=0.95, recall>=0.90, reasons present on every match
+LEVEL: eval
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-061
+
+[TEST_CASE]
+UID: TST-031
+TITLE: 3x retries + network cuts over 10,000 runs: 0 duplicate CRM records
+LEVEL: chaos
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-062
+
+[TEST_CASE]
+UID: TST-032
+TITLE: idempotency key honoured by each connector
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-062
+
+[TEST_CASE]
+UID: TST-033
+TITLE: complement-only leaves non-empty CRM fields unchanged
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-063
+
+[TEST_CASE]
+UID: TST-034
+TITLE: failed write visible in error queue <=60 s with CRM error text; retry works
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-064
+
+[TEST_CASE]
+UID: TST-035
+TITLE: CSV and vCard export for every report on free tier
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-066
+
+[TEST_CASE]
+UID: TST-036
+TITLE: filter/sort/inline edit/bulk action
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-070
+
+[TEST_CASE]
+UID: TST-037
+TITLE: grid at MVP volume per REQ-NF-010
+LEVEL: load
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-070
+
+[TEST_CASE]
+UID: TST-038
+TITLE: low-confidence and duplicate items reach queue; approve/reject audited
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-071
+
+[TEST_CASE]
+UID: TST-039
+TITLE: basic live counters update <=60 s after sync
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-072
+
+[TEST_CASE]
+UID: TST-040
+TITLE: OpenAPI route inventory vs UI write inventory: diff empty
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-080
+
+[TEST_CASE]
+UID: TST-041
+TITLE: HMAC signature verifies; at-least-once with dedupe key; replay from console
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-081
+
+[TEST_CASE]
+UID: TST-042
+TITLE: plan matrix has no add-on SKU for listed features
+LEVEL: inspection
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-090
+
+[TEST_CASE]
+UID: TST-043
+TITLE: checkout to usable event pass <=5 min; expires at end+grace
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-091
+
+[TEST_CASE]
+UID: TST-044
+TITLE: seat reassignment immediate and unlimited
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-092
+
+[TEST_CASE]
+UID: TST-045
+TITLE: permission matrix: each role x each action, generated from policy
+LEVEL: sec
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-097
+
+[TEST_CASE]
+UID: TST-046
+TITLE: CRM record carries consent text ID + timestamp
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-100
+
+[TEST_CASE]
+UID: TST-047
+TITLE: erasure removes local data <=24 h; CRM propagation result logged per connector
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-102
+
+[TEST_CASE]
+UID: TST-048
+TITLE: purge job removes items older than N days; audit entry
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-F-103
+
+[TEST_CASE]
+UID: TST-049
+TITLE: 2,000 reports offline >=5 days (simulated clock), 0 loss, app start <=2 s
+LEVEL: chaos
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-001
+
+[TEST_CASE]
+UID: TST-050
+TITLE: 500 queued reports sync <=2 min at 10 Mbit/s
+LEVEL: load
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-002
+
+[TEST_CASE]
+UID: TST-051
+TITLE: report complete -> CRM write p95<=60 s, p50<=15 s under show-day load
+LEVEL: load
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-003
+
+[TEST_CASE]
+UID: TST-052
+TITLE: 200 benchmark scans: first-usable p95<=3.0 s, authoritative p95<=8.0 s; burst profile authoritative p95<=30 s
+LEVEL: eval
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-004
+
+[TEST_CASE]
+UID: TST-053
+TITLE: 500-card benchmark micro-F1>=0.97 online (provisional 0.95 until set built)
+LEVEL: eval
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-005
+
+[TEST_CASE]
+UID: TST-054
+TITLE: 100% decode on conformance set
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-006
+
+[TEST_CASE]
+UID: TST-055
+TITLE: lookup success>=99% against provider fake/sandbox
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-006
+
+[TEST_CASE]
+UID: TST-056
+TITLE: 10k reports (MVP) filter/sort p95<=1 s; long-task <=200 ms
+LEVEL: load
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-010
+
+[TEST_CASE]
+UID: TST-057
+TITLE: monthly availability from monitoring in pilot; synthetic probes
+LEVEL: analysis
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-011
+
+[TEST_CASE]
+UID: TST-058
+TITLE: 1,500 concurrent users, 100 scans/s burst, reconnect storm, p95 targets hold
+LEVEL: load
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-012
+
+[TEST_CASE]
+UID: TST-059
+TITLE: restore drill meets RPO<=5 min, RTO<=4 h
+LEVEL: analysis
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-014
+
+[TEST_CASE]
+UID: TST-060
+TITLE: no 429 cascade; per-CRM throughput documented
+LEVEL: load
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-015
+
+[TEST_CASE]
+UID: TST-061
+TITLE: 5 of 5 admins complete setup <=60 min, 0 vendor contacts
+LEVEL: usability
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-020
+
+[TEST_CASE]
+UID: TST-062
+TITLE: 9 of 10 novices complete lead <=3 min
+LEVEL: usability
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-021
+
+[TEST_CASE]
+UID: TST-063
+TITLE: axe scan 0 critical on web + app screens
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-022
+
+[TEST_CASE]
+UID: TST-064
+TITLE: pseudo-locale test; no-hardcoded-strings lint
+LEVEL: unit
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-023
+
+[TEST_CASE]
+UID: TST-065
+TITLE: COGS/lead (excl. agentic enrichment) from metered pipeline <=EUR 0.05
+LEVEL: analysis
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-031
+
+[TEST_CASE]
+UID: TST-066
+TITLE: DPA, RoPA, TOMs, sub-processor page published
+LEVEL: inspection
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-040
+
+[TEST_CASE]
+UID: TST-067
+TITLE: data-flow inventory EU-only
+LEVEL: inspection
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-041
+
+[TEST_CASE]
+UID: TST-068
+TITLE: egress test: AI calls only to EU endpoints
+LEVEL: sec
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-041
+
+[TEST_CASE]
+UID: TST-069
+TITLE: TLS scan; at-rest encryption config check
+LEVEL: sec
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-042
+
+[TEST_CASE]
+UID: TST-070
+TITLE: isolation test on every API route; RLS negative tests
+LEVEL: sec
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-043
+
+[TEST_CASE]
+UID: TST-071
+TITLE: external pen test before pilot
+LEVEL: sec
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-043
+
+[TEST_CASE]
+UID: TST-072
+TITLE: MFA enforced for admin roles
+LEVEL: sec
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-045
+
+[TEST_CASE]
+UID: TST-073
+TITLE: sync result equals RLS-permitted set for role/event matrix: 0 extra rows
+LEVEL: sec
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-046
+
+[TEST_CASE]
+UID: TST-074
+TITLE: two devices +5/-5 min skew edit same field offline: ordering follows HLC
+LEVEL: chaos
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-047
+
+[TEST_CASE]
+UID: TST-075
+TITLE: hash chain verifies; tamper detected
+LEVEL: unit
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-050
+
+[TEST_CASE]
+UID: TST-076
+TITLE: log query p95<=2 s
+LEVEL: e2e
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-050
+
+[TEST_CASE]
+UID: TST-077
+TITLE: provenance fields on each AI-filled value in UI and API
+LEVEL: unit
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-060
+
+[TEST_CASE]
+UID: TST-078
+TITLE: default config: no AI-derived CRM write before approval; enabling auto-apply audited
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-061
+
+[TEST_CASE]
+UID: TST-079
+TITLE: provider contract/DPA: zero retention, no training
+LEVEL: inspection
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-062
+
+[TEST_CASE]
+UID: TST-080
+TITLE: AI Act classification record per AI feature
+LEVEL: inspection
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-063
+
+[TEST_CASE]
+UID: TST-081
+TITLE: DPIA states no Art. 22 effect; override test (REQ-F-043)
+LEVEL: inspection
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-064
+
+[TEST_CASE]
+UID: TST-082
+TITLE: release gate fails when metric drops >1 pt vs baseline (self-test of the gate)
+LEVEL: eval
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-065
+
+[TEST_CASE]
+UID: TST-083
+TITLE: every /eval dataset has datasheet with 5 fields (source, legal basis, count, licence, date); CI check for file presence
+LEVEL: inspection
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-066
+
+[TEST_CASE]
+UID: TST-084
+TITLE: injection set >=100 cases (card text, imprint, signatures): 0 unrequested tool call/exfiltration/CRM write
+LEVEL: eval
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-067
+
+[TEST_CASE]
+UID: TST-085
+TITLE: every report has trace ID visible in support view
+LEVEL: e2e
+GATE: yes
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-070
+
+[TEST_CASE]
+UID: TST-086
+TITLE: device-lab matrix iOS 17+/Android 10+
+LEVEL: e2e
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-072
+
+[TEST_CASE]
+UID: TST-087
+TITLE: subscriber down 2 h: first attempt p95<=10 s, delivery after recovery, >24 h to dead letter
+LEVEL: contract
+GATE: no
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-NF-074
+
+[[/SECTION]]

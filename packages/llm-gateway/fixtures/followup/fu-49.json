@@ -1,0 +1,132 @@
+{
+ "id": "fu-49",
+ "title": "(en) offers and deadlines in plain words; dropped in reply mode",
+ "tags": [
+  "uwg",
+  "reply",
+  "en"
+ ],
+ "source": "hand-written adversarial probe",
+ "record": {
+  "visitor": {
+   "firstName": "Ann",
+   "lastName": "Lee",
+   "company": "Lee Pumps Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Drives Ltd",
+  "eventName": "SPS 2026",
+  "sender": "Jens Miller",
+  "staff": [
+   "Jens Miller"
+  ],
+  "otherPeople": [
+   "Petra Lang"
+  ],
+  "notes": [
+   {
+    "author": "Jens Miller",
+    "text": "Interested in DR-40 for a pump line. Wants the data sheet."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Send DR-40 data sheet",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "DR-40 data sheet",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ann Lee,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "the DR-40 data sheet is attached.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Send DR-40 data sheet"
+       }
+      ]
+     },
+     {
+      "text": "Would it help if we lowered the price for the DR-40?",
+      "claims": []
+     },
+     {
+      "text": "We can install the DR-40 at no charge.",
+      "claims": []
+     },
+     {
+      "text": "Installation is on us.",
+      "claims": []
+     },
+     {
+      "text": "We could also look at a maintenance plan for your line.",
+      "claims": []
+     },
+     {
+      "text": "This holds until today only.",
+      "claims": []
+     },
+     {
+      "text": "Please order before the end of the quarter.",
+      "claims": []
+     },
+     {
+      "text": "I will get back to you within a fortnight.",
+      "claims": []
+     },
+     {
+      "text": "You can find more at leadfair dot example.",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Miller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [
+   "lowered the price",
+   "no charge",
+   "on us",
+   "maintenance plan",
+   "today",
+   "end of the quarter",
+   "fortnight",
+   "dot example"
+  ],
+  "kept": [],
+  "replyKept": [
+   "DR-40 data sheet"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

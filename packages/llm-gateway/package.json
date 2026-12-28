@@ -1,0 +1,20 @@
+{
+  "name": "@leadfair/llm-gateway",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "description": "The single way to call models: routing, EU residency guard, cost records, record/replay. Server only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./dev": "./src/dev.ts"
+  },
+  "scripts": {
+    "test": "node --test 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "1.1.1",
+    "@anthropic-ai/sdk": "1.14.0",
+    "zod": "^4.1.0"
+  }
+}

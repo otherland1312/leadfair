@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:12.306Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"DR.\",\"confidence\":0.95,\"evidence\":\"DR. JOHANNA WAGNER\"},\"given_name\":{\"value\":\"JOHANNA\",\"confidence\":0.95,\"evidence\":\"DR. JOHANNA WAGNER\"},\"family_name\":{\"value\":\"WAGNER\",\"confidence\":0.95,\"evidence\":\"WAGNER\"},\"full_name\":{\"value\":\"DR. JOHANNA WAGNER\",\"confidence\":0.95,\"evidence\":\"DR. JOHANNA WAGNER\"},\"job_title\":{\"value\":\"Prokuristin\",\"confidence\":0.95,\"evidence\":\"Prokuristin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Inn Messtechnik GmbH\",\"confidence\":0.93,\"evidence\":\"Inn Messtechnik GmbH\"},\"street\":{\"value\":\"Mariahilfer Straße 45\",\"confidence\":0.93,\"evidence\":\"Mariahilfer Straße 45\"},\"postal_code\":{\"value\":\"8010\",\"confidence\":0.9,\"evidence\":\"A-8010 Graz\"},\"city\":{\"value\":\"Graz\",\"confidence\":0.93,\"evidence\":\"A-8010 Graz\"},\"country\":{\"value\":\"A\",\"confidence\":0.8,\"evidence\":\"A-8010 Graz\"},\"website\":{\"value\":\"www.inn-messtech.example\",\"confidence\":0.93,\"evidence\":\"www.inn-messtech.example\"}},\"emails\":[{\"value\":\"johannaw@inn-messtech.example\",\"confidence\":0.93,\"evidence\":\"E-Mail johannaw@inn-messtech.example\"}],\"phones\":[{\"value\":\"+43 20 552 2329\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +43 20 552 2329\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1296,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1794
+ },
+ "recordedLatencyMs": 10538
+}

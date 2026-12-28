@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:37.290Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Lea\",\"confidence\":0.9,\"evidence\":\"LEA HOFFMANN\"},\"family_name\":{\"value\":\"Hoffmann\",\"confidence\":0.9,\"evidence\":\"LEA HOFFMANN\"},\"full_name\":{\"value\":\"Lea Hoffmann\",\"confidence\":0.9,\"evidence\":\"LEA HOFFMANN\"},\"job_title\":{\"value\":\"Produktmanagerin\",\"confidence\":0.95,\"evidence\":\"Produktmanagerin\"},\"department\":{\"value\":\"Forschung & Entwicklung\",\"confidence\":0.7,\"evidence\":\"Forschung & Entwicklung\"},\"company\":{\"value\":\"Rhein Elektronik GmbH\",\"confidence\":0.95,\"evidence\":\"Rhein Elektronik GmbH\"},\"street\":{\"value\":\"Gewerbepark 21\",\"confidence\":0.95,\"evidence\":\"Gewerbepark 21\"},\"postal_code\":{\"value\":\"70173\",\"confidence\":0.95,\"evidence\":\"70173 Stuttgart\"},\"city\":{\"value\":\"Stuttgart\",\"confidence\":0.95,\"evidence\":\"70173 Stuttgart\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[{\"value\":\"l.hoffmann@rhein-elektron.example\",\"confidence\":0.9,\"evidence\":\"E-Mail l.hoffmann@rhein-elektron.example\"}],\"phones\":[{\"value\":\"+49 40 66969550\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tel. +49 40 66969550\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1290,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1835
+ },
+ "recordedLatencyMs": 9054
+}

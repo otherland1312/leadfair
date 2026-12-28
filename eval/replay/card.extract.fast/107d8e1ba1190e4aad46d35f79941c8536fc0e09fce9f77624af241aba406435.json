@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:15.419Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"翔太\",\"confidence\":0.9,\"evidence\":\"高橋 翔太\"},\"family_name\":{\"value\":\"高橋\",\"confidence\":0.9,\"evidence\":\"高橋 翔太\"},\"full_name\":{\"value\":\"高橋 翔太\",\"confidence\":0.95,\"evidence\":\"高橋 翔太\"},\"job_title\":{\"value\":\"主任技師\",\"confidence\":0.95,\"evidence\":\"主任技師\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"ミライ精機株式会社\",\"confidence\":0.95,\"evidence\":\"ミライ精機株式会社\"},\"street\":{\"value\":\"港区芝公園1-2-3\",\"confidence\":0.9,\"evidence\":\"港区芝公園1-2-3\"},\"postal_code\":{\"value\":\"〒530-0001\",\"confidence\":0.9,\"evidence\":\"〒530-0001 大阪市\"},\"city\":{\"value\":\"大阪市\",\"confidence\":0.85,\"evidence\":\"〒530-0001 大阪市\"},\"country\":{\"value\":\"日本\",\"confidence\":0.95,\"evidence\":\"日本\"},\"website\":{\"value\":\"mirai.example\",\"confidence\":0.9,\"evidence\":\"mirai.example\"}},\"emails\":[{\"value\":\"s.takahashi@mirai.example\",\"confidence\":0.95,\"evidence\":\"E-mail s.takahashi@mirai.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 734,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1765
+ },
+ "recordedLatencyMs": 4207
+}

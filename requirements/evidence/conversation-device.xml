@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="Test Suite" tests="5" failures="0">
+    <testcase id="US-208 US-209 US-216 weak matches, kept capture, picker replaced, team link" name="US-208 US-209 US-216 weak matches, kept capture, picker replaced, team link" classname="US-208 US-209 US-216 weak matches, kept capture, picker replaced, team link" file="apps/mobile/e2e/conversation/flows/review-match.yaml" time="66.658" timestamp="2026-11-28T22:56:05" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-208, US-209, US-216, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-208/AC2 US-208/AC4 US-208/AC5 US-210a/AC1 hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation" name="US-208/AC2 US-208/AC4 US-208/AC5 US-210a/AC1 hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation" classname="US-208/AC2 US-208/AC4 US-208/AC5 US-210a/AC1 hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation" file="apps/mobile/e2e/conversation/flows/us208-hint.yaml" time="42.439" timestamp="2026-11-28T22:55:17" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-208/AC2, US-208/AC4, US-208/AC5, US-210a/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-208/AC3 offline: no label, a new conversation" name="US-208/AC3 offline: no label, a new conversation" classname="US-208/AC3 offline: no label, a new conversation" file="apps/mobile/e2e/conversation/flows/us208-offline.yaml" time="30.658" timestamp="2026-11-28T22:51:57" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-208/AC3, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-209/AC1 return visit: picker with Continue (note input focused) and New conversation" name="US-209/AC1 return visit: picker with Continue (note input focused) and New conversation" classname="US-209/AC1 return visit: picker with Continue (note input focused) and New conversation" file="apps/mobile/e2e/conversation/flows/us209-return.yaml" time="56.219" timestamp="2026-11-28T22:52:33" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-209/AC1, e2e-device" />
+      </properties>
+    </testcase>
+    <testcase id="US-216/AC3 US-210a/AC1 US-210a/AC4 team view by colleague with search; note log from the team view; own entries only" name="US-216/AC3 US-210a/AC1 US-210a/AC4 team view by colleague with search; note log from the team view; own entries only" classname="US-216/AC3 US-210a/AC1 US-210a/AC4 team view by colleague with search; note log from the team view; own entries only" file="apps/mobile/e2e/conversation/flows/us216-team.yaml" time="91.059" timestamp="2026-11-28T22:49:14" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-216/AC3, US-210a/AC1, US-210a/AC4, e2e-device" />
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

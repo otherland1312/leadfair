@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:51:05.325Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"cjk\",\"language\":\"zh\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"伟\",\"confidence\":0.9,\"evidence\":\"杨伟\"},\"family_name\":{\"value\":\"杨\",\"confidence\":0.9,\"evidence\":\"杨伟\"},\"full_name\":{\"value\":\"杨伟\",\"confidence\":0.98,\"evidence\":\"杨伟\"},\"job_title\":{\"value\":\"采购总监\",\"confidence\":0.97,\"evidence\":\"采购总监\"},\"department\":{\"value\":\"销售部\",\"confidence\":0.95,\"evidence\":\"销售部\"},\"company\":{\"value\":\"华信电子科技有限公司\",\"confidence\":0.97,\"evidence\":\"华信电子科技有限公司\"},\"street\":{\"value\":\"浦东新区张江路88号\",\"confidence\":0.95,\"evidence\":\"浦东新区张江路88号\"},\"postal_code\":{\"value\":\"201203\",\"confidence\":0.97,\"evidence\":\"上海市 201203\"},\"city\":{\"value\":\"上海市\",\"confidence\":0.96,\"evidence\":\"上海市 201203\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.huaxin.example\",\"confidence\":0.97,\"evidence\":\"www.huaxin.example\"}},\"emails\":[{\"value\":\"yang@huaxin.example\",\"confidence\":0.97,\"evidence\":\"邮箱 yang@huaxin.example\"}],\"phones\":[{\"value\":\"+86 262 8179 3812\",\"type\":\"landline\",\"confidence\":0.95,\"evidence\":\"电话 +86 262 8179 3812\"},{\"value\":\"+86 304 1172 0817\",\"type\":\"mobile\",\"confidence\":0.95,\"evidence\":\"手机 +86 304 1172 0817\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 809,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1646
+ },
+ "recordedLatencyMs": 6557
+}

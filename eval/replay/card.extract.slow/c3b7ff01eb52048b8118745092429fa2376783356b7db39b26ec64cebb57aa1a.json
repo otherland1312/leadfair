@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:37.041Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Ananya\",\"confidence\":0.97,\"evidence\":\"Ananya Krishnan\"},\"family_name\":{\"value\":\"Krishnan\",\"confidence\":0.97,\"evidence\":\"Ananya Krishnan\"},\"full_name\":{\"value\":\"Ananya Krishnan\",\"confidence\":0.98,\"evidence\":\"Ananya Krishnan\"},\"job_title\":{\"value\":\"Assistant General Manager - Sourcing\",\"confidence\":0.95,\"evidence\":\"Assistant General Manager - Sourcing\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Kaveri Precision Pvt. Ltd.\",\"confidence\":0.97,\"evidence\":\"Kaveri Precision Pvt. Ltd.\"},\"street\":{\"value\":\"Plot 42, Peenya Industrial Area\",\"confidence\":0.95,\"evidence\":\"Plot 42, Peenya Industrial Area\"},\"postal_code\":{\"value\":\"560058\",\"confidence\":0.97,\"evidence\":\"Bengaluru 560058\"},\"city\":{\"value\":\"Bengaluru\",\"confidence\":0.97,\"evidence\":\"Bengaluru 560058\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"ananya.k@kaveriprecision.example\",\"confidence\":0.96,\"evidence\":\"ananya.k@kaveriprecision.example\"}],\"phones\":[{\"value\":\"+91 39 2189 5219\",\"type\":\"other\",\"confidence\":0.95,\"evidence\":\"+91 39 2189 5219\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 817,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 9524
+}

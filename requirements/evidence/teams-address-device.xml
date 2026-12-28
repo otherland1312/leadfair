@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="90.68" timestamp="2026-12-01T14:44:07">
+    <testcase id="US-248/AC4 booth staff set their own Teams address in the phone settings; outside the sign-in domains only an admin can" name="US-248/AC4 booth staff set their own Teams address in the phone settings; outside the sign-in domains only an admin can" classname="US-248/AC4 booth staff set their own Teams address in the phone settings; outside the sign-in domains only an admin can" file="apps/mobile/e2e/team/us248-own-teams.yaml" time="90.668" timestamp="2026-12-01T14:44:07" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-248/AC4, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="44.15" timestamp="2026-12-01T14:38:29">
+    <testcase id="US-248/AC6 US-248/AC2 Teams chat next to Teams call on the strip and the conversation; opens Teams or the browser; the note sheet asks about the chat" name="US-248/AC6 US-248/AC2 Teams chat next to Teams call on the strip and the conversation; opens Teams or the browser; the note sheet asks about the chat" classname="US-248/AC6 US-248/AC2 Teams chat next to Teams call on the strip and the conversation; opens Teams or the browser; the note sheet asks about the chat" file="apps/mobile/e2e/team/us248-teams.yaml" time="44.14" timestamp="2026-12-01T14:38:29" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-248/AC6, US-248/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="65.38" timestamp="2026-12-01T14:37:19">
+    <testcase id="US-248/AC1 US-248/AC2 Call from the team strip (WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'" name="US-248/AC1 US-248/AC2 Call from the team strip (WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'" classname="US-248/AC1 US-248/AC2 Call from the team strip (WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'" file="apps/mobile/e2e/team/us248-call.yaml" time="65.368" timestamp="2026-12-01T14:37:19" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-248/AC1, US-248/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

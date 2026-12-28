@@ -1,0 +1,75 @@
+# Desk mode: a card of a visitor I talked to before opens NO return-visit picker. The capture gets a "known"
+# badge (desk counter and stack row), and the lead list offers the match ("Same person as Harry Walker? Link", the
+# US-209/AC2 list suggestion) with the badge on the row; Link opens my earlier conversation. Booth mode is unchanged
+# (us209 flows). The earlier conversation is seeded an hour back (outside the 2-min same-capture window) with this
+# phone's booth key.
+appId: app.leadfair.capture
+name: "US-212/AC2 US-209/AC2 desk mode: no picker, known badge, match in the list"
+tags:
+  - US-212/AC2
+  - US-209/AC2
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- runScript:
+    file: seed-known.js
+    env:
+      API: ${API}
+      DEVICE_KEY: ${DEVICE_KEY}
+- assertTrue: ${output.seeded.length == 36}
+# the seeded conversation reaches the phone (my own leads bucket)
+- tapOn:
+    id: "scan-done"
+- scrollUntilVisible:
+    element:
+      text: "Harry Walker"
+    direction: DOWN
+    timeout: 40000
+- tapOn:
+    id: "tab-scan"
+# desk mode: fx-18 (Harry Walker) laid down between empty table frames
+- openLink: "leadfair://scan?fxmode=batch&fxms=1500&fx=empty/empty-1.jpg,cards/fx-18.jpg,empty/empty-2.jpg,empty/empty-3.jpg,empty/empty-4.jpg,empty/empty-1.jpg,empty/empty-2.jpg,empty/empty-3.jpg"
+- extendedWaitUntil:
+    visible:
+      id: "batch-known"
+      text: "1 known · match it in the list"
+    timeout: 40000
+- assertVisible:
+    id: "batch-count"
+    text: "1 card"
+- assertNotVisible:
+    id: "picker-new"
+- takeScreenshot: results/d38-desk-known-camera
+- tapOn:
+    id: "stack-button"
+- extendedWaitUntil:
+    visible:
+      id: "stack-known-0"
+    timeout: 5000
+- takeScreenshot: results/d38-desk-known-stack
+- tapOn:
+    id: "stack-sheet-scrim"
+# the list: the match is offered, the row carries the badge
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible: "Same person as Harry Walker?"
+    timeout: 15000
+- assertVisible:
+    id: "row-known-.*"
+- takeScreenshot: results/d38-desk-known-list
+- tapOn:
+    id: "samep-hint-action"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-header"
+    timeout: 10000
+- assertVisible: "Your new scan stays as its own conversation in your lead list: nothing was lost."
+- hideKeyboard
+- back
+# decided: the offer and the badge are gone
+- extendedWaitUntil:
+    notVisible: "Same person as Harry Walker?"
+    timeout: 5000
+- assertNotVisible:
+    id: "row-known-.*"

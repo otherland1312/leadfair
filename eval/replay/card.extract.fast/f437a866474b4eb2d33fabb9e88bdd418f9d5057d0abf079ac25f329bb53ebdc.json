@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:59.697Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"Dr.-Ing.\",\"confidence\":0.95,\"evidence\":\"Dr.-Ing. Stefan Meyer\"},\"given_name\":{\"value\":\"Stefan\",\"confidence\":0.95,\"evidence\":\"Dr.-Ing. Stefan Meyer\"},\"family_name\":{\"value\":\"Meyer\",\"confidence\":0.95,\"evidence\":\"Dr.-Ing. Stefan Meyer\"},\"full_name\":{\"value\":\"Stefan Meyer\",\"confidence\":0.95,\"evidence\":\"Dr.-Ing. Stefan Meyer\"},\"job_title\":{\"value\":\"Technischer Leiter\",\"confidence\":0.95,\"evidence\":\"Technischer Leiter\"},\"department\":{\"value\":\"Forschung & Entwicklung\",\"confidence\":0.9,\"evidence\":\"Forschung & Entwicklung\"},\"company\":{\"value\":\"Rhein Verpackung G.m.b.H.\",\"confidence\":0.9,\"evidence\":\"Rhein Verpackung G.m.b.H.\"},\"street\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"website\":{\"value\":\"rhein-verpacku.example\",\"confidence\":0.8,\"evidence\":\"rhein-verpacku.example\"}},\"emails\":[{\"value\":\"stefan.meyer@rhein-verpacku.example\",\"confidence\":0.85,\"evidence\":\"E-Mail stefan.meyer@rhein-verpacku.example\"}],\"phones\":[{\"value\":\"+49 221 4710063\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +49 221 4710063\"},{\"value\":\"+49 171 3920007\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"Mobil +49 171 3920007\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 936,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 4567
+}

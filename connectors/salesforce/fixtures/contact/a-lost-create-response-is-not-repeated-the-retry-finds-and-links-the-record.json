@@ -1,0 +1,338 @@
+{
+ "name": "salesforce-contact: TST-032 REQ-F-062 a lost create response is not repeated: the retry finds and links the record",
+ "source": "simulator",
+ "meta": {
+  "seed": "44a2e58e",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.028Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992027"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName, LastName, Email, Title, Phone, MobilePhone, MailingStreet, MailingCity, MailingPostalCode, MailingCountry, LeadSource, OwnerId, AccountId, Leadfair_Id__c FROM Contact WHERE (Email = 'ct-44a2e58e-2@nefefedifefe-44a2.example.org' OR (LastName = 'Fischer2' AND FirstName = 'Sophie')) LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=1/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, Name, Website, BillingStreet, BillingCity, BillingPostalCode, BillingCountry, Leadfair_Id__c FROM Account WHERE (Name LIKE 'Nefefe%' OR Website LIKE '%nefefedifefe-44a2.example.org%') LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=2/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/composite",
+    "body": {
+     "allOrNone": true,
+     "compositeRequest": [
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Account",
+       "referenceId": "organization",
+       "body": {
+        "Name": "Nefefe Difefe 44a2 GmbH",
+        "Website": "https://www.nefefedifefe-44a2.example.org",
+        "BillingCity": "Hannover",
+        "BillingCountry": "Germany",
+        "Leadfair_Id__c": "44a2e58e-0000-4000-8000-000000000002"
+       }
+      },
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Contact",
+       "referenceId": "person",
+       "body": {
+        "FirstName": "Sophie",
+        "LastName": "Fischer2",
+        "Email": "ct-44a2e58e-2@nefefedifefe-44a2.example.org",
+        "Title": "Head of Engineering",
+        "MailingCity": "Hannover",
+        "MailingCountry": "Germany",
+        "LeadSource": "Trade Show",
+        "AccountId": "@{organization.id}",
+        "Leadfair_Id__c": "44a2e58e-0000-4000-8000-000000000002"
+       }
+      },
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Task",
+       "referenceId": "activity",
+       "body": {
+        "Subject": "Trade show lead: Contract Messe [lc-dc5a3025b61a]",
+        "Description": "Lead captured at Contract Messe (2026-11-28) by booth-1, source: card\nLead score: 80/100\nMarketing email consent: yes (2026-11-28T21:39:52.000Z, notice v1)\n\nInterest: Drives, Sensors\nBudget approved: yes\nTimeline: < 3 months\n\nRef: lc-dc5a3025b61a",
+        "WhoId": "@{person.id}",
+        "WhatId": "@{organization.id}",
+        "ActivityDate": "2026-11-28",
+        "Status": "Completed",
+        "Priority": "Normal"
+       }
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=3/15000"
+    },
+    "body": {
+     "compositeResponse": [
+      {
+       "body": {
+        "id": "001000000000001AAA",
+        "success": true,
+        "errors": []
+       },
+       "httpHeaders": {},
+       "httpStatusCode": 201,
+       "referenceId": "organization"
+      },
+      {
+       "body": {
+        "id": "003000000000002AAA",
+        "success": true,
+        "errors": []
+       },
+       "httpHeaders": {},
+       "httpStatusCode": 201,
+       "referenceId": "person"
+      },
+      {
+       "body": {
+        "id": "00T000000000003AAA",
+        "success": true,
+        "errors": []
+       },
+       "httpHeaders": {},
+       "httpStatusCode": 201,
+       "referenceId": "activity"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName, LastName, Email, Title, Phone, MobilePhone, MailingStreet, MailingCity, MailingPostalCode, MailingCountry, LeadSource, OwnerId, AccountId, Leadfair_Id__c FROM Contact WHERE (Leadfair_Id__c = '44a2e58e-0000-4000-8000-000000000002' OR Email = 'ct-44a2e58e-2@nefefedifefe-44a2.example.org' OR (LastName = 'Fischer2' AND FirstName = 'Sophie')) LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=4/15000"
+    },
+    "body": {
+     "totalSize": 1,
+     "done": true,
+     "records": [
+      {
+       "attributes": {
+        "type": "Contact",
+        "url": "/services/data/v62.0/sobjects/Contact/003000000000002AAA"
+       },
+       "Id": "003000000000002AAA",
+       "FirstName": "Sophie",
+       "LastName": "Fischer2",
+       "Email": "ct-44a2e58e-2@nefefedifefe-44a2.example.org",
+       "Title": "Head of Engineering",
+       "Phone": null,
+       "MobilePhone": null,
+       "MailingStreet": null,
+       "MailingCity": "Hannover",
+       "MailingPostalCode": null,
+       "MailingCountry": "Germany",
+       "LeadSource": "Trade Show",
+       "OwnerId": null,
+       "AccountId": "001000000000001AAA",
+       "Leadfair_Id__c": "44a2e58e-0000-4000-8000-000000000002"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Account/001000000000001AAA",
+    "query": {
+     "fields": "Id,Name,Website,BillingStreet,BillingCity,BillingPostalCode,BillingCountry,Leadfair_Id__c"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=5/15000"
+    },
+    "body": {
+     "attributes": {
+      "type": "Account",
+      "url": "/services/data/v62.0/sobjects/Account/001000000000001AAA"
+     },
+     "Id": "001000000000001AAA",
+     "Name": "Nefefe Difefe 44a2 GmbH",
+     "Website": "https://www.nefefedifefe-44a2.example.org",
+     "BillingStreet": null,
+     "BillingCity": "Hannover",
+     "BillingPostalCode": null,
+     "BillingCountry": "Germany",
+     "Leadfair_Id__c": "44a2e58e-0000-4000-8000-000000000002"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id FROM Task WHERE WhoId = '003000000000002AAA' AND Subject LIKE '%lc-dc5a3025b61a%' LIMIT 1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=6/15000"
+    },
+    "body": {
+     "totalSize": 1,
+     "done": true,
+     "records": [
+      {
+       "attributes": {
+        "type": "Task",
+        "url": "/services/data/v62.0/sobjects/Task/00T000000000003AAA"
+       },
+       "Id": "00T000000000003AAA"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, Email FROM Contact WHERE (Email = 'ct-44a2e58e-2@nefefedifefe-44a2.example.org') LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=7/15000"
+    },
+    "body": {
+     "totalSize": 1,
+     "done": true,
+     "records": [
+      {
+       "attributes": {
+        "type": "Contact",
+        "url": "/services/data/v62.0/sobjects/Contact/003000000000002AAA"
+       },
+       "Id": "003000000000002AAA",
+       "Email": "ct-44a2e58e-2@nefefedifefe-44a2.example.org"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Account/001000000000001AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=8/15000"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Contact/003000000000002AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=9/15000"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

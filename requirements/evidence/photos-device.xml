@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="48.367" timestamp="2026-11-30T19:00:01">
+    <testcase id="US-125/AC1 US-125/AC2 pick a profile photo (square crop, preview, use); own and colleague's photos in the team strip, cached offline after a restart; remove brings the fallback back" name="US-125/AC1 US-125/AC2 pick a profile photo (square crop, preview, use); own and colleague's photos in the team strip, cached offline after a restart; remove brings the fallback back" classname="US-125/AC1 US-125/AC2 pick a profile photo (square crop, preview, use); own and colleague's photos in the team strip, cached offline after a restart; remove brings the fallback back" file="apps/mobile/e2e/photos/us125-photo.yaml" time="48.354" timestamp="2026-11-30T19:00:01" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-125/AC1, US-125/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

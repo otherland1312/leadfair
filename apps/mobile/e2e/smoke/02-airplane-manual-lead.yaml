@@ -1,0 +1,75 @@
+# Airplane mode (REQ-F-035, TST-020; REQ-F-026, TST-019): type a lead, answer the questions,
+# record the visitor's spoken consent (one tap, D18), complete; kill the app; reconnect; the lead syncs.
+appId: app.leadfair.capture
+name: "US-207/AC1 airplane mode: capture, qualify, complete, survive a force-stop, upload on reconnect"
+tags:
+  - US-207/AC1
+---
+- runFlow: ../_harness/login-event.yaml
+- setAirplaneMode: enabled
+# camera first: "Type in" opens the lead form
+- tapOn:
+    id: "scan-typein"
+- tapOn:
+    id: "field-firstName"
+- inputText: "Maestro"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Offline"
+- tapOn:
+    id: "field-company"
+- inputText: "Airplane GmbH"
+- hideKeyboard
+- tapOn:
+    id: "lead-next"
+# questions: interest (multi, required), timeline, follow-up (single, required)
+- tapOn:
+    id: "q-interest-1"
+- tapOn:
+    id: "q-timeline-0"
+- tapOn:
+    id: "q-budget-0"
+- scrollUntilVisible:
+    element:
+      id: "q-followup-1"
+- tapOn:
+    id: "q-followup-1"
+- tapOn:
+    id: "lead-next"
+# the consent step shows no score any more; the spoken yes is one tap
+- assertNotVisible:
+    id: "lead-score"
+- tapOn:
+    id: "consent-yes"
+- tapOn:
+    id: "lead-complete"
+# completing returns to the camera; the list shows the lead as still on this phone
+- extendedWaitUntil:
+    visible:
+      id: "scan-done"
+    timeout: 10000
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible: "Maestro Offline"
+    timeout: 10000
+- assertVisible: "On phone"
+# the app is killed and restarted while offline: the lead is still there
+- stopApp
+- launchApp
+- runFlow:
+    when:
+      visible:
+        id: "event-pill"
+    commands:
+      - tapOn:
+          id: "scan-close"
+- extendedWaitUntil:
+    visible: "Maestro Offline"
+    timeout: 15000
+- assertVisible: "On phone"
+# network back: the lead leaves the phone and reaches the CRM
+- setAirplaneMode: disabled
+- extendedWaitUntil:
+    visible: "In CRM"
+    timeout: 90000

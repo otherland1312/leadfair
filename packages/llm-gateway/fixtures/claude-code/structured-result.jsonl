@@ -1,0 +1,2 @@
+{"type": "system", "subtype": "init", "model": "claude-haiku-5-5", "tools": ["StructuredOutput"]}
+{"type": "result", "subtype": "success", "is_error": false, "result": "{\"name\":\"Erika Muster\",\"company\":\"Muster GmbH\"}", "structured_output": {"name": "Erika Muster", "company": "Muster GmbH"}, "stop_reason": "tool_use", "api_error_status": null, "duration_api_ms": 885, "total_cost_usd": 0.0002753, "usage": {"input_tokens": 2, "output_tokens": 83, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 1168, "inference_geo": "global"}}

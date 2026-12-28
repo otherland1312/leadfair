@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:43:19.474Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"mgr inż.\",\"confidence\":0.9,\"evidence\":\"mgr inż. Krzysztof Kamińska\"},\"given_name\":{\"value\":\"Krzysztof\",\"confidence\":0.95,\"evidence\":\"mgr inż. Krzysztof Kamińska\"},\"family_name\":{\"value\":\"Kamińska\",\"confidence\":0.95,\"evidence\":\"mgr inż. Krzysztof Kamińska\"},\"full_name\":{\"value\":\"Krzysztof Kamińska\",\"confidence\":0.95,\"evidence\":\"mgr inż. Krzysztof Kamińska\"},\"job_title\":{\"value\":\"Inżynier Projektu\",\"confidence\":0.95,\"evidence\":\"Inżynier Projektu\"},\"department\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"company\":{\"value\":\"Mazowia Systemy S.A.\",\"confidence\":0.9,\"evidence\":\"Mazowia Systemy S.A.\"},\"street\":{\"value\":\"al. Jerozolimskie 100\",\"confidence\":0.95,\"evidence\":\"al. Jerozolimskie 100\"},\"postal_code\":{\"value\":\"31-002\",\"confidence\":0.95,\"evidence\":\"31-002 Kraków\"},\"city\":{\"value\":\"Kraków\",\"confidence\":0.95,\"evidence\":\"31-002 Kraków\"},\"country\":{\"value\":null,\"confidence\":0,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0,\"evidence\":null}},\"emails\":[{\"value\":\"krzysztofk@mazowia-systemy.example\",\"confidence\":0.92,\"evidence\":\"e-mail krzysztofk@mazowia-systemy.example\"}],\"phones\":[{\"value\":\"+48 209 153 002\",\"type\":\"landline\",\"confidence\":0.93,\"evidence\":\"tel. +48 209 153 002\"},{\"value\":\"+48 278 431 800\",\"type\":\"mobile\",\"confidence\":0.93,\"evidence\":\"kom. +48 278 431 800\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1550,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1793
+ },
+ "recordedLatencyMs": 9621
+}

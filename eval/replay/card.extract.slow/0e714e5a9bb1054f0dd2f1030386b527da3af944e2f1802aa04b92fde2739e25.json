@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:45:41.954Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"other\",\"language\":\"el\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Νικόλαος\",\"confidence\":0.97,\"evidence\":\"Νικόλαος Παπαδόπουλος\"},\"family_name\":{\"value\":\"Παπαδόπουλος\",\"confidence\":0.97,\"evidence\":\"Νικόλαος Παπαδόπουλος\"},\"full_name\":{\"value\":\"Νικόλαος Παπαδόπουλος\",\"confidence\":0.98,\"evidence\":\"Νικόλαος Παπαδόπουλος\"},\"job_title\":{\"value\":\"Διευθυντής Πωλήσεων\",\"confidence\":0.95,\"evidence\":\"Διευθυντής Πωλήσεων\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Αιγαίο Ενέργεια Α.Ε.\",\"confidence\":0.95,\"evidence\":\"Αιγαίο Ενέργεια Α.Ε.\"},\"street\":{\"value\":\"Λεωφ. Κηφισίας 44\",\"confidence\":0.95,\"evidence\":\"Λεωφ. Κηφισίας 44\"},\"postal_code\":{\"value\":\"151 25\",\"confidence\":0.95,\"evidence\":\"151 25 Μαρούσι\"},\"city\":{\"value\":\"Μαρούσι\",\"confidence\":0.95,\"evidence\":\"151 25 Μαρούσι\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.9,\"evidence\":null}},\"emails\":[{\"value\":\"n.papadopoulos@aigaio-energy.example\",\"confidence\":0.97,\"evidence\":\"n.papadopoulos@aigaio-energy.example\"}],\"phones\":[{\"value\":\"+30 205 061 3236\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"+30 205 061 3236\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 874,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2221
+ },
+ "recordedLatencyMs": 8186
+}

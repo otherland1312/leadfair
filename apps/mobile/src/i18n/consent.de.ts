@@ -1,0 +1,38 @@
+// Namensraum "consent". Gleiche Schlüssel wie consent.en.ts.
+import type { consentEn } from "./consent.en.ts";
+
+export const consentDe: Record<keyof typeof consentEn, string> = {
+  "consent.title": "Einwilligung",
+  "consent.ask": "Fragen Sie den Besucher:",
+  "consent.agrees": "Dem stimmt der Besucher zu:",
+  "consent.question.std": "Standardfrage: Ihr Datenschutz hat noch keine veröffentlicht.",
+  "consent.updated": "Der Wortlaut wurde aktualisiert. Erst die neue Fassung lesen, dann fragen.",
+  "consent.updated.show": "Neue Fassung zeigen",
+  "consent.override.title": "Eigene Antwort des Besuchers ändern?",
+  "consent.override.body": "Der Besucher hat am Bildschirm geantwortet. Auf das Gesagte ändern: {answer}?",
+  "consent.override.change": "Ändern",
+  "consent.override.keep": "Behalten",
+  "consent.noanswer": "Der Besucher hat das Telefon ohne Antwort zurückgegeben.",
+  "consent.withdraw": "Besucher widerruft Einwilligung",
+  "consent.withdrawn": "Widerrufen: keine E-Mails.",
+  "consent.addemail": "E-Mail-Adresse ergänzen",
+  "consent.speaks": "Sprache des Besuchers",
+  "consent.yes": "Ja",
+  "consent.no": "Nein",
+  "consent.answer": "Antwort des Besuchers",
+  "consent.yes.note": "Der Besucher bekommt eine E-Mail zur Bestätigung.",
+  "consent.yes.noemail": "Die Bestätigungs-E-Mail geht raus, sobald eine E-Mail-Adresse eingetragen ist.",
+  "consent.no.note": "Notiert: keine E-Mails.",
+  "consent.byvisitor": "Vom Besucher am Bildschirm beantwortet.",
+  "consent.version": "Veröffentlichte Fassung {version}",
+  "consent.draft": "Entwurf: Ihr Datenschutz hat noch keinen Text veröffentlicht.",
+  "consent.show": "Dem Besucher zeigen",
+  "consent.notice": "QR zu den Datenschutzhinweisen",
+  "consent.notice.nolink":
+    'Der veröffentlichte Hinweis nennt keine Datenschutzseite (z. B. "Datenschutzhinweise: https://…"). In der Konsole ergänzen.',
+  "consent.signed": "Vom Besucher unterschrieben.",
+  "consent.complete": "Lead abschließen",
+  "consent.done.online": "Lead abgeschlossen. Geht jetzt ans CRM.",
+  "consent.done.offline": "Lead abgeschlossen. Auf diesem Telefon gespeichert, wird online gesendet.",
+  "consent.noconsent": "Keine Einwilligung: Follow-up-E-Mails bleiben aus.",
+};

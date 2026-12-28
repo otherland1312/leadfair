@@ -1,0 +1,733 @@
+{
+ "$comment": "Latest usability review per ui story (schema: tools/trace/usability.ts). The reviews were run by an agent on the Android emulator and on the console in a browser, and re-checked after fixes.",
+ "US-110": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-111": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-112": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-113": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-116": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-117": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-118": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-121": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 2
+  }
+ },
+ "US-122": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-133": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-201": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-202": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-203": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-203b": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-204": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-205": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-206": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-207": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-208": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-209": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-210a": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-211": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-212": {
+  "result": "pass",
+  "date": "2026-12-06",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-213": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-214": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-216": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-218": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-219": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-221": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 2
+  }
+ },
+ "US-222": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-223": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-230": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-231": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-232": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-233": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-235": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-301": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 2
+  }
+ },
+ "US-302": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-303": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-311": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-312": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-315": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-316": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-331": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-332": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-334": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-336": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-341": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-344": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 2
+  }
+ },
+ "US-351": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 2
+  }
+ },
+ "US-356": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-242": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-401": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-404": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-405": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-411": {
+  "result": "pass",
+  "date": "2026-11-30",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-413": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-415": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-416": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-421": {
+  "result": "pass",
+  "date": "2026-11-29",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-352": {
+  "result": "pass",
+  "date": "2026-12-01",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-248": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-261": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-346": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-249": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 2
+  }
+ },
+ "US-210": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-229": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 2
+  }
+ },
+ "US-241": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-246": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-247": {
+  "result": "pass",
+  "date": "2026-12-04",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ },
+ "US-124": {
+  "result": "pass",
+  "date": "2026-12-05",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-125": {
+  "result": "pass",
+  "date": "2026-12-05",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 1
+  }
+ },
+ "US-417": {
+  "result": "pass",
+  "date": "2026-12-05",
+  "reviewer": "agent",
+  "findings": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 0
+  }
+ }
+}

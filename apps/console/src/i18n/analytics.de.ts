@@ -1,0 +1,40 @@
+// Namensraum "analytics". Gleiche Schlüssel wie analytics.en.ts.
+import type { analyticsEn } from "./analytics.en.ts";
+
+export const analyticsDe: Record<keyof typeof analyticsEn, string> = {
+  "an.title": "Live-Auswertung",
+  "an.updated": "Stand {t} · aktualisiert alle 15 s",
+  "an.total": "Leads",
+  "an.lastHour": "Letzte Stunde",
+  "an.today": "Heute",
+  "an.hot": "Score 70+",
+  "an.bySync": "CRM-Status",
+  "an.byUser": "Pro Person",
+  "an.bySource": "Pro Quelle",
+  "an.byEvent": "Pro Event",
+  "an.empty": "Noch keine abgeschlossenen Leads.",
+  "an.st.title": "Statistik pro Person",
+  "an.st.sub":
+    "Live-Zahlen und Debriefing zeigen Summen für das Team. Zahlen pro Person sind aus, weil sie Mitarbeitende überwachen können (Betriebsrat, § 87 BetrVG).",
+  "an.st.on": "Zahlen pro Person sind eingeschaltet.",
+  "an.st.off": "Zahlen pro Person sind aus (nur Teamsummen).",
+  "an.st.enable": "Zahlen pro Person einschalten",
+  "an.st.disable": "Zahlen pro Person ausschalten",
+  "an.st.note": "Grundlage (z. B. Betriebsvereinbarung vom 10.01.2027)",
+  "an.st.ownerOnly": "Nur eine Inhaberin oder ein Inhaber des Arbeitsbereichs kann das ändern.",
+  "an.st.info": "Einseitige Beschreibung für Betriebsrat und Datenschutzbeauftragte",
+  "an.st.changed": "Geändert {t} von {who}",
+  "an.debrief": "Debriefing",
+  "an.aLeads": "Beste Stufe",
+  "an.promisesOpen": "Offene Zusagen",
+  "an.unassigned": "Ohne Zuständigen",
+  "an.inCrm": "Im CRM",
+  "an.byType": "Heute nach Kontaktart",
+  "an.byRating": "Heute nach Einschätzung",
+  "an.teamOnly": "Nur Teamsummen. Zahlen pro Person sind ausgeschaltet.",
+  "an.teamOnlyLink": "Statistik-Einstellungen",
+  "an.none": "nicht gesetzt",
+  "an.st.onSince": "Zahlen pro Person sind seit {t} eingeschaltet; Grundlage: {note}",
+  "an.st.subOn":
+    "Live-Zahlen zeigen Gespräche pro angemeldeter Person. Erfassungen auf einem gemeinsamen Gerät erscheinen als ein Gerät.",
+};

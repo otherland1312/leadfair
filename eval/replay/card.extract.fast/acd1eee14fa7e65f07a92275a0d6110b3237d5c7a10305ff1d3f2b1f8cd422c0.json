@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:51.878Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Amelia\",\"confidence\":0.95,\"evidence\":\"AMELIA THOMPSON\"},\"family_name\":{\"value\":\"Thompson\",\"confidence\":0.95,\"evidence\":\"AMELIA THOMPSON\"},\"full_name\":{\"value\":\"Amelia Thompson\",\"confidence\":0.95,\"evidence\":\"AMELIA THOMPSON\"},\"job_title\":{\"value\":\"Procurement Manager\",\"confidence\":0.95,\"evidence\":\"Procurement Manager\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Harbour Components Limited\",\"confidence\":0.95,\"evidence\":\"Harbour Components Limited\"},\"street\":{\"value\":\"Unit 7, Harbour Park\",\"confidence\":0.95,\"evidence\":\"Unit 7, Harbour Park\"},\"postal_code\":{\"value\":\"LS1 4AP\",\"confidence\":0.93,\"evidence\":\"Leeds LS1 4AP\"},\"city\":{\"value\":\"Leeds\",\"confidence\":0.95,\"evidence\":\"Leeds LS1 4AP\"},\"country\":{\"value\":\"United Kingdom\",\"confidence\":0.95,\"evidence\":\"United Kingdom\"},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"ameliat@harbour-componen.example\",\"confidence\":0.9,\"evidence\":\"E ameliat@harbour-componen.example\"}],\"phones\":[{\"value\":\"+44 20 7946 0259\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +44 20 7946 0259\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1136,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 5882
+}

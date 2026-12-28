@@ -1,0 +1,8 @@
+{
+  "provenance": "constructed from the Messages API error reference; not recorded live",
+  "response": {
+    "status": 400,
+    "headers": { "content-type": "application/json", "request-id": "req_fixture_400" },
+    "body": { "type": "error", "error": { "type": "invalid_request_error", "message": "thinking.type.disabled is not supported for this model" } }
+  }
+}

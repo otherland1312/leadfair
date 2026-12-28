@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T16:28:01.223Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Friederike\",\"confidence\":0.97,\"evidence\":\"Friederike Haas\"},\"family_name\":{\"value\":\"Haas\",\"confidence\":0.97,\"evidence\":\"Friederike Haas\"},\"full_name\":{\"value\":\"Friederike Haas\",\"confidence\":0.97,\"evidence\":\"Friederike Haas\"},\"job_title\":{\"value\":\"Leiterin Vertrieb DACH\",\"confidence\":0.95,\"evidence\":\"Leiterin Vertrieb DACH\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"Haas Fördertechnik GmbH\",\"confidence\":0.95,\"evidence\":\"Haas Fördertechnik GmbH\"},\"street\":{\"value\":null,\"confidence\":0.8,\"evidence\":\"Messe Nordstadt, Halle 17, Stand B44\"},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.7,\"evidence\":\"Messe Nordstadt, Halle 17, Stand B44\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"f.haas@haas-foerdertechnik.example\",\"confidence\":0.9,\"evidence\":\"f.haas@haas-foerdertechnik.example\"}],\"phones\":[{\"value\":\"089 99998084\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"Tel. 089 99998084\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1283,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2354
+ },
+ "recordedLatencyMs": 6766
+}

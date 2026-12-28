@@ -1,0 +1,8 @@
+packages:
+  - "packages/*"
+  - "connectors/*"
+  - "apps/*"
+  - "eval"
+allowBuilds:
+  esbuild: true
+  protobufjs: false # postinstall only prints a version notice

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:54.809Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Andreas\",\"confidence\":0.98,\"evidence\":\"Andreas Gruber\"},\"family_name\":{\"value\":\"Gruber\",\"confidence\":0.98,\"evidence\":\"Andreas Gruber\"},\"full_name\":{\"value\":\"Andreas Gruber\",\"confidence\":0.98,\"evidence\":\"Andreas Gruber\"},\"job_title\":{\"value\":\"Verkaufsleiter\",\"confidence\":0.97,\"evidence\":\"Verkaufsleiter\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Alpin Anlagenbau GmbH\",\"confidence\":0.97,\"evidence\":\"Alpin Anlagenbau GmbH\"},\"street\":{\"value\":\"Mariahilfer Straße 45\",\"confidence\":0.97,\"evidence\":\"Mariahilfer Straße 45\"},\"postal_code\":{\"value\":\"1060\",\"confidence\":0.95,\"evidence\":\"A-1060 Wien\"},\"city\":{\"value\":\"Wien\",\"confidence\":0.97,\"evidence\":\"A-1060 Wien\"},\"country\":{\"value\":\"A\",\"confidence\":0.7,\"evidence\":\"A-1060 Wien\"},\"website\":{\"value\":\"www.alpin-anlagenb.example\",\"confidence\":0.93,\"evidence\":\"www.alpin-anlagenb.example\"}},\"emails\":[{\"value\":\"gruber@alpin-anlagenb.example\",\"confidence\":0.95,\"evidence\":\"E-Mail gruber@alpin-anlagenb.example\"}],\"phones\":[{\"value\":\"+43 20 959 7392\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +43 20 959 7392\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 827,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1746
+ },
+ "recordedLatencyMs": 12515
+}

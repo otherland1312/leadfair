@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:03.258Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":\"mgr inż.\",\"confidence\":0.95,\"evidence\":\"mgr inż. Tomasz Wróblewski\"},\"given_name\":{\"value\":\"Tomasz\",\"confidence\":0.95,\"evidence\":\"mgr inż. Tomasz Wróblewski\"},\"family_name\":{\"value\":\"Wróblewski\",\"confidence\":0.95,\"evidence\":\"mgr inż. Tomasz Wróblewski\"},\"full_name\":{\"value\":\"Tomasz Wróblewski\",\"confidence\":0.95,\"evidence\":\"mgr inż. Tomasz Wróblewski\"},\"job_title\":{\"value\":\"Kierownik Projektu\",\"confidence\":0.95,\"evidence\":\"Kierownik Projektu\"},\"department\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"company\":{\"value\":\"ElektroBud Sp. z o.o.\",\"confidence\":0.95,\"evidence\":\"ElektroBud Sp. z o.o.\"},\"street\":{\"value\":\"ul. Grunwaldzka 182\",\"confidence\":0.95,\"evidence\":\"ul. Grunwaldzka 182\"},\"postal_code\":{\"value\":\"60-166\",\"confidence\":0.95,\"evidence\":\"60-166 Poznań\"},\"city\":{\"value\":\"Poznań\",\"confidence\":0.95,\"evidence\":\"60-166 Poznań\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"elektrobud.example\",\"confidence\":0.85,\"evidence\":\"elektrobud.example\"}},\"emails\":[{\"value\":\"t.wroblewski@elektrobud.example\",\"confidence\":0.85,\"evidence\":\"t.wroblewski@elektrobud.example\"},{\"value\":\"biuro@elektrobud.example\",\"confidence\":0.85,\"evidence\":\"biuro@elektrobud.example\"}],\"phones\":[{\"value\":\"278 968 024\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"kom. 278 968 024\"},{\"value\":\"201 215 942\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"tel. 201 215 942\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 985,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2341
+ },
+ "recordedLatencyMs": 9868
+}

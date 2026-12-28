@@ -1,0 +1,7 @@
+{
+  "name": "leadfair-design-harness-deps",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "description": "Harness-only dependency of the component gallery (tools/design) (not part of the app build)",
+  "dependencies": { "react-native-web": "0.21.2" }
+}

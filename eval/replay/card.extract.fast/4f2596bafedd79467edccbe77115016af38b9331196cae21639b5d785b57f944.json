@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:50.329Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Felix\",\"confidence\":0.95,\"evidence\":\"Felix Schneider\"},\"family_name\":{\"value\":\"Schneider\",\"confidence\":0.95,\"evidence\":\"Felix Schneider\"},\"full_name\":{\"value\":\"Felix Schneider\",\"confidence\":0.95,\"evidence\":\"Felix Schneider\"},\"job_title\":{\"value\":\"Produktmanagerin\",\"confidence\":0.9,\"evidence\":\"Produktmanagerin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Lindner Antriebstechnik GmbH\",\"confidence\":0.95,\"evidence\":\"Lindner Antriebstechnik GmbH\"},\"street\":{\"value\":\"Lindenallee 3a\",\"confidence\":0.9,\"evidence\":\"Lindenallee 3a\"},\"postal_code\":{\"value\":\"20095\",\"confidence\":0.9,\"evidence\":\"20095 Hamburg\"},\"city\":{\"value\":\"Hamburg\",\"confidence\":0.9,\"evidence\":\"20095 Hamburg\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.lindner-antriebs.example\",\"confidence\":0.9,\"evidence\":\"www.lindner-antriebs.example\"}},\"emails\":[{\"value\":\"f.schneider@lindner-antriebs.example\",\"confidence\":0.9,\"evidence\":\"E-Mail f.schneider@lindner-antriebs.example\"}],\"phones\":[{\"value\":\"+49 30 23125271\",\"type\":\"landline\",\"confidence\":0.8,\"evidence\":\"Tel. +49 30 23125271\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 844,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 5262
+}

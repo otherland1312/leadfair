@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:49:17.208Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Hugo\",\"confidence\":0.97,\"evidence\":\"Hugo Dubois\"},\"family_name\":{\"value\":\"Dubois\",\"confidence\":0.97,\"evidence\":\"Hugo Dubois\"},\"full_name\":{\"value\":\"Hugo Dubois\",\"confidence\":0.97,\"evidence\":\"Hugo Dubois\"},\"job_title\":{\"value\":\"Chef de projet\",\"confidence\":0.95,\"evidence\":\"Chef de projet\"},\"department\":{\"value\":\"Direction des achats\",\"confidence\":0.9,\"evidence\":\"Direction des achats\"},\"company\":{\"value\":\"Lyonnaise Systèmes SARL\",\"confidence\":0.95,\"evidence\":\"Lyonnaise Systèmes SARL\"},\"street\":{\"value\":\"45 avenue des Champs\",\"confidence\":0.95,\"evidence\":\"45 avenue des Champs\"},\"postal_code\":{\"value\":\"69002\",\"confidence\":0.95,\"evidence\":\"69002 Lyon\"},\"city\":{\"value\":\"Lyon\",\"confidence\":0.95,\"evidence\":\"69002 Lyon\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.lyonnaise-systemes.example\",\"confidence\":0.93,\"evidence\":\"www.lyonnaise-systemes.example\"}},\"emails\":[{\"value\":\"hugo.dubois@lyonnaise-systemes.example\",\"confidence\":0.95,\"evidence\":\"Courriel hugo.dubois@lyonnaise-systemes.example\"}],\"phones\":[{\"value\":\"+33 5 36 49 57 13\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"Tél. +33 5 36 49 57 13\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 873,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1790
+ },
+ "recordedLatencyMs": 6795
+}

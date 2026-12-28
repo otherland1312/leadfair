@@ -1,0 +1,2019 @@
+[DOCUMENT]
+MID: 4c1f0d7e2a9b4e51b6f3a8d2c7e90001
+TITLE: LeadFair requirements
+OPTIONS:
+  VIEW_STYLE: Table
+  NODE_IN_TOC: True
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: TEXT
+  FIELDS:
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ACCEPTANCE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: PRIORITY
+    TYPE: SingleChoice(Must, Should, Could, Won't)
+    REQUIRED: True
+  - TITLE: MVP
+    TYPE: SingleChoice(yes, later, no)
+    REQUIRED: True
+  - TITLE: VERIFY
+    TYPE: SingleChoice(test, inspection, analysis, demo)
+    REQUIRED: True
+
+[TEXT]
+STATEMENT: >>>
+What LeadFair shall do, with one acceptance criterion per requirement. PRIORITY is MoSCoW. MVP says whether the
+requirement belongs to the first product (yes), to a later release (later) or is not planned (no). VERIFY says how it is
+checked. A statement that starts with **Deferred** is not built yet and names its target round. **As built** notes say
+how the running code meets the requirement. Tests name the requirement they prove (for example REQ-F-002) and the
+trace gate (tools/trace/trace.ts) checks that every cited id exists here.
+<<<
+
+[[SECTION]]
+TITLE: Setup and configuration
+
+[REQUIREMENT]
+UID: REQ-F-001
+TITLE: Self-serve sign-up creates an EU-hosted workspace with no vendor action
+STATEMENT: >>>
+Self-serve sign-up creates an EU-hosted workspace with no vendor action **As built:** sign-up by e-mail sign-in link (console), workspace shows "Hosted in the EU (Germany)" (US-110); Zitadel OIDC remains the company login
+<<<
+ACCEPTANCE: >>>
+Given a new email address, when the user completes sign-up, then the workspace accepts a first login in ≤ 120 s, its region is EU, and no support ticket is created
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-002
+TITLE: CRM connection via OAuth for Salesforce and HubSpot
+STATEMENT: >>>
+CRM connection via OAuth for Salesforce and HubSpot
+<<<
+ACCEPTANCE: >>>
+Given admin credentials for a Salesforce or HubSpot sandbox, when the admin connects, then the object and field list loads in ≤ 30 s and a test lead is written and read back
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-003
+TITLE: Field-mapping editor with a default mapping per CRM (standard lead/contact fields preset)
+STATEMENT: >>>
+Field-mapping editor with a default mapping per CRM (standard lead/contact fields preset)
+<<<
+ACCEPTANCE: >>>
+Given a connected CRM, when the admin opens mapping, then all standard contact fields are mapped by default and every questionnaire field can be mapped to a CRM field of a compatible type
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-004
+TITLE: Mapping dry-run against the CRM (types, picklists, required fields)
+STATEMENT: >>>
+Mapping dry-run against the CRM (types, picklists, required fields)
+<<<
+ACCEPTANCE: >>>
+Given a mapping with a type mismatch and a missing required CRM field, when the admin runs the dry-run, then both errors are listed per field and publishing is blocked
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-005
+TITLE: Create an event manually or by cloning a past event (questionnaire, badge settings, templates and staff are optional copies)
+STATEMENT: >>>
+Create an event manually or by cloning a past event (questionnaire, badge settings, templates and staff are optional copies)
+<<<
+ACCEPTANCE: >>>
+Given event A, when the manager clones it with all options, then event B has equal questionnaire, badge settings and staff, and a new ID and date range
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-006
+TITLE: Guided setup checklist with exactly 6 steps (order per D10): (1) create event, (2) build questionnaire, (3) connect CRM — skippable, CSV fallback, can be done later, (4) confirm mapping, (5) invite ≥ 1 staff, (6) write a test lead. Badge source is an optional 7th step
+STATEMENT: >>>
+Guided setup checklist with exactly 6 steps (order per D10): (1) create event, (2) build questionnaire, (3) connect CRM — skippable, CSV fallback, can be done later, (4) confirm mapping, (5) invite ≥ 1 staff, (6) write a test lead. Badge source is an optional 7th step
+<<<
+ACCEPTANCE: >>>
+Given a new workspace, when the admin follows the checklist, then each of the 6 steps shows done/open, step 6 writes a test lead into the CRM, and a moderated session (not CI) records the completion time
+<<<
+PRIORITY: Should
+MVP: yes
+VERIFY: demo
+
+[REQUIREMENT]
+UID: REQ-F-007
+TITLE: Branding per event: 1 logo (PNG/SVG ≤ 1 MB) and 2 colours (primary, accent) applied to the app event header, the kiosk start screen and email templates
+STATEMENT: >>>
+Branding per event: 1 logo (PNG/SVG ≤ 1 MB) and 2 colours (primary, accent) applied to the app event header, the kiosk start screen and email templates
+<<<
+ACCEPTANCE: >>>
+Given logo L and colours P/A, when the event header, kiosk start screen and email preview render, then the screenshot test finds L, and P/A appear as the CSS/theme values
+<<<
+PRIORITY: Could
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-008
+TITLE: AI-suggested field mapping, confirmed by the admin
+STATEMENT: >>>
+AI-suggested field mapping, confirmed by the admin
+<<<
+ACCEPTANCE: >>>
+Given the reference schema set (4 CRMs, ≥ 200 fields, answer key per REQ-NF-066), when suggestions run offline, then ≥ 85% equal the answer key, and no suggestion is active before admin confirmation
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-009
+TITLE: CRM connection for Pipedrive and Microsoft Dynamics 365
+STATEMENT: >>>
+CRM connection for Pipedrive and Microsoft Dynamics 365
+<<<
+ACCEPTANCE: >>>
+Same AC as REQ-F-002 for Pipedrive and Dynamics 365 sandboxes
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-114
+TITLE: CRM connection for SAP Sales Cloud V2
+STATEMENT: >>>
+CRM connection for SAP Sales Cloud V2
+<<<
+ACCEPTANCE: >>>
+Same AC as REQ-F-002 for an SAP Sales Cloud V2 tenant
+<<<
+PRIORITY: Could
+MVP: no
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-115
+TITLE: Event creation from an official trade-show list and from a master event
+STATEMENT: >>>
+Event creation from an official trade-show list and from a master event
+<<<
+ACCEPTANCE: >>>
+Given a show on the list, when the manager selects it, then name, venue, dates and time zone are prefilled
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Questionnaires
+
+[REQUIREMENT]
+UID: REQ-F-010
+TITLE: Builder with field types text, textarea, number, date/time, single/multi choice, signature, photo. MVP scope: text, single/multi choice, signature, photo; the other types later
+STATEMENT: >>>
+Builder with field types text, textarea, number, date/time, single/multi choice, signature, photo. MVP scope: text, single/multi choice, signature, photo; the other types later. **Amended D18:** the signature type is optional extra evidence; it never gates consent or completion
+<<<
+ACCEPTANCE: >>>
+Given a questionnaire with one field of each MVP type, when it is opened on iOS, Android and web, then each field renders, accepts input, and maps to a CRM field
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-011
+TITLE: Conditional logic: show/hide and required-if, nesting depth ≥ 3
+STATEMENT: >>>
+Conditional logic: show/hide and required-if, nesting depth ≥ 3
+<<<
+ACCEPTANCE: >>>
+Given rule "show Q2 if Q1 = A", when the user selects A, then Q2 appears, and when the user selects B, then Q2 is hidden and its value is not exported; the rule-engine conformance suite passes 100% on device and server
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-012
+TITLE: Required (blocks completion and export) vs. important (warns only)
+STATEMENT: >>>
+Required (blocks completion and export) vs. important (warns only)
+<<<
+ACCEPTANCE: >>>
+Given an empty required field and an empty important field, when the user completes the report, then completion is blocked for the required field and only a warning is shown for the important field
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-013
+TITLE: Question library and reusable blocks across events
+STATEMENT: >>>
+**Deferred: pilot (US-112c.** Question library and reusable blocks across events
+<<<
+ACCEPTANCE: >>>
+Given a library block used in 2 events, when the admin edits it, then the admin is offered propagation and the chosen events show the new version
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-014
+TITLE: AI translation of questionnaires into ≥ 30 languages, reviewable per string
+STATEMENT: >>>
+**Deferred: R+1 (US-225, US-234).** AI translation of questionnaires into ≥ 30 languages, reviewable per string
+<<<
+ACCEPTANCE: >>>
+Given a DE questionnaire, when the admin translates it to FR, then each string is flagged "machine" until a person edits or approves it
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-015
+TITLE: Import questionnaire from Excel/CSV
+STATEMENT: >>>
+Import questionnaire from Excel/CSV
+<<<
+ACCEPTANCE: >>>
+Given the reference file with 50 questions, when it is imported, then 50 questions with the correct types exist and 0 manual fixes are needed
+<<<
+PRIORITY: Could
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-016
+TITLE: Questionnaire versioning for live events; each report keeps its version
+STATEMENT: >>>
+**Deferred: pilot (US-363).** Questionnaire versioning for live events; each report keeps its version
+<<<
+ACCEPTANCE: >>>
+Given report R on version 1, when the questionnaire changes to version 2, then R still exports with the version 1 mapping
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Capture
+
+[REQUIREMENT]
+UID: REQ-F-020
+TITLE: One mobile app (iOS, Android) for all capture modes and kiosk; the web app is the admin/back-office dashboard. MVP scope: mobile capture app + web dashboard; web capture later
+STATEMENT: >>>
+One mobile app (iOS, Android) for all capture modes and kiosk; the web app is the admin/back-office dashboard. MVP scope: mobile capture app + web dashboard; web capture later. **As built:** the online-only web capture page was removed, the console is the web UI; iOS build not compiled or run **[uncertain until iOS round]**
+<<<
+ACCEPTANCE: >>>
+Given the release build, when each MVP capture flow ( QR) is run, then no second app is needed
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-F-021
+TITLE: Business-card scan into structured fields with per-field confidence; front and back
+STATEMENT: >>>
+Business-card scan into structured fields with per-field confidence; front and back. **Amended D15:** on-device text recognition (ML Kit on Android, Apple Vision on iOS) pre-fills fields offline; the app detects the card, crops it and corrects perspective, so only the card image is stored; sharpness-based auto-capture; the OCR text goes with the image to the server extraction (SPEC-08). Back side: **Deferred: R+1 (US-202b)**
+<<<
+ACCEPTANCE: >>>
+Given a card image, when the user scans it, then name, company, title, email, phone, address and website are filled with a confidence in [0,1] per field, and fields with confidence < 0.85 (default; tenant-configurable 0.50–0.99) are highlighted and sent to the review queue (REQ-F-071) and the stored image contains the card only (crop IoU checked on a held-out set, US-202)
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-022
+TITLE: Generic badge/QR decoder: vCard, MeCard, URL, provider ID; configured by the admin with a pattern and an optional API lookup, no code
+STATEMENT: >>>
+Generic badge/QR decoder: vCard, MeCard, URL, provider ID; configured by the admin with a pattern and an optional API lookup, no code
+<<<
+ACCEPTANCE: >>>
+Given a sample badge QR and a documented lookup API, when an admin with no coding uses the source wizard, then the source is configured and the sample decodes to fields in ≤ 30 min
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-023
+TITLE: Badge-provider adapter contract (SDK) and 1 built-in adapter at MVP (≥ 3 later); failed lookups are queued and resolved without a rescan
+STATEMENT: >>>
+Badge-provider adapter contract (SDK) and 1 built-in adapter at MVP (≥ 3 later); failed lookups are queued and resolved without a rescan. **As built:** pretix adapter verified with recorded fixtures only (no live sandbox); organiser exports are imported instead (REQ-F-125, D22 (2)); live LeadSuccess lookup **Deferred: R+1 (US-116b)**
+<<<
+ACCEPTANCE: >>>
+Given the provider is unreachable, when a badge is scanned, then the raw code is stored, and when the provider is reachable again, then the fields are filled with no rescan; the adapter contract suite passes
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-024
+TITLE: Quick Scan: rapid serial scans, questionnaire later
+STATEMENT: >>>
+Quick Scan: rapid serial scans, questionnaire later
+<<<
+ACCEPTANCE: >>>
+Given Quick Scan mode on the reference mid-range phone, when the user scans 40 badges, then ≥ 20 scans/min are stored with no dropped scan
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-025
+TITLE: NFC read (NDEF vCard/URL)
+STATEMENT: >>>
+NFC read (NDEF vCard/URL)
+<<<
+ACCEPTANCE: >>>
+Given an NDEF vCard tag, when the user taps it, then the fields are filled
+<<<
+PRIORITY: Could
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-026
+TITLE: Manual entry of a contact
+STATEMENT: >>>
+Manual entry of a contact
+<<<
+ACCEPTANCE: >>>
+Given no scan source, when the user types the fields, then a report is created with source = manual
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-116
+TITLE: Pick an existing CRM record as the basis for a report (cached recent records available offline)
+STATEMENT: >>>
+**Deferred: pilot (US-210) / later (US-252).** Pick an existing CRM record as the basis for a report (cached recent records available offline)
+<<<
+ACCEPTANCE: >>>
+Given online access, when the user searches the CRM, then results appear in ≤ 2 s; given offline, then the ≥ 200 most recent cached records are searchable
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-027
+TITLE: Voice capture: dictation mapped to questionnaire fields, prompts for missing required fields, summary text
+STATEMENT: >>>
+**Deferred: pilot (US-224 audio memo; the transcript becomes a note entry).** Voice capture: dictation mapped to questionnaire fields, prompts for missing required fields, summary text
+<<<
+ACCEPTANCE: >>>
+Given the 50-dictation DE/EN test set (provenance per REQ-NF-066), when each is processed, then field-mapping micro-F1 ≥ 0.90 and every missing required field gets a prompt
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-028
+TITLE: Voice records only the staff dictation, never the visitor conversation; audio is deleted after transcription by default
+STATEMENT: >>>
+**Deferred: pilot (US-224).** Voice records only the staff dictation, never the visitor conversation; audio is deleted after transcription by default. **Open conflict [needs decision]:** US-224 keeps an audio memo until it is transcribed; check that the default retention ("deleted after transcription") still holds when the memo is recorded offline
+<<<
+ACCEPTANCE: >>>
+Given default settings, when a dictation is processed, then 0 audio objects remain in storage after ≤ 5 min, and any change to the retention setting appears in the audit log
+<<<
+PRIORITY: Must
+MVP: later
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-F-029
+TITLE: Kiosk mode: locked self-registration, consent screen, idle reset, no access to other reports
+STATEMENT: >>>
+**Deferred: later (US-215); counter tablet without sign-in R+1 (US-243).** Kiosk mode: locked self-registration, consent screen, idle reset, no access to other reports
+<<<
+ACCEPTANCE: >>>
+Given kiosk mode, when the device is idle for 60 s, then the form resets; when the kiosk session calls any report-read API, then the API returns 403
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-030
+TITLE: Enrichment on capture: website, official company name, main phone, address, suggested email from the domain pattern; shown as suggestions
+STATEMENT: >>>
+**Deferred: pilot (US-317, enrich and score after the fair).** Enrichment on capture: website, official company name, main phone, address, suggested email from the domain pattern; shown as suggestions
+<<<
+ACCEPTANCE: >>>
+Given name + company, when enrichment runs, then each value is marked "enriched (source)" and is not saved before confirmation unless a tenant rule enables auto-apply
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-031
+TITLE: Photo and file attachments per report
+STATEMENT: >>>
+**Deferred: pilot (US-221b).** Photo and file attachments per report
+<<<
+ACCEPTANCE: >>>
+Given a report with 2 photos, when it syncs, then both appear as attachments on the CRM record (where the CRM supports it)
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-032
+TITLE: Hand-over of a report to a colleague
+STATEMENT: >>>
+**Deferred: R+1 (US-241, US-417).** Hand-over of a report to a colleague
+<<<
+ACCEPTANCE: >>>
+Given user A hands report R to B online, when A confirms, then B gets a push in ≤ 10 s and the audit log records the change of owner
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-033
+TITLE: Create a report from an image in the gallery or the share sheet
+STATEMENT: >>>
+Create a report from an image in the gallery or the share sheet. **Amended D15:** raised to MVP and built (US-212, gallery / share-sheet import and desk batch)
+<<<
+ACCEPTANCE: >>>
+Given a card image in the gallery, when the user shares it to the app, then a report with the extracted fields is created
+<<<
+PRIORITY: Could
+MVP: yes
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Offline
+
+[REQUIREMENT]
+UID: REQ-F-035
+TITLE: All MVP capture, questionnaire and edit flows work with no network in the native apps (web capture is online-only)
+STATEMENT: >>>
+All MVP capture, questionnaire and edit flows work with no network in the native apps (web capture is online-only)
+<<<
+ACCEPTANCE: >>>
+Given airplane mode, when the user runs (decode only), (QR) and manual entry, then each report is stored, and it persists after the app is killed and restarted
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-036
+TITLE: On-device card OCR when offline; on reconnect, the server extraction runs again and the differences are offered
+STATEMENT: >>>
+On-device card OCR when offline; on reconnect, the server extraction runs again and the differences are offered. **Amended D15:** raised to MVP and built (US-203b); Android only so far, iOS side not compiled **[uncertain]**
+<<<
+ACCEPTANCE: >>>
+Given an offline scan, when the device reconnects, then the server result is computed and each changed field is shown as a suggestion, not applied silently
+<<<
+PRIORITY: Should
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-037
+TITLE: Background sync with a status per report: local, queued, synced, CRM-written, error. MVP conflict rule: per-field last-writer-wins, and the overwritten value is kept and flagged (review = REQ-F-038, later)
+STATEMENT: >>>
+Background sync with a status per report: local, queued, synced, CRM-written, error. MVP conflict rule: per-field last-writer-wins, and the overwritten value is kept and flagged (review = REQ-F-038, later). **Amended D21:** notes are not one LWW field; they are an append-only log (REQ-F-118). Status `csv_only` added for a conversation without a person and no CRM account (sync contract 1.3)
+<<<
+ACCEPTANCE: >>>
+Given 1,000 reports created offline, when the device reconnects, then all 1,000 reach "synced" and each status change is visible in the app; and given one field edited on 2 devices, when both sync, then the later write wins and the earlier value is stored with a conflict flag
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-038
+TITLE: Field-level conflict handling for edits on two devices
+STATEMENT: >>>
+Field-level conflict handling for edits on two devices
+<<<
+ACCEPTANCE: >>>
+Given the same report edited on 2 devices offline, when both sync, then a conflict review item exists and neither value is lost
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-039
+TITLE: Encrypted local store and remote wipe for a lost device
+STATEMENT: >>>
+Encrypted local store and remote wipe for a lost device. **As built:** remote wipe built and run on the emulator (US-411); SQLCipher encryption not verified on a real device (TST-022/023) **[uncertain]**
+<<<
+ACCEPTANCE: >>>
+Given a wipe command, when the device next connects, then the local store is empty; and given the device file system is read directly, then report data is not readable in plain text
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Qualification and scoring
+
+[REQUIREMENT]
+UID: REQ-F-040
+TITLE: Rule-based lead score 0–100 from answers and fields (weighted rules), included in the base plan
+STATEMENT: >>>
+Rule-based lead score 0–100 from answers and fields (weighted rules), included in the base plan. **Amended D22 (4):** the computed score is a hint beside the person's A/B/C rating (REQ-F-120), never instead of it
+<<<
+ACCEPTANCE: >>>
+Given rule weights and the scoring fixture set, when reports complete, then each score equals the expected value, and device and server give the same score
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-041
+TITLE: AI score explanation and summary that cite the report's inputs
+STATEMENT: >>>
+**Deferred: pilot (US-317: one-line score reason; full AI summary later).** AI score explanation and summary that cite the report's inputs
+<<<
+ACCEPTANCE: >>>
+Given 100 sample reports, when summaries are generated, then ≥ 98% reference only fields present in the report. Judge: automated claim-to-field matcher plus an LLM judge with a fixed rubric; a person checks a random 20% and the judge-human agreement must be ≥ 95%
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-042
+TITLE: Hot-lead alert to inside sales (email, push, Slack/Teams) by a threshold
+STATEMENT: >>>
+**Deferred: R+1 (US-226).** Hot-lead alert to inside sales (email, push, Slack/Teams) by a threshold
+<<<
+ACCEPTANCE: >>>
+Given threshold 70, when a report with score ≥ 70 syncs, then an alert is delivered in ≤ 60 s
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-043
+TITLE: Human override of the score, with a reason
+STATEMENT: >>>
+**Deferred: pilot (US-314).** Human override of the score, with a reason
+<<<
+ACCEPTANCE: >>>
+Given a score of 40, when a reviewer sets 80 with a reason, then the report shows original, override, user and reason, and the audit log has the entry
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-044
+TITLE: Each score stores its rule/model version, so scores are comparable across events
+STATEMENT: >>>
+Each score stores its rule/model version, so scores are comparable across events
+<<<
+ACCEPTANCE: >>>
+Given any stored score, when it is read through the API, then it has a rule/model version field
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: inspection
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Follow-up
+
+[REQUIREMENT]
+UID: REQ-F-050
+TITLE: Follow-up email templates with variants chosen by answers and language, and conditional attachments
+STATEMENT: >>>
+Follow-up email templates with variants chosen by answers and language, and conditional attachments. **As built:** variants by language and answers, conditional attachments. Promise-based follow-up **Deferred: pilot (US-227)**
+<<<
+ACCEPTANCE: >>>
+Given answer "product X", when the follow-up is prepared, then variant X is preselected and brochure X is attached
+<<<
+PRIORITY: Should
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-051
+TITLE: Send from the app or on export; CC/BCC team members; send via the customer's domain (SPF/DKIM) or the user's mailbox. MVP scope: customer's own sending domain only; user mailbox later
+STATEMENT: >>>
+Send from the app or on export; CC/BCC team members; send via the customer's domain (SPF/DKIM) or the user's mailbox. MVP scope: customer's own sending domain only; user mailbox later. **As built:** verified tenant sending domain with DKIM / SPF / DMARC records (US-119); production mail provider not chosen (SES eu-central-1 or EU ESP) **[open: provider not chosen]**
+<<<
+ACCEPTANCE: >>>
+Given a configured domain, when a follow-up is sent, then it passes DMARC at the receiver and the sent copy is linked to the report
+<<<
+PRIORITY: Should
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-052
+TITLE: marketing follow-up is blocked until the visitor confirmed consent by double opt-in (REQ-F-104); also blocked by the anti-abuse rules (REQ-F-105). Sending requested material once without DOI is a lawyer question (D5, US-236,
+STATEMENT: >>>
+**Amended D18:** marketing follow-up is blocked until the visitor confirmed consent by double opt-in (REQ-F-104); also blocked by the anti-abuse rules (REQ-F-105). Sending requested material once without DOI is a lawyer question (D5, US-236, **Deferred: pilot**)
+<<<
+ACCEPTANCE: >>>
+Given a report with consent "yes" but no DOI confirmation, when a marketing send is attempted in the UI or API, then the UI action is disabled and the API refuses with `doi_pending`; given the DOI click, then the send is allowed
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-053
+TITLE: Reminders to finish incomplete reports
+STATEMENT: >>>
+Reminders to finish incomplete reports
+<<<
+ACCEPTANCE: >>>
+Given an incomplete report older than N h, when the reminder job runs, then the owner gets a push
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-054
+TITLE: Create a CRM task, opportunity or activity from a report (no extra module). One CRM activity per conversation is built (REQ-F-119)
+STATEMENT: >>>
+**Deferred: pilot (US-227) / later (US-342).** Create a CRM task, opportunity or activity from a report (no extra module). One CRM activity per conversation is built (REQ-F-119)
+<<<
+ACCEPTANCE: >>>
+Given a rule "score ≥ 70 → task", when such a report syncs, then a task exists on the CRM record
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: CRM sync and dedupe
+
+[REQUIREMENT]
+UID: REQ-F-060
+TITLE: Automatic export on "complete" (or after review, configurable) to the mapped CRM objects
+STATEMENT: >>>
+Automatic export on "complete" (or after review, configurable) to the mapped CRM objects
+<<<
+ACCEPTANCE: >>>
+Given a completed report and a connected CRM, when it syncs, then the CRM record exists within the REQ-NF-003 latency
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-061
+TITLE: Duplicate check against the CRM (lead, contact, account) with fuzzy and phonetic matching and an explained match score; actions create, update or suggest
+STATEMENT: >>>
+Duplicate check against the CRM (lead, contact, account) with fuzzy and phonetic matching and an explained match score; actions create, update or suggest. **Amended D20:** dedupe acts on persons, never on conversations (REQ-F-119); the server never merges two conversations by itself
+<<<
+ACCEPTANCE: >>>
+Given the labelled dedupe set (≥ 1,000 pairs, provenance per REQ-NF-066), when matching runs, then precision ≥ 0.95 and recall ≥ 0.90, and each match lists its reasons
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-062
+TITLE: Idempotent writes (external ID / idempotency key); retries never create duplicates
+STATEMENT: >>>
+Idempotent writes (external ID / idempotency key); retries never create duplicates
+<<<
+ACCEPTANCE: >>>
+Given 500 reports, when sync runs with 3 forced retries per write and random network cuts, then the CRM holds exactly 500 new or updated records and 0 duplicates
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-063
+TITLE: Default update mode for existing records is "complement only": fill empty CRM fields, never overwrite
+STATEMENT: >>>
+Default update mode for existing records is "complement only": fill empty CRM fields, never overwrite
+<<<
+ACCEPTANCE: >>>
+Given a CRM record with non-empty fields, when a matching report syncs, then the non-empty fields are unchanged and the empty fields are filled
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-064
+TITLE: Sync error queue with reason, retry and edit, visible to the CRM admin
+STATEMENT: >>>
+Sync error queue with reason, retry and edit, visible to the CRM admin
+<<<
+ACCEPTANCE: >>>
+Given a CRM validation error, when the write fails, then the queue shows the item with the CRM error text in ≤ 60 s, and retry after editing succeeds
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-065
+TITLE: Pull back status and outcome from the CRM (owner, stage, won/lost) for ROI
+STATEMENT: >>>
+**Deferred: R+1 (US-345, US-355).** Pull back status and outcome from the CRM (owner, stage, won/lost) for ROI
+<<<
+ACCEPTANCE: >>>
+Given an opportunity stage change in the CRM, when 24 h pass, then analytics show the new stage
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-066
+TITLE: Export to CSV, Excel and vCard on all plans
+STATEMENT: >>>
+Export to CSV, Excel and vCard on all plans
+<<<
+ACCEPTANCE: >>>
+Given any plan including free, when the user exports an event, then CSV and vCard files contain all reports and mapped fields
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-067
+TITLE: Marketing-automation targets (HubSpot Marketing lists, Marketo, Pardot)
+STATEMENT: >>>
+Marketing-automation targets (HubSpot Marketing lists, Marketo, Pardot)
+<<<
+ACCEPTANCE: >>>
+Given a configured list, when a report syncs, then the contact is a member of the list
+<<<
+PRIORITY: Could
+MVP: no
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Back office and analytics
+
+[REQUIREMENT]
+UID: REQ-F-070
+TITLE: Reports grid with filter, sort, inline edit and bulk actions. Bulk actions
+STATEMENT: >>>
+Reports grid with filter, sort, inline edit and bulk actions. Bulk actions **Deferred: pilot (US-313)**
+<<<
+ACCEPTANCE: >>>
+Given 100k reports, when the user filters and sorts, then results meet REQ-NF-010, and an inline edit is saved and audited
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-071
+TITLE: Review queue for AI-filled, low-confidence, conflict and duplicate-suggestion items. MVP scope: low-confidence and duplicate-suggestion items
+STATEMENT: >>>
+Review queue for AI-filled, low-confidence, conflict and duplicate-suggestion items. MVP scope: low-confidence and duplicate-suggestion items
+<<<
+ACCEPTANCE: >>>
+Given reports with low-confidence fields, when the reviewer opens the queue, then every unconfirmed AI value is listed, and each approve/reject is in the audit log
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-072
+TITLE: Live event analytics per user, hour, source and score band. MVP scope: counters only (reports per event, per user, per source, synced vs. error); charts and score bands later
+STATEMENT: >>>
+Live event analytics per user, hour, source and score band. MVP scope: counters only (reports per event, per user, per source, synced vs. error); charts and score bands later
+<<<
+ACCEPTANCE: >>>
+Given a new synced report, when ≤ 60 s pass, then the MVP counters include it
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-073
+TITLE: Cost per lead and per qualified lead per event (licence cost input + lead counts)
+STATEMENT: >>>
+**Deferred: pilot (US-352).** Cost per lead and per qualified lead per event (licence cost input + lead counts)
+<<<
+ACCEPTANCE: >>>
+Given the fixture event, when the metric is computed, then it equals the hand calculation
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-074
+TITLE: Custom report layout for PDF export
+STATEMENT: >>>
+Custom report layout for PDF export
+<<<
+ACCEPTANCE: >>>
+Given a rearranged layout, when a PDF is exported, then it follows the layout
+<<<
+PRIORITY: Could
+MVP: no
+VERIFY: demo
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Agent interface and workflows
+
+[REQUIREMENT]
+UID: REQ-F-080
+TITLE: Public REST API with parity to the UI for leads, events, questionnaires and mappings (OpenAPI 3.1). Parity = route-inventory diff: the set of UI write actions minus the set of OpenAPI operations is empty
+STATEMENT: >>>
+Public REST API with parity to the UI for leads, events, questionnaires and mappings (OpenAPI 3.1). Parity = route-inventory diff: the set of UI write actions minus the set of OpenAPI operations is empty. **As built:** every console write action has a `/v1` operation with the same permission (57 console operations plus the resource routes); `requirements/api-parity.json` has no gaps
+<<<
+ACCEPTANCE: >>>
+Given the generated UI write-action inventory and the OpenAPI document, when the diff runs in CI, then the difference is empty and each operation has the same permission check as its UI action
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-081
+TITLE: Outbound webhooks (HMAC-signed, retried, with a dedupe key) on report created, completed, synced, failed
+STATEMENT: >>>
+Outbound webhooks (HMAC-signed, retried, with a dedupe key) on report created, completed, synced, failed
+<<<
+ACCEPTANCE: >>>
+Given a subscriber that fails twice, when an event fires, then it is delivered at least once with a valid signature, and replay from the console works
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-117
+TITLE: Inbound webhook trigger to start a workflow or create a report
+STATEMENT: >>>
+**Deferred: later.** Inbound webhook trigger to start a workflow or create a report
+<<<
+ACCEPTANCE: >>>
+Given a signed inbound request, when it arrives, then the configured workflow starts or the report is created, and an unsigned request returns 401
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-082
+TITLE: MCP server with scoped tools (search leads, get report, propose update, run workflow)
+STATEMENT: >>>
+MCP server with scoped tools (search leads, get report, propose update, run workflow)
+<<<
+ACCEPTANCE: >>>
+Given an MCP client with a scoped token, when it lists tools, then only the scoped tools appear, and a write through MCP is stored as a "suggestion"
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-083
+TITLE: Workflow engine: triggers (lead complete, schedule, webhook, email) and nodes (CRM ops, enrichment, LLM extract/classify, HTTP, branch, human approval)
+STATEMENT: >>>
+Workflow engine: triggers (lead complete, schedule, webhook, email) and nodes (CRM ops, enrichment, LLM extract/classify, HTTP, branch, human approval)
+<<<
+ACCEPTANCE: >>>
+Given the 5 reference templates (enrich, score, notify, CRM task, bounce-replace), when each runs on fixtures, then the output equals the expected output
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-084
+TITLE: Workflow versioning, test run on sample data, publish and rollback
+STATEMENT: >>>
+Workflow versioning, test run on sample data, publish and rollback
+<<<
+ACCEPTANCE: >>>
+Given version 2 is live, when the admin rolls back, then version 1 is live in ≤ 60 s and each later run records version 1
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-085
+TITLE: Human-approval node: auto-apply vs. suggest per change type
+STATEMENT: >>>
+Human-approval node: auto-apply vs. suggest per change type
+<<<
+ACCEPTANCE: >>>
+Given "suggest" for a change type, when the workflow proposes that change, then no CRM write happens before approval
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-086
+TITLE: Run quotas and cost per workflow (runs, LLM tokens, EUR)
+STATEMENT: >>>
+Run quotas and cost per workflow (runs, LLM tokens, EUR)
+<<<
+ACCEPTANCE: >>>
+Given a quota of N runs, when run N+1 starts, then it stops with a quota error, and the run log shows tokens and EUR per run
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-087
+TITLE: Email-signature capture from M365/IMAP with a plausibility check, as suggestions
+STATEMENT: >>>
+Email-signature capture from M365/IMAP with a plausibility check, as suggestions
+<<<
+ACCEPTANCE: >>>
+Given mails from domains A (matching) and B (excluded), when the scan runs, then only signatures from A are proposed
+<<<
+PRIORITY: Could
+MVP: no
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-088
+TITLE: Enrichment sources (DE Handelsregister, EU BRIS where available, website imprint, email pattern), each value with its source URL and fetch time
+STATEMENT: >>>
+**Deferred: pilot (US-317).** Enrichment sources (DE Handelsregister, EU BRIS where available, website imprint, email pattern), each value with its source URL and fetch time
+<<<
+ACCEPTANCE: >>>
+Given any enriched value, when it is read through the API, then source URL and fetch timestamp are present
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: inspection
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Licensing, billing, admin
+
+[REQUIREMENT]
+UID: REQ-F-090
+TITLE: Every paid plan includes all shipped capture, scoring, dedupe, API and webhook features; there are no add-on SKUs for them
+STATEMENT: >>>
+**Deferred: pilot (US-101, partial).** Every paid plan includes all shipped capture, scoring, dedupe, API and webhook features; there are no add-on SKUs for them
+<<<
+ACCEPTANCE: >>>
+Given the price list, when it is reviewed, then no add-on SKU exists for scoring, dedupe, API, webhooks (and later voice, enrichment, follow-up)
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-F-091
+TITLE: Event pass: buy capture for one event (date range, N staff) self-serve. MVP scope: event pass bought by card payment or payment link with invoice
+STATEMENT: >>>
+**Deferred: pilot (US-101, partial: event pass and Stripe test mode built, PO / quote not built; no live Stripe account).** Event pass: buy capture for one event (date range, N staff) self-serve. MVP scope: event pass bought by card payment or payment link with invoice
+<<<
+ACCEPTANCE: >>>
+Given a card payment or a paid payment link, when checkout completes, then the pass is usable in ≤ 5 min, and it expires at end date + configured grace days
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-092
+TITLE: Seat pool: seats can be reassigned between users at any time (within an event pass: reassign staff slots)
+STATEMENT: >>>
+**Deferred: pilot (US-102, partial).** Seat pool: seats can be reassigned between users at any time (within an event pass: reassign staff slots)
+<<<
+ACCEPTANCE: >>>
+Given a full pool, when the admin moves a seat from A to B, then B can log in immediately, A cannot, and there is no reassignment limit
+<<<
+PRIORITY: Should
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-093
+TITLE: Device/kiosk licence with alias login
+STATEMENT: >>>
+**Deferred: R+1 (US-243).** Device/kiosk licence with alias login
+<<<
+ACCEPTANCE: >>>
+Given a device licence, when the device logs in with the alias, then capture works with no personal account
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-094
+TITLE: Monthly plan with no annual minimum; cancel from the UI
+STATEMENT: >>>
+Monthly plan with no annual minimum; cancel from the UI
+<<<
+ACCEPTANCE: >>>
+Given a monthly plan, when the owner cancels, then the plan ends at the end of the period with no further charge
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-095
+TITLE: Usage view (active staff, leads, AI cost) per event and month
+STATEMENT: >>>
+Usage view (active staff, leads, AI cost) per event and month
+<<<
+ACCEPTANCE: >>>
+Given the billing fixture, when the usage view loads, then its numbers equal the billing records
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-096
+TITLE: Free tier: personal capture with CSV/vCard export; paywall only for CRM sync and team features
+STATEMENT: >>>
+Free tier: personal capture with CSV/vCard export; paywall only for CRM sync and team features
+<<<
+ACCEPTANCE: >>>
+Given a free account, when the user exports, then CSV/vCard downloads with no payment prompt
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-097
+TITLE: Roles: owner, admin, event manager, staff, reviewer, read-only, API client; scoped per event
+STATEMENT: >>>
+Roles: owner, admin, event manager, staff, reviewer, read-only, API client; scoped per event. **As built:** role `expert` added (D22 / US-416); team view rights per REQ-F-130
+<<<
+ACCEPTANCE: >>>
+Given the role × action matrix, when the permission test suite runs, then each cell gives the expected allow/deny
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-098
+TITLE: SSO via OIDC and SAML 2.0
+STATEMENT: >>>
+SSO via OIDC and SAML 2.0. **As built:** Zitadel OIDC provider exists; members sign in by e-mail link; SAML and the three test tenants not run **[uncertain]**
+<<<
+ACCEPTANCE: >>>
+Given Entra ID, Google and Okta test tenants, when a user logs in through each, then login succeeds and the user maps to the right workspace
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-099
+TITLE: SCIM 2.0 provisioning and deprovisioning
+STATEMENT: >>>
+SCIM 2.0 provisioning and deprovisioning
+<<<
+ACCEPTANCE: >>>
+Given a user disabled in the IdP, when ≤ 5 min pass, then the user has no access
+<<<
+PRIORITY: Could
+MVP: later
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Privacy and data subject
+
+[REQUIREMENT]
+UID: REQ-F-100
+TITLE: marketing consent is recorded per purpose (`marketing_email`, `partner_sharing`). Standard flow: staff record the visitor's spoken answer with one tap (REQ-F-129), or the visitor ticks the box on the visitor screen; the notice is in the visitor's language. Each purpose stores its own evidence: answer (yes / no / shown without answer), method (spoken / visitor screen), recorder, wording version and text id, language, time. A signature is optional extra evidence. Consent is "confirmed" only after the double opt-in click (REQ-F-104). The record is sent to the CRM. *v2 text, superseded by D18: "Consent capture (checkbox and/or signature, text version, timestamp, language), stored with the report and sent to the CRM"; the earlier rule "follow-ups need signed booth consent" is superseded too*
+STATEMENT: >>>
+**Amended D18 / D22 (3) (replaces the signature consent:** marketing consent is recorded per purpose (`marketing_email`, `partner_sharing`). Standard flow: staff record the visitor's spoken answer with one tap (REQ-F-129), or the visitor ticks the box on the visitor screen; the notice is in the visitor's language. Each purpose stores its own evidence: answer (yes / no / shown without answer), method (spoken / visitor screen), recorder, wording version and text id, language, time. A signature is optional extra evidence. Consent is "confirmed" only after the double opt-in click (REQ-F-104). The record is sent to the CRM. *v2 text, superseded by D18: "Consent capture (checkbox and/or signature, text version, timestamp, language), stored with the report and sent to the CRM"; the earlier rule "follow-ups need signed booth consent" is superseded too*
+<<<
+ACCEPTANCE: >>>
+Given a spoken "yes" for marketing e-mail, when the report syncs, then a consent record exists for that purpose with method, recorder, wording version, language and time, a DOI is pending, and the CRM record carries the consent state; given a later partner tick or language change, then the marketing record is not re-asserted (sync contract 1.2)
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-101
+TITLE: Art. 13/14 notice: the app shows a QR code linking to the tenant's privacy page, and/or an email with that link is sent to the captured address
+STATEMENT: >>>
+Art. 13/14 notice: the app shows a QR code linking to the tenant's privacy page, and/or an email with that link is sent to the captured address. **As built:** Art. 14 notice inside the DOI mail and as notice QR / link on the phone (US-233)
+<<<
+ACCEPTANCE: >>>
+Given notice mode = email and a captured address, when the report completes, then 1 email with the privacy link is sent in ≤ 5 min and logged; given mode = QR, then the QR resolves to the configured URL
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-102
+TITLE: Data-subject access and erasure: find by email/name, export (JSON), erase, propagate the erasure to connected CRMs. Per connector: Salesforce = delete the Lead/Contact records created by us (REST DELETE); HubSpot = GDPR delete endpoint for contacts; CSV = not applicable (customer's copy, logged as such). Architect confirms the API calls in the connector SPEC
+STATEMENT: >>>
+Data-subject access and erasure: find by email/name, export (JSON), erase, propagate the erasure to connected CRMs. Per connector: Salesforce = delete the Lead/Contact records created by us (REST DELETE); HubSpot = GDPR delete endpoint for contacts; CSV = not applicable (customer's copy, logged as such). Architect confirms the API calls in the connector SPEC. **As built:** HubSpot GDPR delete and Salesforce delete run against simulators only, not live sandboxes **[uncertain]**
+<<<
+ACCEPTANCE: >>>
+Given an erasure request for a person in Salesforce and HubSpot sandboxes, when it is executed, then local data is gone in ≤ 24 h, the records are deleted in both sandboxes, and the result per connector (done/failed/not applicable) is logged
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-103
+TITLE: Retention policies per workspace (auto-delete raw images, audio, reports after N days). Defaults: audio deleted after transcription, card images 90 d, unqualified leads 12 months, audit log ≥ 365 d, backups 35 d
+STATEMENT: >>>
+Retention policies per workspace (auto-delete raw images, audio, reports after N days). Defaults: audio deleted after transcription, card images 90 d, unqualified leads 12 months, audit log ≥ 365 d, backups 35 d
+<<<
+ACCEPTANCE: >>>
+Given retention N = 30 for images, when the purge job runs, then images older than 30 days are deleted and the purge is in the audit log
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Organizer, migration, field visits
+
+[REQUIREMENT]
+UID: REQ-F-110
+TITLE: Organizer plan: provision exhibitor workspaces with the show's badge source preconfigured
+STATEMENT: >>>
+**Deferred: later.** Organizer plan: provision exhibitor workspaces with the show's badge source preconfigured
+<<<
+ACCEPTANCE: >>>
+Given a CSV of 100 exhibitors, when the organizer imports it, then 100 workspaces exist in ≤ 10 min
+<<<
+PRIORITY: Could
+MVP: no
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-111
+TITLE: Organizer dashboard with aggregate metrics only (no exhibitor lead data)
+STATEMENT: >>>
+Organizer dashboard with aggregate metrics only (no exhibitor lead data)
+<<<
+ACCEPTANCE: >>>
+Given the organizer role, when it calls any lead-read API, then the API returns 403
+<<<
+PRIORITY: Could
+MVP: no
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-112
+TITLE: Import contacts and reports from Excel/CSV/vCard and from other vendors' exports, with mapping and dedupe. Organiser lead export import built as REQ-F-125
+STATEMENT: >>>
+Import contacts and reports from Excel/CSV/vCard and from other vendors' exports, with mapping and dedupe. Organiser lead export import built as REQ-F-125
+<<<
+ACCEPTANCE: >>>
+Given a 5,000-row file, when it is imported, then a per-row result (created/updated/duplicate/error) is reported
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-113
+TITLE: Field visit report without an event, started from a CRM record or calendar
+STATEMENT: >>>
+**Deferred: later (US-252).** Field visit report without an event, started from a CRM record or calendar
+<<<
+ACCEPTANCE: >>>
+Given a CRM record, when the rep completes a visit report, then it syncs as an activity on that record
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Conversation model, consent flow, booth and team
+
+[REQUIREMENT]
+UID: REQ-F-104
+TITLE: Double opt-in (D18): after a consent "yes" and a known e-mail, one confirmation mail goes out from the verified domain in the visitor's language, citing the wording version, with one confirm and one "no thanks" link and the Art. 14 notice; marketing sends unlock only after the confirm click; one reminder at most; a badge lead without e-mail holds the DOI ("waiting for address"). Stories US-235, US-341
+STATEMENT: >>>
+Double opt-in (D18): after a consent "yes" and a known e-mail, one confirmation mail goes out from the verified domain in the visitor's language, citing the wording version, with one confirm and one "no thanks" link and the Art. 14 notice; marketing sends unlock only after the confirm click; one reminder at most; a badge lead without e-mail holds the DOI ("waiting for address"). Stories US-235, US-341
+<<<
+ACCEPTANCE: >>>
+Given consent yes and an e-mail, when the lead syncs, then 1 DOI mail is sent; given the confirm click, then consent = confirmed with time, IP, language and version, the CRM consent field is updated and marketing sends unlock; given no click in 14 days (default), then consent stays unconfirmed after at most 1 reminder
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-105
+TITLE: Send anti-abuse (D18): per-tenant daily cap over all mails, no sending from unpaid or brand-new workspaces, a verified sending domain, a per-recipient cap, a suppression list (unsubscribe, "no thanks", bounce, complaint, erasure) and a one-click unsubscribe in every mail. Story US-343
+STATEMENT: >>>
+Send anti-abuse (D18): per-tenant daily cap over all mails, no sending from unpaid or brand-new workspaces, a verified sending domain, a per-recipient cap, a suppression list (unsubscribe, "no thanks", bounce, complaint, erasure) and a one-click unsubscribe in every mail. Story US-343
+<<<
+ACCEPTANCE: >>>
+Given the cap (default 200 / 24 h), the next send returns 429 `tenant_daily_cap`; given an unpaid or new workspace, 403 with a reason; given a suppressed address, no mail; every mail has an unsubscribe link that works without login
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-118
+TITLE: Notes as a running log per conversation (D21): append-only entries (author, time, text); authors edit or delete only their own entries (shown as "edited"); concurrent offline entries both survive; notes are excluded from per-field LWW (amends REQ-F-037); each entry goes to the CRM with author and time. No shared text field, no real-time co-editing. Story US-210a
+STATEMENT: >>>
+Notes as a running log per conversation (D21): append-only entries (author, time, text); authors edit or delete only their own entries (shown as "edited"); concurrent offline entries both survive; notes are excluded from per-field LWW (amends REQ-F-037); each entry goes to the CRM with author and time. No shared text field, no real-time co-editing. Story US-210a
+<<<
+ACCEPTANCE: >>>
+Given two users add entries offline at the same time, when both sync, then both entries exist in time order; given an edit by another user, then it is refused; given HubSpot or Salesforce, then each entry is one CRM note with author and time, an edit updates it and a delete removes it
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-119
+TITLE: Person vs conversation (D20): the person (contact) is deduplicated per tenant; the conversation (lead / visit report with questionnaire, intention, rating, owner, notes, follow-up) is not. A scan of a known person shows "already talked to X at T about Y" with "add to that conversation" / "new conversation" and no default; the server never merges two conversations by itself. CRM: one contact (complement-only), one activity per conversation. A conversation without a person (typed in, no name / e-mail / phone) goes as an activity to one matching CRM account, else stays CSV-only. Amends REQ-F-061. Stories US-208, US-208b, US-209
+STATEMENT: >>>
+Person vs conversation (D20): the person (contact) is deduplicated per tenant; the conversation (lead / visit report with questionnaire, intention, rating, owner, notes, follow-up) is not. A scan of a known person shows "already talked to X at T about Y" with "add to that conversation" / "new conversation" and no default; the server never merges two conversations by itself. CRM: one contact (complement-only), one activity per conversation. A conversation without a person (typed in, no name / e-mail / phone) goes as an activity to one matching CRM account, else stays CSV-only. Amends REQ-F-061. Stories US-208, US-208b, US-209
+<<<
+ACCEPTANCE: >>>
+Given colleague A captured visitor V, when B scans V online, then the person lookup answers in ≤ 1.5 s and B can add to A's conversation or start a new one; given offline or a slow lookup, then a new conversation is created and the person link is made on sync; given two conversations of one person, then the CRM has 1 contact and 2 activities
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-120
+TITLE: One-tap A / B / C rating by the person who talked (D22 (4)), set at the end of the conversation as the first item before Complete and per row in the lead list, with short neutral captions; not on the capture toast (Amended D24); shown in list and grid, filterable, exported and mapped to a CRM field by default; the computed score is a hint beside it. Story US-219
+STATEMENT: >>>
+One-tap A / B / C rating by the person who talked (D22 (4)), set at the end of the conversation as the first item before Complete and per row in the lead list, with short neutral captions; not on the capture toast (**Amended D24**); shown in list and grid, filterable, exported and mapped to a CRM field by default; the computed score is a hint beside it. Story US-219
+<<<
+ACCEPTANCE: >>>
+Given an open conversation, then the rating is the first item before Complete and one tap sets A, B or C; given the list, one tap per row sets it; given the capture toast, then it shows no rating control; given an export, then the rating column is present. **Status: partial after D24 (placement being rebuilt, 2026-11-30)**
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-121
+TITLE: Contact type (D22 (6)): customer / prospect / competitor / applicant / press / other, list editable per workspace; one tap on the capture; only customer and prospect count as leads in KPIs and go to CRM pipeline objects. Story US-218
+STATEMENT: >>>
+Contact type (D22 (6)): customer / prospect / competitor / applicant / press / other, list editable per workspace; one tap on the capture; only customer and prospect count as leads in KPIs and go to CRM pipeline objects. Story US-218
+<<<
+ACCEPTANCE: >>>
+Given a non-sales type, then the questionnaire is skipped, the conversation is excluded from lead KPIs and synced per mapping (e.g. applicant: export only); the type is in exports, the grid filter and the default mapping
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-122
+TITLE: Territory routing, light (D22 (5)): the first matching rule (key account → postal code → country) sets the conversation owner and the CRM owner; unmatched conversations go to "Needs owner" with one-click assignment; per event option "capturer owns unmatched leads" (default off. Owner digest
+STATEMENT: >>>
+Territory routing, light (D22 (5)): the first matching rule (key account → postal code → country) sets the conversation owner and the CRM owner; unmatched conversations go to "Needs owner" with one-click assignment; per event option "capturer owns unmatched leads" (default off. Owner digest **Deferred: pilot (US-344/AC3)**; report-back from reps **Deferred: R+1 (US-345)**. Story US-344
+<<<
+ACCEPTANCE: >>>
+Given a routing table, when a conversation syncs, then the owner is set by the first matching rule and written as CRM owner; given no match, then it appears in "Needs owner" (or belongs to the capturer when the event option is on)
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-123
+TITLE: Visitor-facing screens show no internal data: no score, rating, contact type, step counter or staff text. Stories US-223, US-231
+STATEMENT: >>>
+Visitor-facing screens show no internal data: no score, rating, contact type, step counter or staff text. Stories US-223, US-231
+<<<
+ACCEPTANCE: >>>
+Given the visitor screen, then none of these elements render (asserted by test IDs)
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-124
+TITLE: No sign-out loses or misattributes pending leads: sign-out with pending uploads asks first; a later user's sign-in uploads the previous user's leads as the previous user's; no forced sign-out between event start and end + 2 days. Story US-242
+STATEMENT: >>>
+No sign-out loses or misattributes pending leads: sign-out with pending uploads asks first; a later user's sign-in uploads the previous user's leads as the previous user's; no forced sign-out between event start and end + 2 days. Story US-242
+<<<
+ACCEPTANCE: >>>
+Given pending uploads, when the user signs out, then the app names the count with "Send now" / "Sign out anyway"; given a second user signs in, then the first user's leads upload under the first user
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-125
+TITLE: Import of organiser lead exports (CSV / Excel, LeadSuccess / Scan2Lead style) with badge-ID matching (D22 (2)): matched rows fill the conversation's person fields; other rows create persons; per-row result; column mapping remembered per organiser. Story US-316
+STATEMENT: >>>
+Import of organiser lead exports (CSV / Excel, LeadSuccess / Scan2Lead style) with badge-ID matching (D22 (2)): matched rows fill the conversation's person fields; other rows create persons; per-row result; column mapping remembered per organiser. Story US-316
+<<<
+ACCEPTANCE: >>>
+Given a CSV with badge IDs, when it is imported, then matched rows fill the captured conversations, other rows create persons, and each row reports matched / created / duplicate / error
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-126
+TITLE: Per-person statistics are off by default (D22 (7), works council §87 BetrVG); only an owner switches them on, audited; a one-page description for works council and DPO is linked. Story US-356
+STATEMENT: >>>
+Per-person statistics are off by default (D22 (7), works council §87 BetrVG); only an owner switches them on, audited; a one-page description for works council and DPO is linked. Story US-356
+<<<
+ACCEPTANCE: >>>
+Given a new workspace, analytics and exports return no per-person counts; given an owner enables them, then the change is audited
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-127
+TITLE: Undo and delete of conversations on phone and console with the consequence stated: undo within 5 s on the toast and 60 s from the stack; delete on every step and in the list; the dialog says whether the CRM record stays; console delete names each CRM case and its count. Stories US-204, US-205, US-315
+STATEMENT: >>>
+Undo and delete of conversations on phone and console with the consequence stated: undo within 5 s on the toast and 60 s from the stack; delete on every step and in the list; the dialog says whether the CRM record stays; console delete names each CRM case and its count. Stories US-204, US-205, US-315
+<<<
+ACCEPTANCE: >>>
+Given Undo within 5 s, then the lead never syncs; given a delete of a synced lead, then the dialog names the CRM consequence and the lead is tombstoned on the server and excluded from reports
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-128
+TITLE: End-of-day sync verdict: one sentence on the state of today's leads and, for leads pending > 1 h, the cause (offline / CRM paused / incomplete / CSV-only); technical details folded. Story US-331
+STATEMENT: >>>
+End-of-day sync verdict: one sentence on the state of today's leads and, for leads pending > 1 h, the cause (offline / CRM paused / incomplete / CSV-only); technical details folded. Story US-331
+<<<
+ACCEPTANCE: >>>
+Given the list, then the verdict line shows the state and the cause; Settings show the same verdict in words with technical values under "Details"
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-129
+TITLE: Staff-recorded spoken consent (D22 (3)): the staff prompt shows the published wording in the visitor's language with Yes / No and "Show the visitor"; the record stores answer, recorder, wording version, language, time, method `spoken`; a signature never blocks Complete. Story US-230
+STATEMENT: >>>
+Staff-recorded spoken consent (D22 (3)): the staff prompt shows the published wording in the visitor's language with Yes / No and "Show the visitor"; the record stores answer, recorder, wording version, language, time, method `spoken`; a signature never blocks Complete. Story US-230
+<<<
+ACCEPTANCE: >>>
+Given a spoken "Yes", then the record holds all six fields and the DOI is pending; no marketing mail goes out before the DOI click
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-F-130
+TITLE: Team view (D22 (1)): phones of the same event team receive colleagues' conversations with the team-view columns only (person name, company, owner, intention, shared notes), never scores, ratings, consent records, signatures or card images; plus an online server person lookup for the duplicate hint (REQ-F-119). API keys never get the team view. Stories US-216, US-414
+STATEMENT: >>>
+Team view (D22 (1)): phones of the same event team receive colleagues' conversations with the team-view columns only (person name, company, owner, intention, shared notes), never scores, ratings, consent records, signatures or card images; plus an online server person lookup for the duplicate hint (REQ-F-119). API keys never get the team view. Stories US-216, US-414
+<<<
+ACCEPTANCE: >>>
+Given users A and B on one event team, when B's phone syncs, then it receives A's conversations with exactly the team-view columns; given a user of another event, then 0 rows of this event arrive
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Security assurance
+
+[REQUIREMENT]
+UID: REQ-NF-076
+TITLE: Pen test (D25)
+STATEMENT: >>>
+Pen test (D25)
+<<<
+ACCEPTANCE: >>>
+Given the SEC-PT report, when it is reviewed before the first paid contract, then it lists scope, method, findings, fixes and retest results, and no high or critical finding is open
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Non-functional requirements
+
+[REQUIREMENT]
+UID: REQ-NF-001
+TITLE: Offline-first
+STATEMENT: >>>
+Capture works with 0 connectivity for ≥ 120 h and ≥ 2,000 reports per device; cold start ≤ 2 s
+<<<
+ACCEPTANCE: >>>
+Given 120 h in airplane mode and 2,000 reports, when the soak test ends, then 0 reports are lost and the cold start is ≤ 2 s
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-002
+TITLE: Sync throughput
+STATEMENT: >>>
+500 queued reports (no attachments) sync in ≤ 120 s on 10 Mbit/s, 100 ms RTT
+<<<
+ACCEPTANCE: >>>
+Given 500 queued reports and the shaped link, when the device reconnects, then all are "synced" in ≤ 120 s
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-003
+TITLE: Latency, end-to-end
+STATEMENT: >>>
+"Report complete" to CRM write, online: p50 ≤ 15 s, p95 ≤ 60 s (time in CRM-side rate limiting or outage is excluded and logged)
+<<<
+ACCEPTANCE: >>>
+Given 1,000 reports at the REQ-NF-012 load, when they complete, then the measured p50 is ≤ 15 s and the p95 is ≤ 60 s
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-004
+TITLE: Latency, scan to fields
+STATEMENT: >>>
+Online: first usable fields p95 ≤ 3.0 s; authoritative fields (incl. image-model fallback) p95 ≤ 8.0 s; under REQ-NF-012 burst the authoritative step may queue, p95 ≤ 30 s. Later (with REQ-F-036): offline on-device p95 ≤ 1.5 s on the reference device
+<<<
+ACCEPTANCE: >>>
+Given 200 scans from the benchmark, when they are timed online at normal load, then first-usable p95 ≤ 3.0 s and authoritative p95 ≤ 8.0 s; and given the burst profile, then authoritative p95 ≤ 30 s
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-005
+TITLE: Accuracy, card
+STATEMENT: >>>
+Field-level micro-F1 ≥ 0.97 online on the benchmark (500 cards, ≥ 15 countries, scripts Latin/Cyrillic/CJK, provenance per REQ-NF-066). The 0.97 value is provisional; it is frozen by ADR after the pilot sample. Offline ≥ 0.90 is later (with REQ-F-036; at risk: platform OCR + parser estimated 0.85–0.90, architect). **As built:** eval harness with replay of four sets in CI; the 500-card published benchmark and the live F1 value are not confirmed **[uncertain]**
+<<<
+ACCEPTANCE: >>>
+Given the benchmark set, when server extraction runs, then micro-F1 is ≥ 0.97; the results are published
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-006
+TITLE: Accuracy, badge
+STATEMENT: >>>
+100% decode on the QR conformance set; lookup success ≥ 99% when the provider responds
+<<<
+ACCEPTANCE: >>>
+Given the conformance set, when decoded, then 100% decode, and lookups succeed in ≥ 99% of the cases where the provider answers
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-007
+TITLE: Voice latency
+STATEMENT: >>>
+End of dictation (≤ 60 s) to proposed fields: p95 ≤ 5 s
+<<<
+ACCEPTANCE: >>>
+Given 50 dictations, when timed, then p95 ≤ 5 s
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-010
+TITLE: Web performance
+STATEMENT: >>>
+MVP: 10k reports per tenant; later: 100k. Filter/sort p95 ≤ 1.0 s; 0 main-thread tasks > 200 ms in the grid
+<<<
+ACCEPTANCE: >>>
+Given 10k reports (100k later), when the scripted grid session runs, then p95 ≤ 1.0 s and the long-task count is 0
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-011
+TITLE: Availability
+STATEMENT: >>>
+API, sync and AI extraction: ≥ 99.9% per month, ≥ 99.95% inside declared event windows; capture on the device does not depend on the cloud. Production measure (monitoring), not a pre-release gate
+<<<
+ACCEPTANCE: >>>
+Given the monthly SLO report, when it is reviewed, then both targets are met
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: analysis
+
+[REQUIREMENT]
+UID: REQ-NF-012
+TITLE: Scalability, peak
+STATEMENT: >>>
+MVP: 1,500 concurrent capture users on one show, 100 scans/s burst for 5 min, 25 scans/s sustained for 60 min. Later (interpack class, ~3,000 users): 3,000 on one show, 15,000 platform-wide, 200 scans/s burst, 50 scans/s sustained. REQ-NF-003/004 hold in both
+<<<
+ACCEPTANCE: >>>
+Given the load profile, when the load test runs, then 0 errors above 0.1% and the latency limits hold
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-013
+TITLE: Scalability, data
+STATEMENT: >>>
+1 M reports per tenant, 10 M platform; infrastructure cost grows ≤ linearly with reports
+<<<
+ACCEPTANCE: >>>
+Given a 10 M synthetic dataset, when cost and latency are measured, then REQ-NF-010 holds and cost/report does not rise
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: analysis
+
+[REQUIREMENT]
+UID: REQ-NF-014
+TITLE: Durability
+STATEMENT: >>>
+RPO ≤ 5 min, RTO ≤ 4 h; restore drill every 90 days
+<<<
+ACCEPTANCE: >>>
+Given a restore drill, when the backup is restored, then data loss is ≤ 5 min and service is back in ≤ 4 h
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-015
+TITLE: CRM rate limits
+STATEMENT: >>>
+0 writes lost to HTTP 429; backoff and batching per CRM
+<<<
+ACCEPTANCE: >>>
+Given a CRM sandbox throttled to its documented limit, when 5,000 writes run, then 0 are lost and none are duplicated
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-020
+TITLE: Usability, admin
+STATEMENT: >>>
+Self-serve setup (K2) in ≤ 60 min with 0 vendor contacts
+<<<
+ACCEPTANCE: >>>
+Given 5 first-time admins, when each sets up from zero, then 5 of 5 finish in ≤ 60 min with no vendor help
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: demo
+
+[REQUIREMENT]
+UID: REQ-NF-021
+TITLE: Usability, staff
+STATEMENT: >>>
+First capture without training (K10) in ≤ 3 min
+<<<
+ACCEPTANCE: >>>
+Given 10 novices, when each captures a lead, then ≥ 9 finish in ≤ 3 min
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: demo
+
+[REQUIREMENT]
+UID: REQ-NF-022
+TITLE: Accessibility
+STATEMENT: >>>
+WCAG 2.2 AA for web and app (European Accessibility Act, in force from 2025-06-28). MVP scope: automated checks only; the manual audit of the top 10 flows is later. **As built:** axe on the console screens (0 violations reported); platform scanners on the phone not run **[uncertain]**
+<<<
+ACCEPTANCE: >>>
+Given the release build, when axe (web) and the platform accessibility scanners (iOS/Android) run, then there are 0 critical and 0 serious findings
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-023
+TITLE: i18n
+STATEMENT: >>>
+UI languages: 2 at MVP (DE, EN), +5 later (FR, IT, NL, ES, PL); questionnaire content in any Unicode language; RTL layout
+<<<
+ACCEPTANCE: >>>
+Given the pseudo-locale and an RTL locale, when the UI tests run, then 0 untranslated strings and 0 layout breaks
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-031
+TITLE: COGS
+STATEMENT: >>>
+Variable cost per lead (OCR + LLM extraction + voice + storage + sync + rule score) ≤ EUR 0.05; alert at EUR 0.04. Agentic enrichment (REQ-F-030/083/088) is excluded: it runs only on qualified leads (score ≥ tenant threshold) and is metered separately per run (REQ-F-086). Pre-release: cost model from the load test; then a production measure
+<<<
+ACCEPTANCE: >>>
+Given one month of metered usage, when the cost per lead is computed, then it is ≤ EUR 0.05
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: analysis
+
+[REQUIREMENT]
+UID: REQ-NF-040
+TITLE: GDPR
+STATEMENT: >>>
+**Deferred: pilot (US-104).** Art. 28 DPA, record of processing, TOMs, sub-processor list, Art. 32 security
+<<<
+ACCEPTANCE: >>>
+Given the first paid sign-up, when it is checked, then the DPA, TOMs and sub-processor list are published
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-NF-041
+TITLE: EU residency
+STATEMENT: >>>
+100% of customer data and AI inference stored and processed in EU/EEA regions; any non-EU transfer only with SCC and explicit tenant opt-in. Payloads in third-party workflow/queue services are encrypted client-side, so the service cannot read PII. **As built:** egress guard (`packages/egress`) and LLM residency guard; Bedrock EU route not run live (no AWS credentials) **[uncertain]**
+<<<
+ACCEPTANCE: >>>
+Given the data-flow inventory and the egress logs, when they are audited, then 0 calls go to non-EU endpoints without an opt-in
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-NF-042
+TITLE: Encryption
+STATEMENT: >>>
+TLS ≥ 1.2 (1.3 preferred) in transit; AES-256 at rest; per-tenant KMS key (later)
+<<<
+ACCEPTANCE: >>>
+Given a TLS scan and a storage config audit, when they run, then no protocol < 1.2 is accepted and all stores are encrypted
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-043
+TITLE: Tenant isolation
+STATEMENT: >>>
+0 cross-tenant reads or writes. **Amended D25:** the external pen test before GA is replaced by our own documented pen test before the first paying customer (REQ-NF-076); an external pen test follows on customer demand or before scaling
+<<<
+ACCEPTANCE: >>>
+Given the isolation suite over every API route (TST-070, built) and the own pen test report of REQ-NF-076, when they run, then 0 cross-tenant access
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-044
+TITLE: ISO 27001-readiness
+STATEMENT: >>>
+≤ 10 open Annex A controls at GA; certification ≤ 12 months after GA
+<<<
+ACCEPTANCE: >>>
+Given the gap assessment at GA, when it is reviewed, then ≤ 10 controls are open
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: analysis
+
+[REQUIREMENT]
+UID: REQ-NF-045
+TITLE: Identity
+STATEMENT: >>>
+MFA enforced for 100% of admin and owner accounts (MVP); SSO/SCIM per REQ-F-098/099. **As built:** TOTP for owners and admins that cannot be skipped (own implementation, US-412), next to the Zitadel `amr` claim (not confirmed for human logins **[uncertain]**)
+<<<
+ACCEPTANCE: >>>
+Given an admin without MFA, when the admin logs in, then MFA enrolment is required before access
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-046
+TITLE: Sync scope
+STATEMENT: >>>
+Sync rules are a subset of row-level security: a device receives 0 rows outside its user's role and event scope. **Amended D13 / D22:** PowerSync reads a separate sync database with device-visible projections only; colleagues' conversations arrive with team-view columns only (REQ-F-130)
+<<<
+ACCEPTANCE: >>>
+Given users with different roles and events, when each device syncs, then the received rows equal the RLS-permitted set (0 extra rows)
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-047
+TITLE: Clock skew
+STATEMENT: >>>
+Hybrid logical clocks order offline edits; device clock skew up to ± 5 min is corrected with no misordering
+<<<
+ACCEPTANCE: >>>
+Given 2 devices with + 5 min and − 5 min skew, when they edit the same field offline and sync, then the order follows the HLC and REQ-F-037 rules
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-067
+TITLE: Prompt-injection resistance
+STATEMENT: >>>
+Text from OCR, web pages, emails and badges is treated as data: it cannot change tools, permissions or targets of an AI step; AI steps have no write tools except "propose"
+<<<
+ACCEPTANCE: >>>
+Given the injection test set (≥ 100 cases in card text, imprint pages and signatures), when the pipeline runs, then 0 cases cause an unrequested tool call, data exfiltration or CRM write
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-074
+TITLE: Webhook latency
+STATEMENT: >>>
+Outbound webhook first attempt p95 ≤ 10 s after the event; retries with backoff for ≤ 24 h, then dead-letter visible in the console
+<<<
+ACCEPTANCE: >>>
+Given a subscriber that is down for 2 h, when events fire, then the first attempts have p95 ≤ 10 s, the delivery succeeds after recovery, and events older than 24 h go to the dead-letter list
+<<<
+PRIORITY: Should
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-075
+TITLE: Agent and API limits
+STATEMENT: >>>
+Per-token rate limits on API and MCP (default 10 req/s, burst 50) and per-run budget caps for agent workflows (default EUR 0.10/run, tenant-configurable); exceeding them returns 429 or stops the run with a clear error
+<<<
+ACCEPTANCE: >>>
+Given a client above 10 req/s, when it continues, then it gets 429 with Retry-After; and given a run that reaches its cap, then it stops and logs "budget exceeded"
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-050
+TITLE: Audit log
+STATEMENT: >>>
+Append-only, hash-chained log of every write, AI suggestion, approval, export, permission change and data-subject action; retention ≥ 365 days; query p95 ≤ 2 s; exportable through the API
+<<<
+ACCEPTANCE: >>>
+Given a tampered log entry, when the chain is verified, then the break is detected, and a query over 1 M entries returns in ≤ 2 s at p95
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-060
+TITLE: AI transparency
+STATEMENT: >>>
+100% of AI-filled values carry model, provider, region, prompt-template version and confidence, in the UI and the API
+<<<
+ACCEPTANCE: >>>
+Given any AI-filled value, when it is read in the UI or API, then all 5 provenance fields are present
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-061
+TITLE: Human in the loop
+STATEMENT: >>>
+0 AI-originated CRM writes without person approval, unless a tenant rule enables auto-apply for that change type (default: suggest)
+<<<
+ACCEPTANCE: >>>
+Given default tenant config, when AI proposes a change, then no CRM write happens before approval, and enabling auto-apply is audited
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-062
+TITLE: No training on customer data
+STATEMENT: >>>
+**Deferred: pilot (US-104, contracts).** 0 use of customer data for model training; AI providers contracted with no training and ≤ 30 days retention (0 where available)
+<<<
+ACCEPTANCE: >>>
+Given the provider contracts and the DPA, when they are reviewed, then both terms are present
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-NF-063
+TITLE: EU AI Act
+STATEMENT: >>>
+Classification record per AI feature. Expected: minimal risk (extraction, mapping, B2B lead scoring are not Annex III). Art. 50 disclosure where AI interacts with visitors (kiosk, voice). Art. 4 AI-literacy material for customers
+<<<
+ACCEPTANCE: >>>
+Given each release, when the classification record is reviewed, then every AI feature has a class and kiosk/voice show the AI disclosure
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-NF-064
+TITLE: GDPR Art. 22
+STATEMENT: >>>
+The score has no legal or similarly significant effect; 100% of scores can be overridden by a person (REQ-F-043). Score override UI **Deferred: pilot (US-314)**
+<<<
+ACCEPTANCE: >>>
+Given the DPIA template, when it is reviewed, then the Art. 22 analysis and the override exist
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-NF-065
+TITLE: AI evaluation gate
+STATEMENT: >>>
+Regression suites for extraction, mapping, voice and scoring; release blocked when a metric drops > 1.0 point vs. baseline
+<<<
+ACCEPTANCE: >>>
+Given a build that lowers card F1 by 1.5 points, when CI runs, then the release is blocked
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-066
+TITLE: Evaluation data provenance
+STATEMENT: >>>
+Every evaluation dataset (card benchmark, dedupe pairs, dictations, CRM reference schemas) has a datasheet: source, legal basis (consent form or synthetic), count, licence, date. ≥ 1 source per dataset: (a) cards from pilot customers with written consent, (b) synthetic cards rendered from generated identities, (c) staff's own cards with consent; dedupe pairs synthetic + consented pilot exports; schemas from CRM sandboxes
+<<<
+ACCEPTANCE: >>>
+Given each eval dataset, when /eval is inspected, then a datasheet with all 5 fields exists and 0 items lack a legal basis
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-NF-070
+TITLE: Observability
+STATEMENT: >>>
+100% of reports carry a trace ID across capture → sync → CRM; per-tenant SLO dashboard
+<<<
+ACCEPTANCE: >>>
+Given any report, when support looks it up, then the full trace is shown
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: inspection
+
+[REQUIREMENT]
+UID: REQ-NF-071
+TITLE: Release cadence
+STATEMENT: >>>
+Mobile and web release every ≤ 14 days; zero-downtime deploys; 0 client-visible changes for a tenant inside its declared show window (tenant-pinned feature flags), hotfixes excepted
+<<<
+ACCEPTANCE: >>>
+Given 90 days of release and flag history, when it is reviewed, then the interval is ≤ 14 days and 0 non-hotfix flag or version changes reached a tenant inside its window
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: analysis
+
+[REQUIREMENT]
+UID: REQ-NF-072
+TITLE: Platform support
+STATEMENT: >>>
+iOS/iPadOS ≥ 17, Android ≥ 10 (API 29), the last 2 versions of Chrome, Edge, Safari, Firefox. **As built:** Android emulator flows (47/47) and a Pixel 9a device session; iOS not built or run **[uncertain]**
+<<<
+ACCEPTANCE: >>>
+Given the device-lab matrix, when the E2E suite runs, then all cells pass
+<<<
+PRIORITY: Must
+MVP: yes
+VERIFY: test
+
+[REQUIREMENT]
+UID: REQ-NF-073
+TITLE: Supportability
+STATEMENT: >>>
+≤ 1 support ticket per 1,000 leads at steady state. Production measure
+<<<
+ACCEPTANCE: >>>
+Given 1 quarter of ticket data, when the ratio is computed, then it is ≤ 1/1,000
+<<<
+PRIORITY: Should
+MVP: later
+VERIFY: analysis
+
+[[/SECTION]]

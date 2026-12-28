@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:09.200Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Hélène\",\"confidence\":0.95,\"evidence\":\"Hélène Marchand\"},\"family_name\":{\"value\":\"Marchand\",\"confidence\":0.95,\"evidence\":\"Hélène Marchand\"},\"full_name\":{\"value\":\"Hélène Marchand\",\"confidence\":0.95,\"evidence\":\"Hélène Marchand\"},\"job_title\":{\"value\":\"Responsable Achats\",\"confidence\":0.95,\"evidence\":\"Responsable Achats\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Garonne Composites SAS\",\"confidence\":0.95,\"evidence\":\"Garonne Composites SAS\"},\"street\":{\"value\":\"12 allée des Aubépines\",\"confidence\":0.95,\"evidence\":\"12 allée des Aubépines\"},\"postal_code\":{\"value\":\"31700\",\"confidence\":0.95,\"evidence\":\"31700 Blagnac\"},\"city\":{\"value\":\"Blagnac\",\"confidence\":0.95,\"evidence\":\"31700 Blagnac\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"h.marchand@garonne-composites.example\",\"confidence\":0.9,\"evidence\":\"h.marchand@garonne-composites.example\"}],\"phones\":[{\"value\":\"05 36 49 32 33\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"Tél. 05 36 49 32 33\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1163,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2243
+ },
+ "recordedLatencyMs": 9996
+}

@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:46:08.947Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":2,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Amira\",\"confidence\":0.95,\"evidence\":\"Amira Haddad\"},\"family_name\":{\"value\":\"Haddad\",\"confidence\":0.95,\"evidence\":\"Amira Haddad\"},\"full_name\":{\"value\":\"Amira Haddad\",\"confidence\":0.95,\"evidence\":\"Amira Haddad\"},\"job_title\":{\"value\":\"Partner\",\"confidence\":0.9,\"evidence\":\"Partner\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Haddad & Price Consulting LLP\",\"confidence\":0.92,\"evidence\":\"Haddad & Price Consulting LLP\"},\"street\":{\"value\":\"21 Castle Street\",\"confidence\":0.9,\"evidence\":\"21 Castle Street, Edinburgh EH2 3DN\"},\"postal_code\":{\"value\":\"EH2 3DN\",\"confidence\":0.9,\"evidence\":\"Edinburgh EH2 3DN\"},\"city\":{\"value\":\"Edinburgh\",\"confidence\":0.92,\"evidence\":\"Edinburgh EH2 3DN\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"amira@haddadprice.example\",\"confidence\":0.9,\"evidence\":\"amira@haddadprice.example\"}],\"phones\":[{\"value\":\"+44 131 496 0144\",\"type\":\"other\",\"confidence\":0.85,\"evidence\":\"+44 131 496 0144\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1121,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2243
+ },
+ "recordedLatencyMs": 9701
+}

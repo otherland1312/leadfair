@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="109.694" timestamp="2026-12-01T16:50:10">
+    <testcase id="US-210/AC2 offline, the cached top accounts are searched: the conversation shows 'Customer · owner'" name="US-210/AC2 offline, the cached top accounts are searched: the conversation shows 'Customer · owner'" classname="US-210/AC2 offline, the cached top accounts are searched: the conversation shows 'Customer · owner'" file="apps/mobile/e2e/push/US-210-offline.yaml" time="109.683" timestamp="2026-12-01T16:50:10" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-210/AC2, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="109.057" timestamp="2026-12-01T16:52:30">
+    <testcase id="US-210/AC4 a name-only match is a question with one tap to confirm" name="US-210/AC4 a name-only match is a question with one tap to confirm" classname="US-210/AC4 a name-only match is a question with one tap to confirm" file="apps/mobile/e2e/push/US-210-possible.yaml" time="109.047" timestamp="2026-12-01T16:52:30" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-210/AC4, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="100.543" timestamp="2026-12-01T16:59:36">
+    <testcase id="US-229/AC4 the owner calls the colleague or answers I am coming with one tap" name="US-229/AC4 the owner calls the colleague or answers I am coming with one tap" classname="US-229/AC4 the owner calls the colleague or answers I am coming with one tap" file="apps/mobile/e2e/push/US-229-owner-card.yaml" time="100.529" timestamp="2026-12-01T16:59:36" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-229/AC4, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="103.044" timestamp="2026-12-01T16:57:23">
+    <testcase id="US-229/AC4 the capturer sees 'Customer &lt;account> · &lt;owner> was e-mailed' in the conversation" name="US-229/AC4 the capturer sees 'Customer &lt;account> · &lt;owner> was e-mailed' in the conversation" classname="US-229/AC4 the capturer sees 'Customer &lt;account> · &lt;owner> was e-mailed' in the conversation" file="apps/mobile/e2e/push/US-229-owner-line.yaml" time="103.035" timestamp="2026-12-01T16:57:23" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-229/AC4, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="164.368" timestamp="2026-12-01T17:16:05">
+    <testcase id="US-249/AC6 tapping a push opens the conversation at the hand-over, the mentioned note or the help request; with the app running the push is suppressed" name="US-249/AC6 tapping a push opens the conversation at the hand-over, the mentioned note or the help request; with the app running the push is suppressed" classname="US-249/AC6 tapping a push opens the conversation at the hand-over, the mentioned note or the help request; with the app running the push is suppressed" file="apps/mobile/e2e/push/US-249-tap.yaml" time="164.355" timestamp="2026-12-01T17:16:05" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-249/AC6, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="177.633" timestamp="2026-12-04T19:04:08">
+    <testcase id="US-249/AC6 no replay of the previous person's push after sign-in" name="US-249/AC6 no replay of the previous person's push after sign-in" classname="US-249/AC6 no replay of the previous person's push after sign-in" file="apps/mobile/e2e/push/US-249-replay.yaml" time="177.618" timestamp="2026-12-04T19:04:08" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-249/AC6, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="127.225" timestamp="2026-12-04T19:07:37">
+    <testcase id="US-210/AC1 type-in of an existing customer: the lead screen shows the customer line" name="US-210/AC1 type-in of an existing customer: the lead screen shows the customer line" classname="US-210/AC1 type-in of an existing customer: the lead screen shows the customer line" file="apps/mobile/e2e/push/US-210-typein.yaml" time="127.212" timestamp="2026-12-04T19:07:37" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-210/AC1, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuites>
+  <testsuite name="Test Suite" device="android-emulator" tests="1" failures="0" time="128.095" timestamp="2026-12-04T19:10:14">
+    <testcase id="US-249/AC7 Settings show one switch per kind (all on by default) and the OS permission state with a way to fix it" name="US-249/AC7 Settings show one switch per kind (all on by default) and the OS permission state with a way to fix it" classname="US-249/AC7 Settings show one switch per kind (all on by default) and the OS permission state with a way to fix it" file="apps/mobile/e2e/push/US-249-settings.yaml" time="128.08" timestamp="2026-12-04T19:10:14" status="SUCCESS">
+      <properties>
+        <property name="tags" value="US-249/AC7, e2e-device"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

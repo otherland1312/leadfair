@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:20.736Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jennifer\",\"confidence\":0.95,\"evidence\":\"JENNIFER DAVIS\"},\"family_name\":{\"value\":\"Davis\",\"confidence\":0.95,\"evidence\":\"JENNIFER DAVIS\"},\"full_name\":{\"value\":\"Jennifer Davis\",\"confidence\":0.95,\"evidence\":\"JENNIFER DAVIS\"},\"job_title\":{\"value\":\"VP Sales\",\"confidence\":0.95,\"evidence\":\"VP Sales\"},\"department\":{\"value\":\"Industrial Division\",\"confidence\":0.9,\"evidence\":\"Industrial Division\"},\"company\":{\"value\":\"Pioneer Robotics Inc.\",\"confidence\":0.95,\"evidence\":\"Pioneer Robotics Inc.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"USA\",\"confidence\":0.95,\"evidence\":\"USA\"},\"website\":{\"value\":\"pioneer-robotics.example\",\"confidence\":0.95,\"evidence\":\"pioneer-robotics.example\"}},\"emails\":[{\"value\":\"jennifer.davis@pioneer-robotics.example\",\"confidence\":0.93,\"evidence\":\"E jennifer.davis@pioneer-robotics.example\"}],\"phones\":[{\"value\":\"+1 (312) 555-0174\",\"type\":\"other\",\"confidence\":0.85,\"evidence\":\"T (312) 555-0174\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1287,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1743
+ },
+ "recordedLatencyMs": 6610
+}

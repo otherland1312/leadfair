@@ -1,0 +1,270 @@
+{
+ "name": "salesforce-contact: REQ-F-060 push writes person, organization and an activity with the questionnaire summary and consent",
+ "source": "simulator",
+ "meta": {
+  "seed": "f0cbefc4",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.026Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992025"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName, LastName, Email, Title, Phone, MobilePhone, MailingStreet, MailingCity, MailingPostalCode, MailingCountry, LeadSource, OwnerId, AccountId, Leadfair_Id__c FROM Contact WHERE (Email = 'ct-f0cbefc4-1@vadobemedobe-f0cb.example.org' OR (LastName = 'Fischer1' AND FirstName = 'Sophie')) LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=1/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, Name, Website, BillingStreet, BillingCity, BillingPostalCode, BillingCountry, Leadfair_Id__c FROM Account WHERE (Name LIKE 'Vadobe%' OR Website LIKE '%vadobemedobe-f0cb.example.org%') LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=2/15000"
+    },
+    "body": {
+     "totalSize": 0,
+     "done": true,
+     "records": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/composite",
+    "body": {
+     "allOrNone": true,
+     "compositeRequest": [
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Account",
+       "referenceId": "organization",
+       "body": {
+        "Name": "Vadobe Medobe f0cb GmbH",
+        "Website": "https://www.vadobemedobe-f0cb.example.org",
+        "BillingCity": "Hannover",
+        "BillingCountry": "Germany",
+        "Leadfair_Id__c": "f0cbefc4-0000-4000-8000-000000000001"
+       }
+      },
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Contact",
+       "referenceId": "person",
+       "body": {
+        "FirstName": "Sophie",
+        "LastName": "Fischer1",
+        "Email": "ct-f0cbefc4-1@vadobemedobe-f0cb.example.org",
+        "Title": "Head of Engineering",
+        "MailingCity": "Hannover",
+        "MailingCountry": "Germany",
+        "LeadSource": "Trade Show",
+        "AccountId": "@{organization.id}",
+        "Leadfair_Id__c": "f0cbefc4-0000-4000-8000-000000000001"
+       }
+      },
+      {
+       "method": "POST",
+       "url": "/services/data/v62.0/sobjects/Task",
+       "referenceId": "activity",
+       "body": {
+        "Subject": "Trade show lead: Contract Messe [lc-51c0fd9d3255]",
+        "Description": "Lead captured at Contract Messe (2026-11-28) by booth-1, source: card\nLead score: 80/100\nMarketing email consent: yes (2026-11-28T21:39:52.000Z, notice v1)\n\nInterest: Drives, Sensors\nBudget approved: yes\nTimeline: < 3 months\n\nRef: lc-51c0fd9d3255",
+        "WhoId": "@{person.id}",
+        "WhatId": "@{organization.id}",
+        "ActivityDate": "2026-11-28",
+        "Status": "Completed",
+        "Priority": "Normal"
+       }
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=3/15000"
+    },
+    "body": {
+     "compositeResponse": [
+      {
+       "body": {
+        "id": "001000000000001AAA",
+        "success": true,
+        "errors": []
+       },
+       "httpHeaders": {},
+       "httpStatusCode": 201,
+       "referenceId": "organization"
+      },
+      {
+       "body": {
+        "id": "003000000000002AAA",
+        "success": true,
+        "errors": []
+       },
+       "httpHeaders": {},
+       "httpStatusCode": 201,
+       "referenceId": "person"
+      },
+      {
+       "body": {
+        "id": "00T000000000003AAA",
+        "success": true,
+        "errors": []
+       },
+       "httpHeaders": {},
+       "httpStatusCode": 201,
+       "referenceId": "activity"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/sobjects/Contact/003000000000002AAA",
+    "query": {
+     "fields": "Id,FirstName,LastName,Email,Title,Phone,MobilePhone,MailingStreet,MailingCity,MailingPostalCode,MailingCountry,LeadSource,OwnerId"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=4/15000"
+    },
+    "body": {
+     "attributes": {
+      "type": "Contact",
+      "url": "/services/data/v62.0/sobjects/Contact/003000000000002AAA"
+     },
+     "Id": "003000000000002AAA",
+     "FirstName": "Sophie",
+     "LastName": "Fischer1",
+     "Email": "ct-f0cbefc4-1@vadobemedobe-f0cb.example.org",
+     "Title": "Head of Engineering",
+     "Phone": null,
+     "MobilePhone": null,
+     "MailingStreet": null,
+     "MailingCity": "Hannover",
+     "MailingPostalCode": null,
+     "MailingCountry": "Germany",
+     "LeadSource": "Trade Show",
+     "OwnerId": null
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id FROM Task WHERE WhoId = '003000000000002AAA' AND Subject LIKE '%lc-51c0fd9d3255%' LIMIT 1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=5/15000"
+    },
+    "body": {
+     "totalSize": 1,
+     "done": true,
+     "records": [
+      {
+       "attributes": {
+        "type": "Task",
+        "url": "/services/data/v62.0/sobjects/Task/00T000000000003AAA"
+       },
+       "Id": "00T000000000003AAA"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Account/001000000000001AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=6/15000"
+    },
+    "body": ""
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Contact/003000000000002AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=7/15000"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

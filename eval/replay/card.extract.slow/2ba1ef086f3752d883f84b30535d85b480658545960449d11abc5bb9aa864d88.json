@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:34.411Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Markus\",\"confidence\":0.97,\"evidence\":\"MARKUS WAGNER\"},\"family_name\":{\"value\":\"Wagner\",\"confidence\":0.97,\"evidence\":\"MARKUS WAGNER\"},\"full_name\":{\"value\":\"MARKUS WAGNER\",\"confidence\":0.97,\"evidence\":\"MARKUS WAGNER\"},\"job_title\":{\"value\":\"Verkaufsleiter\",\"confidence\":0.95,\"evidence\":\"Verkaufsleiter\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Donau Anlagenbau AG\",\"confidence\":0.96,\"evidence\":\"Donau Anlagenbau AG\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":\"Österreich\",\"confidence\":0.95,\"evidence\":\"Österreich\"},\"website\":{\"value\":\"www.donau-anlagenb.example\",\"confidence\":0.85,\"evidence\":\"www.donau-anlagenb.example\"}},\"emails\":[{\"value\":\"markusw@donau-anlagenb.example\",\"confidence\":0.85,\"evidence\":\"E-Mail markusw@donau-anlagenb.example\"}],\"phones\":[{\"value\":\"+43 20 021 2969\",\"type\":\"landline\",\"confidence\":0.8,\"evidence\":\"Tel. +43 20 021 2969\"},{\"value\":\"+43 23 762 8342\",\"type\":\"mobile\",\"confidence\":0.8,\"evidence\":\"Mobil +43 23 762 8342\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 829,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 10056
+}

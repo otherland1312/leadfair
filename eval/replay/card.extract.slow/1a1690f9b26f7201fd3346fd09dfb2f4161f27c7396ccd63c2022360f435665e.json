@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:44:50.870Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Thomas\",\"confidence\":0.97,\"evidence\":\"Thomas Lindqvist\"},\"family_name\":{\"value\":\"Lindqvist\",\"confidence\":0.93,\"evidence\":\"Thomas Lindqvist\"},\"full_name\":{\"value\":\"Thomas Lindqvist\",\"confidence\":0.93,\"evidence\":\"Thomas Lindqvist\"},\"job_title\":{\"value\":\"CTO\",\"confidence\":0.97,\"evidence\":\"CTO\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Nordic Sensor Systems AB\",\"confidence\":0.97,\"evidence\":\"Nordic Sensor Systems AB\"},\"street\":{\"value\":\"Kungsgatan 12\",\"confidence\":0.96,\"evidence\":\"Kungsgatan 12\"},\"postal_code\":{\"value\":\"11143\",\"confidence\":0.9,\"evidence\":\"11143 Stockholm\"},\"city\":{\"value\":\"Stockholm\",\"confidence\":0.97,\"evidence\":\"11143 Stockholm\"},\"country\":{\"value\":\"Sweden\",\"confidence\":0.97,\"evidence\":\"Sweden\"},\"website\":{\"value\":\"nordicsensors.example\",\"confidence\":0.95,\"evidence\":\"nordicsensors.example\"}},\"emails\":[{\"value\":\"thomas@nordicsensors.example\",\"confidence\":0.96,\"evidence\":\"thomas@nordicsensors.example\"}],\"phones\":[{\"value\":\"+46 71 217 95 86\",\"type\":\"other\",\"confidence\":0.93,\"evidence\":\"+46 71 217 95 86\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 792,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 2257
+ },
+ "recordedLatencyMs": 10481
+}

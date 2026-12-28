@@ -1,0 +1,122 @@
+# Matching edge cases: weak matches never open a picker or a hint; a capture kept before "Add to …" is not lost
+# and "Add to …" opens the conversation (no rating/type on the toast, D24/D27); a second scan while the picker is
+# open never loses the first visitor; the Team view is reachable from my own conversation screen.
+appId: app.leadfair.capture
+name: "US-208 US-209 US-216 weak matches, Add to a colleague's conversation opens it, picker replaced, team link"
+tags:
+  - US-208
+  - US-209
+  - US-216
+  - e2e-device
+---
+- runFlow: _login.yaml
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible: "Max Muster"
+    timeout: 30000
+- tapOn:
+    id: "tab-scan"
+# weak match: Erika Beispiel with the role address info@acme.example (my "Max Muster" yesterday): no picker
+- openLink: "leadfair://scan?fx=codes/role-erika.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Erika Beispiel"
+    timeout: 10000
+- runFlow:
+    file: _pause.yaml
+    env:
+      MS: 2500
+- assertNotVisible:
+    id: "conversation-picker"
+- assertNotVisible: ".*Max Muster.*"
+# ... and Noah Lang, whose e-mail my "Otto Fremd" carries: incompatible names, no picker, no hint
+- openLink: "leadfair://scan?fx=codes/code-10.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Noah Lang"
+    timeout: 10000
+- runFlow:
+    file: _pause.yaml
+    env:
+      MS: 2500
+- assertNotVisible:
+    id: "conversation-picker"
+- assertNotVisible:
+    id: "conversation-hint"
+# Felix Brandt (Jonas met him): the toast has neither rating nor type since D24/D27;
+# "Add to Jonas's conversation" opens Jonas's conversation (a bare re-read of the badge moves into it,
+# nothing is lost; a capture with own data would be kept and say so, model.test.ts movePlan)
+- openLink: "leadfair://scan?fx=codes/code-14.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Captured: Felix Brandt"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: "conversation-hint-action"
+    timeout: 3000
+- assertNotVisible:
+    id: "toast-rating-A"
+- assertNotVisible:
+    id: "toast-type"
+- assertVisible: "Add to Jonas's conversation"
+- tapOn:
+    id: "conversation-hint-action"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-header"
+    timeout: 10000
+- assertVisible: ".*Felix Brandt.*"
+# the team view from my own screens
+- hideKeyboard
+- tapOn:
+    id: "conversation-team"
+- extendedWaitUntil:
+    visible: "Your conversations"
+    timeout: 20000
+- tapOn:
+    id: "team-search"
+- inputText: "brandt"
+# Jonas's conversation with Felix (my bare re-read of his badge moved into it: one conversation, nothing lost)
+- extendedWaitUntil:
+    visible:
+      id: "team-list"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Felix Brandt"
+    timeout: 20000
+- hideKeyboard
+# back to the camera
+- back
+- back
+- extendedWaitUntil:
+    visible:
+      id: "event-pill"
+    timeout: 10000
+# the picker for Emma Roth (my conversation yesterday) is open when the next known badge is read
+- openLink: "leadfair://scan?fx=codes/code-07.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible:
+      id: "conversation-picker"
+    timeout: 10000
+- assertVisible: "Your conversation · Emma Roth"
+- assertVisible: "New conversation"
+- openLink: "leadfair://scan?fx=codes/code-02.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "You talked to Jonas Krause before"
+    timeout: 10000
+- tapOn:
+    id: "picker-new"
+- tapOn:
+    id: "scan-done"
+# both visitors exist twice: yesterday's and today's (nothing lost). The list header pushes rows below the
+# fold and scrolling hides the top ones, so each row is found by its meta line: today = a clock time, earlier
+# days = a weekday
+- assertVisible: "Kessler Antriebe 2 GmbH · [0-9].*"
+- assertVisible: "Kessler Antriebe 7 GmbH · [0-9].*"
+- scrollUntilVisible:
+    element:
+      text: "Kessler Antriebe 7 GmbH · (Mon|Tue|Wed|Thu|Fri|Sat|Sun).*"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      text: "Kessler Antriebe 2 GmbH · (Mon|Tue|Wed|Thu|Fri|Sat|Sun).*"
+    timeout: 10000

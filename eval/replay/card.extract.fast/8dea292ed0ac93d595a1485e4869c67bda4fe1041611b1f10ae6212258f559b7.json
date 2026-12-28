@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:03:21.386Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"cjk\",\"language\":\"ja\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"花子\",\"confidence\":0.95,\"evidence\":\"中村 花子\"},\"family_name\":{\"value\":\"中村\",\"confidence\":0.95,\"evidence\":\"中村 花子\"},\"full_name\":{\"value\":\"中村 花子\",\"confidence\":0.95,\"evidence\":\"中村 花子\"},\"job_title\":{\"value\":\"課長\",\"confidence\":0.95,\"evidence\":\"課長\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"株式会社トーワシステムズ\",\"confidence\":0.95,\"evidence\":\"株式会社トーワシステムズ\"},\"street\":{\"value\":\"中央区日本橋2-5-1\",\"confidence\":0.9,\"evidence\":\"中央区日本橋2-5-1\"},\"postal_code\":{\"value\":\"105-0011\",\"confidence\":0.9,\"evidence\":\"〒105-0011 東京都\"},\"city\":{\"value\":\"東京都\",\"confidence\":0.7,\"evidence\":\"〒105-0011 東京都\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.towa.example\",\"confidence\":0.85,\"evidence\":\"www.towa.example\"}},\"emails\":[{\"value\":\"hanako.nakamura@towa.example\",\"confidence\":0.95,\"evidence\":\"E-mail hanako.nakamura@towa.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1262,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1763
+ },
+ "recordedLatencyMs": 5965
+}

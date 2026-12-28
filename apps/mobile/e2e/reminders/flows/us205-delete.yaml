@@ -1,0 +1,158 @@
+# Wrong scan (US-205): delete from the list by swipe (Delete button revealed) and by its visible "⋯" twin;
+# delete on step 3 (consent) from the "⋯" at the bottom right; every confirmation states the case.
+appId: app.leadfair.capture
+name: "US-205/AC1 US-205/AC2 delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case"
+tags:
+  - US-205/AC1
+  - US-205/AC2
+  - e2e-device
+---
+- runFlow: _list.yaml
+- setAirplaneMode: enabled
+# a lead that never left the phone
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Wrong"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Swipe"
+- hideKeyboard
+- tapOn:
+    id: "lead-draft"
+- extendedWaitUntil:
+    visible: "Wrong Swipe"
+    timeout: 8000
+# swipe left on the row: the Delete button appears
+- swipe:
+    from: "Wrong Swipe"
+    direction: LEFT
+- tapOn:
+    id: "row-delete-.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Not sent yet: removed everywhere."
+    timeout: 3000
+- takeScreenshot: results/us205-confirm-notsent
+- tapOn:
+    id: "delete-confirm-confirm"
+- extendedWaitUntil:
+    visible: "Lead deleted."
+    timeout: 3000
+- assertNotVisible: "Wrong Swipe"
+# Undo brings it back (not sent yet)
+- tapOn:
+    id: "toast-action"
+- extendedWaitUntil:
+    visible: "Wrong Swipe"
+    timeout: 5000
+# the visible twin: ⋯ -> Delete
+- tapOn:
+    id: "row-more-.*"
+    index: 0
+- tapOn:
+    id: "row-sheet-delete"
+- extendedWaitUntil:
+    visible: "Not sent yet: removed everywhere."
+    timeout: 3000
+- tapOn:
+    id: "delete-confirm-confirm"
+- extendedWaitUntil:
+    notVisible: "Wrong Swipe"
+    timeout: 5000
+# step 3: consent
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Consent"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Step"
+- hideKeyboard
+- tapOn:
+    id: "lead-next"
+- tapOn:
+    id: "q-interest-1"
+- tapOn:
+    id: "q-timeline-0"
+- tapOn:
+    id: "q-budget-0"
+- scrollUntilVisible:
+    element:
+      id: "q-followup-1"
+- tapOn:
+    id: "q-followup-1"
+- tapOn:
+    id: "lead-next"
+- extendedWaitUntil:
+    visible:
+      id: "lead-complete"
+    timeout: 5000
+- tapOn:
+    id: "lead-more"
+- tapOn:
+    id: "lead-delete"
+- extendedWaitUntil:
+    visible: "Not sent yet: removed everywhere."
+    timeout: 3000
+- tapOn:
+    id: "delete-confirm-confirm"
+- extendedWaitUntil:
+    visible:
+      id: "verdict-slot"
+    timeout: 5000
+- assertNotVisible: "Consent Step"
+- setAirplaneMode: disabled
+# online, after the lead reached the server, Undo still stays for its 5 s
+- tapOn:
+    id: "list-typein"
+- extendedWaitUntil:
+    visible:
+      id: "field-firstName"
+    timeout: 8000
+- inputText: "Online"
+- tapOn:
+    id: "field-lastName"
+- inputText: "Undo"
+- hideKeyboard
+- tapOn:
+    id: "lead-draft"
+- extendedWaitUntil:
+    visible: "Online Undo"
+    timeout: 8000
+# wait until it is on the server: Settings → Details shows no change waiting
+- tapOn:
+    id: "tab-settings"
+- tapOn:
+    id: "settings-details"
+- extendedWaitUntil:
+    visible: "0 changes waiting to upload"
+    timeout: 30000
+- tapOn:
+    id: "tab-index"
+- swipe:
+    from: "Online Undo"
+    direction: LEFT
+- tapOn:
+    id: "row-delete-.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "(Removed here and from the event. Nothing reached the CRM yet.|Not sent yet: removed everywhere.)"
+    timeout: 10000
+- tapOn:
+    id: "delete-confirm-confirm"
+- extendedWaitUntil:
+    visible:
+      id: "toast-action"
+    timeout: 3000
+- tapOn:
+    id: "toast-action"
+- extendedWaitUntil:
+    visible: "Online Undo"
+    timeout: 5000

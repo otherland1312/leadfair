@@ -1,0 +1,123 @@
+{
+ "name": "salesforce-contact: REQ-F-061 scored matching: same name at another company without e-mail goes to review, no write",
+ "source": "simulator",
+ "meta": {
+  "seed": "2e728a17",
+  "now": "2026-11-28T21:39:52.000Z"
+ },
+ "recordedAt": "2026-11-28T21:39:52.031Z",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/oauth2/token",
+    "body": {
+     "grant_type": "authorization_code",
+     "code": "redacted-code",
+     "client_id": "sim-sf-client",
+     "client_secret": "redacted-client_secret",
+     "redirect_uri": "https://app.leadfair.test/integrations/callback",
+     "code_verifier": "redacted-code_verifier"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=0/15000"
+    },
+    "body": {
+     "access_token": "redacted-access_token",
+     "refresh_token": "redacted-refresh_token",
+     "signature": "redacted-signature",
+     "scope": "api refresh_token",
+     "instance_url": "https://redacted.my.salesforce.com",
+     "id": "https://login.salesforce.com/id/00D000000000SIMAAA/005000000000SIMAAA",
+     "token_type": "Bearer",
+     "issued_at": "1795901992031"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/services/data/v62.0/sobjects/Contact",
+    "body": {
+     "FirstName": "Anna",
+     "LastName": "Schmidt4",
+     "Email": "ct-2e728a17-4@tikilelokile-2e72.example.org",
+     "LeadSource": "Trade Show"
+    }
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=1/15000"
+    },
+    "body": {
+     "id": "003000000000001AAA",
+     "success": true,
+     "errors": []
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/services/data/v62.0/query",
+    "query": {
+     "q": "SELECT Id, FirstName, LastName, Email, Title, Phone, MobilePhone, MailingStreet, MailingCity, MailingPostalCode, MailingCountry, LeadSource, OwnerId, AccountId, Leadfair_Id__c FROM Contact WHERE ((LastName = 'Schmidt4' AND FirstName = 'Anna')) LIMIT 20"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=2/15000"
+    },
+    "body": {
+     "totalSize": 1,
+     "done": true,
+     "records": [
+      {
+       "attributes": {
+        "type": "Contact",
+        "url": "/services/data/v62.0/sobjects/Contact/003000000000001AAA"
+       },
+       "Id": "003000000000001AAA",
+       "FirstName": "Anna",
+       "LastName": "Schmidt4",
+       "Email": "ct-2e728a17-4@tikilelokile-2e72.example.org",
+       "Title": null,
+       "Phone": null,
+       "MobilePhone": null,
+       "MailingStreet": null,
+       "MailingCity": null,
+       "MailingPostalCode": null,
+       "MailingCountry": null,
+       "LeadSource": "Trade Show",
+       "OwnerId": null,
+       "AccountId": null,
+       "Leadfair_Id__c": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "DELETE",
+    "path": "/services/data/v62.0/sobjects/Contact/003000000000001AAA"
+   },
+   "response": {
+    "status": 204,
+    "headers": {
+     "content-type": "application/json;charset=utf-8",
+     "sforce-limit-info": "api-usage=3/15000"
+    },
+    "body": ""
+   }
+  }
+ ]
+}

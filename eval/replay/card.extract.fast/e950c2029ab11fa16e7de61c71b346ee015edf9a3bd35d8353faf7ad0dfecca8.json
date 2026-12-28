@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:45.604Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"fr\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Louis\",\"confidence\":0.95,\"evidence\":\"Louis Fontaine\"},\"family_name\":{\"value\":\"Fontaine\",\"confidence\":0.95,\"evidence\":\"Louis Fontaine\"},\"full_name\":{\"value\":\"Louis Fontaine\",\"confidence\":0.95,\"evidence\":\"Louis Fontaine\"},\"job_title\":{\"value\":\"Chef de projet\",\"confidence\":0.93,\"evidence\":\"Chef de projet\"},\"department\":{\"value\":\"Département export\",\"confidence\":0.9,\"evidence\":\"Département export\"},\"company\":{\"value\":\"Azur Électronique SAS\",\"confidence\":0.93,\"evidence\":\"Azur Électronique SAS\"},\"street\":{\"value\":\"45 avenue des Champs\",\"confidence\":0.85,\"evidence\":\"45 avenue des Champs\"},\"postal_code\":{\"value\":\"69002\",\"confidence\":0.9,\"evidence\":\"69002 Lyon\"},\"city\":{\"value\":\"Lyon\",\"confidence\":0.9,\"evidence\":\"69002 Lyon\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":null,\"confidence\":0.95,\"evidence\":null}},\"emails\":[{\"value\":\"louis.fontaine@azur-electron.example\",\"confidence\":0.9,\"evidence\":\"Courriel louis.fontaine@azur-electron.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 759,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1750
+ },
+ "recordedLatencyMs": 3765
+}

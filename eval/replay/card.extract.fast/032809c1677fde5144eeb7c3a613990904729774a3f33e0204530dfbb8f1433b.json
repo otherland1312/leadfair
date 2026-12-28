@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:00:55.129Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Charlotte\",\"confidence\":0.95,\"evidence\":\"Charlotte Walker\"},\"family_name\":{\"value\":\"Walker\",\"confidence\":0.95,\"evidence\":\"Charlotte Walker\"},\"full_name\":{\"value\":\"Charlotte Walker\",\"confidence\":0.95,\"evidence\":\"Charlotte Walker\"},\"job_title\":{\"value\":\"Head of Engineering\",\"confidence\":0.95,\"evidence\":\"Head of Engineering\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Kestrel Components Limited\",\"confidence\":0.95,\"evidence\":\"Kestrel Components Limited\"},\"street\":{\"value\":\"14 Riverside Way\",\"confidence\":0.9,\"evidence\":\"14 Riverside Way\"},\"postal_code\":{\"value\":\"M1 1AE\",\"confidence\":0.9,\"evidence\":\"Manchester M1 1AE\"},\"city\":{\"value\":\"Manchester\",\"confidence\":0.9,\"evidence\":\"Manchester M1 1AE\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"kestrel-componen.example\",\"confidence\":0.85,\"evidence\":\"kestrel-componen.example\"}},\"emails\":[{\"value\":\"charlotte.walker@kestrel-componen.example\",\"confidence\":0.85,\"evidence\":\"E charlotte.walker@kestrel-componen.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 975,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1668
+ },
+ "recordedLatencyMs": 4921
+}

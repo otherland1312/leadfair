@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:47:55.016Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"de\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Florian\",\"confidence\":0.98,\"evidence\":\"Florian Huber\"},\"family_name\":{\"value\":\"Huber\",\"confidence\":0.98,\"evidence\":\"Florian Huber\"},\"full_name\":{\"value\":\"Florian Huber\",\"confidence\":0.98,\"evidence\":\"Florian Huber\"},\"job_title\":{\"value\":\"Prokuristin\",\"confidence\":0.95,\"evidence\":\"Prokuristin\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Donau Messtechnik GmbH\",\"confidence\":0.98,\"evidence\":\"Donau Messtechnik GmbH\"},\"street\":{\"value\":\"Mariahilfer Straße 45\",\"confidence\":0.95,\"evidence\":\"Mariahilfer Straße 45\"},\"postal_code\":{\"value\":\"4020\",\"confidence\":0.95,\"evidence\":\"A-4020 Linz\"},\"city\":{\"value\":\"Linz\",\"confidence\":0.98,\"evidence\":\"A-4020 Linz\"},\"country\":{\"value\":\"A\",\"confidence\":0.8,\"evidence\":\"A-4020 Linz\"},\"website\":{\"value\":\"donau-messtech.example\",\"confidence\":0.95,\"evidence\":\"donau-messtech.example\"}},\"emails\":[{\"value\":\"florianh@donau-messtech.example\",\"confidence\":0.97,\"evidence\":\"E-Mail florianh@donau-messtech.example\"}],\"phones\":[{\"value\":\"+43 20 388 0527\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"Tel. +43 20 388 0527\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 791,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1761
+ },
+ "recordedLatencyMs": 12645
+}

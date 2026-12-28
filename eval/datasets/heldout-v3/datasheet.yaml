@@ -1,0 +1,70 @@
+name: heldout-v3
+split: test (frozen 2026-12-28 before its first run; labels are not changed and
+  the pipeline is not tuned on these cards)
+author: "written separately from the extraction pipeline; two card generators
+  that share no template code (part A: eval/src/heldout/set-a.ts, cards h01-h20;
+  part B: eval/src/heldout/set-b.ts, cards v01-v30); labels per
+  eval/LABELLING.md"
+source: synthetic, rendered from hand-written fictional identities (REQ-NF-066
+  source b)
+legal_basis: "synthetic data, no personal data: fictional names and companies;
+  every e-mail and web domain uses the reserved .example TLD (RFC 2606, RFC
+  6761), so no address resolves; phone numbers come from regulator ranges for
+  fiction where a country has them, otherwise from leading digits that no
+  national numbering plan allocates (see phone_sources)"
+phone_sources:
+  - "AU: ACMA, Phone numbers for use in TV shows, films and creative works
+    (https://www.acma.gov.au/phone-numbers-use-tv-shows-films-and-creative-work\
+    s)"
+  - "DE: Bundesnetzagentur, Mitteilung 148/2021, Rufnummern für
+    Medienproduktionen (Drama Numbers), Amtsblatt 07/2021 of 14 April 2021"
+  - "FR: Arcep, Plan national de numérotation (decision 2018-0881, version of 1
+    January 2026), numéros pour œuvres audiovisuelles: 01 99 00, 02 61 91, 03 53
+    01, 04 65 71, 05 36 49, 06 39 98"
+  - "GB: Ofcom, Telephone numbers for use in TV and radio drama programmes
+    (https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-dr\
+    ama)"
+  - "IE: ComReg 15/136R3, Numbering Conditions of Use and Application Process:
+    020 reserved for drama, 089 011 0000 to 089 011 0999 reserved for drama"
+  - "NANPA: 555-0100 to 555-0199 are reserved for fictitious use (any area code)"
+  - "other countries (no regulator range found): leading digits outside every
+    allocated range of the national numbering plan according to the
+    libphonenumber-js 1.13.15 metadata; the number has the usual length and is
+    not assigned to any line (eval/src/generate/fictional-phones.ts)"
+count: 50
+licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for the card
+  images and labels; the generator code is AGPL-3.0-only like the rest of the
+  repository
+date: 2026-12-28
+history:
+  - Part A continues heldout-v1 (frozen 2026-11-27; its author ran it live once
+    before that freeze, before later pipeline fixes) and part B continues
+    heldout-v2 (frozen 2026-11-27 before its first run). Those two sets printed
+    registered e-mail domains and assignable phone numbers, so they are not
+    published.
+  - For heldout-v3 every e-mail and web domain became .example (injection
+    payload domains too), every phone number a fictional one, and the cards were
+    rendered again. A national number whose country only the ccTLD gave now also
+    accepts the national form (LABELLING.md). Names, companies, addresses,
+    layouts, effects and all other labels are unchanged.
+  - "Still on 2026-12-28, before any publication: names that point to real
+    companies, fairs or venues were replaced by fictional ones (h07, h15, h18
+    company and fair, v08 venue, v11, v26, v27); those cards were rendered and
+    recorded again. h15 changed from a sole trader (e.K.) to a GmbH, so its
+    company and legal-form labels changed with it."
+renderer: Chromium 151.0.7922.34 (playwright-core 1.65.1); JPEG q62 (part A) /
+  q70 (part B), 1280x960; CSS and SVG noise, blur, contrast, lighting,
+  perspective, rotation
+device_signals: deviceOcr is real tesseract OCR (tesseract 5.5.5, eng) on the
+  cards marked ocr, not simulated
+composition: "26 countries: DE, ES, FR, JP, US, GB, NL, IT, PL, CN, RU
+  (Cyrillic), CH, NO, SE, AE, CZ, IE, BE, PT, GR (Greek), DK, CA, MX, AU, IN,
+  FI; national numbers without any country evidence, state/province lines, booth
+  address, particles and double surnames, unknown legal forms (AB, AS, s.r.o.,
+  ApS, Oy, Lda., Pty Ltd, S.A. de C.V.), two e-mails, 5 injections (subtle and
+  visible), one card with two people, two unreadable, one logo-only, three
+  badges, two 90-degree rotations"
+known_gaps:
+  - "n=50: the 95% interval of the micro-F1 is about +-2.5 points"
+  - labels follow the conventions of eval/LABELLING.md; a field has alternatives
+    only where the guide names them

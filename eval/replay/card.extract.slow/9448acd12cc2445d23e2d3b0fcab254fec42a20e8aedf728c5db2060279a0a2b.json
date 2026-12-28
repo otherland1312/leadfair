@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:23.009Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jennifer\",\"confidence\":0.98,\"evidence\":\"JENNIFER GARCIA\"},\"family_name\":{\"value\":\"Garcia\",\"confidence\":0.98,\"evidence\":\"JENNIFER GARCIA\"},\"full_name\":{\"value\":\"JENNIFER GARCIA\",\"confidence\":0.98,\"evidence\":\"JENNIFER GARCIA\"},\"job_title\":{\"value\":\"CTO\",\"confidence\":0.97,\"evidence\":\"CTO\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Lakeside Manufacturing Corp.\",\"confidence\":0.98,\"evidence\":\"Lakeside Manufacturing Corp.\"},\"street\":{\"value\":\"100 Main Street\",\"confidence\":0.98,\"evidence\":\"100 Main Street\"},\"postal_code\":{\"value\":\"60601\",\"confidence\":0.97,\"evidence\":\"Chicago, IL 60601\"},\"city\":{\"value\":\"Chicago\",\"confidence\":0.97,\"evidence\":\"Chicago, IL 60601\"},\"country\":{\"value\":\"USA\",\"confidence\":0.97,\"evidence\":\"USA\"},\"website\":{\"value\":\"www.lakeside-manufact.example\",\"confidence\":0.97,\"evidence\":\"www.lakeside-manufact.example\"}},\"emails\":[{\"value\":\"garcia@lakeside-manufact.example\",\"confidence\":0.97,\"evidence\":\"E garcia@lakeside-manufact.example\"}],\"phones\":[{\"value\":\"+1 312 555 0125\",\"type\":\"landline\",\"confidence\":0.85,\"evidence\":\"T +1 312 555 0125\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 804,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 5634
+}

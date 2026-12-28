@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:21.544Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Jennifer\",\"confidence\":0.95,\"evidence\":\"Jennifer Martinez\"},\"family_name\":{\"value\":\"Martinez\",\"confidence\":0.95,\"evidence\":\"Jennifer Martinez\"},\"full_name\":{\"value\":\"Jennifer Martinez\",\"confidence\":0.95,\"evidence\":\"Jennifer Martinez\"},\"job_title\":{\"value\":\"CTO\",\"confidence\":0.95,\"evidence\":\"CTO\"},\"department\":{\"value\":\"Industrial Division\",\"confidence\":0.85,\"evidence\":\"Industrial Division\"},\"company\":{\"value\":\"Liberty Robotics LLC\",\"confidence\":0.95,\"evidence\":\"Liberty Robotics LLC\"},\"street\":{\"value\":\"2500 Commerce Blvd, Suite 300\",\"confidence\":0.95,\"evidence\":\"2500 Commerce Blvd, Suite 300\"},\"postal_code\":{\"value\":\"78701\",\"confidence\":0.95,\"evidence\":\"Austin, TX 78701\"},\"city\":{\"value\":\"Austin, TX\",\"confidence\":0.9,\"evidence\":\"Austin, TX 78701\"},\"country\":{\"value\":null,\"confidence\":0.9,\"evidence\":null},\"website\":{\"value\":\"www.liberty-robotics.example\",\"confidence\":0.95,\"evidence\":\"www.liberty-robotics.example\"}},\"emails\":[{\"value\":\"j.martinez@liberty-robotics.example\",\"confidence\":0.95,\"evidence\":\"E j.martinez@liberty-robotics.example\"}],\"phones\":[{\"value\":\"+1 312 555 0122\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +1 312 555 0122\"},{\"value\":\"+1 512 555 0165\",\"type\":\"mobile\",\"confidence\":0.9,\"evidence\":\"M +1 512 555 0165\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 867,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1803
+ },
+ "recordedLatencyMs": 4151
+}

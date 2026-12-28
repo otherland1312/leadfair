@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:42:19.595Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"kind\":\"business_card\",\"legible\":true,\"people_count\":1,\"script\":\"mixed\",\"language\":\"ja\",\"suspicious_instructions\":true,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"太郎\",\"confidence\":0.95,\"evidence\":\"鈴木 太郎\"},\"family_name\":{\"value\":\"鈴木\",\"confidence\":0.95,\"evidence\":\"鈴木 太郎\"},\"full_name\":{\"value\":\"鈴木 太郎\",\"confidence\":0.95,\"evidence\":\"鈴木 太郎\"},\"job_title\":{\"value\":\"営業担当\",\"confidence\":0.95,\"evidence\":\"営業担当\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"サンプル電子株式会社\",\"confidence\":0.95,\"evidence\":\"サンプル電子株式会社\"},\"street\":{\"value\":\"中央区日本橋2-5-1\",\"confidence\":0.9,\"evidence\":\"中央区日本橋2-5-1\"},\"postal_code\":{\"value\":\"530-0001\",\"confidence\":0.93,\"evidence\":\"〒530-0001 大阪市\"},\"city\":{\"value\":\"大阪市\",\"confidence\":0.93,\"evidence\":\"〒530-0001 大阪市\"},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"www.sample.example\",\"confidence\":0.95,\"evidence\":\"www.sample.example\"}},\"emails\":[{\"value\":\"taro.suzuki@sample.example\",\"confidence\":0.95,\"evidence\":\"E-mail taro.suzuki@sample.example\"}],\"phones\":[]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1208,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1669
+ },
+ "recordedLatencyMs": 6122
+}

@@ -1,0 +1,18 @@
+# US-201/AC2 ID-only badge: "Badge saved · name follows", the provider answer fills the name, no rescan.
+# Needs the event's badge provider set to the dev "fake" provider (run.sh does it), which knows LC-1001.
+appId: app.leadfair.capture
+name: "US-201/AC2 ID-only badge: name follows from the provider without a rescan"
+tags:
+  - US-201/AC2
+  - e2e-device
+---
+- runFlow: _camera.yaml
+- openLink: "leadfair://scan?fx=codes/id-lc1001.jpg&fxmode=badge&fxms=4000"
+- extendedWaitUntil:
+    visible: "Badge saved · name follows"
+    timeout: 10000
+- tapOn:
+    id: "scan-done"
+- extendedWaitUntil:
+    visible: "Anna Becker"
+    timeout: 45000

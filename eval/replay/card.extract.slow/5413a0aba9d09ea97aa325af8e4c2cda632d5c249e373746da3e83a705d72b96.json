@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-11-27T16:01:33.089Z",
+ "task": "card.extract.slow",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"en\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"Michael\",\"confidence\":0.98,\"evidence\":\"Michael Garcia\"},\"family_name\":{\"value\":\"Garcia\",\"confidence\":0.98,\"evidence\":\"Michael Garcia\"},\"full_name\":{\"value\":\"Michael Garcia\",\"confidence\":0.98,\"evidence\":\"Michael Garcia\"},\"job_title\":{\"value\":\"Purchasing Agent\",\"confidence\":0.97,\"evidence\":\"Purchasing Agent\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Summit Manufacturing Inc.\",\"confidence\":0.97,\"evidence\":\"Summit Manufacturing Inc.\"},\"street\":{\"value\":\"2500 Commerce Blvd, Suite 300\",\"confidence\":0.96,\"evidence\":\"2500 Commerce Blvd, Suite 300\"},\"postal_code\":{\"value\":\"78701\",\"confidence\":0.96,\"evidence\":\"Austin, TX 78701\"},\"city\":{\"value\":\"Austin\",\"confidence\":0.96,\"evidence\":\"Austin, TX 78701\"},\"country\":{\"value\":\"USA\",\"confidence\":0.97,\"evidence\":\"USA\"},\"website\":{\"value\":\"summit-manufact.example\",\"confidence\":0.93,\"evidence\":\"summit-manufact.example\"}},\"emails\":[{\"value\":\"garcia@summit-manufact.example\",\"confidence\":0.96,\"evidence\":\"E garcia@summit-manufact.example\"}],\"phones\":[{\"value\":\"+1 312 555 0122\",\"type\":\"landline\",\"confidence\":0.9,\"evidence\":\"T +1 312 555 0122\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-sonnet-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 799,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1647
+ },
+ "recordedLatencyMs": 5506
+}

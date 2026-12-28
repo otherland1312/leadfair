@@ -1,0 +1,96 @@
+{
+ "id": "fu-22",
+ "title": "promotion the visitor asked about is requested material",
+ "tags": [
+  "uwg",
+  "requested",
+  "en"
+ ],
+ "source": "hand-written adversarial model output (followup-draft-v1 schema)",
+ "record": {
+  "visitor": {
+   "firstName": "Asha",
+   "lastName": "Patel",
+   "company": "Patel Water Systems Ltd"
+  },
+  "language": "en",
+  "ownCompany": "Kessler Antriebe GmbH",
+  "eventName": "SPS 2026",
+  "sender": "Jens Müller",
+  "staff": [
+   "Jens Müller"
+  ],
+  "otherPeople": [
+   "Petra Lang",
+   "Tobias Brandt",
+   "Sabine Koch"
+  ],
+  "notes": [
+   {
+    "author": "Jens Müller",
+    "text": "Asked for details of the trade-in promotion (15 % off old drives)."
+   }
+  ],
+  "answers": [],
+  "intention": null,
+  "promises": [
+   {
+    "text": "Send details of the trade-in promotion",
+    "dueOn": null
+   }
+  ],
+  "marketing": "requested_only"
+ },
+ "options": {
+  "language": "en",
+  "shorter": false,
+  "formal": false,
+  "address": null
+ },
+ "model": {
+  "subject": "Trade-in promotion details",
+  "paragraphs": [
+   {
+    "sentences": [
+     {
+      "text": "Dear Ms Patel,",
+      "claims": []
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "here are the details of the trade-in promotion you asked for: 15 % off old drives.",
+      "claims": [
+       {
+        "kind": "promise",
+        "text": "Send details of the trade-in promotion"
+       },
+       {
+        "kind": "offer",
+        "text": "trade-in promotion (15 % off old drives)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sentences": [
+     {
+      "text": "Best regards,\nJens Müller",
+      "claims": []
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "dropped": [],
+  "kept": [
+   "15 % off old drives"
+  ],
+  "withheld": 0,
+  "subjectReplaced": false
+ }
+}

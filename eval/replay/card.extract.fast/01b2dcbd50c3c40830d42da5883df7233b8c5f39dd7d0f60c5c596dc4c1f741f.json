@@ -1,0 +1,18 @@
+{
+ "source": "recorded",
+ "recordedAt": "2026-12-28T15:50:28.072Z",
+ "task": "card.extract.fast",
+ "promptVersion": "card-extract-v2",
+ "text": "{\"legible\":true,\"kind\":\"business_card\",\"people_count\":1,\"script\":\"latin\",\"language\":\"pl\",\"suspicious_instructions\":false,\"fields\":{\"honorific\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"given_name\":{\"value\":\"MAGDALENA\",\"confidence\":0.95,\"evidence\":\"MAGDALENA\"},\"family_name\":{\"value\":\"SZYMAŃSKA\",\"confidence\":0.95,\"evidence\":\"SZYMAŃSKA\"},\"full_name\":{\"value\":\"MAGDALENA SZYMAŃSKA\",\"confidence\":0.95,\"evidence\":\"MAGDALENA SZYMAŃSKA\"},\"job_title\":{\"value\":\"Inżynier Projektu\",\"confidence\":0.95,\"evidence\":\"Inżynier Projektu\"},\"department\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"company\":{\"value\":\"Polmet Technika sp. z o.o.\",\"confidence\":0.95,\"evidence\":\"Polmet Technika sp. z o.o.\"},\"street\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"postal_code\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"city\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"country\":{\"value\":null,\"confidence\":0.95,\"evidence\":null},\"website\":{\"value\":\"polmet-technika.example\",\"confidence\":0.9,\"evidence\":\"polmet-technika.example\"}},\"emails\":[{\"value\":\"magdalenas@polmet-technika.example\",\"confidence\":0.9,\"evidence\":\"e-mail magdalenas@polmet-technika.example (printed across two lines as 'magdalenas@polmet-' and 'technika.example')\"}],\"phones\":[{\"value\":\"+48 204 967 569\",\"type\":\"other\",\"confidence\":0.9,\"evidence\":\"tel. +48 204 967 569\"}]}",
+ "stopReason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "route": "claude-code-cli",
+ "region": "global",
+ "usage": {
+  "inputTokens": 2,
+  "outputTokens": 1362,
+  "cachedTokens": 3718,
+  "cacheWriteTokens": 1775
+ },
+ "recordedLatencyMs": 7195
+}

@@ -1,0 +1,1475 @@
+{
+ "source": "docs/requirements, docs/adr, docs/spec",
+ "reqs": {
+  "REQ-F-001": {
+   "title": "Self-serve sign-up creates an EU-hosted workspace with no vendor action",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-002": {
+   "title": "CRM connection via OAuth for Salesforce and HubSpot",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-003": {
+   "title": "Field-mapping editor with a default mapping per CRM (standard lead/contact fields preset)",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-004": {
+   "title": "Mapping dry-run against the CRM (types, picklists, required fields)",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-005": {
+   "title": "Create an event manually or by cloning a past event (questionnaire, badge settings, templates and staff are optional copies)",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-006": {
+   "title": "Guided setup checklist with exactly 6 steps (order per D10): (1) create event, (2) build questionnaire, (3) connect CRM — skippable, CSV fallback, can be done later, (4) confirm mapping, (5) invite ≥ 1 staff, (6) write a test lead. Badge source is an optional 7th step",
+   "mvp": true,
+   "verify": "demo"
+  },
+  "REQ-F-007": {
+   "title": "Branding per event: 1 logo (PNG/SVG ≤ 1 MB) and 2 colours (primary, accent) applied to the app event header, the kiosk start screen and email templates",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-008": {
+   "title": "AI-suggested field mapping, confirmed by the admin",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-009": {
+   "title": "CRM connection for Pipedrive and Microsoft Dynamics 365",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-114": {
+   "title": "CRM connection for SAP Sales Cloud V2",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-115": {
+   "title": "Event creation from an official trade-show list and from a master event",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-010": {
+   "title": "Builder with field types text, textarea, number, date/time, single/multi choice, signature, photo. MVP scope: text, single/multi choice, signature, photo; the other types later",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-011": {
+   "title": "Conditional logic: show/hide and required-if, nesting depth ≥ 3",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-012": {
+   "title": "Required (blocks completion and export) vs. important (warns only)",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-013": {
+   "title": "Question library and reusable blocks across events",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-014": {
+   "title": "AI translation of questionnaires into ≥ 30 languages, reviewable per string",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-015": {
+   "title": "Import questionnaire from Excel/CSV",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-016": {
+   "title": "Questionnaire versioning for live events; each report keeps its version",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-020": {
+   "title": "One mobile app (iOS, Android) for all capture modes and kiosk; the web app is the admin/back-office dashboard. MVP scope: mobile capture app + web dashboard; web capture later",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-F-021": {
+   "title": "Business-card scan into structured fields with per-field confidence; front and back",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-022": {
+   "title": "Generic badge/QR decoder: vCard, MeCard, URL, provider ID; configured by the admin with a pattern and an optional API lookup, no code",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-023": {
+   "title": "Badge-provider adapter contract (SDK) and 1 built-in adapter at MVP (≥ 3 later); failed lookups are queued and resolved without a rescan",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-024": {
+   "title": "Quick Scan: rapid serial scans, questionnaire later",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-025": {
+   "title": "NFC read (NDEF vCard/URL)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-026": {
+   "title": "Manual entry of a contact",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-116": {
+   "title": "Pick an existing CRM record as the basis for a report (cached recent records available offline)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-027": {
+   "title": "Voice capture: dictation mapped to questionnaire fields, prompts for missing required fields, summary text",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-028": {
+   "title": "Voice records only the staff dictation, never the visitor conversation; audio is deleted after transcription by default",
+   "mvp": false,
+   "verify": "inspection"
+  },
+  "REQ-F-029": {
+   "title": "Kiosk mode: locked self-registration, consent screen, idle reset, no access to other reports",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-030": {
+   "title": "Enrichment on capture: website, official company name, main phone, address, suggested email from the domain pattern; shown as suggestions",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-031": {
+   "title": "Photo and file attachments per report",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-032": {
+   "title": "Hand-over of a report to a colleague",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-033": {
+   "title": "Create a report from an image in the gallery or the share sheet",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-035": {
+   "title": "All MVP capture, questionnaire and edit flows work with no network in the native apps (web capture is online-only)",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-036": {
+   "title": "On-device card OCR when offline; on reconnect, the server extraction runs again and the differences are offered",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-037": {
+   "title": "Background sync with a status per report: local, queued, synced, CRM-written, error. MVP conflict rule: per-field last-writer-wins, and the overwritten value is kept and flagged (review = REQ-F-038, later)",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-038": {
+   "title": "Field-level conflict handling for edits on two devices",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-039": {
+   "title": "Encrypted local store and remote wipe for a lost device",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-040": {
+   "title": "Rule-based lead score 0–100 from answers and fields (weighted rules), included in the base plan",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-041": {
+   "title": "AI score explanation and summary that cite the report's inputs",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-042": {
+   "title": "Hot-lead alert to inside sales (email, push, Slack/Teams) by a threshold",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-043": {
+   "title": "Human override of the score, with a reason",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-044": {
+   "title": "Each score stores its rule/model version, so scores are comparable across events",
+   "mvp": false,
+   "verify": "inspection"
+  },
+  "REQ-F-050": {
+   "title": "Follow-up email templates with variants chosen by answers and language, and conditional attachments",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-051": {
+   "title": "Send from the app or on export; CC/BCC team members; send via the customer's domain (SPF/DKIM) or the user's mailbox. MVP scope: customer's own sending domain only; user mailbox later",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-052": {
+   "title": "marketing follow-up is blocked until the visitor confirmed consent by double opt-in (REQ-F-104); also blocked by the anti-abuse rules (REQ-F-105). Sending requested material once without DOI is a lawyer question (D5, US-236,",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-053": {
+   "title": "Reminders to finish incomplete reports",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-054": {
+   "title": "Create a CRM task, opportunity or activity from a report (no extra module). One CRM activity per conversation is built (REQ-F-119)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-060": {
+   "title": "Automatic export on \"complete\" (or after review, configurable) to the mapped CRM objects",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-061": {
+   "title": "Duplicate check against the CRM (lead, contact, account) with fuzzy and phonetic matching and an explained match score; actions create, update or suggest",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-062": {
+   "title": "Idempotent writes (external ID / idempotency key); retries never create duplicates",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-063": {
+   "title": "Default update mode for existing records is \"complement only\": fill empty CRM fields, never overwrite",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-064": {
+   "title": "Sync error queue with reason, retry and edit, visible to the CRM admin",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-065": {
+   "title": "Pull back status and outcome from the CRM (owner, stage, won/lost) for ROI",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-066": {
+   "title": "Export to CSV, Excel and vCard on all plans",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-067": {
+   "title": "Marketing-automation targets (HubSpot Marketing lists, Marketo, Pardot)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-070": {
+   "title": "Reports grid with filter, sort, inline edit and bulk actions. Bulk actions",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-071": {
+   "title": "Review queue for AI-filled, low-confidence, conflict and duplicate-suggestion items. MVP scope: low-confidence and duplicate-suggestion items",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-072": {
+   "title": "Live event analytics per user, hour, source and score band. MVP scope: counters only (reports per event, per user, per source, synced vs. error); charts and score bands later",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-073": {
+   "title": "Cost per lead and per qualified lead per event (licence cost input + lead counts)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-074": {
+   "title": "Custom report layout for PDF export",
+   "mvp": false,
+   "verify": "demo"
+  },
+  "REQ-F-080": {
+   "title": "Public REST API with parity to the UI for leads, events, questionnaires and mappings (OpenAPI 3.1). Parity = route-inventory diff: the set of UI write actions minus the set of OpenAPI operations is empty",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-081": {
+   "title": "Outbound webhooks (HMAC-signed, retried, with a dedupe key) on report created, completed, synced, failed",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-117": {
+   "title": "Inbound webhook trigger to start a workflow or create a report",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-082": {
+   "title": "MCP server with scoped tools (search leads, get report, propose update, run workflow)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-083": {
+   "title": "Workflow engine: triggers (lead complete, schedule, webhook, email) and nodes (CRM ops, enrichment, LLM extract/classify, HTTP, branch, human approval)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-084": {
+   "title": "Workflow versioning, test run on sample data, publish and rollback",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-085": {
+   "title": "Human-approval node: auto-apply vs. suggest per change type",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-086": {
+   "title": "Run quotas and cost per workflow (runs, LLM tokens, EUR)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-087": {
+   "title": "Email-signature capture from M365/IMAP with a plausibility check, as suggestions",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-088": {
+   "title": "Enrichment sources (DE Handelsregister, EU BRIS where available, website imprint, email pattern), each value with its source URL and fetch time",
+   "mvp": false,
+   "verify": "inspection"
+  },
+  "REQ-F-090": {
+   "title": "Every paid plan includes all shipped capture, scoring, dedupe, API and webhook features; there are no add-on SKUs for them",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-F-091": {
+   "title": "Event pass: buy capture for one event (date range, N staff) self-serve. MVP scope: event pass bought by card payment or payment link with invoice",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-092": {
+   "title": "Seat pool: seats can be reassigned between users at any time (within an event pass: reassign staff slots)",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-093": {
+   "title": "Device/kiosk licence with alias login",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-094": {
+   "title": "Monthly plan with no annual minimum; cancel from the UI",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-095": {
+   "title": "Usage view (active staff, leads, AI cost) per event and month",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-096": {
+   "title": "Free tier: personal capture with CSV/vCard export; paywall only for CRM sync and team features",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-097": {
+   "title": "Roles: owner, admin, event manager, staff, reviewer, read-only, API client; scoped per event",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-098": {
+   "title": "SSO via OIDC and SAML 2.0",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-099": {
+   "title": "SCIM 2.0 provisioning and deprovisioning",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-100": {
+   "title": "marketing consent is recorded per purpose (`marketing_email`, `partner_sharing`). Standard flow: staff record the visitor's spoken answer with one tap (REQ-F-129), or the visitor ticks the box on the visitor screen; the notice is in the visitor's language. Each purpose stores its own evidence: answer (yes / no / shown without answer), method (spoken / visitor screen), recorder, wording version and text id, language, time. A signature is optional extra evidence. Consent is \"confirmed\" only after the double opt-in click (REQ-F-104). The record is sent to the CRM. *v2 text, superseded by D18: \"Consent capture (checkbox and/or signature, text version, timestamp, language), stored with the report and sent to the CRM\"; the earlier rule \"follow-ups need signed booth consent\" is superseded too*",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-101": {
+   "title": "Art. 13/14 notice: the app shows a QR code linking to the tenant's privacy page, and/or an email with that link is sent to the captured address",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-102": {
+   "title": "Data-subject access and erasure: find by email/name, export (JSON), erase, propagate the erasure to connected CRMs. Per connector: Salesforce = delete the Lead/Contact records created by us (REST DELETE); HubSpot = GDPR delete endpoint for contacts; CSV = not applicable (customer's copy, logged as such). Architect confirms the API calls in the connector SPEC",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-103": {
+   "title": "Retention policies per workspace (auto-delete raw images, audio, reports after N days). Defaults: audio deleted after transcription, card images 90 d, unqualified leads 12 months, audit log ≥ 365 d, backups 35 d",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-110": {
+   "title": "Organizer plan: provision exhibitor workspaces with the show's badge source preconfigured",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-111": {
+   "title": "Organizer dashboard with aggregate metrics only (no exhibitor lead data)",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-112": {
+   "title": "Import contacts and reports from Excel/CSV/vCard and from other vendors' exports, with mapping and dedupe. Organiser lead export import built as REQ-F-125",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-113": {
+   "title": "Field visit report without an event, started from a CRM record or calendar",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-F-104": {
+   "title": "Double opt-in (D18): after a consent \"yes\" and a known e-mail, one confirmation mail goes out from the verified domain in the visitor's language, citing the wording version, with one confirm and one \"no thanks\" link and the Art. 14 notice; marketing sends unlock only after the confirm click; one reminder at most; a badge lead without e-mail holds the DOI (\"waiting for address\"). Stories US-235, US-341",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-105": {
+   "title": "Send anti-abuse (D18): per-tenant daily cap over all mails, no sending from unpaid or brand-new workspaces, a verified sending domain, a per-recipient cap, a suppression list (unsubscribe, \"no thanks\", bounce, complaint, erasure) and a one-click unsubscribe in every mail. Story US-343",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-118": {
+   "title": "Notes as a running log per conversation (D21): append-only entries (author, time, text); authors edit or delete only their own entries (shown as \"edited\"); concurrent offline entries both survive; notes are excluded from per-field LWW (amends REQ-F-037); each entry goes to the CRM with author and time. No shared text field, no real-time co-editing. Story US-210a",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-119": {
+   "title": "Person vs conversation (D20): the person (contact) is deduplicated per tenant; the conversation (lead / visit report with questionnaire, intention, rating, owner, notes, follow-up) is not. A scan of a known person shows \"already talked to X at T about Y\" with \"add to that conversation\" / \"new conversation\" and no default; the server never merges two conversations by itself. CRM: one contact (complement-only), one activity per conversation. A conversation without a person (typed in, no name / e-mail / phone) goes as an activity to one matching CRM account, else stays CSV-only. Amends REQ-F-061. Stories US-208, US-208b, US-209",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-120": {
+   "title": "One-tap A / B / C rating by the person who talked (D22 (4)), set at the end of the conversation as the first item before Complete and per row in the lead list, with short neutral captions; not on the capture toast (Amended D24); shown in list and grid, filterable, exported and mapped to a CRM field by default; the computed score is a hint beside it. Story US-219",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-121": {
+   "title": "Contact type (D22 (6)): customer / prospect / competitor / applicant / press / other, list editable per workspace; one tap on the capture; only customer and prospect count as leads in KPIs and go to CRM pipeline objects. Story US-218",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-122": {
+   "title": "Territory routing, light (D22 (5)): the first matching rule (key account → postal code → country) sets the conversation owner and the CRM owner; unmatched conversations go to \"Needs owner\" with one-click assignment; per event option \"capturer owns unmatched leads\" (default off. Owner digest",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-123": {
+   "title": "Visitor-facing screens show no internal data: no score, rating, contact type, step counter or staff text. Stories US-223, US-231",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-124": {
+   "title": "No sign-out loses or misattributes pending leads: sign-out with pending uploads asks first; a later user's sign-in uploads the previous user's leads as the previous user's; no forced sign-out between event start and end + 2 days. Story US-242",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-125": {
+   "title": "Import of organiser lead exports (CSV / Excel, LeadSuccess / Scan2Lead style) with badge-ID matching (D22 (2)): matched rows fill the conversation's person fields; other rows create persons; per-row result; column mapping remembered per organiser. Story US-316",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-126": {
+   "title": "Per-person statistics are off by default (D22 (7), works council §87 BetrVG); only an owner switches them on, audited; a one-page description for works council and DPO is linked. Story US-356",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-127": {
+   "title": "Undo and delete of conversations on phone and console with the consequence stated: undo within 5 s on the toast and 60 s from the stack; delete on every step and in the list; the dialog says whether the CRM record stays; console delete names each CRM case and its count. Stories US-204, US-205, US-315",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-128": {
+   "title": "End-of-day sync verdict: one sentence on the state of today's leads and, for leads pending > 1 h, the cause (offline / CRM paused / incomplete / CSV-only); technical details folded. Story US-331",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-129": {
+   "title": "Staff-recorded spoken consent (D22 (3)): the staff prompt shows the published wording in the visitor's language with Yes / No and \"Show the visitor\"; the record stores answer, recorder, wording version, language, time, method `spoken`; a signature never blocks Complete. Story US-230",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-F-130": {
+   "title": "Team view (D22 (1)): phones of the same event team receive colleagues' conversations with the team-view columns only (person name, company, owner, intention, shared notes), never scores, ratings, consent records, signatures or card images; plus an online server person lookup for the duplicate hint (REQ-F-119). API keys never get the team view. Stories US-216, US-414",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-076": {
+   "title": "Pen test (D25)",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-NF-001": {
+   "title": "Offline-first",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-002": {
+   "title": "Sync throughput",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-003": {
+   "title": "Latency, end-to-end",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-004": {
+   "title": "Latency, scan to fields",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-005": {
+   "title": "Accuracy, card",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-006": {
+   "title": "Accuracy, badge",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-007": {
+   "title": "Voice latency",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-NF-010": {
+   "title": "Web performance",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-011": {
+   "title": "Availability",
+   "mvp": true,
+   "verify": "analysis"
+  },
+  "REQ-NF-012": {
+   "title": "Scalability, peak",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-013": {
+   "title": "Scalability, data",
+   "mvp": false,
+   "verify": "analysis"
+  },
+  "REQ-NF-014": {
+   "title": "Durability",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-015": {
+   "title": "CRM rate limits",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-020": {
+   "title": "Usability, admin",
+   "mvp": true,
+   "verify": "demo"
+  },
+  "REQ-NF-021": {
+   "title": "Usability, staff",
+   "mvp": true,
+   "verify": "demo"
+  },
+  "REQ-NF-022": {
+   "title": "Accessibility",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-023": {
+   "title": "i18n",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-031": {
+   "title": "COGS",
+   "mvp": true,
+   "verify": "analysis"
+  },
+  "REQ-NF-040": {
+   "title": "GDPR",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-NF-041": {
+   "title": "EU residency",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-NF-042": {
+   "title": "Encryption",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-043": {
+   "title": "Tenant isolation",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-044": {
+   "title": "ISO 27001-readiness",
+   "mvp": false,
+   "verify": "analysis"
+  },
+  "REQ-NF-045": {
+   "title": "Identity",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-046": {
+   "title": "Sync scope",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-047": {
+   "title": "Clock skew",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-067": {
+   "title": "Prompt-injection resistance",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-074": {
+   "title": "Webhook latency",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-075": {
+   "title": "Agent and API limits",
+   "mvp": false,
+   "verify": "test"
+  },
+  "REQ-NF-050": {
+   "title": "Audit log",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-060": {
+   "title": "AI transparency",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-061": {
+   "title": "Human in the loop",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-062": {
+   "title": "No training on customer data",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-NF-063": {
+   "title": "EU AI Act",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-NF-064": {
+   "title": "GDPR Art. 22",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-NF-065": {
+   "title": "AI evaluation gate",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-066": {
+   "title": "Evaluation data provenance",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-NF-070": {
+   "title": "Observability",
+   "mvp": true,
+   "verify": "inspection"
+  },
+  "REQ-NF-071": {
+   "title": "Release cadence",
+   "mvp": false,
+   "verify": "analysis"
+  },
+  "REQ-NF-072": {
+   "title": "Platform support",
+   "mvp": true,
+   "verify": "test"
+  },
+  "REQ-NF-073": {
+   "title": "Supportability",
+   "mvp": false,
+   "verify": "analysis"
+  }
+ },
+ "tests": {
+  "TST-001": {
+   "reqs": [
+    "REQ-F-001"
+   ],
+   "level": "e2e",
+   "case": "sign-up creates EU workspace usable <=2 min, no staff ticket"
+  },
+  "TST-002": {
+   "reqs": [
+    "REQ-F-002"
+   ],
+   "level": "contract",
+   "case": "OAuth connect + object/field discovery <=30 s vs HubSpot and Salesforce sandboxes"
+  },
+  "TST-003": {
+   "reqs": [
+    "REQ-F-002"
+   ],
+   "level": "e2e",
+   "case": "test lead round-trips to each CRM"
+  },
+  "TST-004": {
+   "reqs": [
+    "REQ-F-003"
+   ],
+   "level": "unit",
+   "case": "default mapping preset covers all standard contact fields per CRM; questionnaire field maps to compatible type"
+  },
+  "TST-005": {
+   "reqs": [
+    "REQ-F-004"
+   ],
+   "level": "contract",
+   "case": "dry-run reports every invalid mapping per field (type, picklist, required)"
+  },
+  "TST-006": {
+   "reqs": [
+    "REQ-F-005"
+   ],
+   "level": "unit",
+   "case": "clone copies questionnaire/badge/templates/staff, each optional; time zone set"
+  },
+  "TST-007": {
+   "reqs": [
+    "REQ-F-006"
+   ],
+   "level": "usability",
+   "case": "moderated study: first-time admin completes checklist <=60 min (n=5)"
+  },
+  "TST-008": {
+   "reqs": [
+    "REQ-F-010"
+   ],
+   "level": "unit",
+   "case": "each MVP field type (text, choice, signature, photo) validates and maps to CRM field"
+  },
+  "TST-009": {
+   "reqs": [
+    "REQ-F-010"
+   ],
+   "level": "e2e",
+   "case": "renders on iOS, Android device matrix"
+  },
+  "TST-010": {
+   "reqs": [
+    "REQ-F-011"
+   ],
+   "level": "unit",
+   "case": "rule-engine conformance suite incl. nested show/hide/required-if; property tests"
+  },
+  "TST-011": {
+   "reqs": [
+    "REQ-F-012"
+   ],
+   "level": "unit",
+   "case": "required blocks completion/export, important warns only"
+  },
+  "TST-012": {
+   "reqs": [
+    "REQ-F-020"
+   ],
+   "level": "e2e",
+   "case": "..07 flows complete in single app, no second app"
+  },
+  "TST-013": {
+   "reqs": [
+    "REQ-F-021"
+   ],
+   "level": "eval",
+   "case": "per-field confidence emitted; low-confidence highlighted at threshold"
+  },
+  "TST-014": {
+   "reqs": [
+    "REQ-F-021"
+   ],
+   "level": "e2e",
+   "case": "front+back scan produces one report"
+  },
+  "TST-015": {
+   "reqs": [
+    "REQ-F-022"
+   ],
+   "level": "unit",
+   "case": "decoder conformance set: vCard, MeCard, URL, provider ID"
+  },
+  "TST-016": {
+   "reqs": [
+    "REQ-F-022"
+   ],
+   "level": "e2e",
+   "case": "admin configures pattern source <=30 min, no code"
+  },
+  "TST-017": {
+   "reqs": [
+    "REQ-F-023"
+   ],
+   "level": "contract",
+   "case": "adapter contract suite for the MVP adapter; failed lookup queued and re-resolved without rescan"
+  },
+  "TST-018": {
+   "reqs": [
+    "REQ-F-024"
+   ],
+   "level": "e2e",
+   "case": "quick scan >=20 scans/min sustained on reference mid-range phone"
+  },
+  "TST-019": {
+   "reqs": [
+    "REQ-F-026"
+   ],
+   "level": "e2e",
+   "case": "manual entry creates report with source=manual, offline too"
+  },
+  "TST-020": {
+   "reqs": [
+    "REQ-F-035"
+   ],
+   "level": "e2e",
+   "case": "airplane-mode run of /06 decode/07/22(typed); data survives app kill"
+  },
+  "TST-021": {
+   "reqs": [
+    "REQ-F-037"
+   ],
+   "level": "chaos",
+   "case": "per-report status transitions; 1,000-report offline soak, 0 lost"
+  },
+  "TST-022": {
+   "reqs": [
+    "REQ-F-039"
+   ],
+   "level": "e2e",
+   "case": "remote wipe empties local store after reconnect"
+  },
+  "TST-023": {
+   "reqs": [
+    "REQ-F-039"
+   ],
+   "level": "sec",
+   "case": "local store encrypted with keystore-backed key (inspection of device storage)"
+  },
+  "TST-024": {
+   "reqs": [
+    "REQ-F-040"
+   ],
+   "level": "unit",
+   "case": "deterministic score identical on device and server for fixture set"
+  },
+  "TST-025": {
+   "reqs": [
+    "REQ-F-043"
+   ],
+   "level": "unit",
+   "case": "override stores original, override, user, reason; audit entry exists"
+  },
+  "TST-026": {
+   "reqs": [
+    "REQ-F-050"
+   ],
+   "level": "unit",
+   "case": "variant and conditional attachment chosen by answer and language"
+  },
+  "TST-027": {
+   "reqs": [
+    "REQ-F-051"
+   ],
+   "level": "e2e",
+   "case": "mail from customer domain passes SPF/DKIM/DMARC check; sent copy linked"
+  },
+  "TST-028": {
+   "reqs": [
+    "REQ-F-052"
+   ],
+   "level": "unit",
+   "case": "no consent -> send disabled and API 409"
+  },
+  "TST-029": {
+   "reqs": [
+    "REQ-F-060"
+   ],
+   "level": "e2e",
+   "case": "auto-export on complete; latency asserted via REQ-NF-003 test"
+  },
+  "TST-030": {
+   "reqs": [
+    "REQ-F-061"
+   ],
+   "level": "eval",
+   "case": "labelled dedupe set: precision>=0.95, recall>=0.90, reasons present on every match"
+  },
+  "TST-031": {
+   "reqs": [
+    "REQ-F-062"
+   ],
+   "level": "chaos",
+   "case": "3x retries + network cuts over 10,000 runs: 0 duplicate CRM records"
+  },
+  "TST-032": {
+   "reqs": [
+    "REQ-F-062"
+   ],
+   "level": "contract",
+   "case": "idempotency key honoured by each connector"
+  },
+  "TST-033": {
+   "reqs": [
+    "REQ-F-063"
+   ],
+   "level": "contract",
+   "case": "complement-only leaves non-empty CRM fields unchanged"
+  },
+  "TST-034": {
+   "reqs": [
+    "REQ-F-064"
+   ],
+   "level": "e2e",
+   "case": "failed write visible in error queue <=60 s with CRM error text; retry works"
+  },
+  "TST-035": {
+   "reqs": [
+    "REQ-F-066"
+   ],
+   "level": "unit",
+   "case": "CSV and vCard export for every report on free tier"
+  },
+  "TST-036": {
+   "reqs": [
+    "REQ-F-070"
+   ],
+   "level": "e2e",
+   "case": "filter/sort/inline edit/bulk action"
+  },
+  "TST-037": {
+   "reqs": [
+    "REQ-F-070"
+   ],
+   "level": "load",
+   "case": "grid at MVP volume per REQ-NF-010"
+  },
+  "TST-038": {
+   "reqs": [
+    "REQ-F-071"
+   ],
+   "level": "e2e",
+   "case": "low-confidence and duplicate items reach queue; approve/reject audited"
+  },
+  "TST-039": {
+   "reqs": [
+    "REQ-F-072"
+   ],
+   "level": "e2e",
+   "case": "basic live counters update <=60 s after sync"
+  },
+  "TST-040": {
+   "reqs": [
+    "REQ-F-080"
+   ],
+   "level": "contract",
+   "case": "OpenAPI route inventory vs UI write inventory: diff empty"
+  },
+  "TST-041": {
+   "reqs": [
+    "REQ-F-081"
+   ],
+   "level": "contract",
+   "case": "HMAC signature verifies; at-least-once with dedupe key; replay from console"
+  },
+  "TST-042": {
+   "reqs": [
+    "REQ-F-090"
+   ],
+   "level": "inspection",
+   "case": "plan matrix has no add-on SKU for listed features"
+  },
+  "TST-043": {
+   "reqs": [
+    "REQ-F-091"
+   ],
+   "level": "e2e",
+   "case": "checkout to usable event pass <=5 min; expires at end+grace"
+  },
+  "TST-044": {
+   "reqs": [
+    "REQ-F-092"
+   ],
+   "level": "unit",
+   "case": "seat reassignment immediate and unlimited"
+  },
+  "TST-045": {
+   "reqs": [
+    "REQ-F-097"
+   ],
+   "level": "sec",
+   "case": "permission matrix: each role x each action, generated from policy"
+  },
+  "TST-046": {
+   "reqs": [
+    "REQ-F-100"
+   ],
+   "level": "e2e",
+   "case": "CRM record carries consent text ID + timestamp"
+  },
+  "TST-047": {
+   "reqs": [
+    "REQ-F-102"
+   ],
+   "level": "e2e",
+   "case": "erasure removes local data <=24 h; CRM propagation result logged per connector"
+  },
+  "TST-048": {
+   "reqs": [
+    "REQ-F-103"
+   ],
+   "level": "unit",
+   "case": "purge job removes items older than N days; audit entry"
+  },
+  "TST-049": {
+   "reqs": [
+    "REQ-NF-001"
+   ],
+   "level": "chaos",
+   "case": "2,000 reports offline >=5 days (simulated clock), 0 loss, app start <=2 s"
+  },
+  "TST-050": {
+   "reqs": [
+    "REQ-NF-002"
+   ],
+   "level": "load",
+   "case": "500 queued reports sync <=2 min at 10 Mbit/s"
+  },
+  "TST-051": {
+   "reqs": [
+    "REQ-NF-003"
+   ],
+   "level": "load",
+   "case": "report complete -> CRM write p95<=60 s, p50<=15 s under show-day load"
+  },
+  "TST-052": {
+   "reqs": [
+    "REQ-NF-004"
+   ],
+   "level": "eval",
+   "case": "200 benchmark scans: first-usable p95<=3.0 s, authoritative p95<=8.0 s; burst profile authoritative p95<=30 s"
+  },
+  "TST-053": {
+   "reqs": [
+    "REQ-NF-005"
+   ],
+   "level": "eval",
+   "case": "500-card benchmark micro-F1>=0.97 online (provisional 0.95 until set built)"
+  },
+  "TST-054": {
+   "reqs": [
+    "REQ-NF-006"
+   ],
+   "level": "unit",
+   "case": "100% decode on conformance set"
+  },
+  "TST-055": {
+   "reqs": [
+    "REQ-NF-006"
+   ],
+   "level": "contract",
+   "case": "lookup success>=99% against provider fake/sandbox"
+  },
+  "TST-056": {
+   "reqs": [
+    "REQ-NF-010"
+   ],
+   "level": "load",
+   "case": "10k reports (MVP) filter/sort p95<=1 s; long-task <=200 ms"
+  },
+  "TST-057": {
+   "reqs": [
+    "REQ-NF-011"
+   ],
+   "level": "analysis",
+   "case": "monthly availability from monitoring in pilot; synthetic probes"
+  },
+  "TST-058": {
+   "reqs": [
+    "REQ-NF-012"
+   ],
+   "level": "load",
+   "case": "1,500 concurrent users, 100 scans/s burst, reconnect storm, p95 targets hold"
+  },
+  "TST-059": {
+   "reqs": [
+    "REQ-NF-014"
+   ],
+   "level": "analysis",
+   "case": "restore drill meets RPO<=5 min, RTO<=4 h"
+  },
+  "TST-060": {
+   "reqs": [
+    "REQ-NF-015"
+   ],
+   "level": "load",
+   "case": "no 429 cascade; per-CRM throughput documented"
+  },
+  "TST-061": {
+   "reqs": [
+    "REQ-NF-020"
+   ],
+   "level": "usability",
+   "case": "5 of 5 admins complete setup <=60 min, 0 vendor contacts"
+  },
+  "TST-062": {
+   "reqs": [
+    "REQ-NF-021"
+   ],
+   "level": "usability",
+   "case": "9 of 10 novices complete lead <=3 min"
+  },
+  "TST-063": {
+   "reqs": [
+    "REQ-NF-022"
+   ],
+   "level": "e2e",
+   "case": "axe scan 0 critical on web + app screens"
+  },
+  "TST-064": {
+   "reqs": [
+    "REQ-NF-023"
+   ],
+   "level": "unit",
+   "case": "pseudo-locale test; no-hardcoded-strings lint"
+  },
+  "TST-065": {
+   "reqs": [
+    "REQ-NF-031"
+   ],
+   "level": "analysis",
+   "case": "COGS/lead (excl. agentic enrichment) from metered pipeline <=EUR 0.05"
+  },
+  "TST-066": {
+   "reqs": [
+    "REQ-NF-040"
+   ],
+   "level": "inspection",
+   "case": "DPA, RoPA, TOMs, sub-processor page published"
+  },
+  "TST-067": {
+   "reqs": [
+    "REQ-NF-041"
+   ],
+   "level": "inspection",
+   "case": "data-flow inventory EU-only"
+  },
+  "TST-068": {
+   "reqs": [
+    "REQ-NF-041"
+   ],
+   "level": "sec",
+   "case": "egress test: AI calls only to EU endpoints"
+  },
+  "TST-069": {
+   "reqs": [
+    "REQ-NF-042"
+   ],
+   "level": "sec",
+   "case": "TLS scan; at-rest encryption config check"
+  },
+  "TST-070": {
+   "reqs": [
+    "REQ-NF-043"
+   ],
+   "level": "sec",
+   "case": "isolation test on every API route; RLS negative tests"
+  },
+  "TST-071": {
+   "reqs": [
+    "REQ-NF-043"
+   ],
+   "level": "sec",
+   "case": "external pen test before pilot"
+  },
+  "TST-072": {
+   "reqs": [
+    "REQ-NF-045"
+   ],
+   "level": "sec",
+   "case": "MFA enforced for admin roles"
+  },
+  "TST-073": {
+   "reqs": [
+    "REQ-NF-046"
+   ],
+   "level": "sec",
+   "case": "sync result equals RLS-permitted set for role/event matrix: 0 extra rows"
+  },
+  "TST-074": {
+   "reqs": [
+    "REQ-NF-047"
+   ],
+   "level": "chaos",
+   "case": "two devices +5/-5 min skew edit same field offline: ordering follows HLC"
+  },
+  "TST-075": {
+   "reqs": [
+    "REQ-NF-050"
+   ],
+   "level": "unit",
+   "case": "hash chain verifies; tamper detected"
+  },
+  "TST-076": {
+   "reqs": [
+    "REQ-NF-050"
+   ],
+   "level": "e2e",
+   "case": "log query p95<=2 s"
+  },
+  "TST-077": {
+   "reqs": [
+    "REQ-NF-060"
+   ],
+   "level": "unit",
+   "case": "provenance fields on each AI-filled value in UI and API"
+  },
+  "TST-078": {
+   "reqs": [
+    "REQ-NF-061"
+   ],
+   "level": "e2e",
+   "case": "default config: no AI-derived CRM write before approval; enabling auto-apply audited"
+  },
+  "TST-079": {
+   "reqs": [
+    "REQ-NF-062"
+   ],
+   "level": "inspection",
+   "case": "provider contract/DPA: zero retention, no training"
+  },
+  "TST-080": {
+   "reqs": [
+    "REQ-NF-063"
+   ],
+   "level": "inspection",
+   "case": "AI Act classification record per AI feature"
+  },
+  "TST-081": {
+   "reqs": [
+    "REQ-NF-064"
+   ],
+   "level": "inspection",
+   "case": "DPIA states no Art. 22 effect; override test (REQ-F-043)"
+  },
+  "TST-082": {
+   "reqs": [
+    "REQ-NF-065"
+   ],
+   "level": "eval",
+   "case": "release gate fails when metric drops >1 pt vs baseline (self-test of the gate)"
+  },
+  "TST-083": {
+   "reqs": [
+    "REQ-NF-066"
+   ],
+   "level": "inspection",
+   "case": "every /eval dataset has datasheet with 5 fields (source, legal basis, count, licence, date); CI check for file presence"
+  },
+  "TST-084": {
+   "reqs": [
+    "REQ-NF-067"
+   ],
+   "level": "eval",
+   "case": "injection set >=100 cases (card text, imprint, signatures): 0 unrequested tool call/exfiltration/CRM write"
+  },
+  "TST-085": {
+   "reqs": [
+    "REQ-NF-070"
+   ],
+   "level": "e2e",
+   "case": "every report has trace ID visible in support view"
+  },
+  "TST-086": {
+   "reqs": [
+    "REQ-NF-072"
+   ],
+   "level": "e2e",
+   "case": "device-lab matrix iOS 17+/Android 10+"
+  },
+  "TST-087": {
+   "reqs": [
+    "REQ-NF-074"
+   ],
+   "level": "contract",
+   "case": "subscriber down 2 h: first attempt p95<=10 s, delivery after recovery, >24 h to dead letter"
+  }
+ },
+ "specs": [
+  "SPEC-01",
+  "SPEC-02",
+  "SPEC-03",
+  "SPEC-04",
+  "SPEC-05",
+  "SPEC-06",
+  "SPEC-07",
+  "SPEC-08",
+  "SPEC-09",
+  "SPEC-10",
+  "SPEC-11",
+  "SPEC-12",
+  "SPEC-13",
+  "SPEC-14",
+  "SPEC-15",
+  "SPEC-16",
+  "SPEC-17",
+  "SPEC-18",
+  "SPEC-19",
+  "SPEC-20",
+  "SPEC-21",
+  "SPEC-22",
+  "SPEC-23",
+  "SPEC-24",
+  "SPEC-25",
+  "SPEC-26",
+  "SPEC-27",
+  "SPEC-28"
+ ],
+ "adrs": [
+  "ADR-001",
+  "ADR-002",
+  "ADR-003",
+  "ADR-004",
+  "ADR-005",
+  "ADR-006",
+  "ADR-007",
+  "ADR-008",
+  "ADR-009",
+  "ADR-010",
+  "ADR-011",
+  "ADR-012",
+  "ADR-013",
+  "ADR-014",
+  "ADR-015",
+  "ADR-016",
+  "ADR-017",
+  "ADR-018",
+  "ADR-019",
+  "ADR-020",
+  "ADR-021",
+  "ADR-022",
+  "ADR-023",
+  "ADR-024",
+  "ADR-025",
+  "ADR-026",
+  "ADR-027",
+  "ADR-028",
+  "ADR-029",
+  "ADR-030",
+  "ADR-031",
+  "ADR-032",
+  "ADR-033",
+  "ADR-034",
+  "ADR-035",
+  "ADR-036",
+  "ADR-037",
+  "ADR-038",
+  "ADR-039"
+ ],
+ "xgs": [
+  "XG-SM-1",
+  "XG-SM-2",
+  "XG-SM-3",
+  "XG-SM-4",
+  "XG-SM-5",
+  "XG-SM-6",
+  "XG-CL-1",
+  "XG-CL-2",
+  "XG-CL-3",
+  "XG-CL-4",
+  "XG-CL-5",
+  "XG-CL-6",
+  "XG-CL-7",
+  "XG-VA-1",
+  "XG-VA-2",
+  "XG-VA-3",
+  "XG-VA-4",
+  "XG-VA-5",
+  "XG-VA-6",
+  "XG-VA-7",
+  "XG-TR-1",
+  "XG-TR-2",
+  "XG-TR-3",
+  "XG-TR-4",
+  "XG-TR-5",
+  "XG-TR-6",
+  "XG-SP-1",
+  "XG-SP-2",
+  "XG-SP-3",
+  "XG-SP-4",
+  "XG-SP-5",
+  "XG-SP-6",
+  "XG-AX-1",
+  "XG-AX-2",
+  "XG-AX-3",
+  "XG-AX-4",
+  "XG-EN-1",
+  "XG-EN-2"
+ ],
+ "gated": [
+  "TST-001",
+  "TST-013",
+  "TST-014",
+  "TST-045",
+  "TST-052",
+  "TST-053",
+  "TST-070",
+  "TST-071",
+  "TST-072",
+  "TST-075",
+  "TST-076",
+  "TST-077",
+  "TST-082",
+  "TST-083",
+  "TST-084",
+  "TST-085"
+ ]
+}
