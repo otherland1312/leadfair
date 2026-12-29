@@ -2,7 +2,7 @@
 export const sessionEn = {
   "login.noServer.title": "This app has no server address",
   "login.noServer.body":
-    "It was built without EXPO_PUBLIC_API_URL. Build it again with the address of your LeadFair server (see apps/mobile/README.md).",
+    "It was built without EXPO_PUBLIC_API_URL. Build it again with the address of your leadfair server (see apps/mobile/README.md).",
   "login.title": "Sign in",
   "login.hint": "Open the link from your invite mail on this phone, or scan the join QR with the phone camera.",
   "login.email": "Work e-mail",

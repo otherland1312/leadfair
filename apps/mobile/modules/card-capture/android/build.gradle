@@ -1,4 +1,4 @@
-// LeadFair card capture: CameraX analyser + card quad detection + perspective warp +
+// leadfair card capture: CameraX analyser + card quad detection + perspective warp +
 // ML Kit text recognition v2 and barcode scanning, all bundled (no Play-services download, works
 // offline). CameraX matches expo-camera's version so both share one copy.
 plugins {

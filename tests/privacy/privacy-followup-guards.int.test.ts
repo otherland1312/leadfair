@@ -101,7 +101,7 @@ const send = (ws: Ws, id: string) =>
 
 describe("CRM erasure of shared records (REQ-F-102, TST-047)", () => {
   for (const mode of ["together", "one after the other"] as const) {
-    test(`REQ-F-102 a record LeadFair created and two reports share is deleted when the last report is erased (${mode})`, async () => {
+    test(`REQ-F-102 a record leadfair created and two reports share is deleted when the last report is erased (${mode})`, async () => {
       const ws = await h.workspace(`B1${mode === "together" ? "T" : "S"}`);
       await paid(ws);
       const crm = await h.connectHubSpot(ws, { externalIdProperty: true });

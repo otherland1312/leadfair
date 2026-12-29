@@ -9,8 +9,9 @@
 // still work as branch and release.
 // Device evidence: CI has no Android emulator, so Maestro JUnit from emulator or device-lab runs is committed as
 // requirements/evidence/<name>-device.xml (e2e-device) or <name>-device-lab.xml (device-lab) and read on every run.
-// Tags: test names carry `US-208/AC2` (node:test names, Playwright titles, Maestro flow `name:`). A bare `US-208` is
-// reporting only.
+// Tags: test names carry `US-208/AC2` (node:test names, Playwright titles, Maestro flow `name:`) for the criterion
+// US-208-AC2 of stories.sdoc. A bare `US-208` is reporting only. The rendered requirement pages list the tagged tests
+// under each criterion (criteria-tests.ts).
 // Rules:
 //   G1 a test cites a US id or AC number not in stories.json                                   -> fail (always)
 //   G2 a now-story's gating AC (unit/int/e2e-web/e2e-device) has no passing tagged case at its level or higher
@@ -167,23 +168,29 @@ export function junitCases(xml: string, level?: Level): Case[] {
 }
 
 const SKIP = new Set(["node_modules", "dist", ".git", ".turbo", "requirements", "datasets", "replay", ".data"]);
-/** Test sources: node/Playwright test files and Maestro flows. tools/trace is skipped (its fixtures are not story tests). */
-export function staticTags(root: string): StaticTag[] {
-  const out: StaticTag[] = [];
+/** Test sources, relative to root: node/Playwright test files and Maestro flows. tools/trace is skipped (its fixtures
+ *  are not story tests). The rendered requirement pages list the tests of each criterion from the same files
+ *  (criteria-tests.ts). */
+export function testSources(root: string): string[] {
+  const out: string[] = [];
   const walk = (dir: string) => {
-    for (const n of readdirSync(dir)) {
+    for (const n of readdirSync(dir).sort()) {
       if (SKIP.has(n) || n.startsWith(".")) continue;
       const p = join(dir, n);
       const rel = relative(root, p);
       if (rel === join("tools", "trace")) continue;
       if (statSync(p).isDirectory()) walk(p);
-      else if (/\.(test|spec)\.tsx?$/.test(n) || (/\.ya?ml$/.test(n) && rel.split("/").includes("e2e"))) {
-        for (const t of tagsIn(readFileSync(p, "utf8"))) out.push({ file: rel, ...t });
-      }
+      else if (/\.(test|spec)\.tsx?$/.test(n) || (/\.ya?ml$/.test(n) && rel.split("/").includes("e2e"))) out.push(rel);
     }
   };
   walk(root);
   return out;
+}
+
+export function staticTags(root: string): StaticTag[] {
+  return testSources(root).flatMap((rel) =>
+    tagsIn(readFileSync(join(root, rel), "utf8")).map((t) => ({ file: rel, ...t })),
+  );
 }
 
 /** Maestro flows: JUnit names a case after the flow `name:`, so every US tag in `tags:` must also be in `name:` and vice versa. */

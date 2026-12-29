@@ -1,6 +1,6 @@
 // Push and key-account device-test fixture (US-249/AC6-7, US-210/AC2, US-229/AC4): a fresh event at booth B3 with the phone's login
 // booth@demo.test and the colleague jonas.weber@demo.test; the demo CRM's accounts (Petra Kunde AG owned by Petra
-// Schulz outside LeadFair, Müller Hydraulik GmbH owned by Jonas Weber); the phone's own conversations of today from
+// Schulz outside leadfair, Müller Hydraulik GmbH owned by Jonas Weber); the phone's own conversations of today from
 // another phone of the same login (Karl Kunde of Petra Kunde AG: a key account, so the owner is e-mailed and the
 // capturer's line says "notified"); a conversation of Jonas (hand-over / mention / help targets).
 //   API=http://localhost:8891 node --env-file=.env apps/mobile/e2e/push/seed-push.mjs   -> KEY=VALUE lines

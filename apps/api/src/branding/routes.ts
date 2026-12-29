@@ -1,7 +1,7 @@
 // Customer branding (US-124): the workspace logo (light + optional dark variant), an optional accent colour, and
 // a per-event override logo. The console uploads; the phone receives the effective branding through the sync
 // contract (1.5, sync.event_v.branding) and downloads the PNG once per sha; mails and public pages sent in the
-// customer's name put the logo in their header (absolute URL, alt = company name); LeadFair stays a small mark.
+// customer's name put the logo in their header (absolute URL, alt = company name); leadfair stays a small mark.
 //
 // Uploads: SVG (sanitised to an allowlist, svg.ts) or PNG (decoded, trimmed to the visible pixels and re-encoded
 // without metadata, png.ts), each at most 512 KB. An SVG comes with a PNG raster of itself (the console draws it;

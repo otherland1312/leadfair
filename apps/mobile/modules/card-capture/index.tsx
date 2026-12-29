@@ -1,4 +1,4 @@
-// LeadFair card capture: native camera view with card quad detection, auto-capture,
+// leadfair card capture: native camera view with card quad detection, auto-capture,
 // perspective crop, on-device OCR and barcode reading; gallery/share import; fixture frames.
 // Android: CameraX + ML Kit (android/). iOS: same interface (ios/), verified in the device lab only.
 import { requireNativeModule, requireNativeView } from "expo";

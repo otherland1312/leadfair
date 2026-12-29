@@ -3,7 +3,7 @@
 // received" expects: {type: "message", attachments: [{contentType: "application/vnd.microsoft.card.adaptive",
 // content: <AdaptiveCard 1.4>}]}.
 // Pointer only: a card holds the company, a rating LEVEL label, colleagues' first names, the event, the booth,
-// the help topic the colleague typed and a link into LeadFair; never a visitor's name, e-mail, phone, notes, score or
+// the help topic the colleague typed and a link into leadfair; never a visitor's name, e-mail, phone, notes, score or
 // consent data (the input types have no field for them).
 // Text escaping: every value is plain text inside a TextBlock, which Teams renders as a Markdown subset;
 // Markdown syntax, `<at>` tags, Adaptive Card template / date functions ({{…}}, ${…}) and control characters are
@@ -89,7 +89,7 @@ export type CardInput =
 
 const T = {
   en: {
-    open: "Open in LeadFair",
+    open: "Open in leadfair",
     rating: "Rating",
     capturedBy: "Captured by",
     event: "Event",
@@ -97,8 +97,8 @@ const T = {
     topLead: (c: string) => `Top lead: ${c}`,
     topLeadNext: (who: string | null) =>
       who
-        ? `Open in LeadFair for the contact and call today. ${who} spoke with them.`
-        : "Open in LeadFair for the contact and call today.",
+        ? `Open in leadfair for the contact and call today. ${who} spoke with them.`
+        : "Open in leadfair for the contact and call today.",
     merged: (n: number) => `${n} more top leads`,
     mergedNext: "Call them today.",
     help: (b: string | null) => (b ? `Help needed at booth ${b}` : "Help needed at the booth"),
@@ -125,7 +125,7 @@ const T = {
     keyAccounts: "Key-account arrivals",
     perPerson: "Per person",
     digestNext: "Follow up the top leads tomorrow morning.",
-    test: (c: string) => `LeadFair is connected to this channel (${c})`,
+    test: (c: string) => `leadfair is connected to this channel (${c})`,
     testBody: (types: string) => `Cards for: ${types}. This is a test card; nothing else to do.`,
     testMention: (m: string) => `${m}: is your name highlighted? Then key-account cards can @mention account owners.`,
     types: {
@@ -139,7 +139,7 @@ const T = {
     unknownCompany: "(company not given)",
   },
   de: {
-    open: "In LeadFair öffnen",
+    open: "In leadfair öffnen",
     rating: "Bewertung",
     capturedBy: "Erfasst von",
     event: "Messe",
@@ -147,8 +147,8 @@ const T = {
     topLead: (c: string) => `Top-Lead: ${c}`,
     topLeadNext: (who: string | null) =>
       who
-        ? `Kontakt in LeadFair öffnen und heute anrufen. ${who} hat das Gespräch geführt.`
-        : "Kontakt in LeadFair öffnen und heute anrufen.",
+        ? `Kontakt in leadfair öffnen und heute anrufen. ${who} hat das Gespräch geführt.`
+        : "Kontakt in leadfair öffnen und heute anrufen.",
     merged: (n: number) => `${n} weitere Top-Leads`,
     mergedNext: "Heute anrufen.",
     help: (b: string | null) => (b ? `Hilfe am Stand ${b} gebraucht` : "Hilfe am Stand gebraucht"),
@@ -175,7 +175,7 @@ const T = {
     keyAccounts: "Key-Account-Besuche",
     perPerson: "Pro Person",
     digestNext: "Top-Leads morgen früh nachfassen.",
-    test: (c: string) => `LeadFair ist mit diesem Kanal verbunden (${c})`,
+    test: (c: string) => `leadfair ist mit diesem Kanal verbunden (${c})`,
     testBody: (types: string) => `Karten für: ${types}. Dies ist eine Testkarte; nichts zu tun.`,
     testMention: (m: string) =>
       `${m}: Ist Ihr Name hervorgehoben? Dann können Key-Account-Karten die Account-Verantwortlichen @erwähnen.`,

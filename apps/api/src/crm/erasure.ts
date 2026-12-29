@@ -50,7 +50,7 @@ export const CRM_PII_PLAN = {
 export const CRM_PII_TABLES = Object.keys(CRM_PII_PLAN) as (keyof typeof CRM_PII_PLAN)[];
 
 /**
- * the CRM objects LeadFair created for this conversation besides the person record
+ * the CRM objects leadfair created for this conversation besides the person record
  * (activity, conversation-update notes, one note per entry) and, with the person's last conversation,
  * the deals of the person. Queued in crm_erasure (deleted by privacy.crm_erase through the connector)
  * when the erasure propagates (DSAR); listed as not_applicable otherwise (retention is local).
@@ -97,7 +97,7 @@ async function queueCreatedObjects(
           r.crm_id,
           status,
           o.propagate
-            ? "created by LeadFair for this conversation (activity, note or deal)"
+            ? "created by leadfair for this conversation (activity, note or deal)"
             : "retention deletion is local; the CRM is the customer's system of record",
         ],
       )

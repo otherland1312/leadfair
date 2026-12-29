@@ -1,4 +1,4 @@
-// The Mermaid settings of the LeadFair StrictDoc pages. render.sh appends this file to the mermaid.min.js of the export.
+// The Mermaid settings of the leadfair StrictDoc pages. render.sh appends this file to the mermaid.min.js of the export.
 //
 // 1. ELK layout for flowcharts and state diagrams: right-angle edges and boxes in lines. StrictDoc ships Mermaid
 //    without it. The layout is the unchanged @mermaid-js/layout-elk package in vendor/layout-elk, which render.sh

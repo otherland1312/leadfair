@@ -1,7 +1,7 @@
 // US-352 console: the event manager's management report. The fixture event with the hand calculation
 // (tests/reports/fixture.ts) is seeded through the capture API plus SQL; the owner enters the fair cost on the report
 // page (lines -> total = sum), the page shows the figures, and the downloaded PDF (German by default, English on
-// request) shows the same figures, the customer logo and 'via LeadFair'. File lives here because the console
+// request) shows the same figures, the customer logo and 'via leadfair'. File lives here because the console
 // Playwright config only collects tests/console.
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
@@ -116,7 +116,7 @@ test("US-352/AC2 the event manager enters the fair cost on the report page: line
   expect(problems).toEqual([]);
 });
 
-test("US-352/AC5 US-352/AC1 the page and the PDF show the same hand-calculated figures; German PDF by default, English on request; logo + 'via LeadFair'", async ({
+test("US-352/AC5 US-352/AC1 the page and the PDF show the same hand-calculated figures; German PDF by default, English on request; logo + 'via leadfair'", async ({
   page,
   request,
 }) => {
@@ -190,7 +190,7 @@ test("US-352/AC5 US-352/AC1 the page and the PDF show the same hand-calculated f
     HAND.en.crm,
     "Top leads (Hot)",
     "Fair report",
-    "via LeadFair",
+    "via leadfair",
     "3 open  ·  3 done",
   ])
     expect(t, v).toContain(v);
@@ -226,7 +226,7 @@ test("US-352/AC5 US-352/AC1 the page and the PDF show the same hand-calculated f
     HAND.de.crm,
     "Messebericht",
     "Top-Leads (Heiß)",
-    "via LeadFair",
+    "via leadfair",
     "Anna Albers · Albers GmbH",
     "Jonas Jäger · Jäger Söhne",
     "3 offen  ·  3 erledigt",

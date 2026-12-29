@@ -307,7 +307,7 @@ describe("US-261 delivery state machine", () => {
     assert.deepEqual(sent.map((m) => m.to).sort(), [admin, ws.ownerEmail].sort());
     const text = sent[0]!.text;
     assert.ok(
-      text.indexOf("LeadFair hat den Teams-Kanal") < text.indexOf("LeadFair paused the Teams channel"),
+      text.indexOf("leadfair hat den Teams-Kanal") < text.indexOf("leadfair paused the Teams channel"),
       "German (channel language) first",
     );
     assert.match(text, /vertrieb-messe@tmswm\.test/);

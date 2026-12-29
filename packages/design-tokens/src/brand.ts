@@ -1,4 +1,4 @@
-// The LeadFair logo as geometry (concept "viewfinder + card"), redrawn by hand
+// The leadfair logo as geometry (concept "viewfinder + card"), redrawn by hand
 // from shapes, not traced from the sketch. One source for every place that draws it: tools/brand/build.ts
 // writes the SVG files and rasters from it, the phone (react-native-svg) and the console (inline SVG) render it
 // directly, the API inlines it in its pages. Colours come from tokens.json `brand.*` (logo roles per theme:
@@ -90,7 +90,7 @@ export function logoSvg(
     `<g transform="${CARD_TRANSFORM}"><path d="${CARD_INK}" fill="${c.ink}"/><path d="${CARD_ACCENT}" fill="${c.accent}"/></g>` +
     (kind === "lockup" ? `<path d="${WORDMARK.d}" fill="${c.ink}"/>` : "");
   if (o.inner) return body;
-  const title = o.title ?? "LeadFair";
+  const title = o.title ?? "leadfair";
   const size = o.height ? ` width="${f((w / h) * o.height)}" height="${o.height}"` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${w} ${h}"${size} role="img" aria-label="${title}"><title>${title}</title>${body}</svg>`;
 }

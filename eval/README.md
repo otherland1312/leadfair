@@ -1,6 +1,6 @@
 # Card extraction eval
 
-This folder measures how well LeadFair reads business cards and trade-fair badges: a photo goes in, contact
+This folder measures how well leadfair reads business cards and trade-fair badges: a photo goes in, contact
 fields come out. Every card is synthetic, so the data contains no personal data and can be published.
 
 ## Headline result

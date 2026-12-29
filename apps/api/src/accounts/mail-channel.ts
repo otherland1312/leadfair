@@ -1,4 +1,4 @@
-// Key-account e-mail channel (US-229/AC3): the account owner who is not a LeadFair member gets three lines by
+// Key-account e-mail channel (US-229/AC3): the account owner who is not a leadfair member gets three lines by
 // e-mail through the workspace's sending path: company, booth / event, and the colleague at the booth with a way to
 // reach them (phone, Teams). Rules:
 //   - no sign-in link for a non-member (they cannot sign in); the capturer's phone (US-248, their own profile
@@ -47,7 +47,7 @@ export interface OwnerMailVars {
   teams: string | null;
   booth: string | null;
   event: string;
-  /** members only: the conversation link (sign-in required); null for an owner outside LeadFair */
+  /** members only: the conversation link (sign-in required); null for an owner outside leadfair */
   link: string | null;
 }
 
@@ -197,7 +197,7 @@ export class OwnerMailChannel implements SignalChannel {
       );
     try {
       await mail.send({
-        from: { name: "LeadFair", address: mailFrom },
+        from: { name: "leadfair", address: mailFrom },
         to: ctx.email,
         subject: m.subject,
         text: m.text,

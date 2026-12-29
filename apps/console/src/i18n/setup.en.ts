@@ -74,7 +74,7 @@ export const setupEn = {
   "crm.callback": "Finishing the CRM connection …",
   "crm.callbackDone": "CRM connected. Back to setup …",
   "map.title": "Where do answers go in your CRM?",
-  "map.sub": "Pick a mapping template. LeadFair checks it against your CRM fields (dry-run) before it is used.",
+  "map.sub": "Pick a mapping template. leadfair checks it against your CRM fields (dry-run) before it is used.",
   "map.template": "Mapping template",
   "map.apply": "Use this template",
   "map.issues": "Dry-run: {n, plural, one {1 problem blocks activation} other {# problems block activation}}",

@@ -399,7 +399,7 @@ export function registerAccountRoutes(
     const src = await accountSource(crm, p.tenantId);
     if (!src.ok) return c.json({ status: "off", reason: src.reason });
     try {
-      await within(src.src.findAccounts({ name: "LeadFair probe", limit: 1 }), 5_000, []);
+      await within(src.src.findAccounts({ name: "leadfair probe", limit: 1 }), 5_000, []);
       return c.json({ status: "on", reason: null });
     } catch (e) {
       return c.json({ status: "off", reason: offReason(e) });

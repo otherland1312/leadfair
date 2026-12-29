@@ -1,6 +1,6 @@
 [DOCUMENT]
 MID: 4c1f0d7e2a9b4e51b6f3a8d2c7e90003
-TITLE: LeadFair user stories
+TITLE: leadfair user stories
 OPTIONS:
   VIEW_STYLE: Table
   NODE_IN_TOC: True
@@ -13,6 +13,8 @@ ELEMENTS:
     TYPE: String
     REQUIRED: True
 - TAG: STORY
+  PROPERTIES:
+    IS_COMPOSITE: True
   FIELDS:
   - TITLE: UID
     TYPE: String
@@ -41,23 +43,39 @@ ELEMENTS:
   - TITLE: MERGED_INTO
     TYPE: String
     REQUIRED: False
-  - TITLE: ACCEPTANCE
+- TAG: CRITERION
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: LEVEL
+    TYPE: SingleChoice(unit, int, e2e-web, e2e-device, device-lab)
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TESTS
     TYPE: String
     REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+  - TYPE: File
 
 [TEXT]
 STATEMENT: >>>
-Each story says who needs what and why ("As ..., I want ..., so that ..."). Its acceptance criteria (AC1, AC2, ...)
-are tagged with the lowest test level that can prove them: [unit], [int] (API and database with a fake CRM),
-[e2e-web] (Playwright on the console), [e2e-device] (Maestro on an Android emulator) or [device-lab] (a physical phone,
-checked before a release, not on every merge).
+Each story says who needs what and why ("As ..., I want ..., so that ..."). Below it, each acceptance criterion is its
+own node, in order: US-208-AC1, US-208-AC2, ... Its LEVEL is the lowest test level that can prove it: unit, int (API
+and database with a fake CRM), e2e-web (Playwright on the console), e2e-device (Maestro on an Android emulator) or
+device-lab (a physical phone, checked before a release, not on every merge).
 
 ROUND is the target: now (must pass before a merge to the main branch), R+1 (the next round), pilot (before the first
 pilot fair) or later. STATUS is the state of the build: done, done-code (in the code, not run on a device), partial,
 missing or broken. A story that left round "now" names the decision that moved it (DECIDED_BY, see decisions.sdoc).
 
-Tests carry the story and AC in their names, for example "US-208/AC2 ...". The story gate
-(tools/trace/stories-gate.ts) checks that every AC of a "now" story has a passing test at its level or higher.
+Tests carry the story and criterion in their names, for example "US-208/AC2 ..." for US-208-AC2. The story gate
+(tools/trace/stories-gate.ts) checks that every criterion of a "now" story has a passing test at its level or higher.
+On the published pages, each criterion lists the tests that cite it (TESTS) and links to their source lines. The
+build fills these in from the test sources (tools/trace/criteria-tests.ts), so they are not written here.
 
 Personas: booth staff (often temporary, multilingual), product experts called to the booth, field sales reps, event and
 marketing managers, inside sales, CRM admins, IT and security officers, data protection officers, buyers, visitors (the
@@ -74,7 +92,7 @@ e-mail.
 [[SECTION]]
 TITLE: Before the fair
 
-[STORY]
+[[STORY]]
 UID: US-101
 TITLE: Buy a pass for one fair, the way a Mittelstand company buys
 STATEMENT: >>>
@@ -84,17 +102,50 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: partial
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given the billing page, when I buy a pass for an event (card or payment link), then the pass shows "active until <end + grace>" within 5 min.
 
-AC2 [int] Given a PO number entered at checkout, then it appears on the invoice.
-
-AC3 [int] Given a quote request, then a PDF quote with the plan, price and VAT is downloadable.
-
-AC4 [e2e-web] Given the plan list, then each plan shows its price, limits and a buy action, and the included features are listed in words.
+[CRITERION]
+UID: US-101-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given the billing page, when I buy a pass for an event (card or payment link), then the pass shows "active until <end + grace>" within 5 min.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-101
 
-[STORY]
+[CRITERION]
+UID: US-101-AC2
+LEVEL: int
+STATEMENT: >>>
+Given a PO number entered at checkout, then it appears on the invoice.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-101
+
+[CRITERION]
+UID: US-101-AC3
+LEVEL: int
+STATEMENT: >>>
+Given a quote request, then a PDF quote with the plan, price and VAT is downloadable.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-101
+
+[CRITERION]
+UID: US-101-AC4
+LEVEL: e2e-web
+STATEMENT: >>>
+Given the plan list, then each plan shows its price, limits and a buy action, and the included features are listed in words.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-101
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-102
 TITLE: Move a seat to a stand-in
 STATEMENT: >>>
@@ -104,15 +155,40 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: partial
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a full pass, when I move seat A → B, then B can sign in at once and A's device signs out on its next sync **after** A's pending leads have uploaded as A's.
 
-AC2 [e2e-web] Then the licence card lists each seat holder by name.
-
-AC3 [int] No reassignment limit.
+[CRITERION]
+UID: US-102-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a full pass, when I move seat A → B, then B can sign in at once and A's device signs out on its next sync **after** A's pending leads have uploaded as A's.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-102
 
-[STORY]
+[CRITERION]
+UID: US-102-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Then the licence card lists each seat holder by name.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-102
+
+[CRITERION]
+UID: US-102-AC3
+LEVEL: int
+STATEMENT: >>>
+No reassignment limit.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-102
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-104
 TITLE: Get the AVV, TOMs and sub-processor list myself
 STATEMENT: >>>
@@ -122,13 +198,30 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given an owner, when they open Legal, then AVV, TOMs and sub-processor list download as PDF, and accepting the AVV records user, time and version.
 
-AC2 [int] Given a sub-processor change, then owners get one e-mail with the diff.
+[CRITERION]
+UID: US-104-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given an owner, when they open Legal, then AVV, TOMs and sub-processor list download as PDF, and accepting the AVV records user, time and version.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-104
 
-[STORY]
+[CRITERION]
+UID: US-104-AC2
+LEVEL: int
+STATEMENT: >>>
+Given a sub-processor change, then owners get one e-mail with the diff.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-104
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-110
 TITLE: Sign up and land in an EU workspace
 STATEMENT: >>>
@@ -138,13 +231,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a new work e-mail, when I complete sign-up (magic link or company login), then the first login works in ≤ 120 s, the workspace shows "Hosted in the EU (Germany)", and the setup checklist opens.
 
-AC2 [int] No support ticket or manual step is created.
+[CRITERION]
+UID: US-110-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a new work e-mail, when I complete sign-up (magic link or company login), then the first login works in ≤ 120 s, the workspace shows "Hosted in the EU (Germany)", and the setup checklist opens.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-110
 
-[STORY]
+[CRITERION]
+UID: US-110-AC2
+LEVEL: int
+STATEMENT: >>>
+No support ticket or manual step is created.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-110
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-111
 TITLE: Create the event, or clone last year's
 STATEMENT: >>>
@@ -154,13 +264,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given event A, when I clone it with all options, then B has equal questionnaire, badge settings and staff, a new ID and new dates.
 
-AC2 [e2e-web] Given a new event, then it is created with name, dates, venue, booth and languages.
+[CRITERION]
+UID: US-111-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given event A, when I clone it with all options, then B has equal questionnaire, badge settings and staff, a new ID and new dates.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-111
 
-[STORY]
+[CRITERION]
+UID: US-111-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a new event, then it is created with name, dates, venue, booth and languages.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-111
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-112
 TITLE: Build the questionnaire, including rules and the intention question
 STATEMENT: >>>
@@ -170,17 +297,50 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given the builder, when I add rule "show Q2 if Q1 = A" (depth ≥ 3 supported), then the rule is saved and the phone engine evaluates it identically.
 
-AC2 [unit] shared conformance suite
-
-AC3 [e2e-web] Given a single-choice question, when I flag it as intention, then exactly one question per questionnaire carries the flag.
-
-AC4 [int] Required blocks completion, important only warns.
+[CRITERION]
+UID: US-112-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given the builder, when I add rule "show Q2 if Q1 = A" (depth ≥ 3 supported), then the rule is saved and the phone engine evaluates it identically.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112
 
-[STORY]
+[CRITERION]
+UID: US-112-AC2
+LEVEL: unit
+STATEMENT: >>>
+shared conformance suite
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112
+
+[CRITERION]
+UID: US-112-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a single-choice question, when I flag it as intention, then exactly one question per questionnaire carries the flag.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112
+
+[CRITERION]
+UID: US-112-AC4
+LEVEL: int
+STATEMENT: >>>
+Required blocks completion, important only warns.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-112b
 TITLE: Preview the questionnaire as the phone shows it
 STATEMENT: >>>
@@ -190,11 +350,20 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given an edit, then the preview updates without reload and uses the same rule engine as the phone.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-112b-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given an edit, then the preview updates without reload and uses the same rule engine as the phone.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112b
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-112c
 TITLE: Reuse questions across events from a question library
 STATEMENT: >>>
@@ -204,17 +373,50 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a library question, when I add it to two events, then both show it with the same id, options and CRM mapping.
 
-AC2 [int] Given a library question changed after leads exist, then the change creates a new version; events with leads keep their version until the event manager updates them, and old answers stay readable.
-
-AC3 [e2e-web] Given an event, then fair-specific questions can be added next to library questions, and clone (US-111) keeps the library links.
-
-AC4 [int] Reports and exports can group answers of the same library question across events.
+[CRITERION]
+UID: US-112c-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a library question, when I add it to two events, then both show it with the same id, options and CRM mapping.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112c
 
-[STORY]
+[CRITERION]
+UID: US-112c-AC2
+LEVEL: int
+STATEMENT: >>>
+Given a library question changed after leads exist, then the change creates a new version; events with leads keep their version until the event manager updates them, and old answers stay readable.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112c
+
+[CRITERION]
+UID: US-112c-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+Given an event, then fair-specific questions can be added next to library questions, and clone (US-111) keeps the library links.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112c
+
+[CRITERION]
+UID: US-112c-AC4
+LEVEL: int
+STATEMENT: >>>
+Reports and exports can group answers of the same library question across events.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-112c
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-113
 TITLE: Connect the CRM now or later
 STATEMENT: >>>
@@ -224,13 +426,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given admin rights on a sandbox, when I connect, then the field list loads in ≤ 30 s and the step shows "Connected to <portal>".
 
-AC2 [e2e-web] When I skip, then the wizard continues and the lead output is CSV.
+[CRITERION]
+UID: US-113-AC1
+LEVEL: int
+STATEMENT: >>>
+Given admin rights on a sandbox, when I connect, then the field list loads in ≤ 30 s and the step shows "Connected to <portal>".
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-113
 
-[STORY]
+[CRITERION]
+UID: US-113-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+When I skip, then the wizard continues and the lead output is CSV.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-113
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-114
 TITLE: Map fields with a dry-run that says how to fix each problem
 STATEMENT: >>>
@@ -240,13 +459,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given a type mismatch and a missing required CRM field, when I run the dry-run, then both are listed per row with a fix text, and activation is blocked until it passes.
 
-AC2 [int] Rating, contact type and intention are in the default mapping.
+[CRITERION]
+UID: US-114-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a type mismatch and a missing required CRM field, when I run the dry-run, then both are listed per row with a fix text, and activation is blocked until it passes.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-114
 
-[STORY]
+[CRITERION]
+UID: US-114-AC2
+LEVEL: int
+STATEMENT: >>>
+Rating, contact type and intention are in the default mapping.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-114
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-115
 TITLE: Hand the CRM step to the colleague who has the rights
 STATEMENT: >>>
@@ -256,11 +492,20 @@ PRIORITY: post-MVP
 ROUND: R+1
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given the CRM step, when I choose "Send this step to a colleague", then the colleague's link opens only that step, and my checklist shows "waiting for <name>".
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-115-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given the CRM step, when I choose "Send this step to a colleague", then the colleague's link opens only that step, and my checklist shows "waiting for <name>".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-115
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-116
 TITLE: Know before day 1 what badge scans will give us
 STATEMENT: >>>
@@ -270,17 +515,50 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a sample badge QR pasted or uploaded, when the setup decodes it, then it reports one of: vCard/MeCard fields (shown as values), pretix lookup (fields after lookup), or "ID only".
 
-AC2 [e2e-web] Given "ID only", then the event's camera default switches to card mode and the setup links the organiser-export import (US-316).
-
-AC3 [int] Given a pretix event and API token, then a sample badge resolves to fields; a failed lookup is queued and resolved later without rescan (REQ-F-023).
-
-AC4 [e2e-web] The setup shows, per source, a sentence for the DPO on whose data it is (organiser service vs. our own capture).
+[CRITERION]
+UID: US-116-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a sample badge QR pasted or uploaded, when the setup decodes it, then it reports one of: vCard/MeCard fields (shown as values), pretix lookup (fields after lookup), or "ID only".
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-116
 
-[STORY]
+[CRITERION]
+UID: US-116-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Given "ID only", then the event's camera default switches to card mode and the setup links the organiser-export import (US-316).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-116
+
+[CRITERION]
+UID: US-116-AC3
+LEVEL: int
+STATEMENT: >>>
+Given a pretix event and API token, then a sample badge resolves to fields; a failed lookup is queued and resolved later without rescan (REQ-F-023).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-116
+
+[CRITERION]
+UID: US-116-AC4
+LEVEL: e2e-web
+STATEMENT: >>>
+The setup shows, per source, a sentence for the DPO on whose data it is (organiser service vs. our own capture).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-116
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-116b
 TITLE: Live badge lookup through the organiser's lead service
 STATEMENT: >>>
@@ -291,11 +569,20 @@ ROUND: R+1
 STATUS: missing
 UI: no
 DECIDED_BY: D22
-ACCEPTANCE: >>>
-AC1 [int] Given a valid LeadSuccess code, when a badge ID is scanned online, then fields resolve within 3 s; offline, they resolve on reconnect without rescan.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-116b-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a valid LeadSuccess code, when a badge ID is scanned online, then fields resolve within 3 s; offline, they resolve on reconnect without rescan.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-116b
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-117
 TITLE: Publish consent and notice texts that the phone actually uses
 STATEMENT: >>>
@@ -305,15 +592,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given published version v2 (DE, EN), when a device syncs, then the staff consent prompt and the visitor screen show v2 word for word.
 
-AC2 [e2e-device] Given the visitor screen switched to DE, when consent is recorded, then the stored record carries `v2`, language `de` and the time.
-
-AC3 [e2e-web] Given an event starting in ≤ 72 h and no published text for one of its languages, then the console checklist shows a blocking item and the event manager gets one e-mail.
+[CRITERION]
+UID: US-117-AC1
+LEVEL: int
+STATEMENT: >>>
+Given published version v2 (DE, EN), when a device syncs, then the staff consent prompt and the visitor screen show v2 word for word.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-117
 
-[STORY]
+[CRITERION]
+UID: US-117-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the visitor screen switched to DE, when consent is recorded, then the stored record carries `v2`, language `de` and the time.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-117
+
+[CRITERION]
+UID: US-117-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+Given an event starting in ≤ 72 h and no published text for one of its languages, then the console checklist shows a blocking item and the event manager gets one e-mail.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-117
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-118
 TITLE: Send a test lead before the fair
 STATEMENT: >>>
@@ -323,13 +635,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a connected CRM (fake CRM in CI), when I send a test lead, then the step shows "Test lead is in the CRM" with a link to the record, or the CRM's reason in plain words.
 
-AC2 [e2e-web] Given CSV mode, then it shows "stored, waits for the CSV export".
+[CRITERION]
+UID: US-118-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a connected CRM (fake CRM in CI), when I send a test lead, then the step shows "Test lead is in the CRM" with a link to the record, or the CRM's reason in plain words.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-118
 
-[STORY]
+[CRITERION]
+UID: US-118-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Given CSV mode, then it shows "stored, waits for the CSV export".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-118
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-119
 TITLE: Set up our own sending domain
 STATEMENT: >>>
@@ -339,15 +668,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given a domain, then the records to publish are shown; when DNS matches, "Verify" turns the domain active; when not, the missing or wrong record is named.
 
-AC2 [int] Given an unverified domain, then DOI and follow-up sends are blocked with reason `domain_unverified`.
-
-AC3 [device-lab] A test mail to a seed inbox passes SPF, DKIM and DMARC.
+[CRITERION]
+UID: US-119-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a domain, then the records to publish are shown; when DNS matches, "Verify" turns the domain active; when not, the missing or wrong record is named.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-119
 
-[STORY]
+[CRITERION]
+UID: US-119-AC2
+LEVEL: int
+STATEMENT: >>>
+Given an unverified domain, then DOI and follow-up sends are blocked with reason `domain_unverified`.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-119
+
+[CRITERION]
+UID: US-119-AC3
+LEVEL: device-lab
+STATEMENT: >>>
+A test mail to a seed inbox passes SPF, DKIM and DMARC.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-119
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-121
 TITLE: Invite the booth team and see who is ready
 STATEMENT: >>>
@@ -357,15 +711,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given 12 addresses, when I invite, then each receives an e-mail in the language chosen per invitee (default: workspace language) with an app-store link and a sign-in link.
 
-AC2 [e2e-web] Given a join QR for the event, when scanned by a phone with the app, then it signs in to that event (see US-122).
-
-AC3 [e2e-web] The team list shows per person: invited / signed in / last sync / pending uploads.
+[CRITERION]
+UID: US-121-AC1
+LEVEL: int
+STATEMENT: >>>
+Given 12 addresses, when I invite, then each receives an e-mail in the language chosen per invitee (default: workspace language) with an app-store link and a sign-in link.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-121
 
-[STORY]
+[CRITERION]
+UID: US-121-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a join QR for the event, when scanned by a phone with the app, then it signs in to that event (see US-122).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-121
+
+[CRITERION]
+UID: US-121-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+The team list shows per person: invited / signed in / last sync / pending uploads.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-121
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-122
 TITLE: Temporary staff sign in without IT help
 STATEMENT: >>>
@@ -375,23 +754,80 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given an invite link, when it is opened on the phone, then the user is signed in on the right event with no password, server address or key to type.
 
-AC2 [e2e-device] Given a sign-out and a new sign-in, then sign-in completes or shows a reason within 10 s.
-
-AC3 [int] Given I lost my phone, when I sign in on another phone with the same invite, then it works and shows "your old phone held n unsent leads".
-
-AC4 [e2e-device] Given no network, the sign-in screen says to sign in on Wi-Fi once.
-
-AC5 [e2e-device] Given the server rejects the device session (for example after a backend upgrade), then the app shows "Signed out — sign in again" within 10 s, keeps unsent leads on the phone and uploads them after the new sign-in; no silent retry loop.
-
-AC6 [e2e-device] Given the server is unreachable, when I request a sign-in link, then the app says "No connection to the server" instead of "sent".
-
-AC7 [e2e-device] Given an invalid or unknown link, then a friendly "This link is not valid" screen with a way back appears, not a technical error.
+[CRITERION]
+UID: US-122-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given an invite link, when it is opened on the phone, then the user is signed in on the right event with no password, server address or key to type.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-122
 
-[STORY]
+[CRITERION]
+UID: US-122-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a sign-out and a new sign-in, then sign-in completes or shows a reason within 10 s.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-122
+
+[CRITERION]
+UID: US-122-AC3
+LEVEL: int
+STATEMENT: >>>
+Given I lost my phone, when I sign in on another phone with the same invite, then it works and shows "your old phone held n unsent leads".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-122
+
+[CRITERION]
+UID: US-122-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+Given no network, the sign-in screen says to sign in on Wi-Fi once.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-122
+
+[CRITERION]
+UID: US-122-AC5
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the server rejects the device session (for example after a backend upgrade), then the app shows "Signed out — sign in again" within 10 s, keeps unsent leads on the phone and uploads them after the new sign-in; no silent retry loop.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-122
+
+[CRITERION]
+UID: US-122-AC6
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the server is unreachable, when I request a sign-in link, then the app says "No connection to the server" instead of "sent".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-122
+
+[CRITERION]
+UID: US-122-AC7
+LEVEL: e2e-device
+STATEMENT: >>>
+Given an invalid or unknown link, then a friendly "This link is not valid" screen with a way back appears, not a technical error.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-122
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-123
 TITLE: Access for temporary staff ends with the fair
 STATEMENT: >>>
@@ -401,11 +837,20 @@ PRIORITY: post-MVP
 ROUND: R+1
 STATUS: missing
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given a member with an expiry, when the date passes, then the next sync signs the device out after uploading pending leads.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-123-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a member with an expiry, when the date passes, then the next sync signs the device out after uploading pending leads.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-123
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-124
 TITLE: Our company's logo everywhere
 STATEMENT: >>>
@@ -415,21 +860,70 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given the workspace settings, the admin uploads a logo (SVG or PNG, light and optional dark variant, checked for size and contrast) and optionally an accent colour; a preview shows app header, visitor consent screen, console and mail.
 
-AC2 [e2e-device] Given a logo, the phone shows it in the lead list header and on every visitor-facing screen (consent, visitor details, thank-you), cached for offline use; without a logo the LeadFair logo stays.
-
-AC3 [e2e-web] The console sidebar and sign-in page (after the workspace is known) show the customer logo; LeadFair appears only as a small "via LeadFair" mark.
-
-AC4 [int] Double opt-in, privacy notice, unsubscribe and follow-up mails and pages show the customer logo (absolute URL, alt text = company name, no tracking).
-
-AC5 [int] An accent colour is only applied if it passes the token contrast checks against the active theme; otherwise the theme's accent stays and the admin sees why.
-
-AC6 [int] Per event an override logo is possible (e.g. a sub-brand at one fair).
+[CRITERION]
+UID: US-124-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given the workspace settings, the admin uploads a logo (SVG or PNG, light and optional dark variant, checked for size and contrast) and optionally an accent colour; a preview shows app header, visitor consent screen, console and mail.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-124
 
-[STORY]
+[CRITERION]
+UID: US-124-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a logo, the phone shows it in the lead list header and on every visitor-facing screen (consent, visitor details, thank-you), cached for offline use; without a logo the leadfair logo stays.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-124
+
+[CRITERION]
+UID: US-124-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+The console sidebar and sign-in page (after the workspace is known) show the customer logo; leadfair appears only as a small "via leadfair" mark.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-124
+
+[CRITERION]
+UID: US-124-AC4
+LEVEL: int
+STATEMENT: >>>
+Double opt-in, privacy notice, unsubscribe and follow-up mails and pages show the customer logo (absolute URL, alt text = company name, no tracking).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-124
+
+[CRITERION]
+UID: US-124-AC5
+LEVEL: int
+STATEMENT: >>>
+An accent colour is only applied if it passes the token contrast checks against the active theme; otherwise the theme's accent stays and the admin sees why.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-124
+
+[CRITERION]
+UID: US-124-AC6
+LEVEL: int
+STATEMENT: >>>
+Per event an override logo is possible (e.g. a sub-brand at one fair).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-124
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-125
 TITLE: Colleagues with their photo
 STATEMENT: >>>
@@ -439,19 +933,60 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given my profile, I can take or pick a photo (cropped square, stored small), change or remove it; without a photo, initials stay.
 
-AC2 [e2e-device] Photos appear in the team strip, owner/hand-over pickers, @mention picker, 'Handed to you' / 'Mentioned you' entries and notifications, cached for offline use.
-
-AC3 [e2e-web] A workspace admin can also set or replace a member's photo in the console (confirming the person agreed, KUG §22); the member sees who set it and can replace or remove it.
-
-AC4 [int] Only the person or a workspace admin can set a photo; photos are visible only to members of the same workspace; removed on member deletion/erasure.
-
-AC5 [int] A connector source is prepared: when a Microsoft 365/Teams (Graph) or Google Workspace connection exists, an admin can import photos for members who have none (per member, logged; the member can replace/remove); the connection itself comes with the Teams/Entra integration.
+[CRITERION]
+UID: US-125-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given my profile, I can take or pick a photo (cropped square, stored small), change or remove it; without a photo, initials stay.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-125
 
-[STORY]
+[CRITERION]
+UID: US-125-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Photos appear in the team strip, owner/hand-over pickers, @mention picker, 'Handed to you' / 'Mentioned you' entries and notifications, cached for offline use.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-125
+
+[CRITERION]
+UID: US-125-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+A workspace admin can also set or replace a member's photo in the console (confirming the person agreed, KUG §22); the member sees who set it and can replace or remove it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-125
+
+[CRITERION]
+UID: US-125-AC4
+LEVEL: int
+STATEMENT: >>>
+Only the person or a workspace admin can set a photo; photos are visible only to members of the same workspace; removed on member deletion/erasure.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-125
+
+[CRITERION]
+UID: US-125-AC5
+LEVEL: int
+STATEMENT: >>>
+A connector source is prepared: when a Microsoft 365/Teams (Graph) or Google Workspace connection exists, an admin can import photos for members who have none (per member, logged; the member can replace/remove); the connection itself comes with the Teams/Entra integration.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-125
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-260
 TITLE: Sign in with Microsoft
 STATEMENT: >>>
@@ -462,15 +997,40 @@ ROUND: R+1
 STATUS: missing
 UI: yes
 DECIDED_BY: D36
-ACCEPTANCE: >>>
-AC1 [int] Console: Entra ID as an organisation-level identity provider in Zitadel; a member whose verified e-mail matches signs in; unknown users of the tenant are not created.
 
-AC2 [int] Phone: an Entra ID token with tid = the workspace's linked tenant and a member's UPN/e-mail yields a normal Core session; tid mismatch or no membership is refused with a clear text; a disabled Entra account gets no new session.
-
-AC3 [e2e-device] "Sign in with Microsoft" opens the system browser sheet and returns to the app in ≤ 3 taps when already signed in to Microsoft.
+[CRITERION]
+UID: US-260-AC1
+LEVEL: int
+STATEMENT: >>>
+Console: Entra ID as an organisation-level identity provider in Zitadel; a member whose verified e-mail matches signs in; unknown users of the tenant are not created.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-260
 
-[STORY]
+[CRITERION]
+UID: US-260-AC2
+LEVEL: int
+STATEMENT: >>>
+Phone: an Entra ID token with tid = the workspace's linked tenant and a member's UPN/e-mail yields a normal Core session; tid mismatch or no membership is refused with a clear text; a disabled Entra account gets no new session.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-260
+
+[CRITERION]
+UID: US-260-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+"Sign in with Microsoft" opens the system browser sheet and returns to the app in ≤ 3 taps when already signed in to Microsoft.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-260
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-262
 TITLE: Photos and Teams addresses from Microsoft 365
 STATEMENT: >>>
@@ -481,30 +1041,64 @@ ROUND: R+1
 STATUS: missing
 UI: no
 DECIDED_BY: D36
-ACCEPTANCE: >>>
-AC1 [int] Given a connected tenant (US-263), "Import from Microsoft 365" fetches 240×240 photos for members without a photo through the photo pipeline (needs a JPEG decoder); 404 keeps the initials.
 
-AC2 [int] Each member's UPN is offered as the Teams address (US-248 AC4); an address set by hand is not overwritten without confirmation.
+[CRITERION]
+UID: US-262-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a connected tenant (US-263), "Import from Microsoft 365" fetches 240×240 photos for members without a photo through the photo pipeline (needs a JPEG decoder); 404 keeps the initials.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-262
 
-[STORY]
+[CRITERION]
+UID: US-262-AC2
+LEVEL: int
+STATEMENT: >>>
+Each member's UPN is offered as the Teams address (US-248 AC4); an address set by hand is not overwritten without confirmation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-262
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-263
 TITLE: Connect Microsoft 365 with one approval
 STATEMENT: >>>
-As the customer's IT admin, I want to approve LeadFair once for our tenant with a short, readable permission list, so that the rollout needs no ticket ping-pong.
+As the customer's IT admin, I want to approve leadfair once for our tenant with a short, readable permission list, so that the rollout needs no ticket ping-pong.
 <<<
 PRIORITY: MVP*
 ROUND: R+1
 STATUS: missing
 UI: yes
 DECIDED_BY: D36
-ACCEPTANCE: >>>
-AC1 [int] Admin-consent round trip with state check; stores tid and granted scopes; a test call succeeds; "Disconnect" deletes tid and stops jobs.
 
-AC2 [e2e-web] The console lists the granted permissions and why, in plain language (DE/EN), with a copyable text for the IT ticket.
+[CRITERION]
+UID: US-263-AC1
+LEVEL: int
+STATEMENT: >>>
+Admin-consent round trip with state check; stores tid and granted scopes; a test call succeeds; "Disconnect" deletes tid and stops jobs.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-263
 
-[STORY]
+[CRITERION]
+UID: US-263-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+The console lists the granted permissions and why, in plain language (DE/EN), with a copyable text for the IT ticket.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-263
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-131
 TITLE: Practice scan at the morning briefing
 STATEMENT: >>>
@@ -514,13 +1108,30 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given practice mode, when I scan, then the lead is marked practice, never syncs to the CRM or reports, and is cleared when practice ends.
 
-AC2 [e2e-device] A "Practice" band is visible on every screen in practice mode.
+[CRITERION]
+UID: US-131-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given practice mode, when I scan, then the lead is marked practice, never syncs to the CRM or reports, and is cleared when practice ends.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-131
 
-[STORY]
+[CRITERION]
+UID: US-131-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+A "Practice" band is visible on every screen in practice mode.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-131
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-132
 TITLE: Readiness board on the morning of day 1
 STATEMENT: >>>
@@ -530,11 +1141,20 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given the event, then blocking issues are listed first with an action each.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-132-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given the event, then blocking issues are listed first with an action each.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-132
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-133
 TITLE: First-run guidance in one hint
 STATEMENT: >>>
@@ -544,16 +1164,25 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given first launch on an event, when the camera opens, then one coach mark shows for ≤ 3 s and never again on that install.
+
+[CRITERION]
+UID: US-133-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given first launch on an event, when the camera opens, then one coach mark shows for ≤ 3 s and never again on that install.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-133
+
+[[/STORY]]
 
 [[/SECTION]]
 
 [[SECTION]]
 TITLE: At the booth
 
-[STORY]
+[[STORY]]
 UID: US-201
 TITLE: Scan badges and QR codes while a queue forms
 STATEMENT: >>>
@@ -563,21 +1192,70 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given badge mode and a vCard/MeCard QR from the test frame source, then a lead is stored locally and the toast shows the name.
 
-AC2 [e2e-device] Given an ID-only badge, then the toast says "Badge saved, name follows" and, when the provider answers, the name appears without a rescan (REQ-F-023).
-
-AC3 [unit] The same code held still is not stored twice within 2.5 s.
-
-AC4 [e2e-device] Given a visitor's phone showing a vCard QR, then it is captured like a badge.
-
-AC5 [e2e-device] Given 40 codes fed at 3/s, then ≥ 20 are stored per minute and none dropped.
-
-AC6 [e2e-device] Pressing the shutter in badge mode does not show a success toast; the camera reopens in the last used mode.
+[CRITERION]
+UID: US-201-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given badge mode and a vCard/MeCard QR from the test frame source, then a lead is stored locally and the toast shows the name.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-201
 
-[STORY]
+[CRITERION]
+UID: US-201-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given an ID-only badge, then the toast says "Badge saved, name follows" and, when the provider answers, the name appears without a rescan (REQ-F-023).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-201
+
+[CRITERION]
+UID: US-201-AC3
+LEVEL: unit
+STATEMENT: >>>
+The same code held still is not stored twice within 2.5 s.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-201
+
+[CRITERION]
+UID: US-201-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a visitor's phone showing a vCard QR, then it is captured like a badge.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-201
+
+[CRITERION]
+UID: US-201-AC5
+LEVEL: e2e-device
+STATEMENT: >>>
+Given 40 codes fed at 3/s, then ≥ 20 are stored per minute and none dropped.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-201
+
+[CRITERION]
+UID: US-201-AC6
+LEVEL: e2e-device
+STATEMENT: >>>
+Pressing the shutter in badge mode does not show a success toast; the camera reopens in the last used mode.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-201
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-202
 TITLE: Card photo becomes a cropped, straight card image
 STATEMENT: >>>
@@ -587,15 +1265,40 @@ PRIORITY: MVP*
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a card image on a cluttered background from the test frame source, when it is held still, then auto-capture fires and the stored image is the perspective-corrected card only (≤ 300 KB, aspect ≈ 1.6).
 
-AC2 [e2e-device] Given no edges in 3 s, then the shutter works and an "adjust crop" step is offered (the system document scanner is allowed only here).
-
-AC3 [unit] The crop result on the fixture set has IoU ≥ 0.9 with the labelled card corners.
+[CRITERION]
+UID: US-202-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a card image on a cluttered background from the test frame source, when it is held still, then auto-capture fires and the stored image is the perspective-corrected card only (≤ 300 KB, aspect ≈ 1.6).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-202
 
-[STORY]
+[CRITERION]
+UID: US-202-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given no edges in 3 s, then the shutter works and an "adjust crop" step is offered (the system document scanner is allowed only here).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-202
+
+[CRITERION]
+UID: US-202-AC3
+LEVEL: unit
+STATEMENT: >>>
+The crop result on the fixture set has IoU ≥ 0.9 with the labelled card corners.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-202
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-202b
 TITLE: Back side and bilingual cards
 STATEMENT: >>>
@@ -605,13 +1308,30 @@ PRIORITY: post-MVP
 ROUND: R+1
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a captured front, when I tap "Add back side", then a second image attaches to the same lead and both are extracted;
 
-AC2 [int] CJK + Latin cards from the benchmark extract name and e-mail.
+[CRITERION]
+UID: US-202b-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a captured front, when I tap "Add back side", then a second image attaches to the same lead and both are extracted;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-202b
 
-[STORY]
+[CRITERION]
+UID: US-202b-AC2
+LEVEL: int
+STATEMENT: >>>
+CJK + Latin cards from the benchmark extract name and e-mail.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-202b
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-203
 TITLE: See who I just captured from a card (online)
 STATEMENT: >>>
@@ -621,13 +1341,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given 10 Mbit/s / 100 ms RTT, when a card is captured, then the OCR text goes ahead of the image and first-usable fields return within 3.0 s p95 (REQ-NF-004).
 
-AC2 [e2e-device] Then the toast (if still shown) and the list row update to "Anna Becker · Kessler Antriebe"; no row or header shows "Name follows when online" while the device is online and fields exist.
+[CRITERION]
+UID: US-203-AC1
+LEVEL: int
+STATEMENT: >>>
+Given 10 Mbit/s / 100 ms RTT, when a card is captured, then the OCR text goes ahead of the image and first-usable fields return within 3.0 s p95 (REQ-NF-004).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-203
 
-[STORY]
+[CRITERION]
+UID: US-203-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Then the toast (if still shown) and the list row update to "Anna Becker · Kessler Antriebe"; no row or header shows "Name follows when online" while the device is online and fields exist.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-203
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-203b
 TITLE: See the name offline (on-device text recognition)
 STATEMENT: >>>
@@ -637,15 +1374,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given airplane mode and a fixture card, then name/company appear within 1.5 s p95 on the reference device, marked provisional.
 
-AC2 [device-lab] for the timing
-
-AC3 [int] On reconnect the server result is computed and each changed field is offered as a suggestion, never applied silently (REQ-F-036).
+[CRITERION]
+UID: US-203b-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given airplane mode and a fixture card, then name/company appear within 1.5 s p95 on the reference device, marked provisional.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-203b
 
-[STORY]
+[CRITERION]
+UID: US-203b-AC2
+LEVEL: device-lab
+STATEMENT: >>>
+for the timing
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-203b
+
+[CRITERION]
+UID: US-203b-AC3
+LEVEL: int
+STATEMENT: >>>
+On reconnect the server result is computed and each changed field is offered as a suggestion, never applied silently (REQ-F-036).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-203b
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-204
 TITLE: Undo a wrong scan without breaking the flow
 STATEMENT: >>>
@@ -655,13 +1417,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a capture toast, when I tap Undo within 5 s, then the lead is removed from the phone and never syncs, and the stack count drops.
 
-AC2 [e2e-device] Given a new capture replaced the toast, then the earlier capture stays undoable from the stack for 60 s ("Undo" on its row).
+[CRITERION]
+UID: US-204-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a capture toast, when I tap Undo within 5 s, then the lead is removed from the phone and never syncs, and the stack count drops.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-204
 
-[STORY]
+[CRITERION]
+UID: US-204-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a new capture replaced the toast, then the earlier capture stays undoable from the stack for 60 s ("Undo" on its row).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-204
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-205
 TITLE: Delete a lead on the phone
 STATEMENT: >>>
@@ -671,15 +1450,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a lead, then Delete is reachable on all three steps and from the list (swipe with a visible button twin).
 
-AC2 [e2e-device] The confirmation states the consequence: "not sent yet: removed everywhere" or "already in HubSpot: removed here and from the event; the HubSpot record stays (your admin can remove it)".
-
-AC3 [int] A deleted lead is tombstoned on the server and excluded from reports.
+[CRITERION]
+UID: US-205-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a lead, then Delete is reachable on all three steps and from the list (swipe with a visible button twin).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-205
 
-[STORY]
+[CRITERION]
+UID: US-205-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+The confirmation states the consequence: "not sent yet: removed everywhere" or "already in HubSpot: removed here and from the event; the HubSpot record stays (your admin can remove it)".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-205
+
+[CRITERION]
+UID: US-205-AC3
+LEVEL: int
+STATEMENT: >>>
+A deleted lead is tombstoned on the server and excluded from reports.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-205
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-205b
 TITLE: Correct a field without overwriting someone else's CRM edit
 STATEMENT: >>>
@@ -689,15 +1493,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given a field we wrote, when it is corrected in the app or console, then the CRM field is updated only if its current CRM value still equals the value we wrote.
 
-AC2 [int] Otherwise a review item "CRM value changed since: keep CRM / use correction" goes to the CRM admin.
-
-AC3 [int] A value overwritten by a concurrent device edit is kept and flagged (REQ-F-037).
+[CRITERION]
+UID: US-205b-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a field we wrote, when it is corrected in the app or console, then the CRM field is updated only if its current CRM value still equals the value we wrote.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-205b
 
-[STORY]
+[CRITERION]
+UID: US-205b-AC2
+LEVEL: int
+STATEMENT: >>>
+Otherwise a review item "CRM value changed since: keep CRM / use correction" goes to the CRM admin.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-205b
+
+[CRITERION]
+UID: US-205b-AC3
+LEVEL: int
+STATEMENT: >>>
+A value overwritten by a concurrent device edit is kept and flagged (REQ-F-037).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-205b
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-206
 TITLE: A visitor who does not want to be scanned
 STATEMENT: >>>
@@ -707,15 +1536,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given the camera, when I tap "Without scan", then a short form (company, interest, optional name/e-mail) opens; no image is stored.
 
-AC2 [int] A conversation without a person syncs as an activity on the matching account, or stays CSV-only if no account matches; it has no consent or notice step.
-
-AC3 [e2e-device] Given the visitor types their own details, then the screen shows no other lead.
+[CRITERION]
+UID: US-206-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the camera, when I tap "Without scan", then a short form (company, interest, optional name/e-mail) opens; no image is stored.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-206
 
-[STORY]
+[CRITERION]
+UID: US-206-AC2
+LEVEL: int
+STATEMENT: >>>
+A conversation without a person syncs as an activity on the matching account, or stays CSV-only if no account matches; it has no consent or notice step.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-206
+
+[CRITERION]
+UID: US-206-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the visitor types their own details, then the screen shows no other lead.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-206
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-207
 TITLE: Keep capturing in a dead hall
 STATEMENT: >>>
@@ -725,15 +1579,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given airplane mode, when I capture, qualify and complete leads, then all are stored, survive a force-stop, and upload by themselves on reconnect.
 
-AC2 [e2e-device] The banner says "Offline. {n} leads are safe on this phone." with correct plural ("1 lead").
-
-AC3 [e2e-device] The banner does not push the list down (overlay or reserved space).
+[CRITERION]
+UID: US-207-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given airplane mode, when I capture, qualify and complete leads, then all are stored, survive a force-stop, and upload by themselves on reconnect.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-207
 
-[STORY]
+[CRITERION]
+UID: US-207-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+The banner says "Offline. {n} leads are safe on this phone." with correct plural ("1 lead").
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-207
+
+[CRITERION]
+UID: US-207-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+The banner does not push the list down (overlay or reserved space).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-207
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-208
 TITLE: Two colleagues talk to the same visitor, possibly about different things
 STATEMENT: >>>
@@ -743,23 +1622,80 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given colleague A captured visitor V and synced, when I scan V (badge, QR, or card with the same e-mail) online, then the server person lookup answers within 1.5 s with A's name, time and intention;
 
-AC2 [e2e-device] the label appears without blocking the next capture.
-
-AC3 [e2e-device] Given the lookup takes > 1.5 s or the phone is offline, then no label is shown and a new conversation is created; the person link is made on sync.
-
-AC4 [e2e-device] Given I tap "Add to Jonas's conversation", then the note log of that conversation opens (US-210a) and no new conversation is created.
-
-AC5 [e2e-device] Given I ignore the label, then a new conversation linked to the same person is created (no pre-selected default).
-
-AC6 [unit] Intention = answer to the question flagged `intention`, else "no topic yet".
-
-AC7 [int] Given the same person scanned twice by me within 2 min (badge then card), then the second source attaches silently to the same conversation.
+[CRITERION]
+UID: US-208-AC1
+LEVEL: int
+STATEMENT: >>>
+Given colleague A captured visitor V and synced, when I scan V (badge, QR, or card with the same e-mail) online, then the server person lookup answers within 1.5 s with A's name, time and intention;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208
 
-[STORY]
+[CRITERION]
+UID: US-208-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+the label appears without blocking the next capture.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208
+
+[CRITERION]
+UID: US-208-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the lookup takes > 1.5 s or the phone is offline, then no label is shown and a new conversation is created; the person link is made on sync.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208
+
+[CRITERION]
+UID: US-208-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+Given I tap "Add to Jonas's conversation", then the note log of that conversation opens (US-210a) and no new conversation is created.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208
+
+[CRITERION]
+UID: US-208-AC5
+LEVEL: e2e-device
+STATEMENT: >>>
+Given I ignore the label, then a new conversation linked to the same person is created (no pre-selected default).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208
+
+[CRITERION]
+UID: US-208-AC6
+LEVEL: unit
+STATEMENT: >>>
+Intention = answer to the question flagged `intention`, else "no topic yet".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208
+
+[CRITERION]
+UID: US-208-AC7
+LEVEL: int
+STATEMENT: >>>
+Given the same person scanned twice by me within 2 min (badge then card), then the second source attaches silently to the same conversation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-208b
 TITLE: One contact, one activity per conversation in the CRM
 STATEMENT: >>>
@@ -769,15 +1705,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given two conversations for one person, when both sync, then the fake CRM holds 1 contact, 2 activities (each with its own answers, intention, rating, owner, notes), and 1 deal per intention where mapped.
 
-AC2 [int] Retries produce 0 duplicates (REQ-F-062).
-
-AC3 [int] The server never merges two conversations by itself.
+[CRITERION]
+UID: US-208b-AC1
+LEVEL: int
+STATEMENT: >>>
+Given two conversations for one person, when both sync, then the fake CRM holds 1 contact, 2 activities (each with its own answers, intention, rating, owner, notes), and 1 deal per intention where mapped.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208b
 
-[STORY]
+[CRITERION]
+UID: US-208b-AC2
+LEVEL: int
+STATEMENT: >>>
+Retries produce 0 duplicates (REQ-F-062).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208b
+
+[CRITERION]
+UID: US-208b-AC3
+LEVEL: int
+STATEMENT: >>>
+The server never merges two conversations by itself.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-208b
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-209
 TITLE: The visitor comes back on day 3
 STATEMENT: >>>
@@ -787,17 +1748,50 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given my earlier conversation with V, when I scan V again (badge or QR), then V's conversations (intention, owner, time) show with "Continue" (opens it, note input focused) and "New conversation".
 
-AC2 [int] Given a card scan, the match runs on the e-mail from on-device OCR (US-203b); before fields exist, the match is made on sync and shown as a suggestion in the list.
-
-AC3 [e2e-device] Given a type-in with an e-mail of a known person, the same choice appears.
-
-AC4 [int] A 20-rescan script creates 0 duplicate persons.
+[CRITERION]
+UID: US-209-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given my earlier conversation with V, when I scan V again (badge or QR), then V's conversations (intention, owner, time) show with "Continue" (opens it, note input focused) and "New conversation".
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-209
 
-[STORY]
+[CRITERION]
+UID: US-209-AC2
+LEVEL: int
+STATEMENT: >>>
+Given a card scan, the match runs on the e-mail from on-device OCR (US-203b); before fields exist, the match is made on sync and shown as a suggestion in the list.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-209
+
+[CRITERION]
+UID: US-209-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a type-in with an e-mail of a known person, the same choice appears.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-209
+
+[CRITERION]
+UID: US-209-AC4
+LEVEL: int
+STATEMENT: >>>
+A 20-rescan script creates 0 duplicate persons.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-209
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-210
 TITLE: Recognise an existing customer
 STATEMENT: >>>
@@ -807,23 +1801,80 @@ PRIORITY: MVP*
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given online and a CRM account match, then the label shows within 3 s.
 
-AC2 [e2e-device] Offline, the ≥ 200 cached top accounts are searched.
-
-AC3 [int] Contact type defaults to customer for a matched account.
-
-AC4 [int] Matching: the server searches the connected CRM's companies/accounts (HubSpot companies, Salesforce Account) by e-mail domain and by normalised company name, scored with the existing ER scorer (`packages/connector-sdk/src/er.ts`); a match below the threshold shows no label; free-mail domains (gmail, web.de, gmx …) never match by domain alone.
-
-AC5 [int] The owner is resolved to display name and e-mail (HubSpot owner / Salesforce Account.Owner), cached per event for 24 h, so a weak hall network needs one small request.
-
-AC6 [int] Offline cache: the evening before each event day (and on demand in the console) the phone downloads the top accounts (key-account rule of US-229, else the 200 accounts with the most recent activity) over REST: company name, domain, owner display name only; the cache is deleted at event end, sign-out and remote wipe (US-411).
-
-AC7 [int] No CRM connected, CRM down or no read scope → no label and no error on the phone; the console shows "Customer recognition off: CRM not connected / scope missing".
+[CRITERION]
+UID: US-210-AC1
+LEVEL: int
+STATEMENT: >>>
+Given online and a CRM account match, then the label shows within 3 s.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210
 
-[STORY]
+[CRITERION]
+UID: US-210-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Offline, the ≥ 200 cached top accounts are searched.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210
+
+[CRITERION]
+UID: US-210-AC3
+LEVEL: int
+STATEMENT: >>>
+Contact type defaults to customer for a matched account.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210
+
+[CRITERION]
+UID: US-210-AC4
+LEVEL: int
+STATEMENT: >>>
+Matching: the server searches the connected CRM's companies/accounts (HubSpot companies, Salesforce Account) by e-mail domain and by normalised company name, scored with the existing ER scorer (`packages/connector-sdk/src/er.ts`); a match below the threshold shows no label; free-mail domains (gmail, web.de, gmx …) never match by domain alone.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210
+
+[CRITERION]
+UID: US-210-AC5
+LEVEL: int
+STATEMENT: >>>
+The owner is resolved to display name and e-mail (HubSpot owner / Salesforce Account.Owner), cached per event for 24 h, so a weak hall network needs one small request.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210
+
+[CRITERION]
+UID: US-210-AC6
+LEVEL: int
+STATEMENT: >>>
+Offline cache: the evening before each event day (and on demand in the console) the phone downloads the top accounts (key-account rule of US-229, else the 200 accounts with the most recent activity) over REST: company name, domain, owner display name only; the cache is deleted at event end, sign-out and remote wipe (US-411).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210
+
+[CRITERION]
+UID: US-210-AC7
+LEVEL: int
+STATEMENT: >>>
+No CRM connected, CRM down or no read scope → no label and no error on the phone; the console shows "Customer recognition off: CRM not connected / scope missing".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-229
 TITLE: Key-account arrival alert to the account owner
 STATEMENT: >>>
@@ -833,23 +1884,80 @@ PRIORITY: MVP*
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given US-210 matched the conversation's company to an account with owner O, O ≠ the capturer, and the account counts as a key account, when the conversation syncs, then one key-account signal is created; at most one per account, event and day (later captures of the same account add to it, no second alert).
 
-AC2 [int] Key-account rule (console, event manager): all matched customer accounts with an owner (default), a CRM field condition (e.g. HubSpot company property, Salesforce Account.Type = value), or an uploaded account list; the alert can be switched off per event.
-
-AC3 [int] Delivery: O is a LeadFair member with a registered device → remote push (US-249) "Müller GmbH (your account) at booth 3 now, with Lisa" within 60 s of sync, actions Call Lisa / I'm coming / Open; O is not a member → e-mail to O's CRM owner e-mail through the workspace's sending path within 2 min, with company, booth staff name, booth and a link to the conversation (sign-in required); if a Teams channel has key-account cards on, the card @mentions O (US-261).
-
-AC4 [e2e-device] The capturer sees one line in the conversation: "Account owner: Jonas Weber · notified" (or "· not reachable" when no channel works).
-
-AC5 [int] Offline capture: the alert goes out when the conversation syncs; an alert older than the event day is dropped, not sent late.
-
-AC6 [int] No per-person reaction statistics: only team-level counts (alerts sent, opened) are stored and shown (§87(1) Nr. 6 BetrVG, US-356).
-
-AC7 [int] The alert carries no consent data, rating or score (team view, D22) and no visitor e-mail or phone.
+[CRITERION]
+UID: US-229-AC1
+LEVEL: int
+STATEMENT: >>>
+Given US-210 matched the conversation's company to an account with owner O, O ≠ the capturer, and the account counts as a key account, when the conversation syncs, then one key-account signal is created; at most one per account, event and day (later captures of the same account add to it, no second alert).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-229
 
-[STORY]
+[CRITERION]
+UID: US-229-AC2
+LEVEL: int
+STATEMENT: >>>
+Key-account rule (console, event manager): all matched customer accounts with an owner (default), a CRM field condition (e.g. HubSpot company property, Salesforce Account.Type = value), or an uploaded account list; the alert can be switched off per event.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-229
+
+[CRITERION]
+UID: US-229-AC3
+LEVEL: int
+STATEMENT: >>>
+Delivery: O is a leadfair member with a registered device → remote push (US-249) "Müller GmbH (your account) at booth 3 now, with Lisa" within 60 s of sync, actions Call Lisa / I'm coming / Open; O is not a member → e-mail to O's CRM owner e-mail through the workspace's sending path within 2 min, with company, booth staff name, booth and a link to the conversation (sign-in required); if a Teams channel has key-account cards on, the card @mentions O (US-261).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-229
+
+[CRITERION]
+UID: US-229-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+The capturer sees one line in the conversation: "Account owner: Jonas Weber · notified" (or "· not reachable" when no channel works).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-229
+
+[CRITERION]
+UID: US-229-AC5
+LEVEL: int
+STATEMENT: >>>
+Offline capture: the alert goes out when the conversation syncs; an alert older than the event day is dropped, not sent late.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-229
+
+[CRITERION]
+UID: US-229-AC6
+LEVEL: int
+STATEMENT: >>>
+No per-person reaction statistics: only team-level counts (alerts sent, opened) are stored and shown (§87(1) Nr. 6 BetrVG, US-356).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-229
+
+[CRITERION]
+UID: US-229-AC7
+LEVEL: int
+STATEMENT: >>>
+The alert carries no consent data, rating or score (team view, D22) and no visitor e-mail or phone.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-229
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-210a
 TITLE: Colleagues add notes to one conversation, like a chat
 STATEMENT: >>>
@@ -859,21 +1967,70 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Entry point: given I scan V and see "also met Jonas" (US-208) and tap "Add to Jonas's conversation", or I open it from the team view, then the note log opens with the input focused.
 
-AC2 [int] Given Jonas's conversation, when I add a note, then it is a new entry with my name and time; Jonas's entries are unchanged.
-
-AC3 [int] Given two of us add entries offline at the same time, then after sync both exist in time order (notes are excluded from the per-field LWW rule).
-
-AC4 [e2e-device] I can edit or delete only my own entries; an edited entry shows "edited".
-
-AC5 [int] CRM: HubSpot = one Note engagement per entry; Salesforce = one Note per entry, both with author and time; an edit updates that CRM note, a delete removes it (or marks it "deleted by author" where delete is not allowed).
-
-AC6 [int] Role: booth staff, expert and event manager of the event may append; read-only and reviewer may read.
+[CRITERION]
+UID: US-210a-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Entry point: given I scan V and see "also met Jonas" (US-208) and tap "Add to Jonas's conversation", or I open it from the team view, then the note log opens with the input focused.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210a
 
-[STORY]
+[CRITERION]
+UID: US-210a-AC2
+LEVEL: int
+STATEMENT: >>>
+Given Jonas's conversation, when I add a note, then it is a new entry with my name and time; Jonas's entries are unchanged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210a
+
+[CRITERION]
+UID: US-210a-AC3
+LEVEL: int
+STATEMENT: >>>
+Given two of us add entries offline at the same time, then after sync both exist in time order (notes are excluded from the per-field LWW rule).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210a
+
+[CRITERION]
+UID: US-210a-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+I can edit or delete only my own entries; an edited entry shows "edited".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210a
+
+[CRITERION]
+UID: US-210a-AC5
+LEVEL: int
+STATEMENT: >>>
+CRM: HubSpot = one Note engagement per entry; Salesforce = one Note per entry, both with author and time; an edit updates that CRM note, a delete removes it (or marks it "deleted by author" where delete is not allowed).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210a
+
+[CRITERION]
+UID: US-210a-AC6
+LEVEL: int
+STATEMENT: >>>
+Role: booth staff, expert and event manager of the event may append; read-only and reviewer may read.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-210a
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-211
 TITLE: Scan now, qualify later
 STATEMENT: >>>
@@ -883,13 +2040,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given captures in quick-scan mode, when I tap the stack count or "Done", then I see today's unfinished conversations, newest first, each opening at the first missing step.
 
-AC2 [int] A minimum lead (identity + optional rating) is valid and syncs; required questions block "complete", never saving.
+[CRITERION]
+UID: US-211-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given captures in quick-scan mode, when I tap the stack count or "Done", then I see today's unfinished conversations, newest first, each opening at the first missing step.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-211
 
-[STORY]
+[CRITERION]
+UID: US-211-AC2
+LEVEL: int
+STATEMENT: >>>
+A minimum lead (identity + optional rating) is valid and syncs; required questions block "complete", never saving.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-211
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-212
 TITLE: Import card photos and piles of cards
 STATEMENT: >>>
@@ -899,13 +2073,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given 3 images shared to the app, then 3 leads with cropped cards and extracted fields exist for the active event.
 
-AC2 [e2e-device] Given card quick-scan mode at a desk, then 20 cards in a row are stored with no dropped capture (fixture frames).
+[CRITERION]
+UID: US-212-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given 3 images shared to the app, then 3 leads with cropped cards and extracted fields exist for the active event.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-212
 
-[STORY]
+[CRITERION]
+UID: US-212-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given card quick-scan mode at a desk, then 20 cards in a row are stored with no dropped capture (fixture frames).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-212
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-213
 TITLE: Type a lead by hand fast
 STATEMENT: >>>
@@ -915,13 +2106,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given the camera or the list, when I choose "Type in" (labelled), then a form with first name focused, name, company, e-mail first and the rest folded opens, and saves as I type.
 
-AC2 [unit] Keyboard types match field types.
+[CRITERION]
+UID: US-213-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the camera or the list, when I choose "Type in" (labelled), then a form with first name focused, name, company, e-mail first and the rest folded opens, and saves as I type.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-213
 
-[STORY]
+[CRITERION]
+UID: US-213-AC2
+LEVEL: unit
+STATEMENT: >>>
+Keyboard types match field types.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-213
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-214
 TITLE: The camera is there when I lift the phone
 STATEMENT: >>>
@@ -931,17 +2139,50 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given an active event, when the app starts cold, then the camera screen is shown.
 
-AC2 [e2e-device] Given the app returns to the foreground, then the screen that was active when it was left is shown unchanged (a half-filled lead keeps its input), and the camera stays one tap away (D26).
-
-AC3 [device-lab] Camera live ≤ 1 s warm, ≤ 1.5 s after 30 min in the background.
-
-AC4 [e2e-device] Given camera permission denied, then the screen explains why, offers "Open settings" and "Type in"; capture by typing still works.
+[CRITERION]
+UID: US-214-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given an active event, when the app starts cold, then the camera screen is shown.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-214
 
-[STORY]
+[CRITERION]
+UID: US-214-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the app returns to the foreground, then the screen that was active when it was left is shown unchanged (a half-filled lead keeps its input), and the camera stays one tap away (D26).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-214
+
+[CRITERION]
+UID: US-214-AC3
+LEVEL: device-lab
+STATEMENT: >>>
+Camera live ≤ 1 s warm, ≤ 1.5 s after 30 min in the background.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-214
+
+[CRITERION]
+UID: US-214-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+Given camera permission denied, then the screen explains why, offers "Open settings" and "Type in"; capture by typing still works.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-214
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-215
 TITLE: Visitor registers at a kiosk
 STATEMENT: >>>
@@ -951,13 +2192,30 @@ PRIORITY: post-MVP
 ROUND: later
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given kiosk mode, when idle 60 s, then the form resets;
 
-AC2 [int] the kiosk token cannot read leads (403). Raffle entries carry a "raffle" tag and are excluded from rating KPIs.
+[CRITERION]
+UID: US-215-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given kiosk mode, when idle 60 s, then the form resets;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-215
 
-[STORY]
+[CRITERION]
+UID: US-215-AC2
+LEVEL: int
+STATEMENT: >>>
+the kiosk token cannot read leads (403). Raffle entries carry a "raffle" tag and are excluded from rating KPIs.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-215
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-216
 TITLE: See who on my team talked to whom
 STATEMENT: >>>
@@ -967,19 +2225,60 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given users A and B on the same event team, when B's phone syncs, then it receives A's conversations with exactly the team-view columns and no score, rating, consent, signature or card image.
 
-AC2 [int] sync-rule contract test against RLS, TST-073 extended
-
-AC3 [int] Given a user on another event, then 0 rows of this event arrive.
-
-AC4 [e2e-device] The team view lists today's conversations by colleague with search by name/company.
-
-AC5 [e2e-device] The Team tab starts with a compact strip of the event team's members (avatar/initials, display name, role; tap shows that colleague's conversations today), above the conversation list; per-person counts appear only if the workspace enabled them (US-356), D28).
+[CRITERION]
+UID: US-216-AC1
+LEVEL: int
+STATEMENT: >>>
+Given users A and B on the same event team, when B's phone syncs, then it receives A's conversations with exactly the team-view columns and no score, rating, consent, signature or card image.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-216
 
-[STORY]
+[CRITERION]
+UID: US-216-AC2
+LEVEL: int
+STATEMENT: >>>
+sync-rule contract test against RLS, TST-073 extended
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-216
+
+[CRITERION]
+UID: US-216-AC3
+LEVEL: int
+STATEMENT: >>>
+Given a user on another event, then 0 rows of this event arrive.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-216
+
+[CRITERION]
+UID: US-216-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+The team view lists today's conversations by colleague with search by name/company.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-216
+
+[CRITERION]
+UID: US-216-AC5
+LEVEL: e2e-device
+STATEMENT: >>>
+The Team tab starts with a compact strip of the event team's members (avatar/initials, display name, role; tap shows that colleague's conversations today), above the conversation list; per-person counts appear only if the workspace enabled them (US-356), D28).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-216
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-217
 TITLE: A badge we cannot read: photograph it
 STATEMENT: >>>
@@ -989,13 +2288,30 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given an ID-only badge at an event without lookup, then the toast offers "Photo of badge" and the card pipeline reads name and company from the print.
 
-AC2 [int] The badge ID stays attached for a later organiser-export match (US-316).
+[CRITERION]
+UID: US-217-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given an ID-only badge at an event without lookup, then the toast offers "Photo of badge" and the card pipeline reads name and company from the print.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-217
 
-[STORY]
+[CRITERION]
+UID: US-217-AC2
+LEVEL: int
+STATEMENT: >>>
+The badge ID stays attached for a later organiser-export match (US-316).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-217
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-218
 TITLE: Mark the contact type with one tap
 STATEMENT: >>>
@@ -1005,15 +2321,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a conversation, the type is set next to the rating at the end of the conversation and shown on the lead; it is not on the capture toast (D27); default "prospect" (or "customer" for a matched account).
 
-AC2 [int] Non-sales types skip the questionnaire, are excluded from lead KPIs, and sync per mapping (e.g. applicant → not to the CRM pipeline; export only).
-
-AC3 [int] The type is in exports, the grid filter and the default mapping.
+[CRITERION]
+UID: US-218-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a conversation, the type is set next to the rating at the end of the conversation and shown on the lead; it is not on the capture toast (D27); default "prospect" (or "customer" for a matched account).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-218
 
-[STORY]
+[CRITERION]
+UID: US-218-AC2
+LEVEL: int
+STATEMENT: >>>
+Non-sales types skip the questionnaire, are excluded from lead KPIs, and sync per mapping (e.g. applicant → not to the CRM pipeline; export only).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-218
+
+[CRITERION]
+UID: US-218-AC3
+LEVEL: int
+STATEMENT: >>>
+The type is in exports, the grid filter and the default mapping.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-218
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-219
 TITLE: Rate the conversation A / B / C
 STATEMENT: >>>
@@ -1023,27 +2364,100 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given an open conversation, the rating is the first item before Complete; one tap sets A, B or C, each with a short neutral caption; it can be changed.
 
-AC2 [e2e-device] Given the lead list, each row shows the rating as a small quiet badge (nothing when unrated); tapping it opens a compact A/B/C picker that sets or changes it (D27).
-
-AC3 [e2e-device] The capture toast shows no rating control.
-
-AC4 [int] The rating is shown on every list and grid row, filterable, exported, and mapped to a CRM field by default.
-
-AC5 [e2e-web] The computed score (if configured) appears as a hint beside the rating, never instead of it.
-
-AC6 [e2e-web] Given event setup, the event manager switches the rating on or off and picks a scale: Hot/Warm/Cold (default), A/B/C, or custom levels (2–5, DE/EN labels, order, CRM value per level) (D29).
-
-AC7 [e2e-device] Given the rating is off for the event, then the phone shows no rating control and no list badge.
-
-AC8 [e2e-device] Given a custom scale, the phone shows its labels in the conversation step, the list badge and the picker.
-
-AC9 [int] The CRM rating field and exports receive the level's CRM value; the console's top-level list uses the highest level.
+[CRITERION]
+UID: US-219-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given an open conversation, the rating is the first item before Complete; one tap sets A, B or C, each with a short neutral caption; it can be changed.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
 
-[STORY]
+[CRITERION]
+UID: US-219-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the lead list, each row shows the rating as a small quiet badge (nothing when unrated); tapping it opens a compact A/B/C picker that sets or changes it (D27).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
+
+[CRITERION]
+UID: US-219-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+The capture toast shows no rating control.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
+
+[CRITERION]
+UID: US-219-AC4
+LEVEL: int
+STATEMENT: >>>
+The rating is shown on every list and grid row, filterable, exported, and mapped to a CRM field by default.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
+
+[CRITERION]
+UID: US-219-AC5
+LEVEL: e2e-web
+STATEMENT: >>>
+The computed score (if configured) appears as a hint beside the rating, never instead of it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
+
+[CRITERION]
+UID: US-219-AC6
+LEVEL: e2e-web
+STATEMENT: >>>
+Given event setup, the event manager switches the rating on or off and picks a scale: Hot/Warm/Cold (default), A/B/C, or custom levels (2–5, DE/EN labels, order, CRM value per level) (D29).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
+
+[CRITERION]
+UID: US-219-AC7
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the rating is off for the event, then the phone shows no rating control and no list badge.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
+
+[CRITERION]
+UID: US-219-AC8
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a custom scale, the phone shows its labels in the conversation step, the list badge and the picker.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
+
+[CRITERION]
+UID: US-219-AC9
+LEVEL: int
+STATEMENT: >>>
+The CRM rating field and exports receive the level's CRM value; the console's top-level list uses the highest level.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-219
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-221
 TITLE: Answer the questions with one thumb
 STATEMENT: >>>
@@ -1053,13 +2467,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given rule "show Q2 if Q1 = A", when I pick A, Q2 appears in place; when I pick B, Q2 is hidden and its value not exported.
 
-AC2 [e2e-device] Given a missing required answer, "Next" scrolls to it with "Pick one to complete"; important ones only warn.
+[CRITERION]
+UID: US-221-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given rule "show Q2 if Q1 = A", when I pick A, Q2 appears in place; when I pick B, Q2 is hidden and its value not exported.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-221
 
-[STORY]
+[CRITERION]
+UID: US-221-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a missing required answer, "Next" scrolls to it with "Pick one to complete"; important ones only warn.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-221
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-221b
 TITLE: Photo and signature questions
 STATEMENT: >>>
@@ -1069,15 +2500,40 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a photo question, tapping it opens the camera and attaches the image;
 
-AC2 [e2e-device] a signature question is optional unless marked required.
-
-AC3 [int] Both map to CRM attachments where supported.
+[CRITERION]
+UID: US-221b-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a photo question, tapping it opens the camera and attaches the image;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-221b
 
-[STORY]
+[CRITERION]
+UID: US-221b-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+a signature question is optional unless marked required.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-221b
+
+[CRITERION]
+UID: US-221b-AC3
+LEVEL: int
+STATEMENT: >>>
+Both map to CRM attachments where supported.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-221b
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-222
 TITLE: Check only the fields the app was unsure about
 STATEMENT: >>>
@@ -1087,13 +2543,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a field with confidence < threshold (fixture extraction), when the contact step opens, then the field is marked; tapping it shows the card region.
 
-AC2 [int] Confirming clears the mark and the review-queue item.
+[CRITERION]
+UID: US-222-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a field with confidence < threshold (fixture extraction), when the contact step opens, then the field is marked; tapping it shows the card region.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-222
 
-[STORY]
+[CRITERION]
+UID: US-222-AC2
+LEVEL: int
+STATEMENT: >>>
+Confirming clears the mark and the review-queue item.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-222
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-223
 TITLE: Internal data stays with staff
 STATEMENT: >>>
@@ -1103,13 +2576,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given the visitor screen (US-231), then it renders no score, rating, contact type, step counter or staff text (asserted by testIDs).
 
-AC2 [e2e-device] The score/rating stays on the staff steps and the list.
+[CRITERION]
+UID: US-223-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the visitor screen (US-231), then it renders no score, rating, contact type, step counter or staff text (asserted by testIDs).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-223
 
-[STORY]
+[CRITERION]
+UID: US-223-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+The score/rating stays on the staff steps and the list.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-223
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-224
 TITLE: Leave an audio memo as the visitor walks away
 STATEMENT: >>>
@@ -1119,13 +2609,30 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a lead, one tap records ≤ 60 s offline; the audio attaches and plays back.
 
-AC2 [int] On sync the transcript becomes a note entry by the author (US-210a); the audio stays playable for inside sales until the configured retention. Open: REQ-F-028's default "delete audio after transcription" conflicts with keeping it playable; needs a decision (proposal: keep until the conversation is reviewed, max 30 days).
+[CRITERION]
+UID: US-224-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a lead, one tap records ≤ 60 s offline; the audio attaches and plays back.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-224
 
-[STORY]
+[CRITERION]
+UID: US-224-AC2
+LEVEL: int
+STATEMENT: >>>
+On sync the transcript becomes a note entry by the author (US-210a); the audio stays playable for inside sales until the configured retention. Open: REQ-F-028's default "delete audio after transcription" conflicts with keeping it playable; needs a decision (proposal: keep until the conversation is reviewed, max 30 days).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-224
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-225
 TITLE: Questions in my language
 STATEMENT: >>>
@@ -1135,13 +2642,30 @@ PRIORITY: post-MVP
 ROUND: R+1
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a translated questionnaire and app language NL, labels show in NL;
 
-AC2 [int] answers store the canonical option.
+[CRITERION]
+UID: US-225-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a translated questionnaire and app language NL, labels show in NL;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-225
 
-[STORY]
+[CRITERION]
+UID: US-225-AC2
+LEVEL: int
+STATEMENT: >>>
+answers store the canonical option.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-225
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-226
 TITLE: A-lead alert to inside sales
 STATEMENT: >>>
@@ -1151,11 +2675,20 @@ PRIORITY: post-MVP
 ROUND: R+1
 STATUS: missing
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given rating A or score ≥ threshold, when the lead syncs, then the configured channel receives a message with a link within 60 s.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-226-AC1
+LEVEL: int
+STATEMENT: >>>
+Given rating A or score ≥ threshold, when the lead syncs, then the configured channel receives a message with a link within 60 s.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-226
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-227
 TITLE: Record what we promised
 STATEMENT: >>>
@@ -1165,13 +2698,30 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a lead, promises are chips with an optional date.
 
-AC2 [int] Each promise becomes a CRM task for the owner with the due date; "documents" selects the follow-up attachment (sent only per US-235/US-341 rules).
+[CRITERION]
+UID: US-227-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a lead, promises are chips with an optional date.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-227
 
-[STORY]
+[CRITERION]
+UID: US-227-AC2
+LEVEL: int
+STATEMENT: >>>
+Each promise becomes a CRM task for the owner with the due date; "documents" selects the follow-up attachment (sent only per US-235/US-341 rules).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-227
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-230
 TITLE: Record the visitor's spoken consent with one tap
 STATEMENT: >>>
@@ -1181,17 +2731,50 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given the consent step, then the staff prompt shows the published wording in the visitor's language with "Yes" / "No" and "Show the visitor" (opens US-231).
 
-AC2 [int] The record stores: answer, recorded by (staff user), wording version, visitor language, time, method `spoken`.
-
-AC3 [int] "Yes" makes the DOI pending (US-235); no marketing mail before the DOI click.
-
-AC4 [e2e-device] A visitor signature is optional extra evidence and never blocks "Complete".
+[CRITERION]
+UID: US-230-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the consent step, then the staff prompt shows the published wording in the visitor's language with "Yes" / "No" and "Show the visitor" (opens US-231).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-230
 
-[STORY]
+[CRITERION]
+UID: US-230-AC2
+LEVEL: int
+STATEMENT: >>>
+The record stores: answer, recorded by (staff user), wording version, visitor language, time, method `spoken`.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-230
+
+[CRITERION]
+UID: US-230-AC3
+LEVEL: int
+STATEMENT: >>>
+"Yes" makes the DOI pending (US-235); no marketing mail before the DOI click.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-230
+
+[CRITERION]
+UID: US-230-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+A visitor signature is optional extra evidence and never blocks "Complete".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-230
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-231
 TITLE: Consent screen a stranger understands (optional)
 STATEMENT: >>>
@@ -1201,19 +2784,60 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given the visitor screen, then the published texts (US-117) show in the chosen language, the language switch is visible without scrolling, and boxes are unticked.
 
-AC2 [e2e-device] Tapping "Privacy notice" opens the notice and does **not** change any box.
-
-AC3 [e2e-device] The language chosen is stored as the conversation's visitor language; handing back returns the UI to the staff language; switching language after a tick keeps the tick and records the language shown at the tick.
-
-AC4 [e2e-device] The signature is optional; its clear button is labelled "Clear / Zurücksetzen", not "Löschen".
-
-AC5 [e2e-device] The screen ends with "Give back to staff", not a staff action.
+[CRITERION]
+UID: US-231-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the visitor screen, then the published texts (US-117) show in the chosen language, the language switch is visible without scrolling, and boxes are unticked.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-231
 
-[STORY]
+[CRITERION]
+UID: US-231-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Tapping "Privacy notice" opens the notice and does **not** change any box.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-231
+
+[CRITERION]
+UID: US-231-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+The language chosen is stored as the conversation's visitor language; handing back returns the UI to the staff language; switching language after a tick keeps the tick and records the language shown at the tick.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-231
+
+[CRITERION]
+UID: US-231-AC4
+LEVEL: e2e-device
+STATEMENT: >>>
+The signature is optional; its clear button is labelled "Clear / Zurücksetzen", not "Löschen".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-231
+
+[CRITERION]
+UID: US-231-AC5
+LEVEL: e2e-device
+STATEMENT: >>>
+The screen ends with "Give back to staff", not a staff action.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-231
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-232
 TITLE: Decline consent and still be served
 STATEMENT: >>>
@@ -1223,13 +2847,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given "No", when the lead completes, then it is saved, marketing sends are blocked (UI disabled, API 409), and the console shows "E-mail consent: No".
 
-AC2 [e2e-device] Staff see a neutral confirmation.
+[CRITERION]
+UID: US-232-AC1
+LEVEL: int
+STATEMENT: >>>
+Given "No", when the lead completes, then it is saved, marketing sends are blocked (UI disabled, API 409), and the console shows "E-mail consent: No".
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-232
 
-[STORY]
+[CRITERION]
+UID: US-232-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Staff see a neutral confirmation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-232
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-233
 TITLE: Get told what happens to my data
 STATEMENT: >>>
@@ -1239,13 +2880,30 @@ PRIORITY: MVP*
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given the consent step, a QR to the tenant's privacy page (published notice, US-117) can be shown with one tap.
 
-AC2 [int] Given an e-mail address, the notice text and link are part of the DOI mail (US-235) or, without marketing consent, of one notice mail ≤ 5 min after completion, if the tenant enables it; each send is logged.
+[CRITERION]
+UID: US-233-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the consent step, a QR to the tenant's privacy page (published notice, US-117) can be shown with one tap.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-233
 
-[STORY]
+[CRITERION]
+UID: US-233-AC2
+LEVEL: int
+STATEMENT: >>>
+Given an e-mail address, the notice text and link are part of the DOI mail (US-235) or, without marketing consent, of one notice mail ≤ 5 min after completion, if the tenant enables it; each send is logged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-233
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-234
 TITLE: Consent in more languages
 STATEMENT: >>>
@@ -1255,11 +2913,20 @@ PRIORITY: post-MVP
 ROUND: R+1
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given published FR/IT/PL texts, the switch offers them (language names in their own language) and stores the language.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-234-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given published FR/IT/PL texts, the switch offers them (language names in their own language) and stores the language.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-234
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-235
 TITLE: Confirm my consent by e-mail (double opt-in)
 STATEMENT: >>>
@@ -1269,19 +2936,60 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given consent yes and an e-mail known, when the lead syncs (or at the event day's end, as configured), then 1 DOI mail is sent from the verified domain (US-119) in the visitor language, citing the wording version, with 1 confirm link and 1 "no thanks" link.
 
-AC2 [int] Given confirm, consent = confirmed with time and IP, the CRM consent field is updated, and marketing sends unlock.
-
-AC3 [int] Given no click in N days (default 14), consent stays unconfirmed and at most the one configured reminder is sent.
-
-AC4 [int] Given a badge lead with no e-mail yet, the DOI is held and the console shows "waiting for address".
-
-AC5 [e2e-web] The confirmation page works without login, in the visitor's language, in one click.
+[CRITERION]
+UID: US-235-AC1
+LEVEL: int
+STATEMENT: >>>
+Given consent yes and an e-mail known, when the lead syncs (or at the event day's end, as configured), then 1 DOI mail is sent from the verified domain (US-119) in the visitor language, citing the wording version, with 1 confirm link and 1 "no thanks" link.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-235
 
-[STORY]
+[CRITERION]
+UID: US-235-AC2
+LEVEL: int
+STATEMENT: >>>
+Given confirm, consent = confirmed with time and IP, the CRM consent field is updated, and marketing sends unlock.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-235
+
+[CRITERION]
+UID: US-235-AC3
+LEVEL: int
+STATEMENT: >>>
+Given no click in N days (default 14), consent stays unconfirmed and at most the one configured reminder is sent.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-235
+
+[CRITERION]
+UID: US-235-AC4
+LEVEL: int
+STATEMENT: >>>
+Given a badge lead with no e-mail yet, the DOI is held and the console shows "waiting for address".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-235
+
+[CRITERION]
+UID: US-235-AC5
+LEVEL: e2e-web
+STATEMENT: >>>
+The confirmation page works without login, in the visitor's language, in one click.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-235
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-236
 TITLE: Send the material the visitor asked for, once
 STATEMENT: >>>
@@ -1292,11 +3000,20 @@ ROUND: pilot
 STATUS: missing
 UI: no
 DECIDED_BY: D5
-ACCEPTANCE: >>>
-AC1 [int] Given no marketing consent and "material requested" recorded, then exactly one requested-material mail is allowed (send type `requested`), marketing stays blocked; the flag `D5-pending` disables the path until the lawyer confirms.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-236-AC1
+LEVEL: int
+STATEMENT: >>>
+Given no marketing consent and "material requested" recorded, then exactly one requested-material mail is allowed (send type `requested`), marketing stays blocked; the flag `D5-pending` disables the path until the lawyer confirms.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-236
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-241
 TITLE: Call the right expert to the booth
 STATEMENT: >>>
@@ -1306,17 +3023,50 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given online, when I hand conversation R to B, then B gets a push within 10 s and the owner change is audited; offline it queues.
 
-AC2 [e2e-device] Given a conversation, 'Hand to…' shows the event team strip; picking a colleague (optional note) makes them owner; the colleague's phone shows a local notification within 10 s while the app runs or is in the background (via live sync), and a 'Handed to you' entry in the list on next open (D30).
-
-AC3 [int] The note becomes a note entry; owner change audited; CRM owner updated (US-344 rules).
-
-AC4 [int] (D36) When the new owner's app is not running, the hand-over reaches the phone as a remote push (US-249) within 10 s of sync; when the app is running, the live-sync notification shows and the push is suppressed (one notification per hand-over).
+[CRITERION]
+UID: US-241-AC1
+LEVEL: int
+STATEMENT: >>>
+Given online, when I hand conversation R to B, then B gets a push within 10 s and the owner change is audited; offline it queues.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-241
 
-[STORY]
+[CRITERION]
+UID: US-241-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a conversation, 'Hand to…' shows the event team strip; picking a colleague (optional note) makes them owner; the colleague's phone shows a local notification within 10 s while the app runs or is in the background (via live sync), and a 'Handed to you' entry in the list on next open (D30).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-241
+
+[CRITERION]
+UID: US-241-AC3
+LEVEL: int
+STATEMENT: >>>
+The note becomes a note entry; owner change audited; CRM owner updated (US-344 rules).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-241
+
+[CRITERION]
+UID: US-241-AC4
+LEVEL: int
+STATEMENT: >>>
+(D36) When the new owner's app is not running, the hand-over reaches the phone as a remote push (US-249) within 10 s of sync; when the app is running, the live-sync notification shows and the push is suppressed (one notification per hand-over).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-241
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-246
 TITLE: Mention a colleague in the notes
 STATEMENT: >>>
@@ -1326,15 +3076,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a note entry with @name (picker from the event team while typing), when it syncs, then the mentioned colleague gets a notification (local via live sync, as D30) and an in-app "Mentioned you" entry; tapping opens the conversation at that note.
 
-AC2 [int] Mentions are stored as user ids on the note entry; only members of the event team can be mentioned; editing a note does not notify twice.
-
-AC3 [int] (D36) When the mentioned colleague's app is not running, the mention arrives as a remote push (US-249); never twice for one mention.
+[CRITERION]
+UID: US-246-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a note entry with @name (picker from the event team while typing), when it syncs, then the mentioned colleague gets a notification (local via live sync, as D30) and an in-app "Mentioned you" entry; tapping opens the conversation at that note.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-246
 
-[STORY]
+[CRITERION]
+UID: US-246-AC2
+LEVEL: int
+STATEMENT: >>>
+Mentions are stored as user ids on the note entry; only members of the event team can be mentioned; editing a note does not notify twice.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-246
+
+[CRITERION]
+UID: US-246-AC3
+LEVEL: int
+STATEMENT: >>>
+(D36) When the mentioned colleague's app is not running, the mention arrives as a remote push (US-249); never twice for one mention.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-246
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-247
 TITLE: Ask the team for help at the booth
 STATEMENT: >>>
@@ -1344,15 +3119,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given the event team, "Need help" (from the conversation or the Team tab) with an optional topic sends a notification to the chosen colleagues or all on duty; the first "On my way" is shown to the sender and closes the request for the others; requests expire after 15 min.
 
-AC2 [int] Requests and answers are audited; works offline as a queued request with a visible "not sent yet".
-
-AC3 [int] (D36) Colleagues whose app is not running get the request as a remote push (US-249) with the action "On my way"; no push after the request is closed or expired; if a Teams channel has help cards on, the request is also posted there (US-261).
+[CRITERION]
+UID: US-247-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the event team, "Need help" (from the conversation or the Team tab) with an optional topic sends a notification to the chosen colleagues or all on duty; the first "On my way" is shown to the sender and closes the request for the others; requests expire after 15 min.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-247
 
-[STORY]
+[CRITERION]
+UID: US-247-AC2
+LEVEL: int
+STATEMENT: >>>
+Requests and answers are audited; works offline as a queued request with a visible "not sent yet".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-247
+
+[CRITERION]
+UID: US-247-AC3
+LEVEL: int
+STATEMENT: >>>
+(D36) Colleagues whose app is not running get the request as a remote push (US-249) with the action "On my way"; no push after the request is closed or expired; if a Teams channel has help cards on, the request is also posted there (US-261).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-247
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-248
 TITLE: Call or message a colleague and note what was said
 STATEMENT: >>>
@@ -1362,21 +3162,70 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a colleague with a phone number in their profile, the strip offers Call (dialer), WhatsApp and Teams (deep links, shown only if installed); the app never records or reads the call.
 
-AC2 [e2e-device] Given a call started from a lead, when the user returns to the app, a sheet "Note about the call with Jonas?" offers typing or dictation (one tap to skip); the note entry carries "call with Jonas, start time, approx. duration (time away from the app)".
-
-AC3 [int] Promises found in the note (AI step, EU route) are proposed as tasks for the owner, never created without confirmation.
-
-AC4 [e2e-web] (D36) Each member has a Teams address: default = the member's sign-in e-mail; a workspace admin can set or correct it on the console Team page (and the member on their own profile), validated as an e-mail/UPN; changes are audited.
-
-AC5 [int] (D36) `GET /api/sync/team-members` returns `teamsAddress`; the phone's Teams links use it instead of the sign-in label; a member without a Teams address shows no Teams button.
-
-AC6 [e2e-device] (D36) With the Teams button enabled, the strip and the lead offer "Teams chat" (`https://teams.microsoft.com/l/chat/0/0?users=<address>`) next to "Teams call" (`…/l/call/0/0?users=<address>`); both open the Teams app when installed, otherwise the browser.
+[CRITERION]
+UID: US-248-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a colleague with a phone number in their profile, the strip offers Call (dialer), WhatsApp and Teams (deep links, shown only if installed); the app never records or reads the call.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-248
 
-[STORY]
+[CRITERION]
+UID: US-248-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a call started from a lead, when the user returns to the app, a sheet "Note about the call with Jonas?" offers typing or dictation (one tap to skip); the note entry carries "call with Jonas, start time, approx. duration (time away from the app)".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-248
+
+[CRITERION]
+UID: US-248-AC3
+LEVEL: int
+STATEMENT: >>>
+Promises found in the note (AI step, EU route) are proposed as tasks for the owner, never created without confirmation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-248
+
+[CRITERION]
+UID: US-248-AC4
+LEVEL: e2e-web
+STATEMENT: >>>
+(D36) Each member has a Teams address: default = the member's sign-in e-mail; a workspace admin can set or correct it on the console Team page (and the member on their own profile), validated as an e-mail/UPN; changes are audited.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-248
+
+[CRITERION]
+UID: US-248-AC5
+LEVEL: int
+STATEMENT: >>>
+(D36) `GET /api/sync/team-members` returns `teamsAddress`; the phone's Teams links use it instead of the sign-in label; a member without a Teams address shows no Teams button.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-248
+
+[CRITERION]
+UID: US-248-AC6
+LEVEL: e2e-device
+STATEMENT: >>>
+(D36) With the Teams button enabled, the strip and the lead offer "Teams chat" (`https://teams.microsoft.com/l/chat/0/0?users=<address>`) next to "Teams call" (`…/l/call/0/0?users=<address>`); both open the Teams app when installed, otherwise the browser.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-248
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-249
 TITLE: Notifications reach my phone when the app is closed
 STATEMENT: >>>
@@ -1386,55 +3235,193 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] After sign-in the phone registers its push token (FCM or APNs, platform, app version) for the device session; sign-out, remote wipe (US-411), member removal (US-413) and event end for temporary staff (US-123) delete the token.
 
-AC2 [int] When a hand-over, mention, help request or key-account signal is created for member M, a push job sends to each of M's registered devices within 10 s (help: 5 s) through the `PushProvider` interface; dev and CI use the mock provider, which records requests; the FCM HTTP v1 and APNs providers pass contract tests against recorded API fixtures.
-
-AC3 [int] Payload is minimal: kind, conversation id, signal id, company name and the colleague's first name; never visitor e-mail, phone, notes, rating, score or consent data; text in the member's app language.
-
-AC4 [int] Retry with backoff on 5xx/429; a token reported invalid (FCM UNREGISTERED / APNs 410) is deleted; failures go to a dead letter visible to operators; the job is idempotent per (signal, device).
-
-AC5 [int] A help request that is closed or expired before sending is not pushed.
-
-AC6 [e2e-device] Tapping a push (injected through the test harness) opens the conversation at the right place (hand-over entry, the mentioned note, the help request with "On my way"); with the app running the in-app notification shows and the push is suppressed.
-
-AC7 [e2e-device] Settings show one switch per kind (hand-overs, mentions, help, key accounts; all on by default) and the OS permission state with a way to fix it.
-
-AC8 [device-lab] On the reference Pixel with the app swiped away, a hand-over made on a second phone shows as a notification within 15 s through the real FCM project.
+[CRITERION]
+UID: US-249-AC1
+LEVEL: int
+STATEMENT: >>>
+After sign-in the phone registers its push token (FCM or APNs, platform, app version) for the device session; sign-out, remote wipe (US-411), member removal (US-413) and event end for temporary staff (US-123) delete the token.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-249
 
-[STORY]
+[CRITERION]
+UID: US-249-AC2
+LEVEL: int
+STATEMENT: >>>
+When a hand-over, mention, help request or key-account signal is created for member M, a push job sends to each of M's registered devices within 10 s (help: 5 s) through the `PushProvider` interface; dev and CI use the mock provider, which records requests; the FCM HTTP v1 and APNs providers pass contract tests against recorded API fixtures.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-249
+
+[CRITERION]
+UID: US-249-AC3
+LEVEL: int
+STATEMENT: >>>
+Payload is minimal: kind, conversation id, signal id, company name and the colleague's first name; never visitor e-mail, phone, notes, rating, score or consent data; text in the member's app language.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-249
+
+[CRITERION]
+UID: US-249-AC4
+LEVEL: int
+STATEMENT: >>>
+Retry with backoff on 5xx/429; a token reported invalid (FCM UNREGISTERED / APNs 410) is deleted; failures go to a dead letter visible to operators; the job is idempotent per (signal, device).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-249
+
+[CRITERION]
+UID: US-249-AC5
+LEVEL: int
+STATEMENT: >>>
+A help request that is closed or expired before sending is not pushed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-249
+
+[CRITERION]
+UID: US-249-AC6
+LEVEL: e2e-device
+STATEMENT: >>>
+Tapping a push (injected through the test harness) opens the conversation at the right place (hand-over entry, the mentioned note, the help request with "On my way"); with the app running the in-app notification shows and the push is suppressed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-249
+
+[CRITERION]
+UID: US-249-AC7
+LEVEL: e2e-device
+STATEMENT: >>>
+Settings show one switch per kind (hand-overs, mentions, help, key accounts; all on by default) and the OS permission state with a way to fix it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-249
+
+[CRITERION]
+UID: US-249-AC8
+LEVEL: device-lab
+STATEMENT: >>>
+On the reference Pixel with the app swiped away, a hand-over made on a second phone shows as a notification within 15 s through the real FCM project.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-249
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-261
 TITLE: Booth events in our Teams channel (pointer only)
 STATEMENT: >>>
-As the event manager, I want top leads, help requests, hand-overs, key-account arrivals and an evening team summary posted as cards into our Teams channel, so that inside sales, account owners and colleagues off the booth react without opening LeadFair.
+As the event manager, I want top leads, help requests, hand-overs, key-account arrivals and an evening team summary posted as cards into our Teams channel, so that inside sales, account owners and colleagues off the booth react without opening leadfair.
 <<<
 PRIORITY: MVP*
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Setup in the console (workspace owner/admin or event manager): add a channel for the workspace or one event, paste the Workflows URL, choose the card types (top leads, need help, hand-over, key-account arrival, evening summary), "Send test card" shows success or the reason for failure; the guide says to create the flow with a team or service account, not a person's account.
 
-AC2 [int] The URL is stored sealed (keyring purpose `teams.webhook`), shown only as its last 6 characters, can be rotated or deleted; only hosts of the Workflows allow-list (egress guard) are accepted; changes are audited.
-
-AC3 [int] Top lead: when a conversation at the event's top rating level (or, rating off, score ≥ the top threshold) syncs, a card arrives within 60 s; the card holds company, rating level, captured by (first name), event, "Open in LeadFair"; a test asserts that no visitor name, e-mail, phone, note, score or consent field is in the payload.
-
-AC4 [int] Need help (US-247): card within 10 s of sync with booth and topic; hand-over (US-241): card with company, from and to (first names).
-
-AC5 [int] Key-account arrival (US-229): the card @mentions the account owner by their Teams address (Adaptive Card mention entity); if the owner has no Teams address, the name appears as plain text.
-
-AC6 [int] Evening summary at the event day's end time: team totals only (conversations, by rating level, help requests, hand-overs, key-account arrivals); per-person counts only when the US-356 switch is on.
-
-AC7 [int] Delivery reuses the webhook state machine (ids-only job, lease, retry with backoff, dead letter); cards ≤ 28 KB; at most 25 posts per 300 s per channel (excess is queued, top-lead cards merge into one "3 more top leads" card).
-
-AC8 [int] Failure detection: any 401/403/404 from the flow URL (flow deleted, disabled, owner left) or 5 consecutive failures set the channel to "broken" and pause it; workspace owners/admins get one e-mail per day while it stays broken and a warning banner plus a count on the console's Teams page; a successful test card sets it back to "working".
-
-AC9 [e2e-web] The channel list shows per channel: working / broken (with the reason in plain language and the fix), last successful post, card types.
+[CRITERION]
+UID: US-261-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Setup in the console (workspace owner/admin or event manager): add a channel for the workspace or one event, paste the Workflows URL, choose the card types (top leads, need help, hand-over, key-account arrival, evening summary), "Send test card" shows success or the reason for failure; the guide says to create the flow with a team or service account, not a person's account.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
 
-[STORY]
+[CRITERION]
+UID: US-261-AC2
+LEVEL: int
+STATEMENT: >>>
+The URL is stored sealed (keyring purpose `teams.webhook`), shown only as its last 6 characters, can be rotated or deleted; only hosts of the Workflows allow-list (egress guard) are accepted; changes are audited.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
+
+[CRITERION]
+UID: US-261-AC3
+LEVEL: int
+STATEMENT: >>>
+Top lead: when a conversation at the event's top rating level (or, rating off, score ≥ the top threshold) syncs, a card arrives within 60 s; the card holds company, rating level, captured by (first name), event, "Open in leadfair"; a test asserts that no visitor name, e-mail, phone, note, score or consent field is in the payload.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
+
+[CRITERION]
+UID: US-261-AC4
+LEVEL: int
+STATEMENT: >>>
+Need help (US-247): card within 10 s of sync with booth and topic; hand-over (US-241): card with company, from and to (first names).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
+
+[CRITERION]
+UID: US-261-AC5
+LEVEL: int
+STATEMENT: >>>
+Key-account arrival (US-229): the card @mentions the account owner by their Teams address (Adaptive Card mention entity); if the owner has no Teams address, the name appears as plain text.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
+
+[CRITERION]
+UID: US-261-AC6
+LEVEL: int
+STATEMENT: >>>
+Evening summary at the event day's end time: team totals only (conversations, by rating level, help requests, hand-overs, key-account arrivals); per-person counts only when the US-356 switch is on.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
+
+[CRITERION]
+UID: US-261-AC7
+LEVEL: int
+STATEMENT: >>>
+Delivery reuses the webhook state machine (ids-only job, lease, retry with backoff, dead letter); cards ≤ 28 KB; at most 25 posts per 300 s per channel (excess is queued, top-lead cards merge into one "3 more top leads" card).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
+
+[CRITERION]
+UID: US-261-AC8
+LEVEL: int
+STATEMENT: >>>
+Failure detection: any 401/403/404 from the flow URL (flow deleted, disabled, owner left) or 5 consecutive failures set the channel to "broken" and pause it; workspace owners/admins get one e-mail per day while it stays broken and a warning banner plus a count on the console's Teams page; a successful test card sets it back to "working".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
+
+[CRITERION]
+UID: US-261-AC9
+LEVEL: e2e-web
+STATEMENT: >>>
+The channel list shows per channel: working / broken (with the reason in plain language and the fix), last successful post, card types.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-261
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-243
 TITLE: Counter tablet without sign-in per person
 STATEMENT: >>>
@@ -1445,13 +3432,30 @@ ROUND: R+1
 STATUS: missing
 UI: yes
 DECIDED_BY: D22
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a device licence on the counter, the save step asks "talked to" from the event team;
 
-AC2 [int] the owner is that person and the device is recorded.
+[CRITERION]
+UID: US-243-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a device licence on the counter, the save step asks "talked to" from the event team;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-243
 
-[STORY]
+[CRITERION]
+UID: US-243-AC2
+LEVEL: int
+STATEMENT: >>>
+the owner is that person and the device is recorded.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-243
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-244
 TITLE: Hostess triage mode
 STATEMENT: >>>
@@ -1462,11 +3466,20 @@ ROUND: R+1
 STATUS: missing
 UI: yes
 DECIDED_BY: D22
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a member with role "triage", the lead form shows only capture, interest, rating and "call expert" (US-241).
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-244-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a member with role "triage", the lead form shows only capture, interest, rating and "call expert" (US-241).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-244
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-251
 TITLE: Send the brochure from the phone at the booth
 STATEMENT: >>>
@@ -1476,11 +3489,20 @@ PRIORITY: post-MVP
 ROUND: later
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given a confirmed DOI or a permitted requested-material send, "Send now" sends the variant chosen by the answers.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-251-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given a confirmed DOI or a permitted requested-material send, "Send now" sends the variant chosen by the answers.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-251
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-252
 TITLE: Visit report without a fair
 STATEMENT: >>>
@@ -1490,16 +3512,25 @@ PRIORITY: post-MVP
 ROUND: later
 STATUS: missing
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given a CRM record, a visit report completed offline syncs as an activity on that record.
+
+[CRITERION]
+UID: US-252-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a CRM record, a visit report completed offline syncs as an activity on that record.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-252
+
+[[/STORY]]
 
 [[/SECTION]]
 
 [[SECTION]]
 TITLE: After the fair
 
-[STORY]
+[[STORY]]
 UID: US-301
 TITLE: The hottest leads first, the next morning
 STATEMENT: >>>
@@ -1509,15 +3540,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given the event, I can filter "rating A, contact type prospect/customer" and sort by rating then time.
 
-AC2 [e2e-web] Each conversation shows captured-by as the person's name (never a device key or e-mail), answers, notes and the card image.
-
-AC3 [int] Rating, owner and intention are mapped to CRM fields so the same list is a CRM view.
+[CRITERION]
+UID: US-301-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given the event, I can filter "rating A, contact type prospect/customer" and sort by rating then time.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-301
 
-[STORY]
+[CRITERION]
+UID: US-301-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Each conversation shows captured-by as the person's name (never a device key or e-mail), answers, notes and the card image.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-301
+
+[CRITERION]
+UID: US-301-AC3
+LEVEL: int
+STATEMENT: >>>
+Rating, owner and intention are mapped to CRM fields so the same list is a CRM view.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-301
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-302
 TITLE: Confirm AI-read fields with the card next to them
 STATEMENT: >>>
@@ -1527,13 +3583,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given held leads, Review → Low confidence shows field, value, confidence and the card region; approve/discard are audited.
 
-AC2 [int] With default settings no AI-filled value reaches the CRM before confirmation; if a tenant rule allows it, the rule is shown (REQ-NF-061).
+[CRITERION]
+UID: US-302-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given held leads, Review → Low confidence shows field, value, confidence and the card region; approve/discard are audited.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-302
 
-[STORY]
+[CRITERION]
+UID: US-302-AC2
+LEVEL: int
+STATEMENT: >>>
+With default settings no AI-filled value reaches the CRM before confirmation; if a tenant rule allows it, the rule is shown (REQ-NF-061).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-302
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-303
 TITLE: Finish incomplete conversations in the quiet slots
 STATEMENT: >>>
@@ -1543,13 +3616,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given incomplete conversations, the list groups them on top with "needs 2 answers" and opens at the missing question.
 
-AC2 [e2e-device] A local reminder fires at the configured time and at the first open of the next day if any remain.
+[CRITERION]
+UID: US-303-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given incomplete conversations, the list groups them on top with "needs 2 answers" and opens at the missing question.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-303
 
-[STORY]
+[CRITERION]
+UID: US-303-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+A local reminder fires at the configured time and at the first open of the next day if any remain.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-303
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-311
 TITLE: Decide whether two records are the same person
 STATEMENT: >>>
@@ -1559,15 +3649,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a person-match suggestion, both records show field by field with the reason in words ("same name, different company").
 
-AC2 [int] Whatever is chosen, every conversation is written as its own activity; no action discards a conversation.
-
-AC3 [e2e-web] One suggestion per person pair (LeadFair and CRM matches are combined, not shown twice).
+[CRITERION]
+UID: US-311-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a person-match suggestion, both records show field by field with the reason in words ("same name, different company").
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-311
 
-[STORY]
+[CRITERION]
+UID: US-311-AC2
+LEVEL: int
+STATEMENT: >>>
+Whatever is chosen, every conversation is written as its own activity; no action discards a conversation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-311
+
+[CRITERION]
+UID: US-311-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+One suggestion per person pair (leadfair and CRM matches are combined, not shown twice).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-311
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-312
 TITLE: Correct a lead in the console
 STATEMENT: >>>
@@ -1577,11 +3692,20 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a lead, when I edit a field inline, then it is saved, audited and synced to the owner's phone; the CRM update follows the US-205b rule.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-312-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a lead, when I edit a field inline, then it is saved, audited and synced to the owner's phone; the CRM update follows the US-205b rule.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-312
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-313
 TITLE: Bulk actions on many leads
 STATEMENT: >>>
@@ -1591,13 +3715,30 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a filter, select all + approve/export applies to all with a summary ("598 done, 2 failed: reason").
 
-AC2 [e2e-web] Bulk delete/re-send follow US-315/US-332 semantics and require typing the count.
+[CRITERION]
+UID: US-313-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a filter, select all + approve/export applies to all with a summary ("598 done, 2 failed: reason").
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-313
 
-[STORY]
+[CRITERION]
+UID: US-313-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Bulk delete/re-send follow US-315/US-332 semantics and require typing the count.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-313
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-314
 TITLE: Override the score with a reason
 STATEMENT: >>>
@@ -1607,11 +3748,20 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given score 40, when I set 90 with a reason, then original, override, user and reason show and the audit log has it.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-314-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given score 40, when I set 90 with a reason, then original, override, user and reason show and the audit log has it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-314
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-315
 TITLE: Remove junk and test conversations in the console
 STATEMENT: >>>
@@ -1621,13 +3771,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given selected conversations, delete removes them from grid, phones and analytics.
 
-AC2 [int] For a conversation already in the CRM I can delete the activity we wrote; the contact is deleted only if no other conversation and no pre-existing CRM data refer to it, and the dialog says which case applies.
+[CRITERION]
+UID: US-315-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given selected conversations, delete removes them from grid, phones and analytics.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-315
 
-[STORY]
+[CRITERION]
+UID: US-315-AC2
+LEVEL: int
+STATEMENT: >>>
+For a conversation already in the CRM I can delete the activity we wrote; the contact is deleted only if no other conversation and no pre-existing CRM data refer to it, and the dialog says which case applies.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-315
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-316
 TITLE: Import the organiser's lead export
 STATEMENT: >>>
@@ -1637,41 +3804,123 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a LeadSuccess/Scan2Lead-style CSV with badge IDs, when imported, then rows whose badge ID matches a captured conversation fill its person fields; other rows create persons (D20 dedupe) and, optionally, a conversation tagged "organiser export".
 
-AC2 [int] A per-row result (matched / created / duplicate / error) is reported.
-
-AC3 [e2e-web] A column-mapping step remembers the mapping per organiser.
+[CRITERION]
+UID: US-316-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a LeadSuccess/Scan2Lead-style CSV with badge IDs, when imported, then rows whose badge ID matches a captured conversation fill its person fields; other rows create persons (D20 dedupe) and, optionally, a conversation tagged "organiser export".
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-316
 
-[STORY]
+[CRITERION]
+UID: US-316-AC2
+LEVEL: int
+STATEMENT: >>>
+A per-row result (matched / created / duplicate / error) is reported.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-316
+
+[CRITERION]
+UID: US-316-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+A column-mapping step remembers the mapping per organiser.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-316
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-318
 TITLE: Bring my history over from another lead-capture tool
 STATEMENT: >>>
-As the CRM admin of a company switching from another lead-capture tool, I want to import our past visit reports (contacts, questionnaire answers, notes, capturer, time, card images) from their Excel export, so that our last fairs are in LeadFair in minutes and switching costs us nothing.
+As the CRM admin of a company switching from another lead-capture tool, I want to import our past visit reports (contacts, questionnaire answers, notes, capturer, time, card images) from their Excel export, so that our last fairs are in leadfair in minutes and switching costs us nothing.
 <<<
 PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a visit-report Excel export of another lead-capture tool, when imported with the preset for that tool, then columns are recognised automatically (contact fields, questionnaire questions, notes, user, created/exported time, event) and the user only confirms the mapping.
 
-AC2 [int] Each report becomes a conversation in the matching event (created if missing) with its answers mapped to questions; persons are deduplicated (D20); notes become note entries by their author where the user exists, else by "imported".
-
-AC3 [int] Questionnaire questions that do not exist yet are proposed as a new questionnaire built from the export columns (type guessed from the values: single choice, multi choice, yes/no, number, text), for the user to confirm.
-
-AC4 [int] Card images from the attachment export are attached to their conversation when the file names allow matching.
-
-AC5 [e2e-web] A migration report lists rows imported / merged / skipped with reasons in words, and can be downloaded.
-
-AC6 [int] Imported conversations are marked "imported" and are not pushed to the CRM unless the user chooses to (they are usually already there).
-
-AC7 [int] Preferred route: a LeadFair receiver for the visit-report webhook format of the previous tool — the customer enters our URL and a token as webhook target URL and authorization header and bulk-exports; questionnaire, questions, answers (option ids, multi-select as several answers) and contacts are imported in one go. The Excel export stays as the fallback.
+[CRITERION]
+UID: US-318-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a visit-report Excel export of another lead-capture tool, when imported with the preset for that tool, then columns are recognised automatically (contact fields, questionnaire questions, notes, user, created/exported time, event) and the user only confirms the mapping.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-318
 
-[STORY]
+[CRITERION]
+UID: US-318-AC2
+LEVEL: int
+STATEMENT: >>>
+Each report becomes a conversation in the matching event (created if missing) with its answers mapped to questions; persons are deduplicated (D20); notes become note entries by their author where the user exists, else by "imported".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-318
+
+[CRITERION]
+UID: US-318-AC3
+LEVEL: int
+STATEMENT: >>>
+Questionnaire questions that do not exist yet are proposed as a new questionnaire built from the export columns (type guessed from the values: single choice, multi choice, yes/no, number, text), for the user to confirm.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-318
+
+[CRITERION]
+UID: US-318-AC4
+LEVEL: int
+STATEMENT: >>>
+Card images from the attachment export are attached to their conversation when the file names allow matching.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-318
+
+[CRITERION]
+UID: US-318-AC5
+LEVEL: e2e-web
+STATEMENT: >>>
+A migration report lists rows imported / merged / skipped with reasons in words, and can be downloaded.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-318
+
+[CRITERION]
+UID: US-318-AC6
+LEVEL: int
+STATEMENT: >>>
+Imported conversations are marked "imported" and are not pushed to the CRM unless the user chooses to (they are usually already there).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-318
+
+[CRITERION]
+UID: US-318-AC7
+LEVEL: int
+STATEMENT: >>>
+Preferred route: a leadfair receiver for the visit-report webhook format of the previous tool — the customer enters our URL and a token as webhook target URL and authorization header and bulk-exports; questionnaire, questions, answers (option ids, multi-select as several answers) and contacts are imported in one go. The Excel export stays as the fallback.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-318
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-317
 TITLE: Enrich and score each lead after the fair
 STATEMENT: >>>
@@ -1681,21 +3930,70 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a synced lead with a company name or a business e-mail domain, when enrichment runs, then empty company fields are filled from public business sources (website/imprint, commercial register) with source and time per field, never overwriting a value the staff entered or the card showed.
 
-AC2 [int] Given a lead without an e-mail, a guessed address from the company's pattern is stored only as "guessed" (never used for marketing mail, never sent to the CRM as the e-mail unless the workspace allows it, and never without the consent rules of US-23x).
-
-AC3 [int] Given the workspace's fit profile (industries, size bands, regions, questionnaire weights of REQ-F-040), then the lead gets a score 0–100 and a one-line reason ("Maschinenbau, 250–500 staff, project in Q2"), stored with the rule/model version.
-
-AC4 [e2e-web] The score and the enriched fields show on the lead page and in the grid with their source; the score is a hint beside the A/B/C rating, never instead of it (US-219).
-
-AC5 [int] Enriched fields and the score map to CRM fields like other fields (complement-only, US-205b rules).
-
-AC6 [int] Enrichment can be switched off per workspace and has a monthly cost cap; AI calls go through the EU route of the LLM gateway.
+[CRITERION]
+UID: US-317-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a synced lead with a company name or a business e-mail domain, when enrichment runs, then empty company fields are filled from public business sources (website/imprint, commercial register) with source and time per field, never overwriting a value the staff entered or the card showed.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-317
 
-[STORY]
+[CRITERION]
+UID: US-317-AC2
+LEVEL: int
+STATEMENT: >>>
+Given a lead without an e-mail, a guessed address from the company's pattern is stored only as "guessed" (never used for marketing mail, never sent to the CRM as the e-mail unless the workspace allows it, and never without the consent rules of US-23x).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-317
+
+[CRITERION]
+UID: US-317-AC3
+LEVEL: int
+STATEMENT: >>>
+Given the workspace's fit profile (industries, size bands, regions, questionnaire weights of REQ-F-040), then the lead gets a score 0–100 and a one-line reason ("Maschinenbau, 250–500 staff, project in Q2"), stored with the rule/model version.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-317
+
+[CRITERION]
+UID: US-317-AC4
+LEVEL: e2e-web
+STATEMENT: >>>
+The score and the enriched fields show on the lead page and in the grid with their source; the score is a hint beside the A/B/C rating, never instead of it (US-219).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-317
+
+[CRITERION]
+UID: US-317-AC5
+LEVEL: int
+STATEMENT: >>>
+Enriched fields and the score map to CRM fields like other fields (complement-only, US-205b rules).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-317
+
+[CRITERION]
+UID: US-317-AC6
+LEVEL: int
+STATEMENT: >>>
+Enrichment can be switched off per workspace and has a monthly cost cap; AI calls go through the EU route of the LLM gateway.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-317
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-331
 TITLE: End of the day: did everything sync?
 STATEMENT: >>>
@@ -1705,15 +4003,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given the list, a verdict line shows the state of today's leads and, for leads pending > 1 h, the cause (offline / CRM paused, US-337 / incomplete).
 
-AC2 [e2e-device] Settings show the same verdict in words; "Clock offset", device ID and "changes waiting to upload" move under "Details".
-
-AC3 [e2e-device] Given changes the server never received (no connection, expired sign-in), then the list and Settings name that cause ("Waiting for connection" / "Sign in again") and never say "Server refused"; only real server rejections use the refused wording.
+[CRITERION]
+UID: US-331-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given the list, a verdict line shows the state of today's leads and, for leads pending > 1 h, the cause (offline / CRM paused, US-337 / incomplete).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-331
 
-[STORY]
+[CRITERION]
+UID: US-331-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+Settings show the same verdict in words; "Clock offset", device ID and "changes waiting to upload" move under "Details".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-331
+
+[CRITERION]
+UID: US-331-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+Given changes the server never received (no connection, expired sign-in), then the list and Settings name that cause ("Waiting for connection" / "Sign in again") and never say "Server refused"; only real server rejections use the refused wording.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-331
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-332
 TITLE: Fix CRM errors in place
 STATEMENT: >>>
@@ -1723,15 +4046,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a picklist error, the closest valid value is suggested; "Use and send" retries idempotently (0 duplicates);
 
-AC2 [e2e-web] "apply to N more" fixes the batch; the counter drops.
-
-AC3 [e2e-web] The error code shows only under "Details".
+[CRITERION]
+UID: US-332-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a picklist error, the closest valid value is suggested; "Use and send" retries idempotently (0 duplicates);
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-332
 
-[STORY]
+[CRITERION]
+UID: US-332-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+"apply to N more" fixes the batch; the counter drops.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-332
+
+[CRITERION]
+UID: US-332-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+The error code shows only under "Details".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-332
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-333
 TITLE: DEPRECATED (merged into US-411)
 STATEMENT: >>>
@@ -1739,7 +4087,9 @@ This story is no longer used.
 <<<
 MERGED_INTO: US-411
 
-[STORY]
+[[/STORY]]
+
+[[STORY]]
 UID: US-334
 TITLE: Lead detail with the CRM link and a plain history
 STATEMENT: >>>
@@ -1749,13 +4099,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a synced lead, the CRM card shows a deep link and a history like "created contact, linked company Kessler Antriebe, filled 4 empty fields".
 
-AC2 [unit] No internal identifiers in the rendered history.
+[CRITERION]
+UID: US-334-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a synced lead, the CRM card shows a deep link and a history like "created contact, linked company Kessler Antriebe, filled 4 empty fields".
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-334
 
-[STORY]
+[CRITERION]
+UID: US-334-AC2
+LEVEL: unit
+STATEMENT: >>>
+No internal identifiers in the rendered history.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-334
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-335
 TITLE: Export as CSV, Excel and vCard on any plan
 STATEMENT: >>>
@@ -1765,11 +4132,20 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given any plan, when I export an event, then CSV, Excel and vCard files contain all leads and mapped fields (incl. rating, contact type, intention, owner); no paywall.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-335-AC1
+LEVEL: int
+STATEMENT: >>>
+Given any plan, when I export an event, then CSV, Excel and vCard files contain all leads and mapped fields (incl. rating, contact type, intention, owner); no paywall.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-335
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-336
 TITLE: A completed lead is in the CRM within a minute
 STATEMENT: >>>
@@ -1779,13 +4155,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given 1,000 completions at load (fake CRM), complete → CRM write p50 ≤ 15 s, p95 ≤ 60 s, CRM-side throttling excluded and logged (REQ-NF-003).
 
-AC2 [e2e-web] The lead page shows "in CRM after 12 s".
+[CRITERION]
+UID: US-336-AC1
+LEVEL: int
+STATEMENT: >>>
+Given 1,000 completions at load (fake CRM), complete → CRM write p50 ≤ 15 s, p95 ≤ 60 s, CRM-side throttling excluded and logged (REQ-NF-003).
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-336
 
-[STORY]
+[CRITERION]
+UID: US-336-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+The lead page shows "in CRM after 12 s".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-336
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-337
 TITLE: The CRM is down during the fair
 STATEMENT: >>>
@@ -1795,15 +4188,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given the CRM returns 5xx or 401 for > 2 min, then booth phones show "Saved. CRM is paused; we send automatically" (neutral colour) and the console shows one incident banner with cause and start time.
 
-AC2 [int] Given 401, the CRM admin gets one reconnect e-mail.
-
-AC3 [int] When the CRM is back, the queue drains with 0 duplicates and the banner closes with "n leads sent after the outage".
+[CRITERION]
+UID: US-337-AC1
+LEVEL: int
+STATEMENT: >>>
+Given the CRM returns 5xx or 401 for > 2 min, then booth phones show "Saved. CRM is paused; we send automatically" (neutral colour) and the console shows one incident banner with cause and start time.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-337
 
-[STORY]
+[CRITERION]
+UID: US-337-AC2
+LEVEL: int
+STATEMENT: >>>
+Given 401, the CRM admin gets one reconnect e-mail.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-337
+
+[CRITERION]
+UID: US-337-AC3
+LEVEL: int
+STATEMENT: >>>
+When the CRM is back, the queue drains with 0 duplicates and the banner closes with "n leads sent after the outage".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-337
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-338
 TITLE: Excel per owner, with our column names
 STATEMENT: >>>
@@ -1813,11 +4231,20 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a saved template, exporting an event produces one file per owner with the template's columns.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-338-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a saved template, exporting an event produces one file per owner with the template's columns.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-338
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-341
 TITLE: Follow-up e-mail by answer, only after confirmed consent
 STATEMENT: >>>
@@ -1827,15 +4254,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given intention "Drives", the variant "Drives · <visitor language>" is preselected.
 
-AC2 [int] Given consent yes but DOI not confirmed, marketing sends are disabled (API 409, reason `doi_pending`); given DOI confirmed, enabled.
-
-AC3 [e2e-web] On a fresh event the lead page and event settings agree on whether a template exists.
+[CRITERION]
+UID: US-341-AC1
+LEVEL: int
+STATEMENT: >>>
+Given intention "Drives", the variant "Drives · <visitor language>" is preselected.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-341
 
-[STORY]
+[CRITERION]
+UID: US-341-AC2
+LEVEL: int
+STATEMENT: >>>
+Given consent yes but DOI not confirmed, marketing sends are disabled (API 409, reason `doi_pending`); given DOI confirmed, enabled.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-341
+
+[CRITERION]
+UID: US-341-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+On a fresh event the lead page and event settings agree on whether a template exists.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-341
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-342
 TITLE: CRM task for every A-lead
 STATEMENT: >>>
@@ -1845,11 +4297,20 @@ PRIORITY: post-MVP
 ROUND: later
 STATUS: missing
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given rule "rating A → task", such a lead creates a task on the CRM record.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-342-AC1
+LEVEL: int
+STATEMENT: >>>
+Given rule "rating A → task", such a lead creates a task on the CRM record.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-342
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-343
 TITLE: Sending stays safe for every tenant
 STATEMENT: >>>
@@ -1859,17 +4320,50 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given the cap (default 200/24 h), the next send returns 429 `tenant_daily_cap`.
 
-AC2 [int] Given an unpaid or < N-day-old workspace, sends return 403 with a reason.
-
-AC3 [int] Given an address on the suppression list, no mail goes out.
-
-AC4 [int] Every mail has an unsubscribe link that adds the address to the suppression list without login.
+[CRITERION]
+UID: US-343-AC1
+LEVEL: int
+STATEMENT: >>>
+Given the cap (default 200/24 h), the next send returns 429 `tenant_daily_cap`.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-343
 
-[STORY]
+[CRITERION]
+UID: US-343-AC2
+LEVEL: int
+STATEMENT: >>>
+Given an unpaid or < N-day-old workspace, sends return 403 with a reason.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-343
+
+[CRITERION]
+UID: US-343-AC3
+LEVEL: int
+STATEMENT: >>>
+Given an address on the suppression list, no mail goes out.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-343
+
+[CRITERION]
+UID: US-343-AC4
+LEVEL: int
+STATEMENT: >>>
+Every mail has an unsubscribe link that adds the address to the suppression list without login.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-343
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-344
 TITLE: Route conversations to their owner by territory
 STATEMENT: >>>
@@ -1879,15 +4373,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a routing table set before the fair, when a conversation syncs, then its owner is set by the first matching rule (key account → postal code → country) and written as CRM owner.
 
-AC2 [e2e-web] Unmatched conversations appear in "needs owner" with one-click assignment.
-
-AC3 [int] Owners get one digest per day with their new A/B conversations (pilot part: digest may land in the pilot round, see Meta note).
+[CRITERION]
+UID: US-344-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a routing table set before the fair, when a conversation syncs, then its owner is set by the first matching rule (key account → postal code → country) and written as CRM owner.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-344
 
-[STORY]
+[CRITERION]
+UID: US-344-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Unmatched conversations appear in "needs owner" with one-click assignment.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-344
+
+[CRITERION]
+UID: US-344-AC3
+LEVEL: int
+STATEMENT: >>>
+Owners get one digest per day with their new A/B conversations (pilot part: digest may land in the pilot round, see Meta note).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-344
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-345
 TITLE: Field reps report back
 STATEMENT: >>>
@@ -1898,13 +4417,30 @@ ROUND: R+1
 STATUS: missing
 UI: no
 DECIDED_BY: D22
-ACCEPTANCE: >>>
-AC1 [int] Given a digest link, the owner sets a status without login;
 
-AC2 [int] or the status is read from the CRM activity/deal stage.
+[CRITERION]
+UID: US-345-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a digest link, the owner sets a status without login;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-345
 
-[STORY]
+[CRITERION]
+UID: US-345-AC2
+LEVEL: int
+STATEMENT: >>>
+or the status is read from the CRM activity/deal stage.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-345
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-346
 TITLE: Follow-up mail draft from the conversation
 STATEMENT: >>>
@@ -1914,23 +4450,80 @@ PRIORITY: MVP*
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] "Draft follow-up" on a conversation the user owns or may edit calls the `followup.draft` task of the llm-gateway (EU residency) with the record only: note log, answers, intention, promises (US-227), booth staff names, visitor language; the result is subject + body in the visitor's language; it counts against the tenant's LLM budget and is refused with a clear text when the budget is used up.
 
-AC2 [unit] Grounding check: on the fixture eval set (≥ 30 conversations) every product, number, date, promise and colleague name in a draft appears in the record; a claim not found in the record is flagged in the UI and dropped from the text; the eval passes at 0 ungrounded claims in the kept text.
-
-AC3 [unit] UWG guard (D18): drafts answer what the visitor asked for and the promises made; with marketing consent not confirmed (DOI pending or no), the draft contains no offer beyond the requested material; fixtures with upsell bait in the notes pass.
-
-AC4 [e2e-web] "Open in Outlook" (Outlook web compose deep link), "Open in Gmail" (Gmail compose URL), "Open in mail app" (`mailto:`) and "Copy" carry recipient, subject and body; when the body is too long for a link, the link carries subject and recipient and the body is copied to the clipboard with a notice.
-
-AC5 [e2e-web] "Shorter", "More formal", "Sie / Du" and the language can be changed and the draft regenerated; the user can edit the text before opening it.
-
-AC6 [int] The draft is stored with the conversation as "AI draft" (model id, time, prompt version) for the audit log and is deleted with the conversation or person (erasure, US-401); when the user marks it sent, a note entry "Follow-up sent (from own mailbox)" is added.
-
-AC7 [int] A visitor without an e-mail address gets no compose link (copy only).
+[CRITERION]
+UID: US-346-AC1
+LEVEL: int
+STATEMENT: >>>
+"Draft follow-up" on a conversation the user owns or may edit calls the `followup.draft` task of the llm-gateway (EU residency) with the record only: note log, answers, intention, promises (US-227), booth staff names, visitor language; the result is subject + body in the visitor's language; it counts against the tenant's LLM budget and is refused with a clear text when the budget is used up.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-346
 
-[STORY]
+[CRITERION]
+UID: US-346-AC2
+LEVEL: unit
+STATEMENT: >>>
+Grounding check: on the fixture eval set (≥ 30 conversations) every product, number, date, promise and colleague name in a draft appears in the record; a claim not found in the record is flagged in the UI and dropped from the text; the eval passes at 0 ungrounded claims in the kept text.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-346
+
+[CRITERION]
+UID: US-346-AC3
+LEVEL: unit
+STATEMENT: >>>
+UWG guard (D18): drafts answer what the visitor asked for and the promises made; with marketing consent not confirmed (DOI pending or no), the draft contains no offer beyond the requested material; fixtures with upsell bait in the notes pass.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-346
+
+[CRITERION]
+UID: US-346-AC4
+LEVEL: e2e-web
+STATEMENT: >>>
+"Open in Outlook" (Outlook web compose deep link), "Open in Gmail" (Gmail compose URL), "Open in mail app" (`mailto:`) and "Copy" carry recipient, subject and body; when the body is too long for a link, the link carries subject and recipient and the body is copied to the clipboard with a notice.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-346
+
+[CRITERION]
+UID: US-346-AC5
+LEVEL: e2e-web
+STATEMENT: >>>
+"Shorter", "More formal", "Sie / Du" and the language can be changed and the draft regenerated; the user can edit the text before opening it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-346
+
+[CRITERION]
+UID: US-346-AC6
+LEVEL: int
+STATEMENT: >>>
+The draft is stored with the conversation as "AI draft" (model id, time, prompt version) for the audit log and is deleted with the conversation or person (erasure, US-401); when the user marks it sent, a note entry "Follow-up sent (from own mailbox)" is added.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-346
+
+[CRITERION]
+UID: US-346-AC7
+LEVEL: int
+STATEMENT: >>>
+A visitor without an e-mail address gets no compose link (copy only).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-346
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-347
 TITLE: Untouched top leads (reshaped follow-up clock)
 STATEMENT: >>>
@@ -1941,15 +4534,40 @@ ROUND: R+1
 STATUS: missing
 UI: no
 DECIDED_BY: D36
-ACCEPTANCE: >>>
-AC1 [int] Default: a self-reminder to the owner only and team-level numbers ("12 of 40 top leads touched within 24 h"); no owner names on any board, no escalation.
 
-AC2 [int] Touches = LeadFair actions (call note, follow-up sent, US-346) plus CRM activities read back (Salesforce Task/Event, HubSpot engagements).
-
-AC3 [int] Per-person ages and manager escalation only behind the US-356 switch (audited, works-council note).
+[CRITERION]
+UID: US-347-AC1
+LEVEL: int
+STATEMENT: >>>
+Default: a self-reminder to the owner only and team-level numbers ("12 of 40 top leads touched within 24 h"); no owner names on any board, no escalation.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-347
 
-[STORY]
+[CRITERION]
+UID: US-347-AC2
+LEVEL: int
+STATEMENT: >>>
+Touches = leadfair actions (call note, follow-up sent, US-346) plus CRM activities read back (Salesforce Task/Event, HubSpot engagements).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-347
+
+[CRITERION]
+UID: US-347-AC3
+LEVEL: int
+STATEMENT: >>>
+Per-person ages and manager escalation only behind the US-356 switch (audited, works-council note).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-347
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-351
 TITLE: Live counters and the daily debrief
 STATEMENT: >>>
@@ -1959,15 +4577,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a new synced conversation, counters include it within 60 s.
 
-AC2 [e2e-web] At 390 px width the first number is visible without scrolling past the navigation.
-
-AC3 [e2e-web] Per-person rows appear only if the workspace enabled them (US-356).
+[CRITERION]
+UID: US-351-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a new synced conversation, counters include it within 60 s.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-351
 
-[STORY]
+[CRITERION]
+UID: US-351-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+At 390 px width the first number is visible without scrolling past the navigation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-351
+
+[CRITERION]
+UID: US-351-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+Per-person rows appear only if the workspace enabled them (US-356).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-351
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-352
 TITLE: Report for management after the fair
 STATEMENT: >>>
@@ -1977,19 +4620,60 @@ PRIORITY: MVP*
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a closed event and an entered fair budget, the PDF contains these figures and they equal a hand calculation on the fixture event.
 
-AC2 [e2e-web] (D36) Event cost entry: on the event's report page the event manager enters the total fair cost in EUR, optionally split into stand space, stand construction, travel and hotel, staff, other; the total is the sum of the lines when lines exist; changes are audited; only owners, admins and the event manager see costs.
-
-AC3 [int] (D36) Figures: conversations by contact type; leads (customer + prospect); split by the event's rating levels (or score bands when rating is off, D29); cost per lead and cost per top-level lead ("—" when the count is 0, never a division error); lead quality: share of leads with e-mail, with confirmed marketing consent (DOI), with the intention answered, with at least one promise, in the CRM without error; promises open / done; top-level conversations by name and company.
-
-AC4 [int] (D36) Team totals only; per-person rows only when the US-356 switch is on; the report works for an event without a CRM connection and without rating.
-
-AC5 [e2e-web] (D36) The report page shows the same figures as the PDF; download as PDF (German by default, English on request) with the customer logo (US-124) and the 'via LeadFair' mark (D34).
+[CRITERION]
+UID: US-352-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a closed event and an entered fair budget, the PDF contains these figures and they equal a hand calculation on the fixture event.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-352
 
-[STORY]
+[CRITERION]
+UID: US-352-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+(D36) Event cost entry: on the event's report page the event manager enters the total fair cost in EUR, optionally split into stand space, stand construction, travel and hotel, staff, other; the total is the sum of the lines when lines exist; changes are audited; only owners, admins and the event manager see costs.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-352
+
+[CRITERION]
+UID: US-352-AC3
+LEVEL: int
+STATEMENT: >>>
+(D36) Figures: conversations by contact type; leads (customer + prospect); split by the event's rating levels (or score bands when rating is off, D29); cost per lead and cost per top-level lead ("—" when the count is 0, never a division error); lead quality: share of leads with e-mail, with confirmed marketing consent (DOI), with the intention answered, with at least one promise, in the CRM without error; promises open / done; top-level conversations by name and company.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-352
+
+[CRITERION]
+UID: US-352-AC4
+LEVEL: int
+STATEMENT: >>>
+(D36) Team totals only; per-person rows only when the US-356 switch is on; the report works for an event without a CRM connection and without rating.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-352
+
+[CRITERION]
+UID: US-352-AC5
+LEVEL: e2e-web
+STATEMENT: >>>
+(D36) The report page shows the same figures as the PDF; download as PDF (German by default, English on request) with the customer logo (US-124) and the 'via leadfair' mark (D34).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-352
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-353
 TITLE: Data-quality view for the CRM admin
 STATEMENT: >>>
@@ -1999,11 +4683,20 @@ PRIORITY: post-MVP
 ROUND: R+1
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] The five ratios show with drill-down to filtered grids.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-353-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+The five ratios show with drill-down to filtered grids.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-353
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-354
 TITLE: DEPRECATED (merged into US-352)
 STATEMENT: >>>
@@ -2011,7 +4704,9 @@ This story is no longer used.
 <<<
 MERGED_INTO: US-352
 
-[STORY]
+[[/STORY]]
+
+[[STORY]]
 UID: US-355
 TITLE: Trace deals back to the fair
 STATEMENT: >>>
@@ -2021,11 +4716,20 @@ PRIORITY: post-MVP
 ROUND: R+1
 STATUS: missing
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given a campaign set on the event, each synced contact is a campaign member (HubSpot campaign / Salesforce CampaignMember).
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-355-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a campaign set on the event, each synced contact is a campaign member (HubSpot campaign / Salesforce CampaignMember).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-355
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-356
 TITLE: Per-person numbers only if we switch them on
 STATEMENT: >>>
@@ -2035,15 +4739,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a new workspace, analytics and exports return no per-person counts;
 
-AC2 [e2e-web] an owner can enable them, which is audited;
-
-AC3 [e2e-web] the setting page links a one-page description for works council and DPO.
+[CRITERION]
+UID: US-356-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a new workspace, analytics and exports return no per-person counts;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-356
 
-[STORY]
+[CRITERION]
+UID: US-356-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+an owner can enable them, which is audited;
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-356
+
+[CRITERION]
+UID: US-356-AC3
+LEVEL: e2e-web
+STATEMENT: >>>
+the setting page links a one-page description for works council and DPO.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-356
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-357
 TITLE: Fair balance sheet from CRM data (reshaped)
 STATEMENT: >>>
@@ -2054,17 +4783,50 @@ ROUND: R+1
 STATUS: missing
 UI: no
 DECIDED_BY: D36
-ACCEPTANCE: >>>
-AC1 [int] Headline = account-level influence: deals on met accounts opened within N days after the fair, whoever created them; "created by LeadFair" as a sub-line.
 
-AC2 [int] Coverage figure on the page: share of top leads with any deal / with an amount; below a threshold the page says the CRM does not track this and offers the order import.
-
-AC3 [int] Won-order CSV import keyed by customer number or domain, matched with the ER scorer.
-
-AC4 [int] "Too early" bands before day 180; aggregate only, per-person only behind US-356.
+[CRITERION]
+UID: US-357-AC1
+LEVEL: int
+STATEMENT: >>>
+Headline = account-level influence: deals on met accounts opened within N days after the fair, whoever created them; "created by leadfair" as a sub-line.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-357
 
-[STORY]
+[CRITERION]
+UID: US-357-AC2
+LEVEL: int
+STATEMENT: >>>
+Coverage figure on the page: share of top leads with any deal / with an amount; below a threshold the page says the CRM does not track this and offers the order import.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-357
+
+[CRITERION]
+UID: US-357-AC3
+LEVEL: int
+STATEMENT: >>>
+Won-order CSV import keyed by customer number or domain, matched with the ER scorer.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-357
+
+[CRITERION]
+UID: US-357-AC4
+LEVEL: int
+STATEMENT: >>>
+"Too early" bands before day 180; aggregate only, per-person only behind US-356.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-357
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-361
 TITLE: Close the event
 STATEMENT: >>>
@@ -2074,11 +4836,20 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given "close", phones remove the event from capture after uploading; local conversations are deleted once confirmed in the CRM; the pass grace still allows uploads.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-361-AC1
+LEVEL: int
+STATEMENT: >>>
+Given "close", phones remove the event from capture after uploading; local conversations are deleted once confirmed in the CRM; the pass grace still allows uploads.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-361
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-362
 TITLE: Move conversations to the right event
 STATEMENT: >>>
@@ -2088,13 +4859,30 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given selected conversations, "Move to event" moves them if I am on both events;
 
-AC2 [e2e-device] switching events warns if leads of the old event are still on the phone (they keep their event).
+[CRITERION]
+UID: US-362-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given selected conversations, "Move to event" moves them if I am on both events;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-362
 
-[STORY]
+[CRITERION]
+UID: US-362-AC2
+LEVEL: e2e-device
+STATEMENT: >>>
+switching events warns if leads of the old event are still on the phone (they keep their event).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-362
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-363
 TITLE: Questionnaire changes during the fair do not break phones
 STATEMENT: >>>
@@ -2104,16 +4892,25 @@ PRIORITY: post-MVP
 ROUND: pilot
 STATUS: missing
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given a published change after event start, phones receive version 2 on sync; conversations started on version 1 keep and export version 1.
+
+[CRITERION]
+UID: US-363-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a published change after event start, phones receive version 2 on sync; conversations started on version 1 keep and export version 1.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-363
+
+[[/STORY]]
 
 [[/SECTION]]
 
 [[SECTION]]
 TITLE: Throughout: admin and privacy
 
-[STORY]
+[[STORY]]
 UID: US-242
 TITLE: Change shifts on a shared booth phone
 STATEMENT: >>>
@@ -2123,15 +4920,40 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given pending uploads, when I tap Sign out, then the app shows "{n} leads not sent yet" with "Send now" / "Sign out anyway (they stay on this phone and upload as yours)".
 
-AC2 [int] Given a second user signs in, the previous user's pending leads upload under the previous user.
-
-AC3 [int] No sign-out is forced between event start and end (token valid ≥ event length + 2 days).
+[CRITERION]
+UID: US-242-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given pending uploads, when I tap Sign out, then the app shows "{n} leads not sent yet" with "Send now" / "Sign out anyway (they stay on this phone and upload as yours)".
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-242
 
-[STORY]
+[CRITERION]
+UID: US-242-AC2
+LEVEL: int
+STATEMENT: >>>
+Given a second user signs in, the previous user's pending leads upload under the previous user.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-242
+
+[CRITERION]
+UID: US-242-AC3
+LEVEL: int
+STATEMENT: >>>
+No sign-out is forced between event start and end (token valid ≥ event length + 2 days).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-242
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-401
 TITLE: A visitor asks for deletion
 STATEMENT: >>>
@@ -2141,13 +4963,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a match, when I erase with a verification reference and confirmation, then all conversations and note entries of the person are gone in ≤ 24 h, CRM deletions run per connector, and the log shows done / failed / not applicable per connector.
 
-AC2 [e2e-web] The confirmation word follows the UI language ("LÖSCHEN" in DE).
+[CRITERION]
+UID: US-401-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a match, when I erase with a verification reference and confirmation, then all conversations and note entries of the person are gone in ≤ 24 h, CRM deletions run per connector, and the log shows done / failed / not applicable per connector.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-401
 
-[STORY]
+[CRITERION]
+UID: US-401-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+The confirmation word follows the UI language ("LÖSCHEN" in DE).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-401
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-402
 TITLE: A visitor asks what we store
 STATEMENT: >>>
@@ -2157,11 +4996,20 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: partial
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given a match, export produces a readable summary and the JSON, and is logged.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-402-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a match, export produces a readable summary and the JSON, and is logged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-402
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-403
 TITLE: Retention runs by itself
 STATEMENT: >>>
@@ -2171,11 +5019,20 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given retention N, the purge deletes older items and is audited.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-403-AC1
+LEVEL: int
+STATEMENT: >>>
+Given retention N, the purge deletes older items and is audited.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-403
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-404
 TITLE: A visitor withdraws consent
 STATEMENT: >>>
@@ -2185,13 +5042,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given the link in any mail, one click sets consent withdrawn with time, adds suppression, blocks sends and updates the CRM consent field.
 
-AC2 [e2e-web] The page works without login in the visitor's language.
+[CRITERION]
+UID: US-404-AC1
+LEVEL: int
+STATEMENT: >>>
+Given the link in any mail, one click sets consent withdrawn with time, adds suppression, blocks sends and updates the CRM consent field.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-404
 
-[STORY]
+[CRITERION]
+UID: US-404-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+The page works without login in the visitor's language.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-404
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-405
 TITLE: See which values came from AI
 STATEMENT: >>>
@@ -2201,13 +5075,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given an AI-filled value (fixture), the 5 provenance fields show in the lead page;
 
-AC2 [int] and in the API.
+[CRITERION]
+UID: US-405-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given an AI-filled value (fixture), the 5 provenance fields show in the lead page;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-405
 
-[STORY]
+[CRITERION]
+UID: US-405-AC2
+LEVEL: int
+STATEMENT: >>>
+and in the API.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-405
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-406
 TITLE: See who changed or deleted a lead
 STATEMENT: >>>
@@ -2217,11 +5108,20 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: partial
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given a lead, its audit entries show in order with user and time.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-406-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a lead, its audit entries show in order with user and time.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-406
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-411
 TITLE: Lost phone: see what was on it, then wipe
 STATEMENT: >>>
@@ -2231,13 +5131,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] The console lists devices with user, last seen, app version and pending count.
 
-AC2 [int] Given a wipe, when the device next connects, its store is empty and sign-in shows "signed out by your admin".
+[CRITERION]
+UID: US-411-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+The console lists devices with user, last seen, app version and pending count.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-411
 
-[STORY]
+[CRITERION]
+UID: US-411-AC2
+LEVEL: int
+STATEMENT: >>>
+Given a wipe, when the device next connects, its store is empty and sign-in shows "signed out by your admin".
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-411
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-412
 TITLE: Admins use MFA; SSO later
 STATEMENT: >>>
@@ -2247,11 +5164,20 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given an admin without MFA, sign-in requires MFA enrolment.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-412-AC1
+LEVEL: int
+STATEMENT: >>>
+Given an admin without MFA, sign-in requires MFA enrolment.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-412
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-413
 TITLE: Remove a member after the fair
 STATEMENT: >>>
@@ -2261,13 +5187,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given member M, when removed, M's devices upload pending leads, then sign out on next sync.
 
-AC2 [e2e-web] "Remove" per member.
+[CRITERION]
+UID: US-413-AC1
+LEVEL: int
+STATEMENT: >>>
+Given member M, when removed, M's devices upload pending leads, then sign out on next sync.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-413
 
-[STORY]
+[CRITERION]
+UID: US-413-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+"Remove" per member.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-413
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-414
 TITLE: Phones hold their own leads in full, colleagues' minimally
 STATEMENT: >>>
@@ -2277,11 +5220,20 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: no
-ACCEPTANCE: >>>
-AC1 [int] Given roles × events, the rows a device receives equal the RLS-permitted set: full columns for own conversations, team-view columns for the event team's (D22), nothing else (TST-073 extended).
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-414-AC1
+LEVEL: int
+STATEMENT: >>>
+Given roles × events, the rows a device receives equal the RLS-permitted set: full columns for own conversations, team-view columns for the event team's (D22), nothing else (TST-073 extended).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-414
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-415
 TITLE: Switch between events
 STATEMENT: >>>
@@ -2291,11 +5243,20 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given 2 events in scope, after switching, new captures carry the new event and the camera header shows it.
-<<<
 
-[STORY]
+[CRITERION]
+UID: US-415-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given 2 events in scope, after switching, new captures carry the new event and the camera header shows it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-415
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-416
 TITLE: Roles per event
 STATEMENT: >>>
@@ -2305,13 +5266,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] The role × action matrix (incl. team view, note append, console access, follow-up send) passes the permission suite.
 
-AC2 [e2e-web] Booth staff cannot open the console.
+[CRITERION]
+UID: US-416-AC1
+LEVEL: int
+STATEMENT: >>>
+The role × action matrix (incl. team view, note append, console access, follow-up send) passes the permission suite.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-416
 
-[STORY]
+[CRITERION]
+UID: US-416-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Booth staff cannot open the console.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-416
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-417
 TITLE: Hand over a departed colleague's conversations
 STATEMENT: >>>
@@ -2321,13 +5299,30 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given member M, "reassign to B" changes the owner of all M's conversations and the CRM owner, audited.
 
-AC2 [e2e-web] Given a member, when the event manager picks 'Hand over all conversations to…', then every open conversation of that member in the event gets the new owner in one step with a preview count, audited, CRM owners updated (D30).
+[CRITERION]
+UID: US-417-AC1
+LEVEL: int
+STATEMENT: >>>
+Given member M, "reassign to B" changes the owner of all M's conversations and the CRM owner, audited.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-417
 
-[STORY]
+[CRITERION]
+UID: US-417-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+Given a member, when the event manager picks 'Hand over all conversations to…', then every open conversation of that member in the event gets the new owner in one step with a preview count, audited, CRM owners updated (D30).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-417
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-421
 TITLE: An integrator subscribes to lead events
 STATEMENT: >>>
@@ -2337,20 +5332,45 @@ PRIORITY: MVP
 ROUND: now
 STATUS: done
 UI: yes
-ACCEPTANCE: >>>
-AC1 [int] Given a subscriber that fails twice, an event is delivered at least once with a valid HMAC and a dedupe key;
 
-AC2 [e2e-web] replay from the console works.
-
-AC3 [int] The UI-vs-OpenAPI parity diff is empty (CI check, REQ-F-080).
+[CRITERION]
+UID: US-421-AC1
+LEVEL: int
+STATEMENT: >>>
+Given a subscriber that fails twice, an event is delivered at least once with a valid HMAC and a dedupe key;
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-421
+
+[CRITERION]
+UID: US-421-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+replay from the console works.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-421
+
+[CRITERION]
+UID: US-421-AC3
+LEVEL: int
+STATEMENT: >>>
+The UI-vs-OpenAPI parity diff is empty (CI check, REQ-F-080).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-421
+
+[[/STORY]]
 
 [[/SECTION]]
 
 [[SECTION]]
 TITLE: Customer voice and diagnostics
 
-[STORY]
+[[STORY]]
 UID: US-501
 TITLE: Report a problem with the diagnostics attached
 STATEMENT: >>>
@@ -2360,19 +5380,60 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given any screen in the app, "Report a problem" (Settings and a long-press on the header) opens a sheet with a free-text field and an optional screenshot; sending works offline and is delivered on the next sync.
 
-AC2 [int] The report carries diagnostics: app and contract version, device model and OS, theme and language, sync state (unsent count, parked changes and their reasons), last 50 log lines and trace ids, camera/permission state; no lead field values, no visitor data.
-
-AC3 [e2e-device] The screenshot shows blur over every lead and visitor field before sending, and the user can paint over more areas.
-
-AC4 [e2e-web] The console has the same "Report a problem" with the page, role and last API errors attached.
-
-AC5 [int] Crashes and refused changes are reported automatically (no screenshot, no free text) if the workspace allows it (default on, switch in privacy settings).
+[CRITERION]
+UID: US-501-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given any screen in the app, "Report a problem" (Settings and a long-press on the header) opens a sheet with a free-text field and an optional screenshot; sending works offline and is delivered on the next sync.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-501
 
-[STORY]
+[CRITERION]
+UID: US-501-AC2
+LEVEL: int
+STATEMENT: >>>
+The report carries diagnostics: app and contract version, device model and OS, theme and language, sync state (unsent count, parked changes and their reasons), last 50 log lines and trace ids, camera/permission state; no lead field values, no visitor data.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-501
+
+[CRITERION]
+UID: US-501-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+The screenshot shows blur over every lead and visitor field before sending, and the user can paint over more areas.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-501
+
+[CRITERION]
+UID: US-501-AC4
+LEVEL: e2e-web
+STATEMENT: >>>
+The console has the same "Report a problem" with the page, role and last API errors attached.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-501
+
+[CRITERION]
+UID: US-501-AC5
+LEVEL: int
+STATEMENT: >>>
+Crashes and refused changes are reported automatically (no screenshot, no free text) if the workspace allows it (default on, switch in privacy settings).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-501
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-502
 TITLE: Request a feature or annotate a screen
 STATEMENT: >>>
@@ -2382,17 +5443,50 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-device] Given any screen, "Suggest an improvement" captures the screen (with the same blur as US-501), lets me draw a circle or arrow and type or dictate a note, and sends it with the screen name and my role.
 
-AC2 [e2e-web] The console has the same, plus a "Requests" page listing my workspace's requests and the public ones from all customers (title, short text, votes, status), where I can vote, comment and follow.
-
-AC3 [int] A new request is matched against similar existing ones (AI suggestion "Is it one of these?") before it is created, so votes collect instead of duplicates.
-
-AC4 [int] Requests carry the workspace, role and plan, so the team can weigh them.
+[CRITERION]
+UID: US-502-AC1
+LEVEL: e2e-device
+STATEMENT: >>>
+Given any screen, "Suggest an improvement" captures the screen (with the same blur as US-501), lets me draw a circle or arrow and type or dictate a note, and sends it with the screen name and my role.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-502
 
-[STORY]
+[CRITERION]
+UID: US-502-AC2
+LEVEL: e2e-web
+STATEMENT: >>>
+The console has the same, plus a "Requests" page listing my workspace's requests and the public ones from all customers (title, short text, votes, status), where I can vote, comment and follow.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-502
+
+[CRITERION]
+UID: US-502-AC3
+LEVEL: int
+STATEMENT: >>>
+A new request is matched against similar existing ones (AI suggestion "Is it one of these?") before it is created, so votes collect instead of duplicates.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-502
+
+[CRITERION]
+UID: US-502-AC4
+LEVEL: int
+STATEMENT: >>>
+Requests carry the workspace, role and plan, so the team can weigh them.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-502
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-503
 TITLE: See what happened to my report or request
 STATEMENT: >>>
@@ -2402,17 +5496,50 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Each report and request has a status (received, planned, in progress, shipped, not planned — with a one-line reason) visible to its author and to their workspace admins.
 
-AC2 [int] When a request ships, every author, voter and follower gets one in-app notice and an e-mail ("You asked for X — it is in version Y"); the release notes in the app and console link the requests they close.
-
-AC3 [e2e-device] "What's new" in the app shows the changes since the user's last version, with "requested by customers like you" marks.
-
-AC4 [int] A public roadmap page (planned / in progress / shipped) is generated from the request statuses, without workspace names unless the customer agreed.
+[CRITERION]
+UID: US-503-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Each report and request has a status (received, planned, in progress, shipped, not planned — with a one-line reason) visible to its author and to their workspace admins.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-503
 
-[STORY]
+[CRITERION]
+UID: US-503-AC2
+LEVEL: int
+STATEMENT: >>>
+When a request ships, every author, voter and follower gets one in-app notice and an e-mail ("You asked for X — it is in version Y"); the release notes in the app and console link the requests they close.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-503
+
+[CRITERION]
+UID: US-503-AC3
+LEVEL: e2e-device
+STATEMENT: >>>
+"What's new" in the app shows the changes since the user's last version, with "requested by customers like you" marks.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-503
+
+[CRITERION]
+UID: US-503-AC4
+LEVEL: int
+STATEMENT: >>>
+A public roadmap page (planned / in progress / shipped) is generated from the request statuses, without workspace names unless the customer agreed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-503
+
+[[/STORY]]
+
+[[STORY]]
 UID: US-504
 TITLE: Triage reports and requests (product team)
 STATEMENT: >>>
@@ -2422,14 +5549,47 @@ PRIORITY: MVP
 ROUND: pilot
 STATUS: missing
 UI: yes
-ACCEPTANCE: >>>
-AC1 [e2e-web] Given new reports, the vendor inbox (separate admin app, vendor staff only, audited access) groups them by similarity and by trace/crash signature, shows diagnostics and the blurred screenshot, and links to the trace in the logs.
 
-AC2 [int] Changing a status or answering in the inbox notifies the author (US-503).
-
-AC3 [int] A request can be linked to a user story id; the story's status update (story gate) moves the request to "shipped" automatically.
-
-AC4 [int] Access to customer diagnostics is logged in the audit log and limited to what the report contains; no access to the workspace's leads.
+[CRITERION]
+UID: US-504-AC1
+LEVEL: e2e-web
+STATEMENT: >>>
+Given new reports, the vendor inbox (separate admin app, vendor staff only, audited access) groups them by similarity and by trace/crash signature, shows diagnostics and the blurred screenshot, and links to the trace in the logs.
 <<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-504
+
+[CRITERION]
+UID: US-504-AC2
+LEVEL: int
+STATEMENT: >>>
+Changing a status or answering in the inbox notifies the author (US-503).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-504
+
+[CRITERION]
+UID: US-504-AC3
+LEVEL: int
+STATEMENT: >>>
+A request can be linked to a user story id; the story's status update (story gate) moves the request to "shipped" automatically.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-504
+
+[CRITERION]
+UID: US-504-AC4
+LEVEL: int
+STATEMENT: >>>
+Access to customer diagnostics is logged in the audit log and limited to what the report contains; no access to the workspace's leads.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: US-504
+
+[[/STORY]]
 
 [[/SECTION]]

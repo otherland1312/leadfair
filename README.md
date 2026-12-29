@@ -1,4 +1,4 @@
-# LeadFair
+# leadfair
 
 **Trade-fair lead capture that works offline. Scan a badge or business card at the booth, ask your questions, and get
 one clean, consented lead in HubSpot or Salesforce.**
@@ -35,7 +35,7 @@ Open <http://localhost:8787/console> and sign in as `owner@demo.test`, the demo 
 
 ## What we learned building it with agents
 
-LeadFair was built by coding agents directed by one person. Agents make mistakes that look like success, and so did
+leadfair was built by coding agents directed by one person. Agents make mistakes that look like success, and so did
 ours:
 
 - The eval gate passed without evaluating: an empty recording folder gave a green score.
@@ -64,7 +64,7 @@ vendor's silo. Afterwards someone cleans the list, finds the duplicates and impo
 for marketing mail is often missing or cannot be proven. The tools that solve this are sold per user and per year,
 which fits badly with a few fairs a year and a changing booth team.
 
-LeadFair stores every lead on the phone first and syncs it when there is a connection. It keeps one deduplicated person
+leadfair stores every lead on the phone first and syncs it when there is a connection. It keeps one deduplicated person
 with a separate conversation for each talk, writes each lead to the CRM once, and records consent so that it can be
 proven later.
 
@@ -112,7 +112,7 @@ emulator or a physical Android phone, and their results are committed in
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/console-leads-dark.png">
-  <img src="docs/screenshots/console-leads-light.png" width="900" alt="The LeadFair web console: the leads of a fictional demo fair with rating, owner, consent and CRM state per lead.">
+  <img src="docs/screenshots/console-leads-light.png" width="900" alt="The leadfair web console: the leads of a fictional demo fair with rating, owner, consent and CRM state per lead.">
 </picture>
 
 - Sign up, create an event or clone last year's, and follow a setup checklist. [US-110] [US-111]
@@ -275,7 +275,7 @@ about 400 commits was squashed for publication, because it held internal names, 
 
 ## Contributing and security
 
-Issues and pull requests are welcome. Because LeadFair is dual-licensed, outside contributions need a contributor
+Issues and pull requests are welcome. Because leadfair is dual-licensed, outside contributions need a contributor
 licence agreement: see [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately: see
 [SECURITY.md](SECURITY.md). Changes per release: [CHANGELOG.md](CHANGELOG.md).
 

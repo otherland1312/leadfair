@@ -3,10 +3,10 @@ export const brandingEn = {
   "brand.nav": "Branding",
   "brand.title": "Your logo",
   "brand.sub":
-    "Your logo replaces ours in the phone app, on the visitor screens, in this console and in the e-mails and pages sent in your name. LeadFair stays a small “via LeadFair”.",
-  "brand.via": "via LeadFair",
+    "Your logo replaces ours in the phone app, on the visitor screens, in this console and in the e-mails and pages sent in your name. leadfair stays a small “via leadfair”.",
+  "brand.via": "via leadfair",
   "brand.ws.title": "Workspace logo",
-  "brand.ws.none": "No logo yet: everyone sees the LeadFair logo.",
+  "brand.ws.none": "No logo yet: everyone sees the leadfair logo.",
   "brand.ws.readonly":
     "Only owners, admins and event managers of all events change the workspace logo. You can give your event its own logo below.",
   "brand.light": "Logo (light backgrounds)",
@@ -17,7 +17,7 @@ export const brandingEn = {
   "brand.saving": "Uploading…",
   "brand.saved": "Logo saved. Phones show it after their next sync.",
   "brand.remove": "Remove logo",
-  "brand.removed": "Logo removed: the LeadFair logo shows again.",
+  "brand.removed": "Logo removed: the leadfair logo shows again.",
   "brand.current": "Current logo",
   "brand.pending": "Not uploaded yet",
   "brand.file.big": "{name} is larger than 512 KB.",

@@ -1,7 +1,7 @@
-# LeadFair phone app
+# leadfair phone app
 
 The booth app: scan badges, QR vCards and business cards, keep the conversation (questions, notes, rating, consent)
-and sync it to the LeadFair server. It works offline: every capture is stored at once in an encrypted local database
+and sync it to the leadfair server. It works offline: every capture is stored at once in an encrypted local database
 (SQLCipher, key in the Android keystore) and uploads when the phone has a connection.
 
 Built with Expo (React Native) and Expo Router. The card camera is a native module of its own
@@ -51,7 +51,7 @@ Android App Links instead, set `APP_LINK_HOST` (the public host name of your API
 
 | Variable | When | Effect |
 |---|---|---|
-| `EXPO_PUBLIC_API_URL` | build | The LeadFair API, for example `https://leads.example.com`. Required for a release build. |
+| `EXPO_PUBLIC_API_URL` | build | The leadfair API, for example `https://leads.example.com`. Required for a release build. |
 | `APP_LINK_HOST` | build | Host name for verified App Links (`https://<host>/i/…`, `/j/…`, `/l/…`). Optional. |
 | `EXPO_PUBLIC_DEV_SIGNIN=1` | build | Shows the developer sign-in (dev e-mail, device key, server) in a release build. Never for a store build. |
 | `EXPO_PUBLIC_EN1=1`, `LEADFAIR_EN1=1`, `-PleadfairEn1=true` | build | The fixture build for device tests: fixture images instead of camera frames, status lines on the camera screen, plain HTTP to the emulator host. All three are set together by `e2e/lib/build-android.sh en1`. |

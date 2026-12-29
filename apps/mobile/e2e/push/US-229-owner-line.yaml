@@ -1,5 +1,5 @@
 # US-229/AC4 (D36): the capturer of a key account's conversation sees one line that names the account and how
-# the owner was told: "Customer Petra Kunde AG · Petra Schulz was e-mailed" (Petra is not a LeadFair member: the alert
+# the owner was told: "Customer Petra Kunde AG · Petra Schulz was e-mailed" (Petra is not a leadfair member: the alert
 # went to her CRM owner e-mail, seed-push.mjs waits for it).
 appId: app.leadfair.capture
 name: "US-229/AC4 the capturer sees 'Customer <account> · <owner> was e-mailed' in the conversation"

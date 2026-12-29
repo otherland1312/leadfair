@@ -21,7 +21,7 @@ import {
   type WorkspaceBrand,
 } from "../ui.tsx";
 
-/** `brand`: a step after the workspace is known shows the workspace's logo with "via LeadFair" */
+/** `brand`: a step after the workspace is known shows the workspace's logo with "via leadfair" */
 function AuthFrame({
   title,
   sub,

@@ -61,7 +61,7 @@ export function verifyTotp(secret: Buffer, code: string, ms: number): number | n
 
 export const newTotpSecret = () => randomBytes(20);
 
-export function otpauthUri(secret: Buffer, account: string, issuer = "LeadFair"): string {
+export function otpauthUri(secret: Buffer, account: string, issuer = "leadfair"): string {
   return `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${base32(secret)}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=${STEP_SEC}`;
 }
 

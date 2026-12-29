@@ -1,6 +1,7 @@
 #!/bin/bash
-# The requirements, test cases, user stories and decisions as web pages.
-# Usage: docs/requirements/render.sh FOLDER   (needs uv; FOLDER must be empty or missing)
+# The requirements, test cases, user stories and decisions as web pages. Each acceptance criterion lists and links
+# the tests that cite it (tools/trace/criteria-tests.ts copies those test files next to the documents).
+# Usage: docs/requirements/render.sh FOLDER   (needs uv and node; FOLDER must be empty or missing)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 out=$(realpath -m "$1")
@@ -11,10 +12,11 @@ cp docs/requirements/*.sdoc "$tmp/leadfair/docs/requirements/"
 version=$(node -p 'require("./package.json").version')
 sed -i "0,/^TITLE: .*/s//&\nVERSION: $version/" "$tmp"/leadfair/docs/requirements/*.sdoc
 cp docs/requirements/strictdoc_config.py "$tmp/leadfair/"
+node tools/trace/criteria-tests.ts "$tmp/leadfair" > /dev/null
 (cd "$tmp/leadfair" && uvx -q strictdoc@0.33.1 export . --formats=html --output-dir "$tmp/out" > "$tmp/log" 2>&1) || { cat "$tmp/log"; exit 1; }
 ! grep -iE "^(warning|error)" "$tmp/log" || exit 1
 cat docs/requirements/style.css >> "$tmp/out/html/_static/node_content.css"
-# Mermaid with the ELK layout and the LeadFair settings (see docs/requirements/mermaid-elk.js)
+# Mermaid with the ELK layout and the leadfair settings (see docs/requirements/mermaid-elk.js)
 (cd docs/requirements/vendor/layout-elk && sha256sum -c --quiet SHA256SUMS)
 mkdir -p "$tmp/out/html/_static/mermaid/elk"
 cp -R docs/requirements/vendor/layout-elk/{mermaid-layout-elk.esm.min.mjs,chunks,LICENSE*} "$tmp/out/html/_static/mermaid/elk/"

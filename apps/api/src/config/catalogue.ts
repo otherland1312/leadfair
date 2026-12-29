@@ -36,7 +36,7 @@ export const ENV_CATALOGUE: EnvGroup[] = [
   {
     title: "Edition and runtime",
     notes: [
-      "selfhosted: every feature, no licence checks. hosted: the LeadFair cloud service with Stripe billing, passes and seats.",
+      "selfhosted: every feature, no licence checks. hosted: the leadfair cloud service with Stripe billing, passes and seats.",
     ],
     vars: [
       { name: "EDITION", doc: "selfhosted (default) | hosted", example: "selfhosted" },

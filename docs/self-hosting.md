@@ -1,6 +1,6 @@
-# Self-hosting LeadFair
+# Self-hosting leadfair
 
-This page is for running LeadFair for your own organisation. For development on your machine see
+This page is for running leadfair for your own organisation. For development on your machine see
 [development.md](development.md). Every environment variable is listed and explained in
 [`.env.example`](../.env.example). This page names the ones you must decide on.
 
@@ -13,7 +13,7 @@ This page is for running LeadFair for your own organisation. For development on 
 | Worker (`apps/api/src/worker.ts`) | CRM push, extraction backfill, mail, webhook delivery, retention | can also run inside the API process |
 | PowerSync | streams the device-visible data to the phones | self-hosted container, configuration in `infra/powersync` |
 | Identity provider | staff sign-in for the console and the phone (OpenID Connect) | tested with Zitadel |
-| TLS reverse proxy | HTTPS for the API, the console and PowerSync | must set HSTS, LeadFair does not |
+| TLS reverse proxy | HTTPS for the API, the console and PowerSync | must set HSTS, leadfair does not |
 | Mail | double opt-in and follow-up mail from your domain | SMTP relay |
 | LLM | card reading | optional: without it, staff type or confirm the fields |
 
@@ -39,14 +39,14 @@ are hidden. `EDITION=hosted` turns on Stripe billing, seats and event passes. It
    database (`<LEADFAIR_DB>_sync`) that PowerSync reads and caps the WAL a replication slot may keep. Start PowerSync
    with `infra/powersync/powersync.yaml` and give the API and PowerSync the same `POWERSYNC_JWT_SECRET`.
 4. **Sign-in.** Set `AUTH_MODE=oidc`, `OIDC_ISSUER`, `OIDC_AUDIENCE` and `OIDC_CONSOLE_CLIENT_ID`. Booth staff can also
-   join an event with an invite link or a join QR code and get a LeadFair session without an account at the identity
+   join an event with an invite link or a join QR code and get a leadfair session without an account at the identity
    provider ([identity-zitadel.md](identity-zitadel.md) explains the threat model).
 5. **Public URLs.** Set `PUBLIC_API_URL` and `CONSOLE_PUBLIC_URL`. Both are required in production.
 6. **CRM.** Create OAuth apps at HubSpot and Salesforce (below) and set their client ids and secrets. Set
    `CRM_FALLBACK=none`, so leads wait until a workspace connects its CRM.
 7. **Mail.** Set `MAIL_PROVIDER=smtp-relay` with `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`,
    `SMTP_RELAY_ALLOWED_HOSTS` and `MAIL_FROM_ADDRESS` (the relay needs STARTTLS, for example Amazon SES SMTP in
-   `eu-central-1` or an EU mail provider). LeadFair signs with DKIM itself. Each workspace verifies its own sending
+   `eu-central-1` or an EU mail provider). leadfair signs with DKIM itself. Each workspace verifies its own sending
    domain with the DKIM, SPF and DMARC records the console shows.
 8. **LLM (optional).** `LLM_MODE=live` with `LLM_ENABLE_BEDROCK=true` uses Amazon Bedrock in `eu-central-1` through
    the AWS credential chain. The direct Anthropic route is for development and is refused in production for EU
@@ -62,14 +62,14 @@ the redirect URL `OAUTH_REDIRECT_URI`.
 
 - **HubSpot:** a public app with the scopes `oauth crm.objects.contacts.read crm.objects.contacts.write
   crm.objects.companies.read crm.objects.companies.write crm.schemas.contacts.read crm.schemas.companies.read`. Add
-  `crm.schemas.contacts.write crm.schemas.companies.write` so LeadFair can create its `leadfair_id` property, which
+  `crm.schemas.contacts.write crm.schemas.companies.write` so leadfair can create its `leadfair_id` property, which
   makes writes idempotent. Without it the push matches by search and waits for HubSpot's search index after a lost
   write before it creates again.
 - **Salesforce:** an External Client App or Connected App with the scopes `api refresh_token`, PKCE required. For
   idempotent upserts add a unique external-id text field `Leadfair_Id__c` to Lead, Contact and Account. Without it the
   push falls back to matching. Login hosts are limited to `login.salesforce.com`, `test.salesforce.com` and My Domains.
 
-After connecting, LeadFair writes a test record, reads it back and removes it. Leads captured before the connection go
+After connecting, leadfair writes a test record, reads it back and removes it. Leads captured before the connection go
 out in one batched backfill. Each mapped field has a policy: `fill_empty` (the default), `overwrite` or `never`.
 
 ## Limits

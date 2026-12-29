@@ -1,6 +1,6 @@
 # CRM connectors
 
-A connector moves a captured lead into one CRM. LeadFair ships two:
+A connector moves a captured lead into one CRM. leadfair ships two:
 
 | Package | CRM | Auth | Modes |
 |---|---|---|---|

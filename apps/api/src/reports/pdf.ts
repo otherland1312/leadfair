@@ -360,7 +360,7 @@ export function buildPdf(doc: PdfDoc): Buffer {
     "latin1",
   );
   const created = pdfDate(doc.createdAt ?? new Date());
-  const info = add(`<< /Title ${utf16(doc.title)} /Producer (LeadFair) /CreationDate (${created}) >>`);
+  const info = add(`<< /Title ${utf16(doc.title)} /Producer (leadfair) /CreationDate (${created}) >>`);
 
   const chunks: Buffer[] = [Buffer.from("%PDF-1.7\n%\xe2\xe3\xcf\xd3\n", "latin1")];
   let offset = chunks[0]!.length;

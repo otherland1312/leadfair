@@ -1,6 +1,6 @@
 # @leadfair/connector-hubspot
 
-Pushes LeadFair leads into HubSpot (CRM v3/v4 API). Server only.
+Pushes leadfair leads into HubSpot (CRM v3/v4 API). Server only.
 
 - **Objects:** contacts and companies (associated), notes as the conversation activity, optional deals.
 - **Auth:** an OAuth app (authorization code and refresh; HubSpot has no PKCE) or a private-app token.

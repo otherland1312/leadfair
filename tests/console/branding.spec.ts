@@ -1,7 +1,7 @@
 // US-124 console: the admin uploads the workspace logo (SVG light + PNG dark variant) and an accent colour; the
 // preview shows the phone header, the visitor consent screen, the console and a mail; the sidebar then shows the
-// customer logo with a small "via LeadFair"; a sign-in step after the workspace is known (the no-console gate of a
-// booth login) shows it too. Without a logo the LeadFair lockup stays.
+// customer logo with a small "via leadfair"; a sign-in step after the workspace is known (the no-console gate of a
+// booth login) shows it too. Without a logo the leadfair lockup stays.
 import { expect, test } from "@playwright/test";
 import { encodePng } from "../../apps/api/src/branding/png.ts";
 import { axe, call, login, shot, signIn, uid, watchConsole, workspace } from "./helpers.ts";
@@ -23,7 +23,7 @@ test("US-124/AC1 upload a logo (SVG + dark PNG) and an accent colour; the previe
   const problems = watchConsole(page);
   const ws = await workspace(request, `Kessler ${uid()}`);
   await signIn(page, ws.ownerEmail, { tenantId: ws.tenantId });
-  // before: the LeadFair lockup in the sidebar
+  // before: the leadfair lockup in the sidebar
   await expect(page.locator(".sidebar .brand svg.logo-lockup")).toBeVisible();
   await page.getByRole("link", { name: "Branding" }).click();
   await expect(page.getByRole("heading", { name: "Your logo" })).toBeVisible();
@@ -46,11 +46,11 @@ test("US-124/AC1 upload a logo (SVG + dark PNG) and an accent colour; the previe
   expect(b.workspace.light.width / b.workspace.light.height).toBeCloseTo(5, 0);
   const svg = await (await request.get(b.workspace.light.url)).text();
   expect(svg).not.toContain("script");
-  // the sidebar now shows the customer's logo (alt = company) with "via LeadFair"
+  // the sidebar now shows the customer's logo (alt = company) with "via leadfair"
   const side = page.getByTestId("sidebar-customer-logo");
   await expect(side).toBeVisible();
   await expect(side).toHaveAttribute("alt", /^Kessler /);
-  await expect(page.locator(".sidebar").getByTestId("via-leadfair")).toHaveText(/via LeadFair/);
+  await expect(page.locator(".sidebar").getByTestId("via-leadfair")).toHaveText(/via leadfair/);
   // the preview of the saved logo: phone header light + dark (dark variant), consent screen, console, mail (PNG)
   await expect(page.getByTestId("preview-app-dark").locator("img")).toHaveAttribute("src", b.workspace.dark.url);
   await expect(page.getByTestId("preview-mail").locator("img")).toHaveAttribute("src", b.workspace.light.png.url);
@@ -79,7 +79,7 @@ test("US-124/AC1 upload a logo (SVG + dark PNG) and an accent colour; the previe
   expect(problems).toEqual([]);
 });
 
-test("US-124/AC3 the sidebar and a sign-in step after the workspace is known show the customer logo with a small 'via LeadFair'", async ({
+test("US-124/AC3 the sidebar and a sign-in step after the workspace is known show the customer logo with a small 'via leadfair'", async ({
   page,
   request,
   browser,

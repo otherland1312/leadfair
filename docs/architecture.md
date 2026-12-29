@@ -1,6 +1,6 @@
 # Architecture
 
-LeadFair is a TypeScript monorepo (pnpm workspaces, Turborepo). The server is one Node process type that runs the API
+leadfair is a TypeScript monorepo (pnpm workspaces, Turborepo). The server is one Node process type that runs the API
 and, optionally, the job worker. All state lives in Postgres. The phone app keeps its own encrypted copy of what it
 needs and works without a connection.
 
@@ -46,7 +46,7 @@ needs and works without a connection.
 ## Tenancy and security
 
 - Every row carries `tenant_id`. The app role has no `BYPASSRLS`. Cross-tenant tests probe every route.
-- Secrets that LeadFair stores (CRM tokens, webhook secrets, second-factor seeds, signing keys) are sealed with per
+- Secrets that leadfair stores (CRM tokens, webhook secrets, second-factor seeds, signing keys) are sealed with per
   workspace keys derived from one master key ([ADR-031](adr/031-per-tenant-keys-and-sealed-secrets.md)).
 - Outbound HTTP (CRM, badge providers, webhooks) goes through an egress guard that refuses private addresses and pins
   DNS ([ADR-030](adr/030-egress-guard.md)).

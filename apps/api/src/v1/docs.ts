@@ -96,7 +96,7 @@ ${body ? `<p><b>body</b> (${esc(body[0])}): ${schemaText(body[1].schema)}</p>` :
     .join("");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeadFair API ${esc(spec.info.version)}</title>
+<title>leadfair API ${esc(spec.info.version)}</title>
 <style>
 :root{--bg:#fff;--fg:#1b1f24;--mut:#59636e;--line:#d8dee4;--code:#f3f5f7;--acc:#0b5cad}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e6e9ec;--mut:#9aa4ae;--line:#2a3138;--code:#1a1f25;--acc:#6cb0f5}}
@@ -106,7 +106,7 @@ a{color:var(--acc)}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{
 .op,.schema{border-top:1px solid var(--line);padding:8px 0}.d{color:var(--mut)}.m{font:600 12px ui-monospace,monospace;padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
 .props{margin:2px 0;padding-left:18px}nav a{margin-right:10px}
 </style></head><body>
-<h1>LeadFair API <small>${esc(spec.info.version)}</small></h1>
+<h1>leadfair API <small>${esc(spec.info.version)}</small></h1>
 <p>${esc(spec.info.description)}</p>
 <p>Machine-readable: <a href="/v1/openapi.json">/v1/openapi.json</a> (OpenAPI 3.1).</p>
 <nav>${tags.map((t) => `<a href="#tag-${esc(t.name)}">${esc(t.name)}</a>`).join("")}<a href="#webhooks">webhooks (outbound)</a><a href="#schemas">schemas</a></nav>

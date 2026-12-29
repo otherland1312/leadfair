@@ -12,7 +12,7 @@ export const pushEn = {
   "push.switch.a11y": "{kind}: {state}",
   "push.permission.on": "Notifications are allowed on this phone.",
   "push.permission.off": "Notifications are not allowed yet: nothing reaches you while the app is closed.",
-  "push.permission.denied": "Notifications are blocked for LeadFair in the phone's settings.",
+  "push.permission.denied": "Notifications are blocked for leadfair in the phone's settings.",
   "push.permission.allow": "Allow notifications",
   "push.permission.open": "Open phone settings",
   "push.action.onmyway": "On my way",

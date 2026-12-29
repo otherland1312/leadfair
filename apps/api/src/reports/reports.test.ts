@@ -186,12 +186,12 @@ test("US-352/AC1 layout: one A4 page even with 60 top conversations and per-pers
   assert.equal((s.match(/\/Type \/Page /g) ?? []).length, 1);
   const runs = pdfTextRuns(pdf);
   assert.ok(
-    runs.some((r) => /^\+ \d+ weitere in LeadFair \(Leads\)$/.test(r)),
+    runs.some((r) => /^\+ \d+ weitere in leadfair \(Leads\)$/.test(r)),
     "the overflow is counted, not cut silently",
   );
   assert.ok(runs.some((r) => r.startsWith("Je Person")));
   assert.ok(runs.includes("Muster AG"), "no logo: the workspace name");
-  assert.ok(runs.includes("via LeadFair"));
+  assert.ok(runs.includes("via leadfair"));
   for (const m of s.matchAll(/ ([\d.]+) ([\d.-]+) Td /g)) {
     const [x, y] = [Number(m[1]), Number(m[2])];
     assert.ok(x >= 40 && x <= 560 && y >= 20 && y <= 842, `text at ${x},${y}`);
@@ -450,7 +450,7 @@ test("US-352/AC3 top conversations: customers first, then by score, then by name
     ),
   );
   assert.ok(
-    runs.some((r) => /^\+ \d+ weitere in LeadFair \(Leads\)$/.test(r)),
+    runs.some((r) => /^\+ \d+ weitere in leadfair \(Leads\)$/.test(r)),
     runs.join("|"),
   );
 });

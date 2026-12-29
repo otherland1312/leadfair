@@ -1,13 +1,13 @@
 # @leadfair/connector-salesforce
 
-Pushes LeadFair leads into Salesforce (REST API). Server only.
+Pushes leadfair leads into Salesforce (REST API). Server only.
 
 - **Modes:** Lead, or Contact + Account. Composite API for the create chain (Account, Contact, Task in one
   all-or-nothing call), sObject Collections for batches.
 - **Auth:** OAuth 2.0 web-server flow with PKCE, refresh on 401. Login hosts: `login.salesforce.com`,
   `test.salesforce.com` (sandboxes) or the org's My Domain (`*.my.salesforce.com`). Every other host is refused,
   for the login URL and for the instance URL of each token answer.
-- **Duplicates:** LeadFair's scored matching first. Salesforce duplicate-rule answers (`DUPLICATES_DETECTED`) are
+- **Duplicates:** leadfair's scored matching first. Salesforce duplicate-rule answers (`DUPLICATES_DETECTED`) are
   scored too and end as a link or a review item, never as a blind bypass.
 - **Idempotency:** upsert by the external-id field `Leadfair_Id__c` when the org has it; otherwise the sync journal
   finds records again by match keys and the Task by its marker.

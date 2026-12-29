@@ -1,4 +1,4 @@
-# Self-hosted LeadFair, production-like: one host, TLS from Caddy, OIDC sign-in, no dev login.
+# Self-hosted leadfair, production-like: one host, TLS from Caddy, OIDC sign-in, no dev login.
 # Only the reverse proxy listens on public ports; everything else is on the internal network or on
 # 127.0.0.1 (for backups and debugging). See deploy/README.md for the first start.
 #   cd deploy && cp env.example .env && $EDITOR .env      domains, OIDC, CRM apps, mail

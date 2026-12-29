@@ -1,4 +1,4 @@
-// The lead list, titled with the LeadFair logo lockup (brand.md; the event is the subtitle) (flow c): the end-of-day verdict pinned on top (US-331) in a reserved slot; offline it says
+// The lead list, titled with the leadfair logo lockup (brand.md; the event is the subtitle) (flow c): the end-of-day verdict pinned on top (US-331) in a reserved slot; offline it says
 // the banner's sentence, never pushing the list (US-207 AC2/AC3); "Type in" / "No scan" as labelled entries
 // (US-213, US-206); today's unfinished conversations as a sheet (US-211); "Needs you" grouped on top with
 // "needs 2 answers" rows opening at the missing step (US-303); card thumbnails and provisional names;

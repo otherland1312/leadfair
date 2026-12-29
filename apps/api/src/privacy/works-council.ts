@@ -15,11 +15,11 @@ export async function perPersonEnabled(q: Queryable, tenantId: string): Promise<
 
 const INFO = {
   de: {
-    title: "Statistiken in LeadFair: Hinweise für Betriebsrat und Datenschutz",
+    title: "Statistiken in leadfair: Hinweise für Betriebsrat und Datenschutz",
     body: [
       [
-        "Was zählt LeadFair?",
-        "LeadFair zählt Gespräche einer Messe: gesamt, heute, nach Kontaktart, Einschätzung (A/B/C), Quelle, offene Zusagen, ohne Zuständigen und im CRM.",
+        "Was zählt leadfair?",
+        "leadfair zählt Gespräche einer Messe: gesamt, heute, nach Kontaktart, Einschätzung (A/B/C), Quelle, offene Zusagen, ohne Zuständigen und im CRM.",
       ],
       [
         "Standard: nur Teamzahlen",
@@ -34,18 +34,18 @@ const INFO = {
         "Jedes Ein- und Ausschalten steht mit Person, Zeit und Notiz im Prüfprotokoll des Arbeitsbereichs.",
       ],
       [
-        "Keine Leistungsbewertung durch LeadFair",
-        "LeadFair bildet keine Ranglisten und bewertet keine Personen. Die Einschätzung A/B/C bezieht sich auf den Kontakt, nicht auf das Standpersonal.",
+        "Keine Leistungsbewertung durch leadfair",
+        "leadfair bildet keine Ranglisten und bewertet keine Personen. Die Einschätzung A/B/C bezieht sich auf den Kontakt, nicht auf das Standpersonal.",
       ],
       ["Ansprechpartner", "Fragen beantwortet die oder der Datenschutzbeauftragte Ihres Unternehmens."],
     ],
   },
   en: {
-    title: "Statistics in LeadFair: notes for the works council and data protection",
+    title: "Statistics in leadfair: notes for the works council and data protection",
     body: [
       [
-        "What does LeadFair count?",
-        "LeadFair counts the conversations of an event: total, today, by contact type, rating (A/B/C), source, open promises, unassigned and in the CRM.",
+        "What does leadfair count?",
+        "leadfair counts the conversations of an event: total, today, by contact type, rating (A/B/C), source, open promises, unassigned and in the CRM.",
       ],
       [
         "Default: team numbers only",
@@ -57,8 +57,8 @@ const INFO = {
       ],
       ["Traceable", "Every change of the switch is in the workspace audit log with person, time and note."],
       [
-        "No performance rating by LeadFair",
-        "LeadFair builds no rankings and rates no people. The A/B/C rating is about the contact, not the booth staff.",
+        "No performance rating by leadfair",
+        "leadfair builds no rankings and rates no people. The A/B/C rating is about the contact, not the booth staff.",
       ],
       ["Contact", "Your company's data protection officer answers questions."],
     ],

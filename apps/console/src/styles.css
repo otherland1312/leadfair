@@ -46,13 +46,13 @@ code { font-family: var(--lc-font-family-mono); font-size: var(--lc-type-console
    ~900 px the profile link at the foot was out of reach, console e2e US-125 at 1280x860) */
 .sidebar-inner { display: flex; flex-direction: column; padding: var(--lc-space-5) var(--lc-space-4); gap: var(--lc-space-5); position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: var(--lc-space-2); padding: 0 var(--lc-space-2); }
-/* LeadFair logo (docs/design/brand.md): colours from the theme's logo roles; height sets the size, width follows */
+/* leadfair logo (docs/design/brand.md): colours from the theme's logo roles; height sets the size, width follows */
 .logo { display: block; height: var(--lc-space-8); width: auto; flex: none; }
 .logo-stroke { stroke: var(--lc-color-logo-ink); }
 .logo-ink { fill: var(--lc-color-logo-ink); }
 .logo-accent { fill: var(--lc-color-logo-accent); }
 .auth-logo { height: var(--lc-space-10); }
-/* US-124: the customer's logo (img, alt = company) with a small "via LeadFair"; on dark themes without a dark
+/* US-124: the customer's logo (img, alt = company) with a small "via leadfair"; on dark themes without a dark
    variant the light logo sits on a white plate (brand.icon-bg) so it stays legible */
 .cust-brand { display: grid; gap: var(--lc-space-1); justify-items: start; min-width: 0; max-width: 100%; }
 .cust-logo-box { display: inline-flex; align-items: center; max-width: 100%; }

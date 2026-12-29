@@ -441,7 +441,7 @@ describe("key-account delivery", () => {
       tx.q("delete from booth_signal where tenant_id = $1 and kind = 'key_account'", [ws.tenantId]),
     );
 
-  test("US-229/AC3 the e-mail to an owner outside LeadFair: no sign-in link; the colleague's name, phone and Teams; booth and event; the visitor only as the company", async () => {
+  test("US-229/AC3 the e-mail to an owner outside leadfair: no sign-in link; the colleague's name, phone and Teams; booth and event; the visitor only as the company", async () => {
     const before = mail.sent.length;
     const p = await capture("Petra Kunde AG", "einkauf@petra-kunde.example");
     const m = (await h.until(

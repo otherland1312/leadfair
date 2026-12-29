@@ -105,7 +105,7 @@ export const DEFAULT_TEAMS_POLICY: TeamsPolicy = {
 };
 
 /**
- * Key-account owner who is not a LeadFair member (US-229: the CRM owner). The booth signals take it
+ * Key-account owner who is not a leadfair member (US-229: the CRM owner). The booth signals take it
  * from their 24 h owner cache;
  * until then a key-account card names the owner only when the signal's recipient is a member.
  */
@@ -975,7 +975,7 @@ export class TeamsService {
     let n = 0;
     for (const to of claim.to) {
       await this.d.mail.send({
-        from: { name: "LeadFair", address: this.d.mailFrom ?? "no-reply@leadfair.local" },
+        from: { name: "leadfair", address: this.d.mailFrom ?? "no-reply@leadfair.local" },
         to,
         subject: m.subject,
         text: m.text,
@@ -1009,24 +1009,24 @@ export function warnMailText(c: {
   const owner = c.owner ? c.owner.replace(/[\r\n]+/g, " ").slice(0, 200) : null;
   const gone = c.code === "http_404" || c.code === "http_410";
   const en = [
-    `LeadFair paused the Teams channel "${name}" because ${c.code === "failures" ? "the last cards failed several times in a row" : gone ? "the flow no longer exists (it was deleted)" : "the flow refused the card (it is turned off, or the person who created it lost access)"}. Booth cards are not posted to Teams until it works again.`,
-    owner ? `The flow belongs to: ${owner}.` : "LeadFair does not know whose flow it is (no flow owner entered).",
+    `leadfair paused the Teams channel "${name}" because ${c.code === "failures" ? "the last cards failed several times in a row" : gone ? "the flow no longer exists (it was deleted)" : "the flow refused the card (it is turned off, or the person who created it lost access)"}. Booth cards are not posted to Teams until it works again.`,
+    owner ? `The flow belongs to: ${owner}.` : "leadfair does not know whose flow it is (no flow owner entered).",
     c.waiting
       ? `${c.waiting === 1 ? "1 card is" : `${c.waiting} cards are`} waiting; cards older than ${c.hours} hours are dropped.`
       : `New cards wait up to ${c.hours} hours, then they are dropped.`,
-    `Fix: ${gone ? "create the flow again with a team or service account and replace the URL" : "open the flow in Teams (Workflows) and turn it on; if the person who created it has left, ask your Microsoft 365 admin to give the flow a new owner (Power Platform admin center), or create it again with a service account"}, then send a test card in ${c.link ?? "the LeadFair console (Teams)"}.`,
+    `Fix: ${gone ? "create the flow again with a team or service account and replace the URL" : "open the flow in Teams (Workflows) and turn it on; if the person who created it has left, ask your Microsoft 365 admin to give the flow a new owner (Power Platform admin center), or create it again with a service account"}, then send a test card in ${c.link ?? "the leadfair console (Teams)"}.`,
   ].join("\n");
   const de = [
-    `LeadFair hat den Teams-Kanal "${name}" pausiert, weil ${c.code === "failures" ? "die letzten Karten mehrmals hintereinander fehlschlugen" : gone ? "der Flow nicht mehr existiert (gelöscht)" : "der Flow die Karte ablehnt (ausgeschaltet, oder die Person, die ihn angelegt hat, hat keinen Zugriff mehr)"}. Bis er wieder funktioniert, kommen keine Messe-Karten in Teams an.`,
-    owner ? `Der Flow gehört: ${owner}.` : "LeadFair weiß nicht, wem der Flow gehört (kein Flow-Besitzer eingetragen).",
+    `leadfair hat den Teams-Kanal "${name}" pausiert, weil ${c.code === "failures" ? "die letzten Karten mehrmals hintereinander fehlschlugen" : gone ? "der Flow nicht mehr existiert (gelöscht)" : "der Flow die Karte ablehnt (ausgeschaltet, oder die Person, die ihn angelegt hat, hat keinen Zugriff mehr)"}. Bis er wieder funktioniert, kommen keine Messe-Karten in Teams an.`,
+    owner ? `Der Flow gehört: ${owner}.` : "leadfair weiß nicht, wem der Flow gehört (kein Flow-Besitzer eingetragen).",
     c.waiting
       ? `${c.waiting === 1 ? "1 Karte wartet" : `${c.waiting} Karten warten`}; Karten, die älter als ${c.hours} Stunden sind, werden verworfen.`
       : `Neue Karten warten bis zu ${c.hours} Stunden, dann werden sie verworfen.`,
     `Lösung: ${gone ? "den Flow mit einem Team- oder Dienstkonto neu anlegen und die URL ersetzen" : "den Flow in Teams (Workflows) öffnen und einschalten; wenn die Person, die ihn angelegt hat, gegangen ist, die Microsoft-365-Administration bitten, dem Flow einen neuen Besitzer zu geben (Power Platform Admin Center), oder ihn mit einem Dienstkonto neu anlegen"}, dann in ${c.link ?? "der leadfair-Konsole (Teams)"} eine Testkarte senden.`,
   ].join("\n");
   return c.lang === "de"
-    ? { subject: `LeadFair: Teams-Kanal "${name}" ist pausiert / is paused`, text: `${de}\n\n${en}` }
-    : { subject: `LeadFair: Teams channel "${name}" is paused / ist pausiert`, text: `${en}\n\n${de}` };
+    ? { subject: `leadfair: Teams-Kanal "${name}" ist pausiert / is paused`, text: `${de}\n\n${en}` }
+    : { subject: `leadfair: Teams channel "${name}" is paused / ist pausiert`, text: `${en}\n\n${de}` };
 }
 
 /** The SignalChannel adapter: one card per Teams channel that wants this kind. */

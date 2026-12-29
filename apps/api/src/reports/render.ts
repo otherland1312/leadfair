@@ -1,5 +1,5 @@
 // US-352/AC1, AC5: the one-page management report as PDF (German by default, English on request). Board-ready and
-// neutral: the customer's logo top left, the 'via LeadFair' mark top right, numbers before anything
+// neutral: the customer's logo top left, the 'via leadfair' mark top right, numbers before anything
 // else, one A4 page. The console page (apps/console/src/pages/report.tsx) shows the same figures with the same
 // formatting rules (fmt below); tests/console/report.spec.ts compares the two.
 import type { Figures, Label, PersonRow, PreviousEvent } from "./figures.ts";
@@ -120,7 +120,7 @@ const T = {
     created: "Erstellt",
     device: "Gerät",
     formerMember: "Ehemaliges Mitglied",
-    moreIn: "weitere in LeadFair (Leads)",
+    moreIn: "weitere in leadfair (Leads)",
     scoreNote: "Score = Punkte aus den Antworten des Fragebogens, 0–100 (Einschätzung für diese Messe ausgeschaltet).",
     empty: "Noch keine Gespräche auf dieser Messe. Der Bericht füllt sich, während das Team erfasst.",
     vs: "ggü.",
@@ -165,7 +165,7 @@ const T = {
     created: "Created",
     device: "Device",
     formerMember: "Former member",
-    moreIn: "more in LeadFair (Leads)",
+    moreIn: "more in leadfair (Leads)",
     scoreNote: "Score = points from the questionnaire answers, 0–100 (rating switched off for this event).",
     empty: "No conversations at this event yet. The report fills as the team captures.",
     vs: "vs",
@@ -266,7 +266,7 @@ export function renderReportPdf(
   const W = R - L;
   const BOTTOM = A4.height - 56;
 
-  // ---- header: customer logo (or name) left, 'via LeadFair' right ----
+  // ---- header: customer logo (or name) left, 'via leadfair' right ----
   const images: Record<string, PdfImage> = {};
   if (meta.logo) {
     const maxH = 36;
@@ -280,7 +280,7 @@ export function renderReportPdf(
     images.Logo = meta.logo;
     p.image("Logo", L, 40 + (maxH - h) / 2, w, h);
   } else p.text(L, 64, fit(meta.company, 14, W - 120, true), { size: 14, bold: true, color: INK });
-  p.text(R, 62, "via LeadFair", { size: 8, color: MUTED, align: "right" });
+  p.text(R, 62, "via leadfair", { size: 8, color: MUTED, align: "right" });
   p.line(L, 86, R, 86, { color: RULE, width: 0.75 });
 
   // ---- title ----
@@ -541,7 +541,7 @@ function footer(
 ) {
   p.line(L, A4.height - 40, R, A4.height - 40, { color: RULE });
   if (!f.perPerson) p.text(L, A4.height - 28, fit(t.teamOnly, 7.5, W - 170), { size: 7.5, color: MUTED });
-  p.text(R, A4.height - 28, `${t.created} ${fmt.dateTime(meta.generatedAt, lang, meta.timeZone)} · LeadFair`, {
+  p.text(R, A4.height - 28, `${t.created} ${fmt.dateTime(meta.generatedAt, lang, meta.timeZone)} · leadfair`, {
     size: 7.5,
     color: MUTED,
     align: "right",

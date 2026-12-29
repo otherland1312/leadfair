@@ -1,12 +1,13 @@
 # GitHub Pages: the start page (docs/site) at the top, and the requirements, test cases, user stories and decisions
-# (docs/requirements/*.sdoc) as web pages in the folder requirements/.
+# (docs/requirements/*.sdoc) as web pages in the folder requirements/. The acceptance criteria list the tests that
+# cite them, so a change to a test also renders the pages again.
 name: Requirements
 on:
   push:
     branches: [main]
-    paths: ["docs/requirements/**", "docs/site/**", "docs/screenshots/**", "docs/img/**", "packages/design-tokens/brand/**", "package.json", ".github/workflows/requirements.yml"]
+    paths: ["docs/requirements/**", "docs/site/**", "docs/screenshots/**", "docs/img/**", "packages/design-tokens/brand/**", "package.json", ".github/workflows/requirements.yml", "tools/trace/**", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "apps/mobile/e2e/**"]
   pull_request:
-    paths: ["docs/requirements/**", "docs/site/**", "docs/screenshots/**", "docs/img/**", "packages/design-tokens/brand/**", "package.json", ".github/workflows/requirements.yml"]
+    paths: ["docs/requirements/**", "docs/site/**", "docs/screenshots/**", "docs/img/**", "packages/design-tokens/brand/**", "package.json", ".github/workflows/requirements.yml", "tools/trace/**", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "apps/mobile/e2e/**"]
   workflow_dispatch:
 
 permissions:

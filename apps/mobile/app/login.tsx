@@ -345,11 +345,11 @@ export default function Login() {
         <PressableBase
           testID="login-version"
           size="min"
-          accessibilityLabel={`LeadFair ${APP_VERSION}`}
+          accessibilityLabel={`leadfair ${APP_VERSION}`}
           onPress={() => setTaps((n) => n + 1)}
           style={{ alignSelf: "center" }}
         >
-          <Text style={{ ...typeRole(t, "support"), color: t.color.muted }}>LeadFair {APP_VERSION}</Text>
+          <Text style={{ ...typeRole(t, "support"), color: t.color.muted }}>leadfair {APP_VERSION}</Text>
         </PressableBase>
       </ScrollView>
     </Screen>

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "LeadFair",
+    "name": "leadfair",
     "slug": "leadfair",
     "scheme": "leadfair",
     "version": "0.1.0",
@@ -61,7 +61,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "LeadFair uses the camera to scan business cards, badges and QR codes.",
+          "cameraPermission": "leadfair uses the camera to scan business cards, badges and QR codes.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }

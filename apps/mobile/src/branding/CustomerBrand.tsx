@@ -1,7 +1,7 @@
 // Customer branding on the phone (US-124): the event's effective logo (synced, contract 1.5) downloaded once per
 // version into the app's storage and shown from there (offline too); the accent colour applied in the current theme
 // only where it passes the token contrast pairs (@leadfair/design-tokens/accent, the same gate as API and console).
-// Without a logo, or before its file is on the phone, the LeadFair logo stays. Mounted once under the PowerSync
+// Without a logo, or before its file is on the phone, the leadfair logo stays. Mounted once under the PowerSync
 // context (app/_layout.tsx); screens read it with useCustomerBrand() (null outside, e.g. the design gallery).
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Image } from "react-native";

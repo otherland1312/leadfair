@@ -99,7 +99,7 @@ export const importDe: Record<keyof typeof importEn, string> = {
   "imp.download": "Ergebnis herunterladen (CSV)",
   "imp.undo": "Import rückgängig machen (bis {when})",
   "imp.undoConfirm":
-    "Rückgängig entfernt {created, plural, one {das neue Gespräch} other {die # neuen Gespräche}} aus LeadFair und von den Telefonen (außer bereits bearbeiteten) und gibt {filled, plural, one {dem ergänzten Gespräch seine} other {den # ergänzten Gesprächen ihre}} früheren Werte zurück. Werte, die schon ans CRM gingen, bleiben dort.",
+    "Rückgängig entfernt {created, plural, one {das neue Gespräch} other {die # neuen Gespräche}} aus leadfair und von den Telefonen (außer bereits bearbeiteten) und gibt {filled, plural, one {dem ergänzten Gespräch seine} other {den # ergänzten Gesprächen ihre}} früheren Werte zurück. Werte, die schon ans CRM gingen, bleiben dort.",
   "imp.undoYes": "Import rückgängig machen",
   "imp.undone":
     "Rückgängig: {removed, plural, one {1 neues Gespräch entfernt} other {# neue Gespräche entfernt}}, {restored} wiederhergestellt.",

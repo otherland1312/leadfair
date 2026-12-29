@@ -1,6 +1,6 @@
 [DOCUMENT]
 MID: 4c1f0d7e2a9b4e51b6f3a8d2c7e90004
-TITLE: LeadFair product decisions
+TITLE: leadfair product decisions
 OPTIONS:
   VIEW_STYLE: Table
   NODE_IN_TOC: True
@@ -188,9 +188,9 @@ sync, remote push follows.
 
 [DECISION]
 UID: D34
-TITLE: The "via LeadFair" mark stays
+TITLE: The "via leadfair" mark stays
 STATEMENT: >>>
-Wherever a customer logo is shown, the "via LeadFair" mark stays and cannot be removed for now.
+Wherever a customer logo is shown, the "via leadfair" mark stays and cannot be removed for now.
 <<<
 
 [DECISION]

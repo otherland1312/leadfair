@@ -96,7 +96,7 @@ export const importEn = {
   "imp.download": "Download the result (CSV)",
   "imp.undo": "Undo import (until {when})",
   "imp.undoConfirm":
-    "Undo removes the {created, plural, one {new conversation} other {# new conversations}} from LeadFair and the phones (except ones your team worked on since) and gives the {filled, plural, one {filled conversation its} other {# filled conversations their}} earlier values back. Values already sent to the CRM stay there.",
+    "Undo removes the {created, plural, one {new conversation} other {# new conversations}} from leadfair and the phones (except ones your team worked on since) and gives the {filled, plural, one {filled conversation its} other {# filled conversations their}} earlier values back. Values already sent to the CRM stay there.",
   "imp.undoYes": "Undo the import",
   "imp.undone":
     "Undone: {removed, plural, one {1 new conversation removed} other {# new conversations removed}}, {restored} restored.",

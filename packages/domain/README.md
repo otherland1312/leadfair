@@ -1,6 +1,6 @@
 # @leadfair/domain
 
-The shared vocabulary of LeadFair as [zod](https://zod.dev) schemas: one definition for the API contract, the
+The shared vocabulary of leadfair as [zod](https://zod.dev) schemas: one definition for the API contract, the
 sync payloads, the phone app and the server (ADR-001). Platform-free, no dependencies besides zod.
 
 | Area | Schemas and types |

@@ -1,8 +1,8 @@
 // US-315: remove junk and test conversations in the console. The conversation goes from the grid,
 // the phones (tombstone: the sync projection drops it) and the analytics; its personal values are erased
 // (privacy/erasure.ts eraseLead, without suppressing the address). In the CRM, the admin may delete what
-// LeadFair wrote for it: the activity, update notes and note entries always; the contact only when no other
-// conversation shares the record and LeadFair created it (no CRM data from before). The dialog names the
+// leadfair wrote for it: the activity, update notes and note entries always; the contact only when no other
+// conversation shares the record and leadfair created it (no CRM data from before). The dialog names the
 // case before anything happens.
 import type { Queryable, Tx } from "@leadfair/db";
 import type { JobRunner } from "@leadfair/jobs";
@@ -13,9 +13,9 @@ export type DeleteCase =
   | "not_in_crm"
   /** in the CRM; the contact record also belongs to another conversation */
   | "contact_shared"
-  /** in the CRM; the record existed before LeadFair (only added to it) */
+  /** in the CRM; the record existed before leadfair (only added to it) */
   | "contact_existing"
-  /** in the CRM; LeadFair created the record and nothing else refers to it */
+  /** in the CRM; leadfair created the record and nothing else refers to it */
   | "contact_ours";
 
 export interface DeletePreview {
@@ -25,7 +25,7 @@ export interface DeletePreview {
   crm: string | null;
   /** other live conversations on the same CRM record */
   others: number;
-  /** activity / notes / deal objects LeadFair wrote for this conversation */
+  /** activity / notes / deal objects leadfair wrote for this conversation */
   written: number;
 }
 
@@ -79,7 +79,7 @@ export async function deleteCaseOf(q: Queryable, tenantId: string, leadId: strin
 
 /**
  * Delete one conversation inside the caller's transaction. `crm = "delete_written"` queues the CRM objects
- * LeadFair wrote (and the contact in case contact_ours) for deletion through the connector; "keep" leaves
+ * leadfair wrote (and the contact in case contact_ours) for deletion through the connector; "keep" leaves
  * the CRM untouched.
  */
 export async function deleteConversation(

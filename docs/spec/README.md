@@ -39,4 +39,4 @@ Requirement ids (REQ-F-nnn, REQ-NF-nnn) refer to the requirements registry in `r
 
 Keep the number of an existing spec. A new component gets the next free number, a file `SPEC-NN-short-slug.md` whose first line is exactly `# SPEC-NN: Title`, and a row in this table. If code or tests cite the new id, add it to `requirements/ids.json`.
 
-Experience goals for both apps (how using LeadFair must feel, ids `XG-*`): [experience-goals.md](experience-goals.md).
+Experience goals for both apps (how using leadfair must feel, ids `XG-*`): [experience-goals.md](experience-goals.md).

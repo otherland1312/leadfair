@@ -1,5 +1,5 @@
 // Customer branding in the console (US-124): the workspace's own logo in the sidebar and on the sign-in steps
-// after the workspace is known, with a small "via LeadFair" mark; the accent colour applied per theme only where it
+// after the workspace is known, with a small "via leadfair" mark; the accent colour applied per theme only where it
 // passes the token contrast pairs (@leadfair/design-tokens/accent, the same gate as the API and the phone).
 // The logo follows the theme: the dark variant on dark themes, or the light logo on a white plate when there is none.
 import { useEffect, useState } from "react";
@@ -77,7 +77,7 @@ export function logoForTheme(logo: BrandLogo, mode: ThemeMode): { file: LogoFile
   return { file: logo.light, plate: false };
 }
 
-/** The small "via LeadFair" mark next to a customer logo. */
+/** The small "via leadfair" mark next to a customer logo. */
 export function ViaLeadfair({ label }: { label: string }) {
   return (
     <span className="via-leadfair" data-testid="via-leadfair">
@@ -88,7 +88,7 @@ export function ViaLeadfair({ label }: { label: string }) {
 }
 
 /**
- * The customer logo (img, alt = company name) with "via LeadFair", or the LeadFair lockup when the workspace has no
+ * The customer logo (img, alt = company name) with "via leadfair", or the leadfair lockup when the workspace has no
  * logo. `mode` forces a theme (the preview); otherwise the current one.
  */
 export function CustomerLogo({

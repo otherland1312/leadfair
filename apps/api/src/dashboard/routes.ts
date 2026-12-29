@@ -532,9 +532,9 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
       eventId: ev.id,
       source: "manual",
       contact: {
-        firstName: "LeadFair",
+        firstName: "leadfair",
         lastName: "Test lead",
-        company: "LeadFair test",
+        company: "leadfair test",
         email: `test-lead+${randomUUID().slice(0, 8)}@example.org`,
       },
       answers: sampleAnswers(ev.questionnaire),

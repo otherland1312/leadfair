@@ -135,7 +135,7 @@ describe("US-412 MFA for owners and admins", () => {
     assert.deepEqual([blocked.status, blocked.json.error], [403, "mfa_required"]);
     const e = await h.call("POST", "/api/auth/mfa/enrol", { token: s.token });
     assert.equal(e.status, 200, e.text);
-    assert.match(e.json.otpauth, /^otpauth:\/\/totp\/LeadFair:/);
+    assert.match(e.json.otpauth, /^otpauth:\/\/totp\/leadfair:/);
     const secret = fromBase32(e.json.secret);
     assert.equal(
       (

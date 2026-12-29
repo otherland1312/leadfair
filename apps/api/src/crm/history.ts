@@ -1,6 +1,6 @@
 // US-334: the CRM history of a lead in plain sentences ("created contact, linked company Kessler
 // Antriebe, filled 4 empty fields"). Built from the lead.synced audit entries. AC2: no internal
-// identifier ever reaches the text (no CRM ids, no LeadFair ids, no error codes); company names come
+// identifier ever reaches the text (no CRM ids, no leadfair ids, no error codes); company names come
 // from the lead itself.
 
 import { crmDisplayName } from "./connectors.ts";

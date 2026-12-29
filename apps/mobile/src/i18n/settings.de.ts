@@ -8,7 +8,7 @@ export const settingsDe: Record<keyof typeof settingsEn, string> = {
   "settings.lastsync": "Letzter Sync {time}",
   "settings.never": "Noch nicht synchronisiert",
   "settings.device": "Gerät {id}",
-  "settings.via": "via LeadFair: diese App ist LeadFair, im Auftritt Ihres Unternehmens",
+  "settings.via": "via leadfair: diese App ist leadfair, im Auftritt Ihres Unternehmens",
   "settings.signout": "Abmelden",
   "settings.language": "Sprache",
   "settings.queue": "{n} Änderungen warten auf Upload",

@@ -41,12 +41,12 @@ test("brand: the mail logo URL comes from config (BRAND_ASSET_URL, else the cons
   const img = mailLogoImg({ base: "https://app.leadfair.example/brand" });
   assert.match(
     img,
-    /^<img src="https:\/\/app\.leadfair\.example\/brand\/leadfair-mail\.png" width="131" height="40" alt="LeadFair"/,
+    /^<img src="https:\/\/app\.leadfair\.example\/brand\/leadfair-mail\.png" width="131" height="40" alt="leadfair"/,
   );
   assert.doesNotMatch(img, /\?/);
 });
 
-test("brand: sign-in link and invite mails open with the logo (absolute URL, alt LeadFair); the text part has no image", () => {
+test("brand: sign-in link and invite mails open with the logo (absolute URL, alt leadfair); the text part has no image", () => {
   const link = linkMail("https://app.example/l/tok", 15, "en");
   const invite = inviteMail(
     {
@@ -63,7 +63,7 @@ test("brand: sign-in link and invite mails open with the logo (absolute URL, alt
   for (const m of [link, invite]) {
     assert.match(
       m.html,
-      /<body[^>]*><div[^>]*><img src="https?:\/\/[^"]+\/brand\/leadfair-mail\.png"[^>]* alt="LeadFair"/,
+      /<body[^>]*><div[^>]*><img src="https?:\/\/[^"]+\/brand\/leadfair-mail\.png"[^>]* alt="leadfair"/,
     );
     assert.doesNotMatch(m.text, /leadfair-mail|<img/);
   }
@@ -85,20 +85,20 @@ test("brand: visitor mails (DOI, notice) carry the logo small at the end only: t
     unsubscribeUrl: "https://x/u",
   };
   for (const html of [doiMail(v, "en").html, noticeMail(v, "de").html]) {
-    const at = html.indexOf('alt="LeadFair"');
+    const at = html.indexOf('alt="leadfair"');
     assert.ok(at > html.indexOf("Erika"), "logo after the body");
-    assert.match(html, /height="24" alt="LeadFair"/);
+    assert.match(html, /height="24" alt="leadfair"/);
     assert.equal(html.match(/<img /g)?.length, 1);
   }
 });
 
 test("brand: link landing page shows the inline lockup (white in dark mode); public pages a small fixed-colour logo", () => {
   const page = landingPage("leadfair://login?link=x", { playStore: "https://p", appStore: "https://a" }, "en");
-  assert.match(page, /<h1><svg class="lc-logo"[^>]*aria-label="LeadFair"/);
+  assert.match(page, /<h1><svg class="lc-logo"[^>]*aria-label="leadfair"/);
   assert.match(page, /prefers-color-scheme:dark\)\{[^}]*\.lc-s\{stroke:#FFFFFF\}/);
   assert.doesNotMatch(page, /<img /);
   const pub = publicPage("de", "Bestätigt", "<p>ok</p>");
-  assert.match(pub, /<div class="lc-by"><svg [^>]*height="24"[^>]*aria-label="LeadFair"/);
+  assert.match(pub, /<div class="lc-by"><svg [^>]*height="24"[^>]*aria-label="leadfair"/);
   assert.match(pub, /stroke="#1A2547"/);
   assert.doesNotMatch(pub, /<img /);
 });

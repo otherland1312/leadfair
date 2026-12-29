@@ -438,7 +438,7 @@ function PreviewLogo({
   h: number;
   cls?: string;
 }) {
-  if (!logo) return <Logo label="LeadFair" className="brand-pv-lc" />;
+  if (!logo) return <Logo label="leadfair" className="brand-pv-lc" />;
   const { file, plate } = logoForTheme(
     {
       light: { ...logo.light, png: logo.light },
@@ -509,7 +509,7 @@ function Preview({
             {mailLogo ? <img className="pv-mail-logo" src={mailLogo.url} alt={company} /> : null}
             <p>{t("brand.preview.mailText")}</p>
             <span className="pv-mail-button">{t("brand.preview.mailButton")}</span>
-            <Logo label="LeadFair" className="pv-mail-lc" />
+            <Logo label="leadfair" className="pv-mail-lc" />
           </div>
         </Pane>
       </div>

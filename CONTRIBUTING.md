@@ -5,7 +5,7 @@ welcome as pull requests.
 
 ## Contributor licence agreement
 
-LeadFair is published under the AGPL-3.0 and also offered under a commercial licence. To keep that possible, every
+leadfair is published under the AGPL-3.0 and also offered under a commercial licence. To keep that possible, every
 outside contribution needs a signed contributor licence agreement (CLA) before it can be merged. With the CLA you keep
 the copyright of your contribution and give the author the right to publish it under both licences. A pull request
 that needs the CLA says so in a comment.

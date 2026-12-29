@@ -1,4 +1,4 @@
--- Baseline schema of LeadFair: every table, function, policy, grant and the sync projection in one file.
+-- Baseline schema of leadfair: every table, function, policy, grant and the sync projection in one file.
 -- It replaces the earlier migration chain (squashed before the first public release; the schema is the same,
 -- except that the default job namespace was renamed from lc to lf before release).
 -- Generated with pg_dump --schema-only --no-owner from a database migrated with that chain. Migrations run as

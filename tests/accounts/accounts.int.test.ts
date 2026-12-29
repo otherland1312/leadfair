@@ -428,7 +428,7 @@ describe("US-229 key-account arrival alert", () => {
     assert.equal((await keySignals(ws)).length, 1);
   });
 
-  test("US-229/AC3 delivery: the member owner with a phone gets a push within 60 s; an owner outside LeadFair gets three lines by e-mail within 2 min (the colleague's contact, no sign-in link)", async () => {
+  test("US-229/AC3 delivery: the member owner with a phone gets a push within 60 s; an owner outside leadfair gets three lines by e-mail within 2 min (the colleague's contact, no sign-in link)", async () => {
     const s = (await keySignals(ws))[0];
     const t0 = Date.now();
     const [m] = (await h.until(async () => {
@@ -446,7 +446,7 @@ describe("US-229 key-account arrival alert", () => {
       ])
     )[0];
     assert.ok(!md || md.last_error === "owner_has_push" || md.status !== "succeeded");
-    // owner outside LeadFair
+    // owner outside leadfair
     const before = mail.sent.length;
     const t1 = Date.now();
     const p = await capture("Petra Kunde AG", "einkauf@petra-kunde.example");
@@ -713,7 +713,7 @@ describe("US-229 key-account arrival alert", () => {
     }
   });
 
-  test("US-229 Teams seams: the Teams card's owner resolver names a CRM owner outside LeadFair from the 24 h cache; the top-lead emitter runs after each persisted capture", async () => {
+  test("US-229 Teams seams: the Teams card's owner resolver names a CRM owner outside leadfair from the 24 h cache; the top-lead emitter runs after each persisted capture", async () => {
     const lead = (await q1(ws, "select la.lead_id from lead_account la where la.account_ref = 'k-petra' limit 1"))[0]
       .lead_id;
     const s = (

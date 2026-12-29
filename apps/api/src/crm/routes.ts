@@ -476,7 +476,7 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
       sample.contact = {
         ...sample.contact,
         email: `leadfair-test-${marker}@example.org`,
-        lastName: `LeadFair Test ${marker}`,
+        lastName: `leadfair Test ${marker}`,
       };
       const person = mapLead(effectiveMapping(doc, schema), sample, schema).person;
       const ref = await connector.create(person.object, person.fields);

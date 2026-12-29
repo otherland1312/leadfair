@@ -246,5 +246,5 @@ test("the PowerSync bucket storage uses its own role without replication or data
   const any = await h.owner.query(
     "select count(*)::int as n from information_schema.role_table_grants where grantee = 'leadfair_ps_storage'",
   );
-  assert.equal(any.rows[0].n, 0, "no grants on the LeadFair tables");
+  assert.equal(any.rows[0].n, 0, "no grants on the leadfair tables");
 });

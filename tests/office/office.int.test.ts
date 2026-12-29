@@ -237,7 +237,7 @@ describe("office API", () => {
       (await leadSync(ws, a1.id)).crm_id,
       "linked: one contact, two activities",
     );
-    // "same person" leaves ONE person in LeadFair too (a recorded person merge), not only one CRM contact
+    // "same person" leaves ONE person in leadfair too (a recorded person merge), not only one CRM contact
     const persons = async (ids: string[]) =>
       (await sql(ws, "select count(distinct person_id)::int as n from lead where id = any($1)", [ids])).rows[0].n;
     assert.equal(await persons([a1.id, a2.id]), 1, "linked pair: one person");
@@ -288,7 +288,7 @@ describe("office API", () => {
       const mine = items.filter((x) => x.leadId === p2.id);
       return mine.length && mine[0].sources.length === 2 ? mine : null;
     }, 20_000))!;
-    assert.equal(s.length, 1, "LeadFair and CRM evidence combined, not shown twice");
+    assert.equal(s.length, 1, "leadfair and CRM evidence combined, not shown twice");
     assert.deepEqual([...s[0].sources].sort(), ["crm", "leadfair"]);
     assert.ok(
       s[0].reason.different.includes("name") && s[0].reason.same.includes("email"),
@@ -328,7 +328,7 @@ describe("office API", () => {
     const s2 = await conversation(h, ws, {
       contact: { firstName: "Sam", lastName: "Shared", email: "sam@shared.test", company: "Shared AG" },
     });
-    // a record that was in the CRM before LeadFair: LeadFair links to it
+    // a record that was in the CRM before leadfair: leadfair links to it
     fake().contacts.set("pre-1", {
       firstName: "Olga",
       lastName: "Old",
@@ -536,7 +536,7 @@ describe("office API", () => {
     );
   });
 
-  test("US-315/AC2 a contact LeadFair created stays 'ours' after a re-push (inline edit): the case and the CRM delete follow the first create", async () => {
+  test("US-315/AC2 a contact leadfair created stays 'ours' after a re-push (inline edit): the case and the CRM delete follow the first create", async () => {
     const ws = await h.workspace("Repush");
     const l = await conversation(h, ws, {
       contact: { firstName: "Ingrid", lastName: "Krause", email: "ingrid@repush.test", company: "Krause GmbH" },
@@ -564,7 +564,7 @@ describe("office API", () => {
     // the scenario: neither the last action nor the latest decision says "created" any more
     assert.ok(st !== "created" && decisions.at(-1) !== "create", `re-pushed (action ${st}, decisions ${decisions})`);
     const pv = await h.call("GET", `/api/office/leads/delete-preview?ids=${l.id}`, { token: ws.ownerToken });
-    assert.equal(pv.json.items[0].case, "contact_ours", "LeadFair created it: the first decision counts");
+    assert.equal(pv.json.items[0].case, "contact_ours", "leadfair created it: the first decision counts");
     assert.equal(
       (
         await h.call("POST", "/api/office/leads/delete", {
@@ -582,7 +582,7 @@ describe("office API", () => {
     assert.equal(
       h.fakeCrm(ws.tenantId).contacts.has(crmId),
       false,
-      "the contact LeadFair created is deleted in the CRM",
+      "the contact leadfair created is deleted in the CRM",
     );
     assert.equal(
       (await sql(ws, "select count(*)::int as n from crm_erasure where status = 'skipped_existing'")).rows[0].n,

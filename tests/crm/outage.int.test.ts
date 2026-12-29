@@ -179,7 +179,7 @@ test("US-337/AC2 a revoked token (401): one reconnect e-mail to the CRM admins, 
     );
   await paused(ws, ids);
   await new Promise((r) => setTimeout(r, 1_500)); // several probes while still down
-  const mails = h.mail.sent.filter((m) => m.subject === "LeadFair: reconnect your CRM");
+  const mails = h.mail.sent.filter((m) => m.subject === "leadfair: reconnect your CRM");
   assert.deepEqual(
     mails.map((m) => m.to).sort(),
     [admin, ws.ownerEmail].sort(),
@@ -192,7 +192,7 @@ test("US-337/AC2 a revoked token (401): one reconnect e-mail to the CRM admins, 
   fake.down = null; // reconnected
   await allSynced(h, ws, ids, 40_000);
   assert.equal(
-    h.mail.sent.filter((m) => m.subject === "LeadFair: reconnect your CRM" && m.tags?.tenant === ws.tenantId).length,
+    h.mail.sent.filter((m) => m.subject === "leadfair: reconnect your CRM" && m.tags?.tenant === ws.tenantId).length,
     2,
     "still one per admin",
   );

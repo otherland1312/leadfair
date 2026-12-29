@@ -121,7 +121,7 @@ describe("customer branding (US-124)", () => {
 
   test("US-124/AC6 override precedence: event logo first, else workspace logo; removal falls back; event managers set their event only", async () => {
     const ws = await h.workspace("Brandovr");
-    assert.equal(await projection(ws), null, "no branding: the phone keeps the LeadFair logo");
+    assert.equal(await projection(ws), null, "no branding: the phone keeps the leadfair logo");
     const w = await h.call("POST", "/api/branding/logo", { token: ws.ownerToken, body: { light: png() } });
     assert.equal(w.status, 201, w.text);
     const p1 = await projection(ws);
@@ -273,7 +273,7 @@ describe("customer branding (US-124)", () => {
     assert.equal(bad.status, 400);
   });
 
-  test("US-124/AC4 mails and pages in the customer's name: logo header (absolute URL, alt = company), LeadFair small at the end, no tracking", async () => {
+  test("US-124/AC4 mails and pages in the customer's name: logo header (absolute URL, alt = company), leadfair small at the end, no tracking", async () => {
     const ws = await h.workspace("Brandmail");
     await readyToSend(h, ws);
     await h.call("PUT", "/api/mail/policy", {
@@ -304,7 +304,7 @@ describe("customer branding (US-124)", () => {
       "absolute URL, no query",
     );
     assert.ok(head < html.indexOf("<p"), "the logo heads the mail");
-    assert.ok(html.indexOf('alt="LeadFair"') > html.lastIndexOf("<p"), "LeadFair only as the small mark at the end");
+    assert.ok(html.indexOf('alt="leadfair"') > html.lastIndexOf("<p"), "leadfair only as the small mark at the end");
     // the DOI page carries the logo too (same origin)
     const link = /https?:\/\/[^\s]+\/doi\/[^\s?]+/.exec(m.text)![0];
     const page = await h.call("GET", new URL(link).pathname);
@@ -336,7 +336,7 @@ describe("customer branding (US-124)", () => {
     );
     assert.ok(fu.indexOf(mailHeaderImg(hdr)) > 0 && fu.indexOf(mailHeaderImg(hdr)) < fu.indexOf("<p"));
     assert.match(fu, /&lt;b&gt;!&lt;\/b&gt;/);
-    assert.doesNotMatch(fu, /alt="LeadFair"/);
+    assert.doesNotMatch(fu, /alt="leadfair"/);
     assert.match(
       mailHeaderImg(hdr),
       /^<img src="https:\/\/app\.example\/brand\/c\/[0-9a-f-]{36}\/[0-9a-f]{64}\.png" width="\d+" height="\d+" alt="Brandmail"/,

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeadFair API 1.0.0</title>
+<title>leadfair API 1.0.0</title>
 <style>
 :root{--bg:#fff;--fg:#1b1f24;--mut:#59636e;--line:#d8dee4;--code:#f3f5f7;--acc:#0b5cad}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e6e9ec;--mut:#9aa4ae;--line:#2a3138;--code:#1a1f25;--acc:#6cb0f5}}
@@ -10,7 +10,7 @@ a{color:var(--acc)}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{
 .op,.schema{border-top:1px solid var(--line);padding:8px 0}.d{color:var(--mut)}.m{font:600 12px ui-monospace,monospace;padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
 .props{margin:2px 0;padding-left:18px}nav a{margin-right:10px}
 </style></head><body>
-<h1>LeadFair API <small>1.0.0</small></h1>
+<h1>leadfair API <small>1.0.0</small></h1>
 <p>Trade-show lead capture: events, questionnaires, leads (with consent and CRM sync state), exports and outbound webhooks. Authentication: a tenant API key (`Authorization: Bearer lfk_...`) or an OAuth 2.1 client-credentials access token issued for that key. Errors are RFC 9457 problem details. Lists use opaque cursors. Creates take an `Idempotency-Key`; lead updates need `If-Match` with the lead&#39;s ETag.</p>
 <p>Machine-readable: <a href="/v1/openapi.json">/v1/openapi.json</a> (OpenAPI 3.1).</p>
 <nav><a href="#tag-events">events</a><a href="#tag-questionnaires">questionnaires</a><a href="#tag-leads">leads</a><a href="#tag-exports">exports</a><a href="#tag-webhooks">webhooks</a><a href="#tag-auth">auth</a><a href="#tag-imports">imports</a><a href="#tag-review">review</a><a href="#tag-routing">routing</a><a href="#tag-integrations">integrations</a><a href="#tag-members">members</a><a href="#tag-billing">billing</a><a href="#tag-privacy">privacy</a><a href="#tag-branding">branding</a><a href="#tag-meta">meta</a><a href="#webhooks">webhooks (outbound)</a><a href="#schemas">schemas</a></nav>
@@ -138,7 +138,7 @@ a{color:var(--acc)}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{
 </section>
 <h2 id="tag-leads">leads</h2><p class="d">captured leads, consent and CRM sync state</p><section class="op" id="op-deleteLeads">
 <h3><span class="m m-post">POST</span> <code>/v1/lead-deletions</code></h3>
-<p>Delete conversations (gone from phones, grid and analytics), optionally also what LeadFair wrote to the CRM &middot; scope <code>event.update</code></p>
+<p>Delete conversations (gone from phones, grid and analytics), optionally also what leadfair wrote to the CRM &middot; scope <code>event.update</code></p>
 <p class="d">Needs lead.update and event.update in each lead&#39;s event (owners, admins, event managers); `crm: delete_written` needs integration.manage. Irreversible; no suppression. The console&#39;s `POST /api/office/leads/delete` behind /v1: same body, same checks. An optional `Idempotency-Key` makes a retry safe (a replay answers the first status with `Idempotent-Replayed: true` and `{ replayed: true }`, not the first body).</p>
 <table><tr><th>parameter</th><th>in</th><th>schema</th></tr><tr><td><code>Idempotency-Key</code></td><td>header</td><td>string (max 255) <span class="d">makes a retried request safe: the operation runs once</span></td></tr></table>
 <p><b>body</b> (application/json): <ul class="props"><li><code>ids</code>: array of string (uuid)</li><li><code>crm</code> <i>optional</i>: <code>&quot;keep&quot;</code> | <code>&quot;delete_written&quot;</code></li></ul></p>
@@ -770,7 +770,7 @@ a{color:var(--acc)}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{
 </section>
 <section class="op" id="op-removeWorkspaceLogo">
 <h3><span class="m m-delete">DELETE</span> <code>/v1/branding/logo</code></h3>
-<p>Remove the workspace logo (the LeadFair logo shows again) &middot; scope <code>event.update</code></p>
+<p>Remove the workspace logo (the leadfair logo shows again) &middot; scope <code>event.update</code></p>
 <p class="d">The console&#39;s `DELETE /api/branding/logo` behind /v1: same body, same checks.</p>
 
 

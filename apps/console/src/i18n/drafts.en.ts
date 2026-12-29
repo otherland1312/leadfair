@@ -1,13 +1,13 @@
 // Namespace "drafts" (US-346, follow-up draft). Key prefix: draft, fu. Add keys here and in drafts.de.ts only.
 export const draftsEn = {
   "fu.title": "Follow-up",
-  "fu.template": "Event template mail (sent by LeadFair)",
+  "fu.template": "Event template mail (sent by leadfair)",
   "fu.templateNote":
-    "Separate from your personal mail: LeadFair sends the event's template only with confirmed marketing consent, a paid pass and a verified sending domain.",
+    "Separate from your personal mail: leadfair sends the event's template only with confirmed marketing consent, a paid pass and a verified sending domain.",
   "draft.title": "Personal mail from your mailbox",
   "draft.aiBadge": "AI draft",
   "draft.intro":
-    "A short personal mail from this conversation's notes, answers and promises. You check it and send it from your own mailbox; LeadFair sends nothing.",
+    "A short personal mail from this conversation's notes, answers and promises. You check it and send it from your own mailbox; leadfair sends nothing.",
   "draft.mk.confirmed":
     "Marketing consent confirmed (double opt-in): the AI writes the personal mail freely from the notes; a second check removes every sentence the notes do not support. An offer from the notes may stay, and the event's template mail may be sent.",
   "draft.mk.doi_pending":
@@ -106,5 +106,5 @@ export const draftsEn = {
   "draft.err.failed": "The draft could not be written. Try again.",
   "draft.err.consentChanged":
     "The visitor's marketing consent changed after this draft was written. Write it again before you send it.",
-  "draft.err.network": "No connection to LeadFair. Check the network and try again.",
+  "draft.err.network": "No connection to leadfair. Check the network and try again.",
 } as const;

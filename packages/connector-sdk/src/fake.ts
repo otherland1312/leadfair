@@ -306,7 +306,7 @@ export class FakeCrm implements CrmConnector {
 
   async archive(object: string, id: string) {
     await this.op("archive", object, () => {
-      // the objects LeadFair creates besides person / organization
+      // the objects leadfair creates besides person / organization
       const list =
         object === "entry"
           ? this.entryNotes

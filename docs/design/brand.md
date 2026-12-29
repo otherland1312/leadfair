@@ -1,8 +1,10 @@
-# LeadFair brand: logo and colours
+# leadfair brand: logo and colours
 
 The logo is "viewfinder + card".
 It was drawn by hand from shapes, not traced: four camera-viewfinder brackets frame a business card tilted -28°,
-and the card's upper-right corner is saffron. Next to the mark is the wordmark "LeadFair".
+and the card's upper-right corner is saffron. Next to the mark is the wordmark "leadfair".
+The name is written all lowercase since 2026-12-29. The wordmark outlines still draw the old spelling "LeadFair"
+until they are generated again with `tools/brand/outline-wordmark.py`.
 
 ## Files
 
@@ -58,7 +60,7 @@ The brand colours are separate from the UI action colour `theme.*.brand` (cobalt
 ## Do and don't
 
 - Do use the lockup where the product introduces itself, and the mark where space is small.
-- Do write "LeadFair" with a capital L and F, also in running text ("Sign in to LeadFair"). Never "Leadfair" or "LEADFAIR".
+- Do write "leadfair" all lowercase, also at the start of a sentence and in running text ("Sign in to leadfair"). Never "LeadFair", "Leadfair" or "LEADFAIR".
 - Do place the colour logo on light surfaces and the monochrome logo on dark ones (≥ 3:1 for the ink).
 - Don't recolour the logo, add effects (shadow, outline, gradient), or stretch or rotate it.
 - Don't put the logo on photos or busy backgrounds. Don't put the colour logo on dark surfaces.
@@ -70,34 +72,34 @@ The brand colours are separate from the UI action colour `theme.*.brand` (cobalt
 - **Phone:** app icon (iOS and legacy Android), Android adaptive icon (foreground, background, monochrome),
   splash (expo-splash-screen: mark centred, white or `#0A0F14` background by system appearance), notification
   small icon (white silhouette, accent colour navy), lead list header (`Screen brand`: lockup, with the event name
-  as subtitle; accessible name "LeadFair", testID `list-title`).
+  as subtitle; accessible name "leadfair", testID `list-title`).
 - **Console:** SVG favicon (white on dark tabs) + PNG 16/32/48 + apple-touch-icon 180, sidebar lockup, sign-in lockup.
-  Document title "<page> · LeadFair".
+  Document title "<page> · leadfair".
 - **API pages:** link landing page `/i/ /j/ /l/` (lockup as the heading, white in dark mode), inline SVG. The
   visitor pages (DOI confirm, unsubscribe, works-council notice) belong to the company: a small fixed-colour logo
   at the end only.
 - **E-mails:** sign-in link and invite mails start with the logo. In the DOI and notice mails, the company is the
-  sender (controller) and LeadFair is the processor, so the logo is small at the end only. All mail logos use
-  `<img alt="LeadFair">` of `/brand/leadfair-mail.png` (opaque white, so dark-mode clients keep it legible), by an
+  sender (controller) and leadfair is the processor, so the logo is small at the end only. All mail logos use
+  `<img alt="leadfair">` of `/brand/leadfair-mail.png` (opaque white, so dark-mode clients keep it legible), by an
   absolute URL from config (`BRAND_ASSET_URL`, default `<origin of CONSOLE_PUBLIC_URL>/brand`). The URL is the
   same for every recipient, with no query and no access log line, so it is not a tracking pixel. A client that
   blocks images shows the alt text.
 - **Not in follow-up mails:** the follow-up mail (default template included) is plain text and goes out in the
-  company's name. It gets no LeadFair logo.
+  company's name. It gets no leadfair logo.
 
 ## Customer logo (US-124)
 
 Customers put their own logo (light + optional dark variant) and optionally an accent colour into the product:
 console → Branding (`/console/branding`), or the `/v1` operations `putWorkspaceLogo`, `putEventLogo`, `putBrandAccent`.
-One event can carry its own logo (a sub-brand at one fair). LeadFair then appears only as a small "via LeadFair" mark;
-the app icon, splash and store listing stay LeadFair.
+One event can carry its own logo (a sub-brand at one fair). leadfair then appears only as a small "via leadfair" mark;
+the app icon, splash and store listing stay leadfair.
 
-| Where | Customer logo | LeadFair |
+| Where | Customer logo | leadfair |
 |---|---|---|
 | Phone: lead list header | the logo (fitted into 40 dp high, 60 % of the width; dark variant on dark themes, else the light one on a white plate) | — |
 | Phone: visitor screens (`VisitorFrame`: consent, visitor details) | at the top of the visitor content | — |
-| Phone: Settings | — | "via LeadFair" line with the mark |
-| Console: sidebar, sign-in steps after the workspace is known | the logo (`<img>`, alt = company name) | "via LeadFair" below it |
+| Phone: Settings | — | "via leadfair" line with the mark |
+| Console: sidebar, sign-in steps after the workspace is known | the logo (`<img>`, alt = company name) | "via leadfair" below it |
 | DOI, reminder and notice mails; DOI, unsubscribe and works-council pages | header (`<img>`, absolute PNG URL / same-origin path, alt = company name) | small mark at the end (as before) |
 | Follow-up mails | header of the HTML part (only when a logo exists) | — |
 

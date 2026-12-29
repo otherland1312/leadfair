@@ -1,6 +1,6 @@
 // Data-subject access and erasure (SPEC-24, REQ-F-102). Erasure = hard delete / scrub of every
 // personal value (inventory: pii.ts) + a lead tombstone (deleted_at, so devices drop their copy via
-// sync) + a keyed suppression hash + an audit entry without values. Records LeadFair created in the
+// sync) + a keyed suppression hash + an audit entry without values. Records leadfair created in the
 // CRM are erased by a queued job per record (HubSpot GDPR delete, Salesforce REST DELETE); records
 // that existed in the CRM before (matched, only complemented) are the customer's and are logged as
 // skipped_existing. CSV exports already handed out are the customer's copy (logged as such).
@@ -251,7 +251,7 @@ export async function exportSubject(
 }
 
 /**
- * LeadFair created this CRM record when some report on it pushed first with
+ * leadfair created this CRM record when some report on it pushed first with
  * a create: `lead_sync.action = 'created'` still, or the report's first CRM person decision was `create`. Shared by
  * the erasure and the console delete case (office/delete.ts).
  */
@@ -297,7 +297,7 @@ export interface EraseResult {
 
 /**
  * Erase one lead and every personal value derived from it, in the caller's transaction. CRM records
- * LeadFair created are queued for deletion (crm_erasure + JOB_CRM_ERASE) when `propagate` is set.
+ * leadfair created are queued for deletion (crm_erasure + JOB_CRM_ERASE) when `propagate` is set.
  */
 export async function eraseLead(
   tx: Tx,
@@ -325,7 +325,7 @@ export async function eraseLead(
 
   // 1. CRM records of this lead (before the CRM erasure hook removes the links)
   // decided per remote record, not per lead. Several reports can share one CRM record (a
-  // returning visitor); LeadFair deletes it when the LAST report that uses it is erased, if any report
+  // returning visitor); leadfair deletes it when the LAST report that uses it is erased, if any report
   // created it. Erasing an earlier report leaves a 'deferred' row that remembers "created by us"
   // (the report's own sync row loses its crm_id below), and the last erasure upgrades it.
   const sync = (
@@ -354,7 +354,7 @@ export async function eraseLead(
           [t, sync.integration_key, object, sync.crm_id],
         )
       ).rows[0];
-      // "created by LeadFair" is decided by the FIRST CRM decision of a report on this record (a later
+      // "created by leadfair" is decided by the FIRST CRM decision of a report on this record (a later
       // re-push writes action 'updated' and a 'link' decision to its own record), any report, erased or not
       const createdByUs =
         (await crmRecordCreatedByLeadfair(tx.client, t, sync.integration_key, sync.crm_id)) ||
@@ -374,7 +374,7 @@ export async function eraseLead(
           ? "retention deletion is local; the CRM is the customer's system of record"
           : createdByUs
             ? null
-            : "the record existed in the CRM before; LeadFair only added to it";
+            : "the record existed in the CRM before; leadfair only added to it";
       let id: string | null = null;
       if (!prior) {
         id = (
@@ -404,7 +404,7 @@ export async function eraseLead(
 
   // 2. CRM data (contacts, organizations, review items, sync messages, journal), /v1 export files,
   //    webhook events and delivery log, and extraction runs
-  // the activity, notes and deals LeadFair created are queued with the person record
+  // the activity, notes and deals leadfair created are queued with the person record
   const b3 = await eraseLeadCrmData(tx, leadId, {
     propagate: opts.propagate,
     ...(opts.dsarId ? { dsarId: opts.dsarId } : {}),

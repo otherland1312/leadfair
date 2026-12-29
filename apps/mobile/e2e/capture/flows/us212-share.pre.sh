@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Put exactly one phone-sized card photo into MediaStore (Google Photos shows it first). The flow signs in,
-# leaves LeadFair in the background for 35 s and shares the photo from Google Photos.
+# leaves leadfair in the background for 35 s and shares the photo from Google Photos.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/../../../modules/card-capture" && pwd)
 adb shell rm -f /sdcard/Pictures/leadfair-share.jpg

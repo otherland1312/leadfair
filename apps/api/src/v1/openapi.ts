@@ -311,7 +311,7 @@ export function buildOpenApi(ops: readonly AnyOp[], opts: { version: string; ser
     openapi: "3.1.0",
     jsonSchemaDialect: "https://json-schema.org/draft/2020-12/schema",
     info: {
-      title: "LeadFair public API",
+      title: "leadfair public API",
       version: opts.version,
       description:
         "Trade-show lead capture: events, questionnaires, leads (with consent and CRM sync state), exports and outbound webhooks. Authentication: a tenant API key (`Authorization: Bearer lfk_...`) or an OAuth 2.1 client-credentials access token issued for that key. Errors are RFC 9457 problem details. Lists use opaque cursors. Creates take an `Idempotency-Key`; lead updates need `If-Match` with the lead's ETag.",

@@ -1,4 +1,4 @@
-# US-124 on the phone: the workspace's logo (put there by logo.mjs before the run) replaces the LeadFair lockup
+# US-124 on the phone: the workspace's logo (put there by logo.mjs before the run) replaces the leadfair lockup
 # in the lead list header and opens the visitor screen; the file is downloaded once and served from the phone, so it
 # is still there after a restart in airplane mode. Params: EVENT (seed.mjs), LOGO (wide | tall, for the screenshots).
 appId: app.leadfair.capture
@@ -18,7 +18,7 @@ tags:
     timeout: 15000
 - tapOn:
     id: "scan-close"
-# the list header: the customer's logo (an image), not the LeadFair lockup; it keeps the header's accessible name
+# the list header: the customer's logo (an image), not the leadfair lockup; it keeps the header's accessible name
 - extendedWaitUntil:
     visible:
       id: "list-title-image"

@@ -85,7 +85,7 @@ export function App() {
 function NoConsole() {
   const { t } = useI18n();
   const { me } = useApp();
-  // the workspace is known here: its logo, with "via LeadFair"
+  // the workspace is known here: its logo, with "via leadfair"
   const ws = me?.memberships.find((m) => m.tenantId === me.principal?.tenantId);
   return (
     <main className="auth-page" id="main">

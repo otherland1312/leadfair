@@ -21,7 +21,7 @@ export const privacyEn = {
   "pr.ran": "Done: {cards} card photos, {leads} leads deleted.",
   "pr.dsar": "Data-subject requests",
   "pr.dsarSub":
-    "Find a person by e-mail, phone or name. Export everything (Art. 15) or erase it (Art. 17), including records LeadFair created in the CRM.",
+    "Find a person by e-mail, phone or name. Export everything (Art. 15) or erase it (Art. 17), including records leadfair created in the CRM.",
   "pr.by": "Search by",
   "pr.by.email": "E-mail",
   "pr.by.phone": "Phone",
@@ -43,15 +43,15 @@ export const privacyEn = {
   "pr.confirmLabel": "Type ERASE to confirm. This cannot be undone.",
   "pr.erased": "{n, plural, one {# report erased.} other {# reports erased.}}",
   "pr.erased.crm":
-    "{q, plural, =0 {Nothing to delete in the CRM.} one {# record LeadFair created is being deleted in the CRM.} other {# records LeadFair created are being deleted in the CRM.}}",
+    "{q, plural, =0 {Nothing to delete in the CRM.} one {# record leadfair created is being deleted in the CRM.} other {# records leadfair created are being deleted in the CRM.}}",
   "pr.erased.kept":
-    "{s, plural, one {# record existed before LeadFair and stays in the CRM.} other {# records existed before LeadFair and stay in the CRM.}}",
+    "{s, plural, one {# record existed before leadfair and stays in the CRM.} other {# records existed before leadfair and stay in the CRM.}}",
   "pr.crm.line.pending": "{crm}: {n, plural, one {# record is being deleted.} other {# records are being deleted.}}",
   "pr.crm.line.done": "{crm}: {n, plural, one {# record deleted.} other {# records deleted.}}",
   "pr.crm.line.failed":
     "{crm}: {n, plural, one {# record could not be deleted yet. It is tried again.} other {# records could not be deleted yet. They are tried again.}}",
   "pr.crm.line.kept":
-    "{crm}: {n, plural, one {# record stays (it existed before LeadFair).} other {# records stay (they existed before LeadFair).}}",
+    "{crm}: {n, plural, one {# record stays (it existed before leadfair).} other {# records stay (they existed before leadfair).}}",
   "pr.crm.details": "Details",
   "pr.history": "Request log",
   "pr.crm": "CRM erasure",

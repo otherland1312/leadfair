@@ -2,7 +2,7 @@
 import type { commonEn } from "./common.en.ts";
 
 export const commonDe: Record<keyof typeof commonEn, string> = {
-  "app.name": "LeadFair",
+  "app.name": "leadfair",
   "app.skip": "Zum Hauptinhalt springen",
   "app.loading": "Wird geladen …",
   "app.retry": "Erneut versuchen",

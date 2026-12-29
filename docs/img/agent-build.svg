@@ -51,7 +51,7 @@
   <marker id="ah-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-plan"/></marker>
 </defs>
 <!-- figure-style:end -->
-<title id="title">How agents built LeadFair</title>
+<title id="title">How agents built leadfair</title>
 <desc id="desc">Agents did the work, a person set goals and decided, and scripts gated every step. Plan agents wrote a linked spec, builder agents worked in parallel on owned packages, reviewer agents checked each package, and a story gate decided what could merge.</desc>
 <rect class="bg" x="0" y="0" width="980" height="680" rx="12"/>
 

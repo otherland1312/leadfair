@@ -23,7 +23,7 @@ Follow-up e-mail to visitors who agreed to it, double opt-in, AI-drafted follow-
 - Templates are plain text with a fixed set of placeholders. No template code runs.
 - Every mail has an unsubscribe link and header. An unsubscribe withdraws consent and adds a suppression.
 - Provider errors are stored without the address.
-- AI drafts state only facts from staff-authored fields and the conversation record. A deterministic scan and a verifier drop unsupported sentences. Without confirmed consent only a reply to the visitor's own request is drafted. Drafts are marked as AI drafts. LeadFair never sends them.
+- AI drafts state only facts from staff-authored fields and the conversation record. A deterministic scan and a verifier drop unsupported sentences. Without confirmed consent only a reply to the visitor's own request is drafted. Drafts are marked as AI drafts. leadfair never sends them.
 
 ## Requirements
 

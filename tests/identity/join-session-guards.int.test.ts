@@ -347,7 +347,7 @@ describe("invite budget, fixed subject", () => {
       assert.equal((await invite(ws, [a, addr("ok")])).status, 201);
       assert.equal((await invite(ws, [addr("x"), addr("x")])).json.error, "invite_budget");
       const m = lastMail(a);
-      assert.equal(m.subject, "Ihre Einladung ins Messeteam bei LeadFair");
+      assert.equal(m.subject, "Ihre Einladung ins Messeteam bei leadfair");
       assert.ok(!m.text.includes("evil.example") && !m.html!.includes("evil.example"));
     } finally {
       if (prev === undefined) delete process.env.AUTH_INVITES_PER_DAY;

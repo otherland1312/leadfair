@@ -1,6 +1,6 @@
-# How LeadFair was built with coding agents
+# How leadfair was built with coding agents
 
-LeadFair was built in about 10 days by coding agents (Claude), designed and directed by one person. This page tells
+leadfair was built in about 10 days by coding agents (Claude), designed and directed by one person. This page tells
 how the agents worked, what it cost, what went wrong and what we learned. The incidents come from the agent reviews,
 CI, the build transcripts, the agent briefs, the recorded decisions and the private git history. That history (about
 400 commits) was squashed into one commit for publication, because it held internal names, paths and test hosts.

@@ -1,4 +1,4 @@
-// The LeadFair logo (docs/design/brand.md): mark or lockup (mark + "LeadFair" wordmark as outlines, no font).
+// The leadfair logo (docs/design/brand.md): mark or lockup (mark + "leadfair" wordmark as outlines, no font).
 // Colours are the theme's logo roles: brand navy + saffron on light themes, single-colour white on dark ones.
 // The geometry lives in @leadfair/design-tokens/brand, shared with the icon build, console and API pages.
 import { View } from "react-native";

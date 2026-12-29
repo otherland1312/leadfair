@@ -65,6 +65,11 @@ builds the whole GitHub Pages site: the start page from [`docs/site`](site) at t
 Tests carry ids in their names: `REQ-F-002`, `TST-031`, or a story and acceptance criterion `US-208/AC2`. Comments
 may also cite `SPEC-nn`, `ADR-nnn` and experience goals `XG-SM-1`.
 
+In `docs/requirements/stories.sdoc` each acceptance criterion is its own `[CRITERION]` node inside its `[[STORY]]`, with
+UID `US-208-AC2`, a LEVEL and a STATEMENT. The tags in the tests are the only place that says which test proves which
+criterion. When the pages are rendered, `tools/trace/criteria-tests.ts` reads these tags and lists the tests under
+each criterion, linked to their source lines.
+
 - **Trace gate** (`pnpm trace:gate`, `tools/trace/trace.ts`): every cited REQ, TST, SPEC, ADR, XG and ARCH id exists, and
   a test that cites a TST also cites its requirement. With JUnit files it also fails when a gated test case fails.
 - **Architecture gate** (`pnpm trace:arch`, `tools/trace/arch.ts`): `docs/requirements/architecture.sdoc` matches the

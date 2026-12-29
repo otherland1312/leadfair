@@ -23,7 +23,7 @@ export const privacyDe: Record<keyof typeof privacyEn, string> = {
   "pr.ran": "Erledigt: {cards} Kartenfotos, {leads} Leads gelöscht.",
   "pr.dsar": "Betroffenenanfragen",
   "pr.dsarSub":
-    "Finden Sie eine Person über E-Mail, Telefon oder Name. Exportieren Sie alles (Art. 15) oder löschen Sie es (Art. 17), auch die von LeadFair im CRM angelegten Datensätze.",
+    "Finden Sie eine Person über E-Mail, Telefon oder Name. Exportieren Sie alles (Art. 15) oder löschen Sie es (Art. 17), auch die von leadfair im CRM angelegten Datensätze.",
   "pr.by": "Suchen nach",
   "pr.by.email": "E-Mail",
   "pr.by.phone": "Telefon",
@@ -45,15 +45,15 @@ export const privacyDe: Record<keyof typeof privacyEn, string> = {
   "pr.confirmLabel": "Geben Sie zur Bestätigung ERASE ein. Das kann nicht rückgängig gemacht werden.",
   "pr.erased": "{n, plural, one {# Bericht gelöscht.} other {# Berichte gelöscht.}}",
   "pr.erased.crm":
-    "{q, plural, =0 {Im CRM ist nichts zu löschen.} one {# Datensatz, den LeadFair angelegt hat, wird im CRM gelöscht.} other {# Datensätze, die LeadFair angelegt hat, werden im CRM gelöscht.}}",
+    "{q, plural, =0 {Im CRM ist nichts zu löschen.} one {# Datensatz, den leadfair angelegt hat, wird im CRM gelöscht.} other {# Datensätze, die leadfair angelegt hat, werden im CRM gelöscht.}}",
   "pr.erased.kept":
-    "{s, plural, one {# Datensatz bestand schon vor LeadFair und bleibt im CRM.} other {# Datensätze bestanden schon vor LeadFair und bleiben im CRM.}}",
+    "{s, plural, one {# Datensatz bestand schon vor leadfair und bleibt im CRM.} other {# Datensätze bestanden schon vor leadfair und bleiben im CRM.}}",
   "pr.crm.line.pending": "{crm}: {n, plural, one {# Datensatz wird gelöscht.} other {# Datensätze werden gelöscht.}}",
   "pr.crm.line.done": "{crm}: {n, plural, one {# Datensatz gelöscht.} other {# Datensätze gelöscht.}}",
   "pr.crm.line.failed":
     "{crm}: {n, plural, one {# Datensatz konnte noch nicht gelöscht werden. Es wird erneut versucht.} other {# Datensätze konnten noch nicht gelöscht werden. Es wird erneut versucht.}}",
   "pr.crm.line.kept":
-    "{crm}: {n, plural, one {# Datensatz bleibt (bestand schon vor LeadFair).} other {# Datensätze bleiben (bestanden schon vor LeadFair).}}",
+    "{crm}: {n, plural, one {# Datensatz bleibt (bestand schon vor leadfair).} other {# Datensätze bleiben (bestanden schon vor leadfair).}}",
   "pr.crm.details": "Details",
   "pr.history": "Anfrageprotokoll",
   "pr.crm": "Löschung im CRM",

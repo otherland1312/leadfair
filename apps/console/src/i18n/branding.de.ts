@@ -5,8 +5,8 @@ export const brandingDe: Record<keyof typeof brandingEn, string> = {
   "brand.nav": "Branding",
   "brand.title": "Ihr Logo",
   "brand.sub":
-    "Ihr Logo ersetzt unseres in der App, auf den Besucherseiten, in dieser Konsole und in den E-Mails und Seiten, die in Ihrem Namen versendet werden. LeadFair bleibt ein kleines „via LeadFair“.",
-  "brand.via": "via LeadFair",
+    "Ihr Logo ersetzt unseres in der App, auf den Besucherseiten, in dieser Konsole und in den E-Mails und Seiten, die in Ihrem Namen versendet werden. leadfair bleibt ein kleines „via leadfair“.",
+  "brand.via": "via leadfair",
   "brand.ws.title": "Logo des Arbeitsbereichs",
   "brand.ws.none": "Noch kein Logo: alle sehen das leadfair-Logo.",
   "brand.ws.readonly":

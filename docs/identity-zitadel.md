@@ -1,7 +1,7 @@
 # Identity for booth staff without Zitadel: threat model
 
 Booth staff are often temporary and sign in on shared phones, so they do not get a Zitadel account. They sign in
-through links and codes issued by the LeadFair API instead (ADR-025). This page lists the threats to those flows and
+through links and codes issued by the leadfair API instead (ADR-025). This page lists the threats to those flows and
 the controls and tests that answer them.
 
 Scope: e-mail sign-in links (`lfl_`), personal invite links (`lfi_`), the event join QR (`lfj_`), Core sessions

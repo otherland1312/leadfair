@@ -12,11 +12,11 @@ confirmed problems as fast as we can and name you in the release notes if you wa
 
 ## Supported versions
 
-Only the latest release gets security fixes. LeadFair is young (0.x): update to the newest release.
+Only the latest release gets security fixes. leadfair is young (0.x): update to the newest release.
 
-## What LeadFair is built for
+## What leadfair is built for
 
-LeadFair stores personal data of trade-fair visitors. It is built for one organisation or a hosting provider that runs
+leadfair stores personal data of trade-fair visitors. It is built for one organisation or a hosting provider that runs
 it behind a TLS reverse proxy, with Postgres not reachable from the internet, an OpenID Connect identity provider for
 staff sign-in and real secrets in the environment (`.env.example` lists them). The development settings (development
 sign-in, the in-memory CRM, local mail) are refused when `NODE_ENV=production`.

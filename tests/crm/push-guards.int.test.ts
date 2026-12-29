@@ -56,17 +56,17 @@ test("US-205b a CRM user's edit of the activity survives a later change of the c
   await h.until(() => fake.entryNotes.some((n) => n.body === "a colleague's note"));
   await allSynced(h, ws, [a.id]);
   assert.equal(
-    fake.entryNotes.filter((n) => n.author === "LeadFair").length,
+    fake.entryNotes.filter((n) => n.author === "leadfair").length,
     0,
     "a note entry never touches the activity",
   );
   await h.db.command(sys(ws), (tx) => tx.q("update lead set rating = 'A' where id = $1", [a.id]));
   await correct(ws, a.id, {});
-  await h.until(() => fake.entryNotes.some((n) => n.author === "LeadFair"));
+  await h.until(() => fake.entryNotes.some((n) => n.author === "leadfair"));
   await quiet(h);
   assert.equal(fake.activities.length, 1);
   assert.match(fake.activities[0]!.body, /SALES REP: wants an offer by Friday/, "the rep's edit stays");
-  assert.match(fake.entryNotes.find((n) => n.author === "LeadFair")!.body, /Conversation updated[\s\S]*Rating: Hot/);
+  assert.match(fake.entryNotes.find((n) => n.author === "leadfair")!.body, /Conversation updated[\s\S]*Rating: Hot/);
 });
 
 test("US-210a a note deleted in the CRM does not break later pushes; the user's deletion wins", async () => {
@@ -130,7 +130,7 @@ test("US-208b US-205b a correction from conversation B never overwrites what con
 test("US-205b no entity hint: the guard still applies to the record found; a rep's existing value is never overwritten", async () => {
   const ws = await h.workspace("RvHint");
   const fake = h.fakeCrm(ws.tenantId);
-  // the rep's own contact, in the CRM before LeadFair
+  // the rep's own contact, in the CRM before leadfair
   await fake.create("contact", {
     firstName: "Rita",
     lastName: "Rep",
@@ -325,7 +325,7 @@ test("US-337 one lead the CRM keeps refusing with 5xx while others go through en
   );
 });
 
-test("US-401 DSAR erasure queues the notes, activity and deal LeadFair created and deletes them in the CRM", async () => {
+test("US-401 DSAR erasure queues the notes, activity and deal leadfair created and deletes them in the CRM", async () => {
   const ws = await h.workspace("RvErase");
   const ev = await intentionEvent(h, ws);
   await enableDeals(h, ws);

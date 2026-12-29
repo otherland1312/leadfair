@@ -30,7 +30,7 @@ test("brand: every raster exists with its manifest size; opaque ones have no alp
 test("brand: SVG sources and the console SVG favicon are rebuilt from the geometry and tokens", () => {
   execFileSync(process.execPath, [join(ROOT, "tools/brand/build.ts"), "--check"], { stdio: "pipe" });
   for (const f of Object.keys(SVGS))
-    assert.match(readFileSync(join(ROOT, f), "utf8"), /^<svg [^>]*aria-label="LeadFair"/, f);
+    assert.match(readFileSync(join(ROOT, f), "utf8"), /^<svg [^>]*aria-label="leadfair"/, f);
 });
 
 test("brand: app.json icon, adaptive icon, splash and notification icon point at generated files of the right size", () => {

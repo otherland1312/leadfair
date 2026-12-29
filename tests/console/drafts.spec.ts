@@ -233,7 +233,7 @@ test("US-346 one follow-up card on the lead page: one consent line naming the do
   await expect(page.getByRole("heading", { name: "Follow-up", exact: true })).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "Follow-up e-mail" })).toHaveCount(0);
   await expect(area.getByTestId("draft-panel")).toBeVisible();
-  await expect(area.getByTestId("followup-template")).toContainText("Event template mail (sent by LeadFair)");
+  await expect(area.getByTestId("followup-template")).toContainText("Event template mail (sent by leadfair)");
   // the consent line says why: the double opt-in is pending
   await expect(area.getByTestId("draft-marketing")).toContainText(
     "waiting for the visitor's confirmation (double opt-in)",

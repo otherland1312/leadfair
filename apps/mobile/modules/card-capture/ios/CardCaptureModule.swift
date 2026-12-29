@@ -1,4 +1,4 @@
-// LeadFair card capture, iOS. Same JS interface as android/ (index.tsx). UNVERIFIED so far:
+// leadfair card capture, iOS. Same JS interface as android/ (index.tsx). UNVERIFIED so far:
 // no Xcode / iPhone in the build loop; compiled and measured in the device lab (iOS ACs are
 // device-lab only). Vision does the work Android does in the Java core:
 // VNDetectRectanglesRequest (quad), CIPerspectiveCorrection (warp), VNRecognizeTextRequest (OCR,

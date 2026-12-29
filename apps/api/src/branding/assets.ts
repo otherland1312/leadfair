@@ -1,4 +1,4 @@
-// The LeadFair logo on server-rendered pages and in e-mails (docs/design/brand.md).
+// The leadfair logo on server-rendered pages and in e-mails (docs/design/brand.md).
 // Pages inline the SVG (no request, nothing for the strict page CSP to allow). E-mails cannot rely on SVG or
 // inline data, so they reference a PNG the API serves under /brand/ by an absolute URL from config
 // (BRAND_ASSET_URL, default <origin of CONSOLE_PUBLIC_URL>/brand): one static file for every recipient, no
@@ -59,12 +59,12 @@ export function brandAssetBase(env: NodeJS.ProcessEnv = process.env): string {
 const escAttr = (s: string) =>
   s.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
 
-/** <img> of the mail logo; alt text "LeadFair" so a client that blocks images still names the sender's tool. */
+/** <img> of the mail logo; alt text "leadfair" so a client that blocks images still names the sender's tool. */
 export function mailLogoImg(o: { base?: string; height?: number } = {}): string {
   const base = o.base ?? brandAssetBase();
   const h = o.height ?? MAIL_LOGO.height;
   const w = Math.round((MAIL_LOGO.width * h) / MAIL_LOGO.height);
-  return `<img src="${escAttr(`${base}/${MAIL_LOGO.file}`)}" width="${w}" height="${h}" alt="LeadFair" style="display:block;border:0;outline:none;text-decoration:none;width:${w}px;height:${h}px">`;
+  return `<img src="${escAttr(`${base}/${MAIL_LOGO.file}`)}" width="${w}" height="${h}" alt="leadfair" style="display:block;border:0;outline:none;text-decoration:none;width:${w}px;height:${h}px">`;
 }
 
 /**

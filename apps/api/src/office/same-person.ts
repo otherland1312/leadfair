@@ -1,4 +1,4 @@
-// US-311: "Same person?" One suggestion per person pair, combined from LeadFair's own evidence
+// US-311: "Same person?" One suggestion per person pair, combined from leadfair's own evidence
 // (person_suggestion: same key, other name; dedupe_local: a scored local contact) and the CRM's
 // (dedupe_crm: a scored CRM record). Both records are shown field by field; the reason is built from
 // the field rows (the console words it, EN/DE). Whatever is chosen, every conversation stays and is
@@ -110,7 +110,7 @@ export interface Suggestion {
   rows: Row[];
   reason: { same: string[]; different: string[] };
   score: number | null;
-  /** the other conversation (LeadFair side), when there is one in scope */
+  /** the other conversation (leadfair side), when there is one in scope */
   otherLeadId: string | null;
   refs: Ref[];
 }

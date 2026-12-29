@@ -5,7 +5,7 @@ export const teamsDe: Record<keyof typeof teamsEn, string> = {
   "teams.nav": "Microsoft Teams",
   "teams.title": "Teams-Kanäle",
   "teams.sub":
-    "Neuigkeiten vom Stand als Karten in Ihrem Teams-Kanal: Top-Leads, Hilferufe, Übergaben, Key-Account-Besuche und eine Tagesbilanz am Abend. Karten zeigen Firma, Bewertung und Vornamen und verlinken in LeadFair; nie Kontaktdaten von Besuchern.",
+    "Neuigkeiten vom Stand als Karten in Ihrem Teams-Kanal: Top-Leads, Hilferufe, Übergaben, Key-Account-Besuche und eine Tagesbilanz am Abend. Karten zeigen Firma, Bewertung und Vornamen und verlinken in leadfair; nie Kontaktdaten von Besuchern.",
   "teams.brokenBanner":
     "{n, plural, one {# Teams-Kanal ist pausiert. Bis er repariert ist, kommen dort keine Karten an; Grund und Lösung stehen unten.} other {# Teams-Kanäle sind pausiert. Bis sie repariert sind, kommen dort keine Karten an; Gründe und Lösungen stehen unten.}}",
   "teams.pausedNotice":
@@ -52,7 +52,7 @@ export const teamsDe: Record<keyof typeof teamsEn, string> = {
   "teams.deleted": "Kanal „{name}“ entfernt. Dorthin gehen keine Karten mehr.",
   "teams.deleteTitle": "„{name}“ entfernen?",
   "teams.deleteBody":
-    "LeadFair vergisst die Flow-URL und verwirft die wartenden Karten dieses Kanals. Der Flow in Teams bleibt; löschen Sie ihn dort, wenn ihn niemand mehr braucht.",
+    "leadfair vergisst die Flow-URL und verwirft die wartenden Karten dieses Kanals. Der Flow in Teams bleibt; löschen Sie ihn dort, wenn ihn niemand mehr braucht.",
   "teams.deleteConfirm": "Kanal entfernen",
   "teams.cancel": "Abbrechen",
   "teams.add": "Teams-Kanal hinzufügen",
@@ -61,7 +61,7 @@ export const teamsDe: Record<keyof typeof teamsEn, string> = {
   "teams.scope": "Karten von",
   "teams.url": "Workflows-URL",
   "teams.urlHint":
-    "Die URL, die der Workflows-Flow nach dem Anlegen zeigt. Sie ist geheim: LeadFair speichert sie verschlüsselt und zeigt nur die letzten 6 Zeichen.",
+    "Die URL, die der Workflows-Flow nach dem Anlegen zeigt. Sie ist geheim: leadfair speichert sie verschlüsselt und zeigt nur die letzten 6 Zeichen.",
   "teams.url.host_not_allowed":
     "Das ist keine Teams-Workflows-URL. Kopieren Sie die URL, die der Flow „Bei Empfang einer Webhook-Anforderung in einem Kanal posten“ zeigt.",
   "teams.url.office_connector":
@@ -93,7 +93,7 @@ export const teamsDe: Record<keyof typeof teamsEn, string> = {
   "teams.guide.step5":
     "Unten unter „Workflows-URL“ einfügen, Karten wählen und „Speichern und Testkarte senden“. Die Testkarte erscheint im Kanal.",
   "teams.guide.note":
-    "Karten erscheinen als Beitrag von „Workflows“ im Namen des Flow-Kontos. LeadFair pausiert einen Kanal, wenn der Flow nicht mehr antwortet, und schreibt den Inhabern und Admins des Arbeitsbereichs einmal am Tag eine E-Mail, bis er wieder funktioniert.",
+    "Karten erscheinen als Beitrag von „Workflows“ im Namen des Flow-Kontos. leadfair pausiert einen Kanal, wenn der Flow nicht mehr antwortet, und schreibt den Inhabern und Admins des Arbeitsbereichs einmal am Tag eine E-Mail, bis er wieder funktioniert.",
   "teams.addr.col": "Teams",
   "teams.addr.button": "Teams-Adresse",
   "teams.addr.none": "keine Teams-Adresse",
@@ -124,7 +124,7 @@ export const teamsDe: Record<keyof typeof teamsEn, string> = {
   "teams.owner.unknown": "Flow-Besitzer unbekannt",
   "teams.owner.label": "Flow-Besitzer (Konto, das den Flow angelegt hat)",
   "teams.owner.hint":
-    "Z. B. vertrieb-messe@… oder der Name der Person. LeadFair zeigt ihn hier und in der Warn-E-Mail und warnt Sie, wenn diese Person den Arbeitsbereich verlässt.",
+    "Z. B. vertrieb-messe@… oder der Name der Person. leadfair zeigt ihn hier und in der Warn-E-Mail und warnt Sie, wenn diese Person den Arbeitsbereich verlässt.",
   "teams.owner.left":
     "{owner} ist nicht mehr Mitglied dieses Arbeitsbereichs. Hat die Person das Unternehmen verlassen, stoppt der Flow: in Power Automate einen Mitbesitzer hinzufügen oder den Flow mit einem Dienstkonto neu anlegen.",
   "teams.owner.personal":

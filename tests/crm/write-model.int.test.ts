@@ -162,7 +162,7 @@ describe("one contact per person, one activity per conversation", () => {
     assert.equal(
       fake.contacts.size +
         fake.activities.length +
-        fake.entryNotes.filter((n) => n.author !== "LeadFair").length +
+        fake.entryNotes.filter((n) => n.author !== "leadfair").length +
         fake.deals.length,
       1 + 2 + 3 + 1,
     );

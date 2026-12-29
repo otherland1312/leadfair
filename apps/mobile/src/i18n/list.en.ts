@@ -1,6 +1,6 @@
 // Namespace "list". Key prefixes: list, banner. Add keys here and in list.de.ts only.
 export const listEn = {
-  "list.title": "LeadFair",
+  "list.title": "leadfair",
   "list.today": "today",
   "list.onphone": "on phone",
   "list.incrm": "in CRM",

@@ -258,18 +258,18 @@ export async function reconnectMail(d: OutageDeps, tenantId: string, incidentId:
     return { to, name: name ?? "your workspace", startedAt: new Date(r.rows[0].started_at).toISOString() };
   });
   if (!claim) return 0;
-  const link = d.consoleUrl ? `${d.consoleUrl.replace(/\/$/, "")}/integrations` : "the LeadFair console (Integrations)";
+  const link = d.consoleUrl ? `${d.consoleUrl.replace(/\/$/, "")}/integrations` : "the leadfair console (Integrations)";
   for (const to of claim.to) {
     await d.mail.send({
-      from: { name: "LeadFair", address: d.mailFrom ?? "no-reply@leadfair.local" },
+      from: { name: "leadfair", address: d.mailFrom ?? "no-reply@leadfair.local" },
       to,
-      subject: "LeadFair: reconnect your CRM",
+      subject: "leadfair: reconnect your CRM",
       text: [
-        `Your CRM refused LeadFair's access token for ${claim.name} since ${claim.startedAt.slice(0, 16).replace("T", " ")} UTC.`,
+        `Your CRM refused leadfair's access token for ${claim.name} since ${claim.startedAt.slice(0, 16).replace("T", " ")} UTC.`,
         "Booth phones keep capturing; every lead is stored and waits. Nothing is lost and nothing is written twice.",
         `Please reconnect the CRM in ${link}. The waiting leads are sent automatically afterwards.`,
         "",
-        "Ihr CRM lehnt den Zugang von LeadFair ab. Die Messe-Telefone erfassen weiter; alle Leads sind gespeichert und warten.",
+        "Ihr CRM lehnt den Zugang von leadfair ab. Die Messe-Telefone erfassen weiter; alle Leads sind gespeichert und warten.",
         "Bitte verbinden Sie das CRM in der Konsole neu (Integrationen). Danach werden die wartenden Leads automatisch gesendet.",
       ].join("\n"),
       attachments: [],

@@ -4,7 +4,7 @@ export const teamsEn = {
   "teams.nav": "Microsoft Teams",
   "teams.title": "Teams channels",
   "teams.sub":
-    "Booth news as cards in your Teams channel: top leads, help requests, hand-overs, key-account arrivals and an evening summary. Cards show the company, rating and first names, and link into LeadFair; never visitor contact data.",
+    "Booth news as cards in your Teams channel: top leads, help requests, hand-overs, key-account arrivals and an evening summary. Cards show the company, rating and first names, and link into leadfair; never visitor contact data.",
   "teams.brokenBanner":
     "{n, plural, one {# Teams channel is paused. No cards reach it until it is fixed; the reason and the fix are shown below.} other {# Teams channels are paused. No cards reach them until they are fixed; the reasons and the fixes are shown below.}}",
   "teams.pausedNotice":
@@ -49,7 +49,7 @@ export const teamsEn = {
   "teams.deleted": 'Channel "{name}" removed. No more cards go there.',
   "teams.deleteTitle": 'Remove "{name}"?',
   "teams.deleteBody":
-    "LeadFair forgets the flow URL and drops the cards waiting for this channel. The flow in Teams stays; delete it there if nobody needs it.",
+    "leadfair forgets the flow URL and drops the cards waiting for this channel. The flow in Teams stays; delete it there if nobody needs it.",
   "teams.deleteConfirm": "Remove channel",
   "teams.cancel": "Cancel",
   "teams.add": "Add a Teams channel",
@@ -58,7 +58,7 @@ export const teamsEn = {
   "teams.scope": "Cards from",
   "teams.url": "Workflows URL",
   "teams.urlHint":
-    "The URL the Workflows flow shows after you create it. It is a secret: LeadFair stores it encrypted and shows only its last 6 characters.",
+    "The URL the Workflows flow shows after you create it. It is a secret: leadfair stores it encrypted and shows only its last 6 characters.",
   "teams.url.host_not_allowed":
     'This is not a Teams Workflows URL. Copy the URL the flow "Post to a channel when a webhook request is received" shows.',
   "teams.url.office_connector":
@@ -89,7 +89,7 @@ export const teamsEn = {
   "teams.guide.step5":
     'Paste it below under "Workflows URL", choose the cards and select "Save and send test card". The test card appears in the channel.',
   "teams.guide.note":
-    'Cards appear as posted by "Workflows" on behalf of the flow\'s account. LeadFair pauses a channel when the flow stops answering and e-mails the workspace owners and admins once a day until it works again.',
+    'Cards appear as posted by "Workflows" on behalf of the flow\'s account. leadfair pauses a channel when the flow stops answering and e-mails the workspace owners and admins once a day until it works again.',
   "teams.addr.col": "Teams",
   "teams.addr.button": "Teams address",
   "teams.addr.none": "no Teams address",
@@ -121,7 +121,7 @@ export const teamsEn = {
   "teams.owner.unknown": "Flow owner unknown",
   "teams.owner.label": "Flow owner (account that created the flow)",
   "teams.owner.hint":
-    "E.g. sales-booth@… or the name of the person. LeadFair shows it here and in the warning mail, and warns you when that person leaves the workspace.",
+    "E.g. sales-booth@… or the name of the person. leadfair shows it here and in the warning mail, and warns you when that person leaves the workspace.",
   "teams.owner.left":
     "{owner} is no longer a member of this workspace. If they left the company, the flow stops: add a co-owner in Power Automate or create the flow again with a service account.",
   "teams.owner.personal":

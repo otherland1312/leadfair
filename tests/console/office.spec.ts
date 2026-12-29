@@ -167,7 +167,7 @@ test("US-312/AC1 inline edit: saved on blur, audited, on the owner's phone, and 
     )[0];
     return v?.company === "Edit Antriebe GmbH" && v.clock;
   });
-  // the CRM: LeadFair wrote "Edit GmbH", so the correction overwrites it (guarded, US-205b)
+  // the CRM: leadfair wrote "Edit GmbH", so the correction overwrites it (guarded, US-205b)
   await until(async () => {
     const crm = (await call(request, "GET", "/api/crm", { token: ws.token })).json;
     return Object.values(crm.contacts ?? {}).some((c: any) => c.company === "Edit Antriebe GmbH");
@@ -440,7 +440,7 @@ test("US-311/AC1 US-311/AC3 Same person?: both records field by field with the r
       ),
     30_000,
   );
-  // the LeadFair and the CRM suggestion for this pair are one card
+  // the leadfair and the CRM suggestion for this pair are one card
   const items = (await call(request, "GET", "/api/office/review/same-person", { token: ws.token })).json.items;
   expect(items.filter((s: any) => s.leadId === second.id)).toHaveLength(1);
   await signIn(page, ws.ownerEmail);
@@ -600,7 +600,7 @@ test("US-315/AC1 delete selected conversations: gone from the grid, the phones a
   await expect(dialog.getByTestId("delete-names")).toContainText("Test Eins");
   await expect(dialog.getByTestId("delete-names")).toContainText("Test Zwei");
   await expect(dialog.getByTestId("delete-cases")).toContainText(
-    "2 leads are in the CRM, and LeadFair created the contact",
+    "2 leads are in the CRM, and leadfair created the contact",
   );
   await expect(dialog.getByText("The records in the CRM stay unchanged.")).toBeVisible();
   await axe(page, "office-delete-dialog");

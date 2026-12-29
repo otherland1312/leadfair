@@ -150,7 +150,7 @@ export async function sendNotice(d: NoticeDeps, tenantId: string, eventId: strin
       // one failing address does not resend to the others: count, and retry only when nobody got it
       try {
         await d.mail.send({
-          from: { name: "LeadFair", address: d.mailFrom },
+          from: { name: "leadfair", address: d.mailFrom },
           to: addr,
           subject: `${ev.name}: consent text missing / Einwilligungstext fehlt`,
           text: [

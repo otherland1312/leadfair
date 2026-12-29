@@ -7,7 +7,7 @@ import { ENV_CATALOGUE } from "./catalogue.ts";
 export const EDITIONS = ["selfhosted", "hosted"] as const;
 /**
  * selfhosted: every feature works, there is no licence, pass or seat check and no billing UI.
- * hosted: the LeadFair cloud service; Stripe billing, event passes, seat pools and the CRM licence gate.
+ * hosted: the leadfair cloud service; Stripe billing, event passes, seat pools and the CRM licence gate.
  */
 export type Edition = (typeof EDITIONS)[number];
 

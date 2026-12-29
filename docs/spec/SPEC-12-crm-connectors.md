@@ -25,7 +25,7 @@ Push conversations, persons, organisations, notes and consent state into the cus
 - Rate limits: token buckets per tenant and integration in Postgres, paused by the CRM's own limit headers. A long wait reschedules the job without using an attempt and is excluded from the latency target.
 - Outage: quiet retry, then one incident per workspace with paused leads, drained when the CRM answers again.
 - The CRM push waits while a lead is held for review, discarded, waiting for a badge lookup or without a usable licence (ADR-017).
-- Erasure deletes only records LeadFair created and no other live conversation shares.
+- Erasure deletes only records leadfair created and no other live conversation shares.
 - Tokens never appear in URLs, errors or logs.
 
 ## Requirements

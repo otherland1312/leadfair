@@ -1,9 +1,9 @@
 {
  "source": {
   "file": "docs/requirements/stories.sdoc",
-  "sha256": "a5c980687dddfdc63562bfa409449812913f425ab0699ce9468ebada3c480147"
+  "sha256": "1d7f36b23639609f5dc9e427a65dcd997a8654c11738defd4483ab1b6993629a"
  },
- "content_sha256": "d13f1ec8b306ad51635937329ce497a7c86bb8383e89e7b1125b16ae4f25e145",
+ "content_sha256": "adfe4fbf79fc2ccb27a01f621eb300ad5e82772a6c68709d6c66fa71cabe071c",
  "stories": {
   "US-101": {
    "title": "Buy a pass for one fair, the way a Mittelstand company buys",
@@ -465,12 +465,12 @@
     {
      "n": 2,
      "level": "e2e-device",
-     "text": "Given a logo, the phone shows it in the lead list header and on every visitor-facing screen (consent, visitor details, thank-you), cached for offline use; without a logo the LeadFair logo stays."
+     "text": "Given a logo, the phone shows it in the lead list header and on every visitor-facing screen (consent, visitor details, thank-you), cached for offline use; without a logo the leadfair logo stays."
     },
     {
      "n": 3,
      "level": "e2e-web",
-     "text": "The console sidebar and sign-in page (after the workspace is known) show the customer logo; LeadFair appears only as a small \"via LeadFair\" mark."
+     "text": "The console sidebar and sign-in page (after the workspace is known) show the customer logo; leadfair appears only as a small \"via leadfair\" mark."
     },
     {
      "n": 4,
@@ -1055,7 +1055,7 @@
     {
      "n": 3,
      "level": "int",
-     "text": "Delivery: O is a LeadFair member with a registered device → remote push (US-249) \"Müller GmbH (your account) at booth 3 now, with Lisa\" within 60 s of sync, actions Call Lisa / I'm coming / Open; O is not a member → e-mail to O's CRM owner e-mail through the workspace's sending path within 2 min, with company, booth staff name, booth and a link to the conversation (sign-in required); if a Teams channel has key-account cards on, the card @mentions O (US-261)."
+     "text": "Delivery: O is a leadfair member with a registered device → remote push (US-249) \"Müller GmbH (your account) at booth 3 now, with Lisa\" within 60 s of sync, actions Call Lisa / I'm coming / Open; O is not a member → e-mail to O's CRM owner e-mail through the workspace's sending path within 2 min, with company, booth staff name, booth and a link to the conversation (sign-in required); if a Teams channel has key-account cards on, the card @mentions O (US-261)."
     },
     {
      "n": 4,
@@ -1885,7 +1885,7 @@
     {
      "n": 3,
      "level": "int",
-     "text": "Top lead: when a conversation at the event's top rating level (or, rating off, score ≥ the top threshold) syncs, a card arrives within 60 s; the card holds company, rating level, captured by (first name), event, \"Open in LeadFair\"; a test asserts that no visitor name, e-mail, phone, note, score or consent field is in the payload."
+     "text": "Top lead: when a conversation at the event's top rating level (or, rating off, score ≥ the top threshold) syncs, a card arrives within 60 s; the card holds company, rating level, captured by (first name), event, \"Open in leadfair\"; a test asserts that no visitor name, e-mail, phone, note, score or consent field is in the payload."
     },
     {
      "n": 4,
@@ -2070,7 +2070,7 @@
     {
      "n": 3,
      "level": "e2e-web",
-     "text": "One suggestion per person pair (LeadFair and CRM matches are combined, not shown twice)."
+     "text": "One suggestion per person pair (leadfair and CRM matches are combined, not shown twice)."
     }
    ],
    "deferred_by": null
@@ -2210,7 +2210,7 @@
     {
      "n": 7,
      "level": "int",
-     "text": "Preferred route: a LeadFair receiver for the visit-report webhook format of the previous tool — the customer enters our URL and a token as webhook target URL and authorization header and bulk-exports; questionnaire, questions, answers (option ids, multi-select as several answers) and contacts are imported in one go. The Excel export stays as the fallback."
+     "text": "Preferred route: a leadfair receiver for the visit-report webhook format of the previous tool — the customer enters our URL and a token as webhook target URL and authorization header and bulk-exports; questionnaire, questions, answers (option ids, multi-select as several answers) and contacts are imported in one go. The Excel export stays as the fallback."
     }
    ],
    "deferred_by": null
@@ -2586,7 +2586,7 @@
     {
      "n": 2,
      "level": "int",
-     "text": "Touches = LeadFair actions (call note, follow-up sent, US-346) plus CRM activities read back (Salesforce Task/Event, HubSpot engagements)."
+     "text": "Touches = leadfair actions (call note, follow-up sent, US-346) plus CRM activities read back (Salesforce Task/Event, HubSpot engagements)."
     },
     {
      "n": 3,
@@ -2651,7 +2651,7 @@
     {
      "n": 5,
      "level": "e2e-web",
-     "text": "(D36) The report page shows the same figures as the PDF; download as PDF (German by default, English on request) with the customer logo (US-124) and the 'via LeadFair' mark (D34)."
+     "text": "(D36) The report page shows the same figures as the PDF; download as PDF (German by default, English on request) with the customer logo (US-124) and the 'via leadfair' mark (D34)."
     }
    ],
    "deferred_by": null
@@ -2732,7 +2732,7 @@
     {
      "n": 1,
      "level": "int",
-     "text": "Headline = account-level influence: deals on met accounts opened within N days after the fair, whoever created them; \"created by LeadFair\" as a sub-line."
+     "text": "Headline = account-level influence: deals on met accounts opened within N days after the fair, whoever created them; \"created by leadfair\" as a sub-line."
     },
     {
      "n": 2,

@@ -1,7 +1,7 @@
 // US-352 int: the management report against the hand-calculated fixture event (fixture.ts), cost entry
 // (lines, total, mismatch, removal, audit, who sees costs), "—" instead of a division error, an event without CRM
 // and without rating (score bands), team totals by default and per-person rows only with the US-356 switch, and the
-// PDF (German default, English, logo + 'via LeadFair', the same figures).
+// PDF (German default, English, logo + 'via leadfair', the same figures).
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -316,7 +316,7 @@ describe("US-352 management report", () => {
     );
   });
 
-  test("US-352/AC1 US-352/AC5 PDF: one A4 page, German by default, English on request, the hand-calculated figures, customer logo + 'via LeadFair', audited", async () => {
+  test("US-352/AC1 US-352/AC5 PDF: one A4 page, German by default, English on request, the hand-calculated figures, customer logo + 'via leadfair', audited", async () => {
     const { ws } = await fixtureWorkspace("Repdoc");
     await putCost(ws, FIXTURE_COST);
     // a customer logo (US-124)
@@ -342,7 +342,7 @@ describe("US-352 management report", () => {
     const t = pdfTextRuns(de.buf);
     for (const v of [
       "Messebericht",
-      "via LeadFair",
+      "via leadfair",
       HAND.de.perLead,
       HAND.de.perTop,
       HAND.de.total,
@@ -361,7 +361,7 @@ describe("US-352 management report", () => {
     const en = pdfTextRuns((await pdf(ws, "en")).buf);
     for (const v of [
       "Fair report",
-      "via LeadFair",
+      "via leadfair",
       HAND.en.perLead,
       HAND.en.perTop,
       HAND.en.total,

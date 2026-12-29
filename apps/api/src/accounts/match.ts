@@ -178,7 +178,7 @@ export async function resolveOwners(
   return out;
 }
 
-/** The LeadFair member whose sign-in e-mail is the CRM owner's (case-insensitive), with an active membership. */
+/** The leadfair member whose sign-in e-mail is the CRM owner's (case-insensitive), with an active membership. */
 export async function memberByEmail(q: Queryable, tenantId: string, email: string | null): Promise<string | null> {
   if (!email) return null;
   const r = await q.query(

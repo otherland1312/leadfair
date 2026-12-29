@@ -1,6 +1,6 @@
-# Self-hosting LeadFair
+# Self-hosting leadfair
 
-This folder runs LeadFair on one host with Docker Compose. The self-hosted edition has every
+This folder runs leadfair on one host with Docker Compose. The self-hosted edition has every
 feature and no licence checks.
 
 | Service | What it does | Reachable at |

@@ -28,9 +28,9 @@ export function Card({
   );
 }
 export function PageHeader({ title, sub, actions }: { title: string; sub?: ReactNode; actions?: ReactNode }) {
-  // the browser tab names the page, then the product (brand.md: written "LeadFair")
+  // the browser tab names the page, then the product (brand.md: written "leadfair")
   useEffect(() => {
-    document.title = `${title} · LeadFair`;
+    document.title = `${title} · leadfair`;
   }, [title]);
   return (
     <header className="page-head">

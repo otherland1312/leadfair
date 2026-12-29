@@ -19,7 +19,6 @@ import {
 import {
   buildFiles,
   contentHash,
-  parseAcceptance,
   parseStories,
   validateStoriesFile,
   type DecisionsFile,
@@ -27,8 +26,23 @@ import {
 } from "./stories-sync.ts";
 import { validateUsability } from "./usability.ts";
 
-const story = (id: string, title: string, rest: string) =>
-  `[STORY]\nUID: ${id}\nTITLE: ${title}\nSTATEMENT: >>>\nAs X, I want Y.\n<<<\n${rest}\n`;
+/** A fixture story as in stories.sdoc: a composite [[STORY]] holding one [CRITERION] per acceptance criterion. For
+ *  short fixtures, `rest` may end with the criteria as "ACCEPTANCE: >>> AC1 [level] text ... <<<", one paragraph each. */
+const story = (id: string, title: string, rest: string) => {
+  const acc = /ACCEPTANCE: >>>\n([\s\S]*?)\n<<<$/.exec(rest);
+  const fields = acc ? rest.slice(0, acc.index).replace(/\n$/, "") : rest;
+  const crit = (acc?.[1] ?? "")
+    .split(/\n\s*\n/)
+    .filter(Boolean)
+    .map((p) => {
+      const m = /^AC(\d+) \[([a-z0-9-]+)\] ([\s\S]+)$/.exec(p)!;
+      return criterion(`${id}-AC${m[1]}`, m[2]!, m[3]!, id);
+    });
+  return `[[STORY]]\nUID: ${id}\nTITLE: ${title}\nSTATEMENT: >>>\nAs X, I want Y.\n<<<\n${fields}\n${crit.join("")}\n[[/STORY]]\n`;
+};
+const criterion = (uid: string, level: string, text: string, parent: string | null) =>
+  `\n[CRITERION]\nUID: ${uid}\nLEVEL: ${level}\nSTATEMENT: >>>\n${text}\n<<<\n` +
+  (parent ? `RELATIONS:\n- TYPE: Parent\n  VALUE: ${parent}\n` : "");
 const US102 = story(
   "US-102",
   "Sync rules",
@@ -83,16 +97,31 @@ const all101 = (lvl: { e2e?: Case["level"] } = {}) => [
 const all102 = () => [pass("US-102/AC1 rls", "int"), pass("US-102/AC2 fn", "unit")];
 const UX_OK = { "US-101": { result: "pass" as const, date: "2026-11-01" } };
 
-test("acceptance: one criterion per paragraph, numbered in order, known levels only", () => {
-  const a = parseAcceptance("US-1", "AC1 [e2e-web] Given A,\nthen B.\n\nAC2 [unit] shared suite\n\nAC3 [int] C holds.");
-  assert.deepEqual(a, [
+test("criteria: one [CRITERION] per acceptance criterion inside its [[STORY]], numbered in order, known levels only", () => {
+  const head = "PRIORITY: MVP\nROUND: now\nSTATUS: done\nUI: no";
+  const wrap = (crit: string) =>
+    `[[STORY]]\nUID: US-301\nTITLE: t\nSTATEMENT: >>>\nAs X.\n<<<\n${head}\n${crit}\n[[/STORY]]\n`;
+  const ok = wrap(
+    criterion("US-301-AC1", "e2e-web", "Given A,\nthen B.", "US-301") +
+      criterion("US-301-AC2", "unit", "shared suite", "US-301") +
+      criterion("US-301-AC3", "int", "C holds.", "US-301"),
+  );
+  assert.deepEqual(parseStories(ok)["US-301"]!.acs, [
     { n: 1, level: "e2e-web", text: "Given A, then B." },
     { n: 2, level: "unit", text: "shared suite" },
     { n: 3, level: "int", text: "C holds." },
   ]);
-  assert.throws(() => parseAcceptance("US-1", "no tag here"));
-  assert.throws(() => parseAcceptance("US-1", "AC1 [int] a\n\nAC3 [int] b"), /out of order/);
-  assert.throws(() => parseAcceptance("US-1", "AC1 [manual] a"), /unknown level/);
+  const bad = (crit: string, re: RegExp) => assert.throws(() => parseStories(wrap(crit)), re);
+  bad("", /no acceptance criteria/);
+  bad(criterion("US-301-AC1", "int", "a", "US-301") + criterion("US-301-AC3", "int", "b", "US-301"), /out of order/);
+  bad(criterion("US-301-AC1", "manual", "a", "US-301"), /unknown level/);
+  bad(criterion("US-302-AC1", "int", "a", "US-301"), /must read US-301-AC<n>/);
+  bad(criterion("US-301-AC1", "int", "a", null), /Parent relation/);
+  bad(criterion("US-301-AC1", "int", "a", "US-307"), /Parent relation/);
+  assert.throws(
+    () => parseStories(ok + criterion("US-301-AC4", "int", "loose", "US-301")),
+    /not inside a \[\[STORY\]\]/,
+  );
 });
 
 test("parse: rounds, deferral decision ids, deprecated stories, ui flag", () => {

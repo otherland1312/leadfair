@@ -26,7 +26,7 @@ test("US-124/AC2 the synced branding is parsed strictly; malformed fields count 
   });
 });
 
-test("US-124/AC2 theme: the dark variant on dark themes, else the light logo on a plate; no logo -> LeadFair", () => {
+test("US-124/AC2 theme: the dark variant on dark themes, else the light logo on a plate; no logo -> leadfair", () => {
   const b = parseBranding(JSON.stringify({ light: A, dark: B }));
   assert.deepEqual(logoChoice(b, false), { sha: A, plate: false });
   assert.deepEqual(logoChoice(b, true), { sha: B, plate: false });

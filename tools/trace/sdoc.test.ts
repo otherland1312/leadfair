@@ -85,6 +85,43 @@ test("sdoc reader: relation roles and Child relations are kept, only role-less P
   ]);
 });
 
+test("sdoc reader: composite nodes hold the nodes up to their closing line", () => {
+  const n = parseSdoc(
+    [
+      "[[SECTION]]",
+      "TITLE: S",
+      "",
+      "[[STORY]]",
+      "UID: US-1",
+      "TITLE: One",
+      "",
+      "[CRITERION]",
+      "UID: US-1-AC1",
+      "STATEMENT: >>>",
+      "a",
+      "<<<",
+      "",
+      "[[/STORY]]",
+      "",
+      "[TEXT]",
+      "STATEMENT: after",
+      "",
+      "[[/SECTION]]",
+    ].join("\n"),
+  );
+  assert.deepEqual(
+    n.map((x) => [x.tag, x.fields.UID ?? x.fields.STATEMENT, x.within, x.sections]),
+    [
+      ["STORY", "US-1", undefined, ["S"]],
+      ["CRITERION", "US-1-AC1", "US-1", ["S"]],
+      ["TEXT", "after", undefined, ["S"]],
+    ],
+  );
+  assert.equal(n[0]!.fields.TITLE, "One");
+  assert.throws(() => parseSdoc("[[STORY]]\nUID: US-1\n"), /not closed/);
+  assert.throws(() => parseSdoc("[[STORY]]\nUID: US-1\n[[/NODE]]\n"), /closes no open/);
+});
+
 test("sdoc writer: long or multi-line values go between >>> and <<<", () => {
   assert.equal(sdocField("TITLE", "short"), "TITLE: short");
   assert.equal(sdocField("STATEMENT", "a\nb"), "STATEMENT: >>>\na\nb\n<<<");

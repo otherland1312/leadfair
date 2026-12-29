@@ -109,7 +109,7 @@ export function publicPage(lang: "de" | "en", title: string, inner: string, foot
       : null,
   ].filter(Boolean);
   const footer = parts.length ? `<footer>${parts.join(" · ")}</footer>` : "";
-  // the page belongs to the company (controller); the LeadFair logo (processor) stays small at the end (brand.md)
+  // the page belongs to the company (controller); the leadfair logo (processor) stays small at the end (brand.md)
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${STYLE}</style></head><body>${foot.logoHtml ? `<header class="lc-head">${foot.logoHtml}</header>` : ""}<main><h1>${esc(title)}</h1>${inner}</main>${footer}<div class="lc-by">${pageLogo(24)}</div></body></html>`;
 }
 

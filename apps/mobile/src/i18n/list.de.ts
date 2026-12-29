@@ -2,7 +2,7 @@
 import type { listEn } from "./list.en.ts";
 
 export const listDe: Record<keyof typeof listEn, string> = {
-  "list.title": "LeadFair",
+  "list.title": "leadfair",
   "list.today": "heute",
   "list.onphone": "auf dem Telefon",
   "list.incrm": "im CRM",

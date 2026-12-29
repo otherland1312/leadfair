@@ -50,7 +50,7 @@ export const TASKS = {
   },
   // US-346: a short personal follow-up mail drafted from the conversation's record only (notes, answers,
   // intention, promises, staff names, visitor language). Text only, EU route, tenant budget. The owner reviews, edits
-  // and sends it from their own mailbox; LeadFair never sends it. Grounding check + UWG guard run on the output
+  // and sends it from their own mailbox; leadfair never sends it. Grounding check + UWG guard run on the output
   // (apps/api/src/drafts/grounding.ts); eval set: packages/llm-gateway/fixtures/followup/.
   "followup.draft": {
     model: "claude-sonnet-5-5",

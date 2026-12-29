@@ -296,8 +296,8 @@ export async function runActivity(
       const ukey = `${key}:upd:${h}`;
       const marker = activityMarker(ukey);
       const note = {
-        body: `Conversation updated (LeadFair)\n\n${l_body(input)}`,
-        author: "LeadFair",
+        body: `Conversation updated (leadfair)\n\n${l_body(input)}`,
+        author: "leadfair",
         at: (ctx.now?.() ?? new Date()).toISOString(),
         marker,
       };

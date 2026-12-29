@@ -195,7 +195,7 @@ export interface CrmConnector {
   /** delete/archive (connection test records only) */
   archive(object: string, id: string): Promise<void>;
   /**
-   * SPEC-24, REQ-F-102: erase a person record LeadFair created, for a data-subject erasure.
+   * SPEC-24, REQ-F-102: erase a person record leadfair created, for a data-subject erasure.
    * Absent: the erasure job uses `archive` (Salesforce REST DELETE). A missing record counts as done.
    */
   gdprDelete?(object: string, id: string): Promise<void>;

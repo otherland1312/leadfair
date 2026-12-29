@@ -1,4 +1,4 @@
-// Key-account owner for the Teams card: a CRM owner who is not a LeadFair member has no
+// Key-account owner for the Teams card: a CRM owner who is not a leadfair member has no
 // recipient id on the signal; the Teams channel asks this resolver (its `KeyAccountOwnerResolver` seam,
 // teams/delivery.ts, wired as `registerTeamsJobs({ …, ownerResolver: keyAccountOwnerResolver(db) })`).
 // Name and e-mail come from the 24 h owner cache only (US-229 privacy). Teams address: an owner who is a member

@@ -61,7 +61,7 @@ test("US-261/AC1 US-261/AC9 the event manager sets up a Teams channel with the g
     'Test card accepted by the flow of "Vertrieb Messe"',
   );
   await expect.poll(() => wf.cards(f.id).length).toBe(1);
-  expect(JSON.stringify(wf.cards(f.id)[0]!.body)).toContain("LeadFair is connected to this channel");
+  expect(JSON.stringify(wf.cards(f.id)[0]!.body)).toContain("leadfair is connected to this channel");
   // the list: working, URL tail only, last card, card types
   const row = page.getByTestId("teams-channel-Vertrieb Messe");
   await expect(row).toHaveAttribute("data-status", "working");

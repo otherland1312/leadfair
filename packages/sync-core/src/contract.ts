@@ -97,7 +97,7 @@ export const EVENTS_TABLE: DeviceTable = {
   source: "sync.event_v",
   // 1.2: camera_default = the event's badge-source camera default ('badge' | 'card'; null = not decided)
   // 1.4: rating = the event's rating setting (JSON: enabled, scale, levels best -> worst)
-  // 1.5: branding = JSON text {name, light, dark, accent} (PNG shas of /brand/c/<tenant>/<sha>.png; null = LeadFair)
+  // 1.5: branding = JSON text {name, light, dark, accent} (PNG shas of /brand/c/<tenant>/<sha>.png; null = leadfair)
   columns: [
     t("tenant_id"),
     t("slug"),

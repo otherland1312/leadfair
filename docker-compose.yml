@@ -49,7 +49,7 @@ services:
       # Bootstrap machine user with a PAT (written to ./.zitadel/admin.pat, git-ignored) for scripted setup.
       ZITADEL_FIRSTINSTANCE_PATPATH: /zitadel-bootstrap/admin.pat
       ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_USERNAME: leadfair-bootstrap
-      ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_NAME: LeadFair bootstrap
+      ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_NAME: leadfair bootstrap
       ZITADEL_FIRSTINSTANCE_ORG_MACHINE_PAT_EXPIRATIONDATE: "2030-01-01T00:00:00Z"
     user: "${UID:-1000}"
     volumes: ["./.zitadel:/zitadel-bootstrap"]

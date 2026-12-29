@@ -393,7 +393,7 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
         ).rows[0];
         if (ps) target ??= ps.person_id;
       }
-      // "same person" leaves ONE person in LeadFair, whatever evidence the pair came from: the
+      // "same person" leaves ONE person in leadfair, whatever evidence the pair came from: the
       // conversation joins the other side's person as a recorded person merge (person_merge,
       // bridging = this conversation;
       // undone by re-resolution when this conversation's keys change). It stays its own conversation.

@@ -184,11 +184,11 @@ function caption(m: ArchModel, e: ArchElement): string {
   const parts: string[] = [];
   if (e.level === "system")
     parts.push(
-      "The subsystems of LeadFair and the systems outside LeadFair (dashed) that each of them talks to. The page of a subsystem shows the interfaces between the subsystems.",
+      "The subsystems of leadfair and the systems outside leadfair (dashed) that each of them talks to. The page of a subsystem shows the interfaces between the subsystems.",
     );
   else if (e.level === "subsystem")
     parts.push(
-      "The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.",
+      "The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.",
     );
   else {
     const provided = m.interfaces.filter((i) => i.provider === e.id).map((i) => link(i.id));

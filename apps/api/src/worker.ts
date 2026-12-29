@@ -22,7 +22,7 @@ registerAllJobs({
   licenceGate: config.licenceGate,
 });
 await jobs.start();
-log("info", "LeadFair worker started", { edition: config.edition });
+log("info", "leadfair worker started", { edition: config.edition });
 const stop = async () => {
   await jobs.stop();
   await jobsPool.end();

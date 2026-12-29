@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
-    "title": "LeadFair public API",
+    "title": "leadfair public API",
     "version": "1.0.0",
     "description": "Trade-show lead capture: events, questionnaires, leads (with consent and CRM sync state), exports and outbound webhooks. Authentication: a tenant API key (`Authorization: Bearer lfk_...`) or an OAuth 2.1 client-credentials access token issued for that key. Errors are RFC 9457 problem details. Lists use opaque cursors. Creates take an `Idempotency-Key`; lead updates need `If-Match` with the lead's ETag."
   },
@@ -2243,7 +2243,7 @@
     "/v1/branding/logo": {
       "delete": {
         "operationId": "removeWorkspaceLogo",
-        "summary": "Remove the workspace logo (the LeadFair logo shows again)",
+        "summary": "Remove the workspace logo (the leadfair logo shows again)",
         "description": "The console's `DELETE /api/branding/logo` behind /v1: same body, same checks.",
         "tags": [
           "branding"
@@ -18257,7 +18257,7 @@
     "/v1/lead-deletions": {
       "post": {
         "operationId": "deleteLeads",
-        "summary": "Delete conversations (gone from phones, grid and analytics), optionally also what LeadFair wrote to the CRM",
+        "summary": "Delete conversations (gone from phones, grid and analytics), optionally also what leadfair wrote to the CRM",
         "description": "Needs lead.update and event.update in each lead's event (owners, admins, event managers); `crm: delete_written` needs integration.manage. Irreversible; no suppression. The console's `POST /api/office/leads/delete` behind /v1: same body, same checks. An optional `Idempotency-Key` makes a retry safe (a replay answers the first status with `Idempotent-Replayed: true` and `{ replayed: true }`, not the first body).",
         "tags": [
           "leads"

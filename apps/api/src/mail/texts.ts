@@ -97,7 +97,7 @@ function htmlMail(
               : `<div style="margin-top:24px;padding-top:12px;border-top:1px solid #dddddd;font-size:13px;color:#555555">${p.small.map((x) => `<p style="margin:0 0 8px">${escH(x).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0b57d0">$1</a>')}</p>`).join("")}</div>`,
     )
     .join("");
-  // the company sends this mail (controller): its logo heads the mail; LeadFair (processor) shows only as a small
+  // the company sends this mail (controller): its logo heads the mail; leadfair (processor) shows only as a small
   // logo at the very end (brand.md)
   const head = logoHtml ? `<div style="margin:0 0 20px">${logoHtml}</div>` : "";
   return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a;background:#ffffff"><div style="max-width:560px">${head}${body}<div style="margin-top:20px">${mailLogoImg({ height: 24 })}</div></div></body></html>`;

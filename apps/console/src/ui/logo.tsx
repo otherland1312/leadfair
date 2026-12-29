@@ -1,4 +1,4 @@
-// The LeadFair logo (docs/design/brand.md) as inline SVG: mark or lockup (wordmark as outlines, no font).
+// The leadfair logo (docs/design/brand.md) as inline SVG: mark or lockup (wordmark as outlines, no font).
 // Colours come from the theme's logo roles (styles.css .logo-*): brand navy + saffron on light themes,
 // single-colour white on dark ones, so it follows data-theme and the OS setting without JavaScript.
 import {

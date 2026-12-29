@@ -22,7 +22,7 @@ export function setScreenOverlay(c: ComponentType | null) {
 
 /**
  * `brand`: the title is drawn as the logo (the title string stays its accessible name): the customer's logo when the
- * workspace has one and its file is on the phone (US-124), else the LeadFair lockup.
+ * workspace has one and its file is on the phone (US-124), else the leadfair lockup.
  */
 export function Screen(p: {
   title?: string;

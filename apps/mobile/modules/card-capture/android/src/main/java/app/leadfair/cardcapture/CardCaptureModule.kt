@@ -15,7 +15,7 @@ import java.io.File
 import java.util.concurrent.Executors
 
 /**
- * LeadFair card capture: the camera view, gallery/share-sheet import, encrypted card store,
+ * leadfair card capture: the camera view, gallery/share-sheet import, encrypted card store,
  * fixture-build switches. JS interface: apps/mobile/modules/card-capture/index.tsx (iOS implements the same names).
  *
  * Import security: JS never hands URIs in. Shared (SEND/SEND_MULTIPLE) and picked images

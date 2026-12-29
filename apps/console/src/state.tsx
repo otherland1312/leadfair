@@ -8,7 +8,7 @@ import type { Edition } from "./routes.ts";
 
 export interface Me {
   identity: { email?: string; subject: string; mfa: boolean } | null;
-  /** brand: workspace logo + accent (null: the LeadFair logo) */
+  /** brand: workspace logo + accent (null: the leadfair logo) */
   memberships: {
     tenantId: string;
     tenantName: string | null;

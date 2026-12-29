@@ -797,7 +797,7 @@ export function registerFollowUpJobs(d: FollowUpDeps) {
           : `Don't want further e-mails from us? Unsubscribe: ${url}`;
       try {
         const r = await d.mail.send({
-          from: { name: tpl?.success ? tpl.data.fromName : "LeadFair", address: sender!.address },
+          from: { name: tpl?.success ? tpl.data.fromName : "leadfair", address: sender!.address },
           to: row.lead.contact.email!.trim(),
           ...(tpl?.success && tpl.data.replyTo ? { replyTo: tpl.data.replyTo } : {}),
           subject: m.subject,
@@ -832,7 +832,7 @@ export const newIdempotencyKey = () => randomUUID().replace(/-/g, "");
 /**
  * US-124: the HTML part of a follow-up with a customer logo: the logo as the header (absolute URL, alt = the
  * company name), the template's plain text as paragraphs (escaped; https links clickable), the unsubscribe footer.
- * The mail goes out in the company's name: no LeadFair mark (brand.md).
+ * The mail goes out in the company's name: no leadfair mark (brand.md).
  */
 export function followUpHtml(body: string, footer: string, logo: BrandHeader, lang: string): string {
   const link = (s: string) => esc(s).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0b57d0">$1</a>');

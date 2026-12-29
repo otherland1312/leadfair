@@ -70,7 +70,7 @@ writeFileSync(
   join(OUT, "phone/gallery.css"),
   `@font-face{font-family:Ionicons;src:url(Ionicons.ttf) format("truetype")}html,body,#root{min-height:100%}body{font-family:Roboto,"Segoe UI",system-ui,sans-serif}`,
 );
-writeFileSync(join(OUT, "phone/index.html"), page("LeadFair phone components v0.2"));
+writeFileSync(join(OUT, "phone/index.html"), page("leadfair phone components v0.2"));
 
 // ---- console (React DOM)
 mkdirSync(join(OUT, "console"), { recursive: true });
@@ -87,5 +87,5 @@ await esbuild.build({
   nodePaths: [join(ROOT, "apps/console/node_modules")],
   logLevel: "warning",
 });
-writeFileSync(join(OUT, "console/index.html"), page("LeadFair console components v0.2"));
+writeFileSync(join(OUT, "console/index.html"), page("leadfair console components v0.2"));
 console.log(`galleries built in ${OUT}`);

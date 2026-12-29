@@ -1,6 +1,6 @@
-# LeadFair design system
+# leadfair design system
 
-LeadFair is used in two places: on a phone at a trade-fair booth (bright hall, one hand, a visitor waiting) and in
+leadfair is used in two places: on a phone at a trade-fair booth (bright hall, one hand, a visitor waiting) and in
 a web console in the office. One token set drives both, so a change of colour, size or timing reaches the phone
 app, the console and the preview page together.
 

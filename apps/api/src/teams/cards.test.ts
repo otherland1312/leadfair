@@ -18,7 +18,7 @@ test("US-261/AC3 card text is plain: Markdown, <at> tags, template functions and
   assert.equal(plain(null), "");
 });
 
-test("US-261/AC3 top-lead card: Workflows message with an Adaptive Card 1.4, company, rating level, first name, event, 'Open in LeadFair'", () => {
+test("US-261/AC3 top-lead card: Workflows message with an Adaptive Card 1.4, company, rating level, first name, event, 'Open in leadfair'", () => {
   const m: any = cardMessage(
     {
       kind: "top_lead",
@@ -42,7 +42,7 @@ test("US-261/AC3 top-lead card: Workflows message with an Adaptive Card 1.4, com
     { title: "Event", value: "Hannover Messe" },
   ]);
   assert.deepEqual(c.actions, [
-    { type: "Action.OpenUrl", title: "Open in LeadFair", url: "https://app.leadfair.example/console/leads/1" },
+    { type: "Action.OpenUrl", title: "Open in leadfair", url: "https://app.leadfair.example/console/leads/1" },
   ]);
   const de: any = cardMessage(
     { kind: "top_lead", company: null, rating: null, capturedBy: null, event: "Messe", url: null },
@@ -242,10 +242,10 @@ test("US-261/AC3 top-lead next line says where the contact is; without the captu
   const base = { kind: "top_lead" as const, company: "Müller GmbH", rating: "Hot", event: "Messe", url: null };
   assert.equal(
     content(cardMessage({ ...base, capturedBy: "Lisa" }, "en")).body.at(-1).text,
-    "Open in LeadFair for the contact and call today. Lisa spoke with them.",
+    "Open in leadfair for the contact and call today. Lisa spoke with them.",
   );
   const hidden: any = content(cardMessage({ ...base, capturedBy: null }, "de"));
-  assert.equal(hidden.body.at(-1).text, "Kontakt in LeadFair öffnen und heute anrufen.");
+  assert.equal(hidden.body.at(-1).text, "Kontakt in leadfair öffnen und heute anrufen.");
   assert.ok(!JSON.stringify(hidden).includes("Erfasst von"), "no 'captured by' fact when hidden");
 });
 
@@ -309,7 +309,7 @@ test("US-261/AC5 key-account card: German 'Ihr Kunde', and a Teams chat button t
   assert.equal(de.body[1].text, "Jonas Weber, Ihr Kunde ist jetzt am Stand B12, bei Lisa.");
   assert.deepEqual(
     de.actions.map((a: any) => a.title),
-    ["In LeadFair öffnen", "Chat mit Lisa"],
+    ["In leadfair öffnen", "Chat mit Lisa"],
   );
   assert.equal(de.actions[1].url, "https://teams.microsoft.com/l/chat/0/0?users=lisa%40weber.example");
   const none: any = content(cardMessage({ ...base, owner: null }, "de"));

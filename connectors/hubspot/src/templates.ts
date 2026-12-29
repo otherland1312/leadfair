@@ -42,19 +42,19 @@ export const CONVERSATION_PROPERTIES = [
   // the CRM values of both presets (Hot / Warm / Cold is the default scale); custom values: an admin adds options
   {
     name: "leadfair_rating",
-    label: "LeadFair rating",
+    label: "leadfair rating",
     type: "enumeration",
     fieldType: "select",
     options: ["Hot", "Warm", "Cold", "A", "B", "C"],
   },
   {
     name: "leadfair_contact_type",
-    label: "LeadFair contact type",
+    label: "leadfair contact type",
     type: "enumeration",
     fieldType: "select",
     options: ["customer", "prospect", "competitor", "applicant", "press", "other"],
   },
-  { name: "leadfair_intention", label: "LeadFair intention", type: "string", fieldType: "text" },
+  { name: "leadfair_intention", label: "leadfair intention", type: "string", fieldType: "text" },
 ] as const;
 export const HUBSPOT_CONVERSATION_FIELDS: NonNullable<MappingDocInput["objects"][number]["fields"]> = [
   { target: "leadfair_rating", source: "lead.rating" },

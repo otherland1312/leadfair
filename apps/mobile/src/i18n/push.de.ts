@@ -14,7 +14,7 @@ export const pushDe: Record<keyof typeof pushEn, string> = {
   "push.switch.a11y": "{kind}: {state}",
   "push.permission.on": "Benachrichtigungen sind auf diesem Telefon erlaubt.",
   "push.permission.off": "Benachrichtigungen sind noch nicht erlaubt: bei geschlossener App erreicht dich nichts.",
-  "push.permission.denied": "Benachrichtigungen für LeadFair sind in den Telefon-Einstellungen blockiert.",
+  "push.permission.denied": "Benachrichtigungen für leadfair sind in den Telefon-Einstellungen blockiert.",
   "push.permission.allow": "Benachrichtigungen erlauben",
   "push.permission.open": "Telefon-Einstellungen öffnen",
   "push.action.onmyway": "Bin unterwegs",

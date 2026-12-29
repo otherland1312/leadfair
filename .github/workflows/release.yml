@@ -42,5 +42,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "LeadFair ${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "leadfair ${GITHUB_REF_NAME#v}"
           --notes-file notes.md "leadfair-requirements-$GITHUB_REF_NAME.zip"

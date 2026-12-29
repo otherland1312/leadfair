@@ -20,7 +20,7 @@ Record consent with evidence per purpose, publish versioned notice texts, apply 
 - The phone sends per-purpose evidence: given or refused, method (spoken, visitor screen, checkbox), text version and language, time. A trigger writes the records in the device's own transaction. The recorder is the authenticated uploader, never a name from the device.
 - A "no" and a "shown without answer" are recorded as history.
 - Retention runs daily per tenant under RLS. Leads still on their way to the CRM are held. Shortening a policy takes effect after a delay. Minimums protect against accidental mass deletion.
-- Erasure: ADR-032. CRM records are deleted only when LeadFair created them and no other live conversation shares them.
+- Erasure: ADR-032. CRM records are deleted only when leadfair created them and no other live conversation shares them.
 - Access export lists every subject table's data per section, including consent evidence, mails, notes, CRM links and webhook recipients.
 - Per-person staff statistics are off by default.
 

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeadFair: trade-fair lead capture that works offline</title>
+<title>leadfair: trade-fair lead capture that works offline</title>
 <meta name="description" content="Open-source lead capture for trade fairs. Scan a badge or business card at the booth, ask your questions, and get one clean, consented lead in HubSpot or Salesforce. Works offline.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="LeadFair: trade-fair lead capture that works offline">
+<meta property="og:title" content="leadfair: trade-fair lead capture that works offline">
 <meta property="og:description" content="Scan a badge or business card at the booth, ask your questions, and get one clean, consented lead in HubSpot or Salesforce. Open source, AGPL-3.0.">
 <meta property="og:url" content="https://otherland223.github.io/leadfair/">
 <meta property="og:image" content="https://otherland223.github.io/leadfair/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The LeadFair web console with the leads of a fictional demo fair.">
+<meta property="og:image:alt" content="The leadfair web console with the leads of a fictional demo fair.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/leadfair-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
@@ -26,7 +26,7 @@
     <a class="logo" href="#main">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="brand/leadfair-lockup-mono.svg">
-        <img src="brand/leadfair-lockup.svg" width="123" height="32" alt="LeadFair">
+        <img src="brand/leadfair-lockup.svg" width="123" height="32" alt="leadfair">
       </picture>
     </a>
     <nav aria-label="Sections">
@@ -86,7 +86,7 @@
   <figure class="shot console">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="screenshots/console-leads-dark.png">
-      <img src="screenshots/console-leads-light.png" width="1440" height="900" loading="lazy" alt="The LeadFair web console: the leads of a fictional demo fair with rating, contact type, topic, owner, CRM state and e-mail consent per lead.">
+      <img src="screenshots/console-leads-light.png" width="1440" height="900" loading="lazy" alt="The leadfair web console: the leads of a fictional demo fair with rating, contact type, topic, owner, CRM state and e-mail consent per lead.">
     </picture>
     <figcaption>The web console the next morning: the leads of one fair with rating, owner, CRM state and consent.</figcaption>
   </figure>
@@ -98,7 +98,7 @@
   <div class="wrap">
     <p class="eyebrow">How it was built</p>
     <h2 id="lessons-title">What we learned building it with agents</h2>
-    <p class="intro">Coding agents (Claude) built LeadFair in about ten days, directed by one person. Agents make
+    <p class="intro">Coding agents (Claude) built leadfair in about ten days, directed by one person. Agents make
       mistakes that look like success, and so did ours.</p>
 
     <div class="lessons">
@@ -136,7 +136,7 @@
   <p class="eyebrow">How to get it</p>
   <h2 id="get-title">Try it</h2>
   <p>With Node 26, pnpm 12 and Docker:</p>
-  <pre tabindex="0" role="region" aria-label="Commands to install and start LeadFair"><code>git clone https://github.com/otherland223/leadfair.git &amp;&amp; cd leadfair
+  <pre tabindex="0" role="region" aria-label="Commands to install and start leadfair"><code>git clone https://github.com/otherland223/leadfair.git &amp;&amp; cd leadfair
 pnpm install &amp;&amp; cp .env.example .env &amp;&amp; pnpm setup:env
 pnpm db:up &amp;&amp; pnpm db:setup &amp;&amp; pnpm start</code></pre>
   <p>Then open <code>http://localhost:8787/console</code> as <code>owner@demo.test</code>. The phone app, self-hosting,
@@ -154,7 +154,7 @@ pnpm db:up &amp;&amp; pnpm db:setup &amp;&amp; pnpm start</code></pre>
         <source media="(prefers-color-scheme: dark)" srcset="brand/leadfair-mark-mono.svg">
         <img class="foot-mark" src="brand/leadfair-mark.svg" width="32" height="32" alt="">
       </picture>
-      <p>LeadFair. Copyright 2026 Moritz Klass, licensed under the GNU AGPL-3.0.</p>
+      <p>leadfair. Copyright 2026 Moritz Klass, licensed under the GNU AGPL-3.0.</p>
       <p class="quiet-text">This page sets no cookies and loads nothing from other servers.</p>
     </div>
     <nav aria-label="Project links">

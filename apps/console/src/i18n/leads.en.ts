@@ -134,12 +134,12 @@ export const leadsEn = {
   "del.case.not_in_crm":
     "{n, plural, one {# lead was} other {# leads were}} not sent to the CRM yet: removed everywhere.",
   "del.case.contact_ours":
-    "{n, plural, one {# lead is} other {# leads are}} in {crm}, and LeadFair created the contact: with the box below, the contact goes too.",
+    "{n, plural, one {# lead is} other {# leads are}} in {crm}, and leadfair created the contact: with the box below, the contact goes too.",
   "del.case.contact_shared":
     "{n, plural, one {# lead is} other {# leads are}} in {crm}; the contact also belongs to another conversation, so the contact stays.",
   "del.case.contact_existing":
-    "{n, plural, one {# lead is} other {# leads are}} in {crm}; the contact existed there before LeadFair, so the contact stays.",
-  "del.crmBox": "Also delete in {crm} what LeadFair wrote for these conversations (activity and notes)",
+    "{n, plural, one {# lead is} other {# leads are}} in {crm}; the contact existed there before leadfair, so the contact stays.",
+  "del.crmBox": "Also delete in {crm} what leadfair wrote for these conversations (activity and notes)",
   "del.crmKeep": "The records in {crm} stay unchanged.",
   "del.crmAdmin": "Only an owner or admin can delete records in the CRM.",
   "del.typeCount": "Type {n} to confirm",

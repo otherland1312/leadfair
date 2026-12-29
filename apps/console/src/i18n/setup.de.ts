@@ -78,7 +78,7 @@ export const setupDe: Record<keyof typeof setupEn, string> = {
   "crm.callback": "CRM-Verbindung wird abgeschlossen …",
   "crm.callbackDone": "CRM verbunden. Zurück zur Einrichtung …",
   "map.title": "Wohin gehen die Antworten im CRM?",
-  "map.sub": "Wählen Sie eine Zuordnungsvorlage. LeadFair prüft sie vor der Nutzung gegen Ihre CRM-Felder (Probelauf).",
+  "map.sub": "Wählen Sie eine Zuordnungsvorlage. leadfair prüft sie vor der Nutzung gegen Ihre CRM-Felder (Probelauf).",
   "map.template": "Zuordnungsvorlage",
   "map.apply": "Diese Vorlage verwenden",
   "map.issues":

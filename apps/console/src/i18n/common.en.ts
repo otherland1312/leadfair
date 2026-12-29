@@ -1,7 +1,7 @@
 // Namespace "common". Key prefixes: app, err, nav, sync, score, status, field, source.
 // Add keys here and in common.de.ts only.
 export const commonEn = {
-  "app.name": "LeadFair",
+  "app.name": "leadfair",
   "app.skip": "Skip to main content",
   "app.loading": "Loading …",
   "app.retry": "Try again",

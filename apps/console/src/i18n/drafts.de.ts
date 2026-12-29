@@ -3,13 +3,13 @@ import type { draftsEn } from "./drafts.en.ts";
 
 export const draftsDe: Record<keyof typeof draftsEn, string> = {
   "fu.title": "Follow-up",
-  "fu.template": "Vorlagen-Mail des Events (sendet LeadFair)",
+  "fu.template": "Vorlagen-Mail des Events (sendet leadfair)",
   "fu.templateNote":
-    "Getrennt von Ihrer persönlichen Mail: LeadFair sendet die Vorlage des Events nur mit bestätigter Werbeeinwilligung, bezahltem Pass und geprüfter Absenderdomain.",
+    "Getrennt von Ihrer persönlichen Mail: leadfair sendet die Vorlage des Events nur mit bestätigter Werbeeinwilligung, bezahltem Pass und geprüfter Absenderdomain.",
   "draft.title": "Persönliche Mail aus Ihrem Postfach",
   "draft.aiBadge": "KI-Entwurf",
   "draft.intro":
-    "Eine kurze, persönliche Mail aus den Notizen, Antworten und Zusagen dieses Gesprächs. Sie prüfen sie und senden sie aus Ihrem eigenen Postfach; LeadFair sendet nichts.",
+    "Eine kurze, persönliche Mail aus den Notizen, Antworten und Zusagen dieses Gesprächs. Sie prüfen sie und senden sie aus Ihrem eigenen Postfach; leadfair sendet nichts.",
   "draft.mk.confirmed":
     "Werbeeinwilligung bestätigt (Double-Opt-in): Die KI schreibt die persönliche Mail frei aus den Notizen; eine zweite Prüfung entfernt jeden Satz, den die Notizen nicht belegen. Ein Angebot aus den Notizen darf bleiben, und die Vorlagen-Mail des Events darf gesendet werden.",
   "draft.mk.doi_pending":
@@ -112,5 +112,5 @@ export const draftsDe: Record<keyof typeof draftsEn, string> = {
   "draft.err.failed": "Der Entwurf konnte nicht geschrieben werden. Versuchen Sie es noch einmal.",
   "draft.err.consentChanged":
     "Die Werbeeinwilligung des Besuchers hat sich geändert, nachdem dieser Entwurf geschrieben wurde. Schreiben Sie ihn neu, bevor Sie senden.",
-  "draft.err.network": "Keine Verbindung zu LeadFair. Prüfen Sie das Netzwerk und versuchen Sie es noch einmal.",
+  "draft.err.network": "Keine Verbindung zu leadfair. Prüfen Sie das Netzwerk und versuchen Sie es noch einmal.",
 };

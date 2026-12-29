@@ -11,7 +11,7 @@ export const secretPlaceholder = (v: EnvVar) => `<generate:${v.secret}>`;
 
 export function renderEnvExample(): string {
   const out: string[] = [
-    "# LeadFair configuration. Generated from apps/api/src/config/catalogue.ts: edit that file, then run",
+    "# leadfair configuration. Generated from apps/api/src/config/catalogue.ts: edit that file, then run",
     "# `node apps/api/src/config/render.ts --write`.",
     "#",
     "# Local development: `pnpm setup:env` copies this file to .env, generates every <generate:...> secret",

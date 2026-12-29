@@ -308,7 +308,7 @@ export const consoleBridges = (): Bridge[] => [
     action: "followup.send",
     params: P.lead,
   },
-  // US-346: AI follow-up drafts (the owner sends them from their own mailbox; LeadFair sends nothing)
+  // US-346: AI follow-up drafts (the owner sends them from their own mailbox; leadfair sends nothing)
   {
     method: "post",
     path: "/v1/leads/{leadId}/drafts",
@@ -373,7 +373,7 @@ export const consoleBridges = (): Bridge[] => [
     path: "/v1/lead-deletions",
     operationId: "deleteLeads",
     summary:
-      "Delete conversations (gone from phones, grid and analytics), optionally also what LeadFair wrote to the CRM",
+      "Delete conversations (gone from phones, grid and analytics), optionally also what leadfair wrote to the CRM",
     description:
       "Needs lead.update and event.update in each lead's event (owners, admins, event managers); `crm: delete_written` needs integration.manage. Irreversible; no suppression.",
     tags: ["leads"],
@@ -869,7 +869,7 @@ export const consoleBridges = (): Bridge[] => [
     method: "delete",
     path: "/v1/branding/logo",
     operationId: "removeWorkspaceLogo",
-    summary: "Remove the workspace logo (the LeadFair logo shows again)",
+    summary: "Remove the workspace logo (the leadfair logo shows again)",
     tags: ["branding"],
     console: "DELETE /api/branding/logo",
     action: "event.update",

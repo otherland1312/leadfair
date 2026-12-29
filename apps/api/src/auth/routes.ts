@@ -216,7 +216,7 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
   ) {
     const messageId = randomUUID();
     await d.mail.send({
-      from: { name: "LeadFair", address: d.mailFrom },
+      from: { name: "leadfair", address: d.mailFrom },
       to,
       subject: m.subject,
       text: m.text,

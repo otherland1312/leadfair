@@ -69,17 +69,17 @@ export async function runDigest(
         `${x.rating}  ${[x.first_name, x.last_name].filter(Boolean).join(" ") || "(no name)"}${x.company ? `, ${x.company}` : ""}${x.intention ? ` — ${x.intention}` : ""}  (${x.event})`,
     );
     await d.mail.send({
-      from: { name: "LeadFair", address: d.mailFrom ?? "no-reply@leadfair.local" },
+      from: { name: "leadfair", address: d.mailFrom ?? "no-reply@leadfair.local" },
       to: o.email,
-      subject: `LeadFair: ${o.items.length} new top-rated ${o.items.length === 1 ? "conversation" : "conversations"} for you`,
+      subject: `leadfair: ${o.items.length} new top-rated ${o.items.length === 1 ? "conversation" : "conversations"} for you`,
       text: [
         `Your new top-rated conversations of the last 24 hours (${day}):`,
         "",
         ...lines,
         "",
         d.consoleUrl
-          ? `Open them in LeadFair: ${d.consoleUrl.replace(/\/$/, "")}/leads`
-          : "Open them in the LeadFair console.",
+          ? `Open them in leadfair: ${d.consoleUrl.replace(/\/$/, "")}/leads`
+          : "Open them in the leadfair console.",
       ].join("\n"),
       attachments: [],
       messageId: `digest-${tenantId}-${userId}-${day}@leadfair`,

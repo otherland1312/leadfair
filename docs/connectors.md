@@ -1,6 +1,6 @@
 # CRM connectors
 
-LeadFair writes leads to HubSpot and Salesforce. Both connectors use the same SDK (`packages/connector-sdk`) and are
+leadfair writes leads to HubSpot and Salesforce. Both connectors use the same SDK (`packages/connector-sdk`) and are
 tested against in-repo simulators, with chaos runs that inject timeouts, rate limits and lost responses.
 
 - How a connector works and how to add one: [connectors/README.md](../connectors/README.md)

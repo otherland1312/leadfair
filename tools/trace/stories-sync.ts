@@ -6,7 +6,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseSdoc } from "./sdoc.ts";
+import { parseSdoc, type SdocNode } from "./sdoc.ts";
 export const LEVELS = ["unit", "int", "e2e-web", "e2e-device", "device-lab"] as const;
 export type Level = (typeof LEVELS)[number];
 export const ROUNDS = ["now", "R+1", "pilot", "later"] as const;
@@ -47,25 +47,37 @@ const STORIES_SDOC = "docs/requirements/stories.sdoc";
 const DECISIONS_SDOC = "docs/requirements/decisions.sdoc";
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
-/** The ACCEPTANCE field: one criterion per paragraph, "AC<n> [<level>] <text>", numbered 1, 2, 3 ... in order. */
-export function parseAcceptance(id: string, text: string): Ac[] {
+/** The acceptance criteria of one story: its [CRITERION] nodes inside [[STORY]] ... [[/STORY]], in file order. Each has
+ *  UID <story>-AC<n> (numbered 1, 2, 3 ... in order), a LEVEL, a STATEMENT and a Parent relation to its story. */
+export function parseCriteria(id: string, nodes: SdocNode[]): Ac[] {
   const acs: Ac[] = [];
-  for (const para of text
-    .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s+/g, " ").trim())
-    .filter(Boolean)) {
-    const m = /^AC(\d+) \[([a-z0-9-]+)\] (.+)$/.exec(para);
-    if (!m) throw new Error(`${id}: acceptance criterion must read "AC<n> [<level>] <text>": ${para.slice(0, 80)}`);
-    if (!LEVELS.includes(m[2] as Level)) throw new Error(`${id}/AC${m[1]}: unknown level ${m[2]}`);
-    if (+m[1]! !== acs.length + 1) throw new Error(`${id}: AC${m[1]} out of order (expected AC${acs.length + 1})`);
-    acs.push({ n: acs.length + 1, level: m[2] as Level, text: m[3]! });
+  for (const c of nodes) {
+    const uid = c.fields.UID ?? "";
+    const m = /^(.+)-AC(\d+)$/.exec(uid);
+    if (!m || m[1] !== id) throw new Error(`${id}: criterion UID must read ${id}-AC<n>: ${uid || "(none)"}`);
+    if (+m[2]! !== acs.length + 1) throw new Error(`${id}: ${uid} out of order (expected ${id}-AC${acs.length + 1})`);
+    const level = c.fields.LEVEL ?? "";
+    if (!LEVELS.includes(level as Level)) throw new Error(`${uid}: unknown level ${level || "(none)"}`);
+    const text = (c.fields.STATEMENT ?? "").replace(/\s+/g, " ").trim();
+    if (!text) throw new Error(`${uid}: no STATEMENT`);
+    if (c.parents.length !== 1 || c.parents[0] !== id)
+      throw new Error(`${uid}: needs exactly one Parent relation, ${id}`);
+    acs.push({ n: acs.length + 1, level: level as Level, text });
   }
   return acs;
 }
 
 export function parseStories(sdoc: string): Record<string, Story> {
   const out: Record<string, Story> = {};
-  for (const n of parseSdoc(sdoc).filter((x) => x.tag === "STORY")) {
+  const nodes = parseSdoc(sdoc);
+  const criteria = new Map<string, SdocNode[]>();
+  for (const c of nodes.filter((x) => x.tag === "CRITERION")) {
+    const holder = nodes.find((x) => x.tag === "STORY" && c.within !== undefined && x.fields.UID === c.within);
+    if (!holder) throw new Error(`criterion ${c.fields.UID ?? "(no UID)"} is not inside a [[STORY]]`);
+    if (!criteria.has(c.within!)) criteria.set(c.within!, []);
+    criteria.get(c.within!)!.push(c);
+  }
+  for (const n of nodes.filter((x) => x.tag === "STORY")) {
     const f = n.fields;
     const id = f.UID ?? "";
     if (!/^US-\d{3}[a-z]?$/.test(id)) throw new Error(`bad story id ${id}`);
@@ -87,14 +99,15 @@ export function parseStories(sdoc: string): Record<string, Story> {
     }
     if (!ROUNDS.includes(f.ROUND as Round)) throw new Error(`${id}: ROUND must be one of ${ROUNDS.join(", ")}`);
     if (!STATUSES.includes(f.STATUS as Status)) throw new Error(`${id}: STATUS must be one of ${STATUSES.join(", ")}`);
-    if (!f.ACCEPTANCE) throw new Error(`${id}: no ACCEPTANCE`);
+    const own = criteria.get(id) ?? [];
+    if (!own.length) throw new Error(`${id}: no acceptance criteria ([CRITERION] nodes inside its [[STORY]])`);
     out[id] = {
       title,
       pri: f.PRIORITY ?? "",
       round: f.ROUND as Round,
       status: f.STATUS as Status,
       ui: f.UI === "yes",
-      acs: parseAcceptance(id, f.ACCEPTANCE),
+      acs: parseCriteria(id, own),
       deferred_by: f.DECIDED_BY ?? null,
     };
   }

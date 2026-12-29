@@ -1,6 +1,6 @@
 // Namespace "signin". Key prefixes: signin, ws. Add keys here and in signin.de.ts only.
 export const signinEn = {
-  "signin.title": "Sign in to LeadFair",
+  "signin.title": "Sign in to leadfair",
   "signin.sub": "Booth lead capture with your CRM.",
   "signin.eu": "Hosted in the EU (Germany).",
   "signin.email": "Work e-mail",

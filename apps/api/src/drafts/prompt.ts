@@ -10,7 +10,7 @@
 //      are withheld from the model (counted and shown to the user);
 //   3. post-validation (grounding.ts): every claim must be in the (withheld-free) record, so text copied from an
 //      instruction is dropped; links and addresses not in the record are dropped; the recipient always comes from the
-//      conversation, never from the model; nothing is ever sent by LeadFair (the user opens the draft in their mailbox).
+//      conversation, never from the model; nothing is ever sent by leadfair (the user opens the draft in their mailbox).
 import { usableMaterials } from "./materials.ts";
 import { z } from "zod";
 import { detectInjection } from "@leadfair/extraction";

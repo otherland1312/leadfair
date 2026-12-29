@@ -93,7 +93,7 @@
     "path": "/crm/v3/properties/contacts",
     "body": {
      "name": "leadfair_id",
-     "label": "LeadFair id",
+     "label": "leadfair id",
      "type": "string",
      "fieldType": "text",
      "groupName": "contactinformation",
@@ -113,7 +113,7 @@
     },
     "body": {
      "name": "leadfair_id",
-     "label": "LeadFair id",
+     "label": "leadfair id",
      "type": "string",
      "fieldType": "text",
      "options": [],
@@ -156,7 +156,7 @@
     "path": "/crm/v3/properties/companies",
     "body": {
      "name": "leadfair_id",
-     "label": "LeadFair id",
+     "label": "leadfair id",
      "type": "string",
      "fieldType": "text",
      "groupName": "companyinformation",
@@ -176,7 +176,7 @@
     },
     "body": {
      "name": "leadfair_id",
-     "label": "LeadFair id",
+     "label": "leadfair id",
      "type": "string",
      "fieldType": "text",
      "options": [],
@@ -709,7 +709,7 @@
       },
       {
        "name": "leadfair_id",
-       "label": "LeadFair id",
+       "label": "leadfair id",
        "type": "string",
        "fieldType": "text",
        "options": [],

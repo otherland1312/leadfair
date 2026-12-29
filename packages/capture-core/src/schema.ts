@@ -284,6 +284,6 @@ export interface EventRow {
   camera_default?: "badge" | "card" | null;
   /** sync contract 1.4: the event's rating setting as JSON text; null (older server) = the default (on, Hot / Warm / Cold) */
   rating?: string | null;
-  /** sync contract 1.5: the event's effective customer branding as JSON text, null = LeadFair */
+  /** sync contract 1.5: the event's effective customer branding as JSON text, null = leadfair */
   branding?: string | null;
 }

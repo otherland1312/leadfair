@@ -1,6 +1,6 @@
 [DOCUMENT]
 MID: 4c1f0d7e2a9b4e51b6f3a8d2c7e90001
-TITLE: LeadFair requirements
+TITLE: leadfair requirements
 OPTIONS:
   VIEW_STYLE: Table
   NODE_IN_TOC: True
@@ -38,7 +38,7 @@ ELEMENTS:
 
 [TEXT]
 STATEMENT: >>>
-What LeadFair shall do, with one acceptance criterion per requirement. PRIORITY is MoSCoW. MVP says whether the
+What leadfair shall do, with one acceptance criterion per requirement. PRIORITY is MoSCoW. MVP says whether the
 requirement belongs to the first product (yes), to a later release (later) or is not planned (no). VERIFY says how it is
 checked. A statement that starts with **Deferred** is not built yet and names its target round. **As built** notes say
 how the running code meets the requirement. Tests name the requirement they prove (for example REQ-F-002) and the

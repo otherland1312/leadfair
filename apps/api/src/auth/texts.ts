@@ -1,5 +1,5 @@
 // Identity mails and link landing pages (US-110, US-121, US-122), DE + EN. Plain text first, HTML alternative
-// with one button. No tracking. One remote image: the LeadFair logo, the same static URL for every recipient
+// with one button. No tracking. One remote image: the leadfair logo, the same static URL for every recipient
 // (brand.ts, BRAND_ASSET_URL). Links carry an opaque token only.
 import { mailLogoImg, pageLogo, pageLogoCss } from "../branding/assets.ts";
 
@@ -21,11 +21,11 @@ export interface InviteVars {
 const T = {
   en: {
     // a fixed subject; names chosen by a workspace only in the body, defused (no links)
-    inviteSubject: (_v: InviteVars) => "Your invite to the booth team on LeadFair",
+    inviteSubject: (_v: InviteVars) => "Your invite to the booth team on leadfair",
     inviteBody: (v: InviteVars) => [
       `${v.inviter} added you to the booth team${v.event ? ` for ${v.event}` : ""} (${v.workspace}).`,
       "",
-      "1. Install the LeadFair app:",
+      "1. Install the leadfair app:",
       `   Android: ${v.playStore}`,
       `   iPhone: ${v.appStore}`,
       "2. Open this link on the same phone. You are signed in. No password.",
@@ -36,7 +36,7 @@ const T = {
       "Do not forward this mail: the link signs in as you.",
     ],
     inviteButton: "Sign in on this phone",
-    linkSubject: "Your sign-in link for LeadFair",
+    linkSubject: "Your sign-in link for leadfair",
     linkBody: (link: string, minutes: number) => [
       "Open this link to sign in. No password.",
       `   ${link}`,
@@ -44,14 +44,14 @@ const T = {
       `The link works once, for ${minutes} minutes. If you did not ask for it, ignore this mail.`,
     ],
     linkButton: "Sign in",
-    pageTitle: "Open LeadFair",
-    pageOpen: "Open the LeadFair app",
+    pageTitle: "Open leadfair",
+    pageOpen: "Open the leadfair app",
     pageNoApp: "No app yet? Install it, then tap the button again:",
     pageDesktop: "On a computer? Open this link on your phone.",
     pageEu: "Hosted in the EU (Germany).",
   },
   de: {
-    inviteSubject: (_v: InviteVars) => "Ihre Einladung ins Messeteam bei LeadFair",
+    inviteSubject: (_v: InviteVars) => "Ihre Einladung ins Messeteam bei leadfair",
     inviteBody: (v: InviteVars) => [
       `${v.inviter} hat Sie ins Messeteam aufgenommen${v.event ? ` (${v.event})` : ""}, ${v.workspace}.`,
       "",
@@ -66,7 +66,7 @@ const T = {
       "Bitte nicht weiterleiten: Der Link meldet Sie an.",
     ],
     inviteButton: "Auf diesem Telefon anmelden",
-    linkSubject: "Ihr Anmeldelink für LeadFair",
+    linkSubject: "Ihr Anmeldelink für leadfair",
     linkBody: (link: string, minutes: number) => [
       "Öffnen Sie diesen Link, um sich anzumelden. Ohne Passwort.",
       `   ${link}`,
@@ -74,7 +74,7 @@ const T = {
       `Der Link gilt einmal, ${minutes} Minuten lang. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese Mail.`,
     ],
     linkButton: "Anmelden",
-    pageTitle: "LeadFair öffnen",
+    pageTitle: "leadfair öffnen",
     pageOpen: "leadfair-App öffnen",
     pageNoApp: "Noch keine App? Installieren, dann erneut tippen:",
     pageDesktop: "Am Computer? Öffnen Sie diesen Link auf Ihrem Telefon.",

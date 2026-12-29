@@ -6,7 +6,7 @@
 //      resolution, dedupe review, consent, follow-up e-mail).
 //   3. The access export (JSON) contains the subject's data.
 //   4. Erasure: afterwards no row of any table contains any of the subject's values (full scan),
-//      the leads are tombstones (devices drop them), re-uploads are refused, the CRM record LeadFair
+//      the leads are tombstones (devices drop them), re-uploads are refused, the CRM record leadfair
 //      created is deleted by the queued job (HubSpot GDPR delete) and the result is logged per
 //      connector; a record that existed in the CRM before is reported, not deleted.
 import { after, before, describe, test } from "node:test";
@@ -445,14 +445,14 @@ describe("TST-047 REQ-F-102 erasure removes the subject from every table; CRM er
     });
     assert.equal(r.status, 200, r.text);
     assert.equal(r.json.leads, 4);
-    assert.ok(r.json.crm.queued >= 1, "the HubSpot contacts LeadFair created are queued");
+    assert.ok(r.json.crm.queued >= 1, "the HubSpot contacts leadfair created are queued");
     // the queued CRM erasures run: HubSpot GDPR delete, result logged per record and connector
     const done = await h.until(async () => {
       const rows = (await h.call("GET", `/api/privacy/crm-erasures?dsar=${r.json.requestId}`, { token: ws.ownerToken }))
         .json as any[];
       return rows.length === r.json.crm.queued && rows.every((x) => x.status === "done") ? rows : null;
     });
-    // LeadFair's notes / activities of the subject are queued too; the GDPR delete is for the contacts
+    // leadfair's notes / activities of the subject are queued too; the GDPR delete is for the contacts
     assert.ok(done!.every((x) => x.crm === "hubspot"));
     for (const x of done!.filter((r) => r.object === "contacts")) {
       assert.ok(crm.sim.gdprDeleted.includes(x.recordId), "deleted through the GDPR delete endpoint");
@@ -513,7 +513,7 @@ describe("TST-047 REQ-F-102 erasure removes the subject from every table; CRM er
     assert.match(list.find((x) => x.id === r.json.requestId).subjectHint, /^z\*\*\*@subject\.test$/);
   });
 
-  test("a CRM record that existed before LeadFair is reported (skipped_existing), never deleted", async () => {
+  test("a CRM record that existed before leadfair is reported (skipped_existing), never deleted", async () => {
     const ws2 = await h.workspace("PreExisting");
     const c2 = await h.connectHubSpot(ws2, { externalIdProperty: true });
     const email = `pre-${tag}@subject.test`;
@@ -544,7 +544,7 @@ describe("TST-047 REQ-F-102 erasure removes the subject from every table; CRM er
         verification: { method: "email_reply", reference: "test" },
       },
     });
-    // the conversation's activity note LeadFair created on that record is queued; the record is not
+    // the conversation's activity note leadfair created on that record is queued; the record is not
     assert.deepEqual([r.json.crm.queued, r.json.crm.skippedExisting], [1, 1]);
     assert.ok(c2.sim.objects.contacts!.has(id), "the customer's own record stays");
     const rows = (await h.call("GET", "/api/privacy/crm-erasures", { token: ws2.ownerToken })).json as any[];

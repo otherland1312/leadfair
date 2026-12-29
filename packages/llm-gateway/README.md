@@ -1,6 +1,6 @@
 # @leadfair/llm-gateway
 
-The only way LeadFair calls a language model. It picks a route per request, enforces the tenant's data
+The only way leadfair calls a language model. It picks a route per request, enforces the tenant's data
 residency, records cost and latency, and can record and replay calls for offline tests. Server only.
 
 ## Routes

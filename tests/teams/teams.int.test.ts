@@ -243,7 +243,7 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     assert.equal((await h.call("GET", "/api/teams/channels", { token: await h.login(staff) })).status, 403);
   });
 
-  test("US-261/AC3 a top-rated conversation becomes one card within 60 s: company, rating level, captured by (first name), event, Open in LeadFair; no visitor name, e-mail, phone, note, score or consent in the payload", async () => {
+  test("US-261/AC3 a top-rated conversation becomes one card within 60 s: company, rating level, captured by (first name), event, Open in leadfair; no visitor name, e-mail, phone, note, score or consent in the payload", async () => {
     const ws = await h.workspace("TmsTop");
     const f = await addChannel(ws, { language: "en" });
     const capturer = `lisa.schmidt-${randomUUID().slice(0, 4)}@tmstop.test`;
@@ -274,8 +274,8 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     assert.match(txt, /Captured by: Lisa\b/);
     assert.ok(!txt.includes("Schmidt"), "first name only");
     assert.match(txt, /Event: TmsTop Messe/);
-    assert.ok(txt.includes(`[Open in LeadFair](${CONSOLE}/leads/${lead})`));
-    assert.match(txt, /Open in LeadFair for the contact and call today\. Lisa spoke with them\./);
+    assert.ok(txt.includes(`[Open in leadfair](${CONSOLE}/leads/${lead})`));
+    assert.match(txt, /Open in leadfair for the contact and call today\. Lisa spoke with them\./);
     pointerOnly(wf.posts.filter((x) => x.flow === f.id).map((x) => x.raw));
     // rating switched off: the server score decides (>= 70)
     await h.db.command(sys(ws), (tx) =>
@@ -632,7 +632,7 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     assert.equal(t.json.ok, true);
     assert.equal(t.json.channel.status, "working");
     await h.until(() => wf.cards(f.id).length === 3);
-    assert.match(cardText(wf.cards(f.id)[0]!), /LeadFair is connected to this channel/);
+    assert.match(cardText(wf.cards(f.id)[0]!), /leadfair is connected to this channel/);
     assert.ok(cardText(wf.cards(f.id)[0]!).includes("hand-overs"));
     assert.equal((await chan(ws, f.channelId)).status, "working");
 

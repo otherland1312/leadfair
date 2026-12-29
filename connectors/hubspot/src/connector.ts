@@ -165,7 +165,7 @@ export class HubSpotConnector implements CrmConnector {
           path: `/crm/v3/properties/${obj(o)}`,
           json: {
             name: EXTERNAL_ID_PROPERTY,
-            label: "LeadFair id",
+            label: "leadfair id",
             type: "string",
             fieldType: "text",
             groupName: o === "companies" ? "companyinformation" : "contactinformation",

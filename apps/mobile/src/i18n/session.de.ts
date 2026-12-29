@@ -4,7 +4,7 @@ import type { sessionEn } from "./session.en.ts";
 export const sessionDe: Record<keyof typeof sessionEn, string> = {
   "login.noServer.title": "Diese App kennt keinen Server",
   "login.noServer.body":
-    "Sie wurde ohne EXPO_PUBLIC_API_URL gebaut. Bauen Sie sie mit der Adresse Ihres LeadFair-Servers neu (siehe apps/mobile/README.md).",
+    "Sie wurde ohne EXPO_PUBLIC_API_URL gebaut. Bauen Sie sie mit der Adresse Ihres leadfair-Servers neu (siehe apps/mobile/README.md).",
   "login.title": "Anmelden",
   "login.hint":
     "Öffnen Sie den Link aus Ihrer Einladungsmail auf diesem Telefon, oder scannen Sie den Beitritts-QR mit der Kamera.",

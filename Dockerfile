@@ -1,4 +1,4 @@
-# LeadFair server image: the API (with the console) and, with another command, the job worker.
+# leadfair server image: the API (with the console) and, with another command, the job worker.
 # Node runs the TypeScript sources directly (type stripping); only the console has a build step.
 #   docker build -t leadfair .
 #   API:     docker run ... leadfair                      (default command)

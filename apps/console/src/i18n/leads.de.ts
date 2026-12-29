@@ -142,12 +142,12 @@ export const leadsDe: Record<keyof typeof leadsEn, string> = {
   "del.case.not_in_crm":
     "{n, plural, one {# Lead war} other {# Leads waren}} noch nicht im CRM: wird überall entfernt.",
   "del.case.contact_ours":
-    "{n, plural, one {# Lead ist} other {# Leads sind}} im {crm}, und LeadFair hat den Kontakt angelegt: Mit dem Kästchen unten wird der Kontakt mitgelöscht.",
+    "{n, plural, one {# Lead ist} other {# Leads sind}} im {crm}, und leadfair hat den Kontakt angelegt: Mit dem Kästchen unten wird der Kontakt mitgelöscht.",
   "del.case.contact_shared":
     "{n, plural, one {# Lead ist} other {# Leads sind}} im {crm}; der Kontakt gehört auch zu einem anderen Gespräch und bleibt deshalb.",
   "del.case.contact_existing":
-    "{n, plural, one {# Lead ist} other {# Leads sind}} im {crm}; der Kontakt bestand dort schon vor LeadFair und bleibt deshalb.",
-  "del.crmBox": "Auch im {crm} löschen, was LeadFair zu diesen Gesprächen geschrieben hat (Aktivität und Notizen)",
+    "{n, plural, one {# Lead ist} other {# Leads sind}} im {crm}; der Kontakt bestand dort schon vor leadfair und bleibt deshalb.",
+  "del.crmBox": "Auch im {crm} löschen, was leadfair zu diesen Gesprächen geschrieben hat (Aktivität und Notizen)",
   "del.crmKeep": "Die Einträge im {crm} bleiben unverändert.",
   "del.crmAdmin": "Nur Inhaber oder Admins können Einträge im CRM löschen.",
   "del.typeCount": "Zur Bestätigung {n} eingeben",

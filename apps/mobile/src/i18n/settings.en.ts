@@ -6,7 +6,7 @@ export const settingsEn = {
   "settings.lastsync": "Last sync {time}",
   "settings.never": "Not synced yet",
   "settings.device": "Device {id}",
-  "settings.via": "via LeadFair: this app is LeadFair, in your company's look",
+  "settings.via": "via leadfair: this app is leadfair, in your company's look",
   "settings.signout": "Sign out",
   "settings.language": "Language",
   "settings.queue": "{n} changes waiting to upload",

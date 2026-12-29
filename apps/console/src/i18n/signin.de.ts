@@ -2,7 +2,7 @@
 import type { signinEn } from "./signin.en.ts";
 
 export const signinDe: Record<keyof typeof signinEn, string> = {
-  "signin.title": "Bei LeadFair anmelden",
+  "signin.title": "Bei leadfair anmelden",
   "signin.sub": "Messe-Leads direkt in Ihr CRM.",
   "signin.eu": "Gehostet in der EU (Deutschland).",
   "signin.email": "Geschäftliche E-Mail",

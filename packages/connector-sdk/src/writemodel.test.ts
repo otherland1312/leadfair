@@ -94,7 +94,7 @@ test("US-205b the activity is never rewritten: a CRM user's edit survives; a cha
   assert.equal(crm.activities.length, 1);
   assert.match(crm.activities[0]!.body, /SALES REP: called/, "the rep's edit stays");
   assert.match(crm.activities[0]!.body, /rating B/, "the activity keeps what was written first");
-  const upd = crm.entryNotes.filter((n) => n.author === "LeadFair");
+  const upd = crm.entryNotes.filter((n) => n.author === "leadfair");
   assert.equal(upd.length, 1, "one update note per new content, not repeated");
   assert.match(upd[0]!.body, /Conversation updated[\s\S]*rating A/);
 });

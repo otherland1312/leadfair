@@ -23,7 +23,7 @@ ADR-027 and D20 (person vs conversation), ADR-028 and D21 (note log), D22 (team 
 - **1.5** (US-124, customer branding)
   - `events` gains the column `branding`: the event's effective customer branding as JSON text
     `{name, light, dark, accent}`. `light` and `dark` are the sha256 of the logo PNGs, served at
-    `/brand/c/<tenant_id>/<sha>.png`. The event's own logo wins over the workspace logo. Null means the LeadFair logo.
+    `/brand/c/<tenant_id>/<sha>.png`. The event's own logo wins over the workspace logo. Null means the leadfair logo.
   - No table, bucket or rule changed.
 - **1.4** (D29, configurable rating)
   - `events` gains the column `rating`: the event's rating setting as JSON `{ enabled, scale: "hot_warm_cold" | "abc"

@@ -77,7 +77,7 @@ test("US-401/AC2 German page: confirmation word LÖSCHEN, the result in German s
   );
   await expect(lines).not.toContainText("pending");
   await expect(lines).not.toContainText("contact/");
-  await expect(page.getByText("created by LeadFair for this conversation")).toHaveCount(0);
+  await expect(page.getByText("created by leadfair for this conversation")).toHaveCount(0);
   await expect(page.getByText("Bericht(e)")).toHaveCount(0);
   if (process.env.FIX_SHOTS)
     await page.screenshot({ path: `${process.env.FIX_SHOTS}/m8-us401-erasure-de.png`, fullPage: true });

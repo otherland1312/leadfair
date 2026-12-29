@@ -50,7 +50,7 @@ const app = createApp({
 });
 if (config.worker) await jobs.start();
 const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host });
-log("info", "LeadFair api listening", {
+log("info", "leadfair api listening", {
   port: config.port,
   host: config.host,
   edition: config.edition,

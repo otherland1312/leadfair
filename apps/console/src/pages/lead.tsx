@@ -217,7 +217,7 @@ export function LeadDetail({ id }: { id: string }) {
         </div>
         <div className="stack">
           {/* one follow-up card on top of the right column: one consent line, the personal mail
-              (US-346 AI draft, sent from the owner's own mailbox) and the event's template mail (US-341, sent by LeadFair) */}
+              (US-346 AI draft, sent from the owner's own mailbox) and the event's template mail (US-341, sent by leadfair) */}
           <FollowUpArea
             leadId={id}
             canDraft={can("draft.create", ev)}

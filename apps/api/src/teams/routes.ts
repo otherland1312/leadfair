@@ -352,7 +352,7 @@ export function registerTeamsRoutes(
   });
 
   // "Delivered to Microsoft" (the flow answered 2xx) becomes "Confirmed visible" only when an
-  // admin saw the card in Teams. LeadFair cannot see the channel itself; real silent-failure detection needs a check
+  // admin saw the card in Teams. leadfair cannot see the channel itself; real silent-failure detection needs a check
   // on an E3 test tenant.
   app.post("/api/teams/channels/:id/confirm", async (c) => {
     const b = await body(c, TeamsConfirmBody);
