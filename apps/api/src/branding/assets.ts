@@ -18,7 +18,7 @@ export const BRAND_FILES: Record<string, { path: string; type: string }> = {
   "leadfair-mark.svg": { path: "leadfair-mark.svg", type: "image/svg+xml" },
 };
 /** The mail logo PNG is 3x: shown at this size (CSS px). */
-export const MAIL_LOGO = { file: "leadfair-mail.png", width: 131, height: 40 } as const;
+export const MAIL_LOGO = { file: "leadfair-mail.png", width: 124, height: 40 } as const;
 
 export function registerBrandAssets(app: App) {
   const cache = new Map<string, Buffer>();

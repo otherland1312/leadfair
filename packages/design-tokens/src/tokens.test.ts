@@ -181,7 +181,7 @@ test("brand: logo geometry is one source (mark 64 units, lockup = mark + outline
   const b = await import("./brand.ts");
   assert.equal(b.MARK_SIZE, 64);
   assert.ok(b.LOCKUP_WIDTH > 200 && b.LOCKUP_WIDTH < 260, String(b.LOCKUP_WIDTH));
-  assert.equal(b.WORDMARK.text, "LeadFair", "outlines still draw the old spelling, see docs/design/brand.md");
+  assert.equal(b.WORDMARK.text, "leadfair", "the name is written all lowercase, also in the logo");
   assert.ok(b.CARD.gap > 0);
   const svg = b.logoSvg("lockup", { ink: "#1A2547", accent: "#E3B23C" });
   assert.match(svg, /^<svg [^>]*viewBox="0 0 \d+ 64"[^>]*aria-label="leadfair"/);

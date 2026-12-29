@@ -1,17 +1,20 @@
-// Architecture gate: docs/requirements/architecture.sdoc must match the repository.
+// Architecture gate: docs/requirements/architecture.sdoc must match the repository and the C4 levels.
 //   node tools/trace/arch.ts           report (element count, allocation, interfaces, gaps)
 //   node tools/trace/arch.ts --gate    the same, and exit 1 on any error
+// Levels (C4 model): system > container > component > unit. The document intro defines them.
 // Rules:
-//   (a1) every ELEMENT, INTERFACE and SCENARIO has a unique ARCH id and every element a level, and there is exactly
-//        one system. Interface ids look like ARCH-IF-API-IAM and scenario ids like ARCH-SCN-CAPTURE. Element ids use
-//        neither form.
-//   (a2) every element but the system has one Parent that is an ARCH element one level up
-//   (a3) every cited id exists: ARCH ids (Parent, provider, consumers, tests, gaps, participants), REQ ids
-//        (Allocated), TST ids (Verified by), ADR and SPEC ids (DECISIONS)
+//   (a1) every ELEMENT, INTERFACE, SCENARIO and PERSON has a unique ARCH id and every element a known level. The
+//        system elements are exactly ARCH-SYS (leadfair) and ARCH-DEV (its development and verification tooling).
+//        Interface ids look like ARCH-IF-API-IAM, scenario ids like ARCH-SCN-CAPTURE and person ids like
+//        ARCH-PER-BOOTH. Element ids use none of these forms.
+//   (a2) every element but a system has one Parent that is an ARCH element one level up: a container's parent is a
+//        system, a component's parent is a container, a unit's parent is a component
+//   (a3) every cited id exists: ARCH ids (Parent, provider, consumers, tests, gaps, participants, SHARED_WITH, USES),
+//        REQ ids (Allocated), TST ids (Verified by), ADR and SPEC ids (DECISIONS)
 //   (a4) every SOURCE path exists
 //   (a5) every listed test file exists, and a test name fragment ("file :: fragment") occurs in it
-//   (a6) every INTERFACE has a provider and consumers. Each consumer has an integration test or a TEST_GAPS line,
-//        and tests and gaps name only consumers.
+//   (a6) every INTERFACE has a provider and consumers, all of them components. Each consumer has an integration test
+//        or a TEST_GAPS line, and tests and gaps name only consumers.
 //   (a7) requirements are allocated to units only, and a unit's test case proves one of its requirements
 //   (a8) every built requirement is allocated to a unit. Built: MVP is not "no", the statement does not start with
 //        **Deferred, and MVP is "yes", or the statement has an **As built** note, or code or a test cites the id.
@@ -21,7 +24,13 @@
 //   (a10) every EXTERNAL line of an element and every EVIDENCE line of a scenario names a file that exists and a
 //        text that occurs in it. The text has no backquote: StrictDoc reads the field as reStructuredText.
 //   (a11) every state of a state diagram in a scenario occurs in one of its EVIDENCE texts
-//   (a12) the generated CONTEXT diagrams are current (node tools/trace/arch-diagrams.ts writes them)
+//   (a12) the generated diagrams (CONTEXT, CONTAINER_VIEW) are current (node tools/trace/arch-diagrams.ts writes them)
+//   (a13) every SOURCE path of a component or unit lies inside a SOURCE path of its container
+//   (a14) every container has DEPLOYED_AS ("file :: text", the text occurs in the file), no other element has one
+//   (a15) SHARED_WITH is only on containers and components and names containers other than the element's own one
+//   (a16) an interface with a consumer in a container that does not run the provider's code names its TECHNOLOGY
+//   (a17) every PERSON uses at least one container of ARCH-SYS, and each use says what for
+//   (a18) every container has a component and every component a unit
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { contexts } from "./arch-diagrams.ts";
@@ -29,9 +38,12 @@ import {
   ARCH_ID,
   IF_PREFIX,
   LEVELS,
+  PER_PREFIX,
   SCN_PREFIX,
+  SYSTEMS,
   diagramStates,
   readModel,
+  structure,
   type ArchElement,
   type CodeRef,
 } from "./arch-model.ts";
@@ -86,6 +98,7 @@ export interface ArchResult {
   /** one entry per consumer of an interface */
   interfaces: { interface: string; consumer: string; provider: string; tests: number; gap: boolean }[];
   scenarios: number;
+  persons: number;
 }
 
 export function archCheck(inp: ArchInput): ArchResult {
@@ -95,14 +108,14 @@ export function archCheck(inp: ArchInput): ArchResult {
   const byId = new Map<string, ArchElement>();
   const counts: Record<string, number> = Object.fromEntries(LEVELS.map((l) => [l, 0]));
   const ids = new Set<string>();
-  const own = (id: string, kind: "element" | "interface" | "scenario") => {
+  const own = (id: string, kind: "element" | "interface" | "scenario" | "person") => {
     if (!ARCH_ID.test(id)) errors.push(`(a1) bad ARCH id "${id}"`);
     if (ids.has(id)) errors.push(`(a1) duplicate ${id}`);
     ids.add(id);
-    const prefix = kind === "interface" ? IF_PREFIX : kind === "scenario" ? SCN_PREFIX : "";
+    const prefix = { interface: IF_PREFIX, scenario: SCN_PREFIX, person: PER_PREFIX, element: "" }[kind];
     if (prefix && !id.startsWith(prefix)) errors.push(`(a1) ${id}: ${kind} ids start with ${prefix}`);
-    if (!prefix && (id.startsWith(IF_PREFIX) || id.startsWith(SCN_PREFIX)))
-      errors.push(`(a1) ${id}: an element id must not start with ${IF_PREFIX} or ${SCN_PREFIX}`);
+    if (!prefix && [IF_PREFIX, SCN_PREFIX, PER_PREFIX].some((p) => id.startsWith(p)))
+      errors.push(`(a1) ${id}: an element id must not start with ${IF_PREFIX}, ${SCN_PREFIX} or ${PER_PREFIX}`);
   };
   for (const e of elements) {
     own(e.id, "element");
@@ -112,7 +125,11 @@ export function archCheck(inp: ArchInput): ArchResult {
   }
   for (const i of model.interfaces) own(i.id, "interface");
   for (const s of model.scenarios) own(s.id, "scenario");
-  if (counts.system !== 1) errors.push(`(a1) ${counts.system} system elements, expected 1`);
+  for (const p of model.persons) own(p.id, "person");
+  const systems = elements.filter((e) => e.level === "system").map((e) => e.id);
+  if ([...systems].sort().join() !== [...SYSTEMS].sort().join())
+    errors.push(`(a1) the systems are ${systems.join(", ") || "none"}, expected ${SYSTEMS.join(" and ")}`);
+  const { containerOf, used } = structure(model);
   const reqs = new Map(inp.requirements.map((r) => [r.id, r]));
   const fileText = new Map<string, string | null>();
   const read = (p: string) => {
@@ -145,6 +162,26 @@ export function archCheck(inp: ArchInput): ArchResult {
     if (!e.source.length) errors.push(`(a4) ${e.id}: no SOURCE`);
     for (const s of e.source)
       if (!existsSync(join(inp.root, s))) errors.push(`(a4) ${e.id}: SOURCE ${s} does not exist`);
+    const home = containerOf(e.id);
+    if ((e.level === "component" || e.level === "unit") && home)
+      for (const s of e.source)
+        if (!home.source.some((r) => s === r || s.startsWith(`${r.replace(/\/$/, "")}/`)))
+          errors.push(`(a13) ${e.id}: SOURCE ${s} lies outside the SOURCE of its container ${home.id}`);
+    if (e.level === "container") {
+      if (!e.deployedAs?.fragment) errors.push(`(a14) ${e.id}: a container needs DEPLOYED_AS "file :: text"`);
+      else checkRef("a14", e.id, "DEPLOYED_AS", e.deployedAs);
+    } else if (e.deployedAs) errors.push(`(a14) ${e.id}: only a container has DEPLOYED_AS`);
+    if (e.sharedWith.length && e.level !== "container" && e.level !== "component")
+      errors.push(`(a15) ${e.id}: SHARED_WITH is for containers and components only`);
+    for (const sw of e.sharedWith) {
+      const c = byId.get(sw.id);
+      if (!c) errors.push(`(a3) ${e.id}: unknown SHARED_WITH ${sw.id}`);
+      else if (c.level !== "container")
+        errors.push(`(a15) ${e.id}: SHARED_WITH ${sw.id} is a ${c.level}, not a container`);
+      else if (sw.id === home?.id) errors.push(`(a15) ${e.id}: SHARED_WITH names its own container ${sw.id}`);
+    }
+    if ((e.level === "container" || e.level === "component") && !elements.some((k) => k.parent === e.id))
+      errors.push(`(a18) ${e.id}: a ${e.level} without ${e.level === "container" ? "a component" : "a unit"}`);
     for (const d of e.decisions) if (!inp.decisions.has(d)) errors.push(`(a3) ${e.id}: unknown decision ${d}`);
     for (const x of e.external) {
       if (!x.fragment) errors.push(`(a10) ${e.id}: EXTERNAL ${x.name} needs "file :: text"`);
@@ -164,10 +201,14 @@ export function archCheck(inp: ArchInput): ArchResult {
   for (const i of model.interfaces) {
     if (!i.provider) errors.push(`(a6) ${i.id}: no provider (Parent with ROLE: Provided by)`);
     else if (!byId.has(i.provider)) errors.push(`(a3) ${i.id}: unknown provider ${i.provider}`);
+    else if (byId.get(i.provider)!.level !== "component")
+      errors.push(`(a6) ${i.id}: the provider ${i.provider} is a ${byId.get(i.provider)!.level}, not a component`);
     if (!i.consumers.length) errors.push(`(a6) ${i.id}: no CONSUMERS`);
     const consumers = i.consumers.map((c) => c.id);
     for (const [k, c] of consumers.entries()) {
       if (!byId.has(c)) errors.push(`(a3) ${i.id}: unknown consumer ${c}`);
+      else if (byId.get(c)!.level !== "component")
+        errors.push(`(a6) ${i.id}: the consumer ${c} is a ${byId.get(c)!.level}, not a component`);
       if (c === i.provider) errors.push(`(a6) ${i.id}: ${c} is its own consumer`);
       if (consumers.indexOf(c) !== k) errors.push(`(a6) ${i.id}: consumer ${c} is listed twice`);
     }
@@ -182,6 +223,23 @@ export function archCheck(inp: ArchInput): ArchResult {
       const gap = i.gaps.some((g) => g.consumer === c);
       if (!n && !gap) errors.push(`(a6) ${i.id}: ${c} has no integration test and no TEST_GAPS line`);
       interfaces.push({ interface: i.id, consumer: c, provider: i.provider ?? "", tests: n, gap });
+    }
+  }
+
+  for (const i of model.interfaces) {
+    const across = used.filter((u) => u.iface === i.id && !u.inProcess && byId.has(u.from)).map((u) => u.from);
+    if (across.length && !i.technology)
+      errors.push(`(a16) ${i.id}: ${across.join(", ")} call it from another container, so it needs a TECHNOLOGY`);
+  }
+
+  for (const p of model.persons) {
+    if (!p.uses.length) errors.push(`(a17) ${p.id}: USES names no container`);
+    for (const u of p.uses) {
+      const c = byId.get(u.id);
+      if (!c) errors.push(`(a3) ${p.id}: unknown container ${u.id} under USES`);
+      else if (c.level !== "container" || c.parent !== SYSTEMS[0])
+        errors.push(`(a17) ${p.id}: ${u.id} is no container of ${SYSTEMS[0]}`);
+      if (!u.note) errors.push(`(a17) ${p.id}: the use of ${u.id} says not what for`);
     }
   }
 
@@ -200,8 +258,10 @@ export function archCheck(inp: ArchInput): ArchResult {
   const want = contexts(model);
   for (const e of elements) {
     const w = want.get(e.id);
-    if ((w ?? undefined) !== e.context)
+    if ((w?.context ?? undefined) !== e.context)
       errors.push(`(a12) ${e.id}: the CONTEXT diagram is not current, run node tools/trace/arch-diagrams.ts`);
+    if ((w?.containerView ?? undefined) !== e.containerView)
+      errors.push(`(a12) ${e.id}: the CONTAINER_VIEW diagram is not current, run node tools/trace/arch-diagrams.ts`);
   }
 
   const allocated = new Set(elements.flatMap((e) => e.reqs));
@@ -234,13 +294,14 @@ export function archCheck(inp: ArchInput): ArchResult {
     unallocated,
     interfaces,
     scenarios: model.scenarios.length,
+    persons: model.persons.length,
   };
 }
 
-/** The ARCH ids of architecture.sdoc: elements, interfaces and scenarios (for the id registry). */
+/** The ARCH ids of architecture.sdoc: elements, interfaces, scenarios and persons (for the id registry). */
 export function archIds(text: string): string[] {
   return parseSdoc(text)
-    .filter((n) => ["ELEMENT", "INTERFACE", "SCENARIO"].includes(n.tag))
+    .filter((n) => ["ELEMENT", "INTERFACE", "SCENARIO", "PERSON"].includes(n.tag))
     .map((n) => n.fields.UID!)
     .sort();
 }
@@ -262,7 +323,7 @@ if (import.meta.main) {
   });
   const c = r.counts;
   console.log(
-    `Architecture: ${r.elements.length} elements (${c.system} system, ${c.subsystem} subsystems, ${c.component} components, ${c.unit} units)`,
+    `Architecture: ${r.elements.length} elements (${c.system} systems, ${c.container} containers, ${c.component} components, ${c.unit} units), ${r.persons} persons`,
   );
   console.log(`  built requirements allocated to a unit: ${r.allocated.length}/${r.built.length}`);
   console.log(`  without a unit: ${r.unallocated.map((u) => u.id).join(", ")}`);

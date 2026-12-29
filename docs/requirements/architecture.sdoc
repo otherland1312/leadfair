@@ -18,7 +18,7 @@ ELEMENTS:
     TYPE: String
     REQUIRED: True
   - TITLE: LEVEL
-    TYPE: SingleChoice(system, subsystem, component, unit)
+    TYPE: SingleChoice(system, container, component, unit)
     REQUIRED: True
   - TITLE: TITLE
     TYPE: String
@@ -29,6 +29,9 @@ ELEMENTS:
   - TITLE: CONTEXT
     TYPE: String
     REQUIRED: False
+  - TITLE: CONTAINER_VIEW
+    TYPE: String
+    REQUIRED: False
   - TITLE: SOURCE
     TYPE: String
     REQUIRED: True
@@ -36,6 +39,12 @@ ELEMENTS:
     TYPE: String
     REQUIRED: False
   - TITLE: EXTERNAL
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SHARED_WITH
+    TYPE: String
+    REQUIRED: False
+  - TITLE: DEPLOYED_AS
     TYPE: String
     REQUIRED: False
   - TITLE: UNIT_TESTS
@@ -63,6 +72,9 @@ ELEMENTS:
   - TITLE: STATEMENT
     TYPE: String
     REQUIRED: True
+  - TITLE: TECHNOLOGY
+    TYPE: String
+    REQUIRED: False
   - TITLE: CONSUMERS
     TYPE: String
     REQUIRED: True
@@ -76,6 +88,20 @@ ELEMENTS:
   - TYPE: Parent
     ROLE: Provided by
     REVERSE_ROLE: Provides
+- TAG: PERSON
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: USES
+    TYPE: String
+    REQUIRED: True
 - TAG: SCENARIO
   FIELDS:
   - TITLE: UID
@@ -96,42 +122,170 @@ ELEMENTS:
 
 [TEXT]
 STATEMENT: >>>
-The architecture of leadfair as a tree of elements, from the system down to single units. Each element has an ARCH id,
-a level and the repository paths that implement it (SOURCE). docs/architecture.md tells the same story in prose, this
-document is the element-level view.
+The architecture of leadfair, written in the C4 model (Simon Brown, c4model.com): a tree of elements from the system
+down to single code units, the interfaces between them, and views for the concerns of each reader, in the spirit of
+ISO/IEC/IEEE 42010. docs/architecture.md tells the same story in prose. The chapter "How the documents fit together"
+shows how this document links to the stories, the requirements and the tests.
 
-**Levels.** The system has subsystems, a subsystem has components, a component has units. A unit is a module with one
-job, usually one to a few source files. A unit's parent is its component (relation Parent).
+**Levels.** Every element has exactly one level. The gate checks the parent of each one.
+
+- **System.** leadfair as a whole, with the people who use it and the systems outside it (ARCH-SYS). The development
+  and verification tooling is a second, separate system (ARCH-DEV): it builds and checks leadfair but never runs in a
+  deployment.
+- **Container.** Something that runs or stores data on its own and is deployed on its own. This is the C4 meaning, not
+  a Docker container: an app on a phone, a single-page app in a browser, a server process, a job that runs once, a
+  database. Its parent is a system. DEPLOYED_AS names the file and the text that start or ship it.
+- **Component.** A group of related functions inside exactly one container, behind an interface. Its parent is a
+  container.
+- **Unit.** The code level of C4: a module with one job, usually one to a few source files, inside exactly one
+  component. Its parent is a component. Requirements are allocated to units only.
+
+Next to the tree are the **people** (PERSON records: the roles that use leadfair, with the containers they use) and the
+**outside systems** (named under EXTERNAL by the element that calls them: CRMs, mail, push, payment, LLM and badge
+providers, the identity provider).
+
+**Shared code.** A library in packages/ or connectors/ is a component of the container that runs it. When more than one
+container runs the same library, the library is a component of one container, its home, and SHARED_WITH names the other
+containers that run the same code. The home is the container where the library does its main job: the API server for
+the domain schemas, the questionnaire engine, the sync contract, the role policy and the badge decoder (the server
+checks and decides), the web console for the design tokens, and the API server for the LLM gateway and the card
+pipeline (the eval harness runs them too). The job worker runs the program of the API server with another entry point,
+so the API server names the job worker under SHARED_WITH once, for all of its components. The title of a shared library
+component ends with "(shared library)".
+
+**In-process and across processes.** When a component uses an interface whose code also runs in its own container, the
+use is an in-process call. Every other use crosses a process boundary, and the interface names its TECHNOLOGY (for
+example HTTPS and JSON). The relations between containers in the container view are exactly these uses across
+processes.
+
+**Ids.** An ARCH id is a stable name, not a path. Its middle part names the topic of the element (APP, CON, API, SYNC,
+CRM, AI, JOB, DATA, OPS, EVAL), and the Parent relation says where the element sits. ARCH-SYNC-WRITE, for example, is a
+component of the API server. The topics are also the cross-cutting views in the chapter "Views".
 
 **Allocation.** Every built requirement is allocated to at least one unit (relation Parent with role Allocated, shown as
 "Allocated to" on the requirement's page). One unit may carry many requirements. Requirements that are not built, and the
 few that no code unit can carry, are listed at the end of this document with the reason.
 
-**Interfaces.** What a component offers to other elements is an INTERFACE record next to it: the contract (STATEMENT),
-its provider (relation Parent with role Provided by, shown as "Provides" on the provider's page), the CONSUMERS with what
-each of them uses, and the TESTS that exercise each consumer's use ("consumer: test file", optionally ":: part of a test
-name"). These are the integration tests in tests/, the connector contract tests and, for the phone, the Maestro flows in
-apps/mobile/e2e. A use without such a test is listed under TEST_GAPS and is not counted as tested. An element that calls
-a system outside leadfair names it under EXTERNAL, with a file and a text in it that show the call.
+**Interfaces.** What a component offers to other components is an INTERFACE record next to it: the contract
+(STATEMENT), the TECHNOLOGY when another container calls it, its provider (relation Parent with role Provided by, shown
+as "Provides" on the provider's page), the CONSUMERS with what each of them uses, and the TESTS that exercise each
+consumer's use ("consumer: test file", optionally ":: part of a test name"). These are the integration tests in tests/,
+the connector contract tests and, for the phone, the Maestro flows in apps/mobile/e2e. A use without such a test is
+listed under TEST_GAPS and is not counted as tested. An element that calls a system outside leadfair names it under
+EXTERNAL, with a file and a text in it that show the call.
 
-**Diagrams.** The system, each subsystem and each component have a CONTEXT diagram. tools/trace/arch-diagrams.ts writes
-it from the INTERFACE and EXTERNAL records, so it is never edited by hand. An arrow points from the user to the used
-element and is labelled with what is used. The dark box is the element of the page, a light box is another element of
-leadfair, a dashed box is a system outside leadfair, and a dashed frame groups the elements of a subsystem. The chapter
-"Flows and state machines" shows the main flows as sequence diagrams and the real state machines of the code as state
-diagrams. A SCENARIO names its PARTICIPANTS and, under EVIDENCE, the code that shows each step and each state.
+**Views.** Each view answers the questions of some readers.
+
+- System context (on [LINK: ARCH-SYS]): who uses leadfair and which outside systems it calls. For everyone.
+- Container view (on [LINK: ARCH-SYS]): what runs, how the containers talk and with which technology. For developers
+  and operators.
+- Component view (on each container): the components of one container and their interfaces. For developers.
+- Component context (on each component): who uses it, what it uses, its outside systems. For developers and reviewers.
+- Deployment view: where each container runs in the self-hosting stack. For operators.
+- Cross-cutting views (offline sync, CRM integration, LLM use, jobs and notifications, data, security and privacy,
+  configuration and observability): the elements that matter for one concern, across containers. For security and data
+  protection officers and for reviewers of one topic.
+- Development and verification tooling: what builds and checks leadfair. For developers and CI.
+- Flows and state machines: the main flows as sequence diagrams and the real state machines of the code.
+
+tools/trace/arch-diagrams.ts writes the system context, the container view, the component views, the component contexts
+and the tooling view from the PERSON, INTERFACE, EXTERNAL and SHARED_WITH records, so nobody edits them by hand. An arrow
+points from the user to the used element and is labelled with what is used, or with the technology between containers.
+The pale yellow box with a thick border is the element of the page, a grey box is another element of leadfair, a dashed
+box is a person or a system outside leadfair, and a dashed frame groups the elements of a system, a container or a
+topic. Units have no diagram: their interfaces are those of their component.
 
 **Verification.** UNIT_TESTS lists the unit test files that import a unit's sources. A unit names the test cases (relation
 Child with role Verified by) that prove one of its allocated requirements and are cited in its unit tests or in its
 component's integration tests.
 
-**Gate.** tools/trace/arch.ts runs in CI. It fails when an ARCH id is unknown, a SOURCE path or a listed test does not
-exist, a test name fragment or an EXTERNAL or EVIDENCE text is not found in its file, a consumer of an interface has
-neither a test nor a gap, a state in a state diagram is not in the evidence, a CONTEXT diagram is not what the records
-say, a built requirement has no unit, a test case does not belong to a requirement of its unit, or the list of
-requirements without a unit at the end of this document is out of date. Code and tests may name ARCH ids in comments like
-requirement ids, and the trace gate (tools/trace/trace.ts) checks that they exist.
+**Gate.** tools/trace/arch.ts runs in CI and fails on any of these:
+
+- (a1) an ARCH id is not unique or not well formed, an element has no known level, or the systems are not exactly
+  ARCH-SYS and ARCH-DEV. Interface ids start with ARCH-IF-, scenario ids with ARCH-SCN-, person ids with ARCH-PER-.
+- (a2) an element other than a system has no Parent one level up: a container in a system, a component in a container,
+  a unit in a component.
+- (a3) a cited id is unknown: parents, providers, consumers, tests, gaps, participants, SHARED_WITH, USES, requirements,
+  test cases and decisions.
+- (a4) a SOURCE path does not exist.
+- (a5) a listed test file does not exist, or a test name fragment is not in it.
+- (a6) an interface has no provider or no consumers, a provider or consumer is not a component, a consumer has neither a
+  test nor a gap, or a test or gap names no consumer.
+- (a7) a requirement is allocated to an element that is not a unit, or a unit names a test case that proves none of its
+  requirements.
+- (a8) a built requirement has no unit.
+- (a9) the list of requirements without a unit at the end of this document is out of date.
+- (a10) an EXTERNAL or EVIDENCE text is not in its file, or has a backquote.
+- (a11) a state of a state diagram is in no EVIDENCE text.
+- (a12) a generated diagram is not what the records say.
+- (a13) a SOURCE path of a component or unit lies outside the SOURCE paths of its container.
+- (a14) a container has no DEPLOYED_AS whose text occurs in its file, or another element has one.
+- (a15) SHARED_WITH is on an element that is no container or component, or names something that is no container, or
+  the element's own container.
+- (a16) an interface that another container calls has no TECHNOLOGY.
+- (a17) a person uses no container of leadfair, or a use has no note.
+- (a18) a container has no component, or a component has no unit.
+
+Code and tests may name ARCH ids in comments like requirement ids, and the trace gate (tools/trace/trace.ts) checks that
+they exist.
 <<<
+
+[[SECTION]]
+TITLE: How the documents fit together
+
+[TEXT]
+STATEMENT: >>>
+Four documents describe leadfair, and the tests in the code prove it. Each link in the chain below is a relation that
+StrictDoc shows on both pages, or an id that a test carries in its name.
+
+- A **user story** (stories.sdoc) says who needs what and why. Its **acceptance criteria** say when the story is done.
+  Each criterion has a test level and lists the tests that cite it.
+- A **requirement** (requirements.sdoc) says what the system must do, with one acceptance criterion and a verification
+  method. Its text may name the stories it serves (US ids). There is no formal relation from a story to a requirement.
+- The **architecture** (architecture.sdoc) says how the system is built: one system, its containers, their components
+  and their units. Each built requirement is allocated to one or more **units** (relation Allocated).
+- A **test case** (tests.sdoc) is a registered check that verifies one or more requirements. A unit names the test cases
+  that prove its requirements (relation Verified by).
+- **Tests** in the code carry the ids they prove in their names: a criterion as US-229/AC2, a test case as TST-047, a
+  requirement as REQ-F-102. The trace gate (tools/trace/trace.ts) and the story gate (tools/trace/stories-gate.ts) check
+  that every cited id exists and that the criteria of the current round have passing tests.
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     ST["User story<br>stories.sdoc"]:::other
+     AC["Acceptance criterion<br>stories.sdoc"]:::other
+     RQ["Requirement<br>requirements.sdoc"]:::focus
+     UN["Unit<br>architecture.sdoc"]:::other
+     CP["Component"]:::other
+     CT["Container"]:::other
+     SY["System"]:::other
+     TC["Test case<br>tests.sdoc"]:::other
+     TS["Test in the code"]:::ext
+     ST -->|"has"| AC
+     RQ -.->|"names in its text"| ST
+     RQ -->|"allocated to"| UN
+     UN -->|"part of"| CP
+     CP -->|"part of"| CT
+     CT -->|"part of"| SY
+     TC -->|"verifies"| RQ
+     UN -->|"verified by"| TC
+     TS -->|"cites"| AC
+     TS -->|"cites"| TC
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+   </pre>
+
+The words mean the same in every document: a **system** is leadfair as a whole, a **container** runs or stores data on
+its own (the phone app, the web console, the API server, the job worker, the schema migration job, the PowerSync service,
+the Postgres database), a **component** is a group of functions inside one container, and a **unit** is a module with one
+job inside one component. A **unit test** tests one unit or a few units without a database. An **integration test** runs
+the API server's code against Postgres.
+<<<
+
+[[/SECTION]]
 
 [[SECTION]]
 TITLE: How to read it: one function through the chain
@@ -147,16 +301,19 @@ repository.
    apps/api/src/privacy/erasure.ts. Its function eraseLead() deletes the personal rows, keeps a tombstone of the lead and
    queues the CRM erasure.
 3. **Component and interface.** The unit belongs to the component [LINK: ARCH-DATA-PRIV]. The component provides the
-   interface [LINK: ARCH-IF-DATA-PRIV], and the CONTEXT diagram of the component shows its consumers. One consumer is the
-   admin pages of the console (ARCH-CON-ADMIN), which call the erasure route.
-4. **Tests.** The interface names tests/console/privacy.spec.ts for that consumer. The unit names its unit test
+   interface [LINK: ARCH-IF-DATA-PRIV], and the context diagram of the component shows its consumers. One consumer is the
+   admin pages of the console (ARCH-CON-ADMIN), which call the erasure route over HTTPS.
+4. **Container.** The component runs in the container [LINK: ARCH-API], the API server. The admin pages run in another
+   container, the web console in the browser, so the interface names its technology. The container view on
+   [LINK: ARCH-SYS] shows this call as the arrow from the web console to the API server.
+5. **Tests.** The interface names tests/console/privacy.spec.ts for that consumer. The unit names its unit test
    apps/api/src/privacy/privacy.test.ts, and the test case [LINK: TST-047] (relation "Verified by"), which proves
    REQ-F-102 and is cited in tests/privacy/erasure.int.test.ts.
-5. **Flow.** The scenario [LINK: ARCH-SCN-ERASURE] shows the same erasure as a sequence diagram, with the code of each
+6. **Flow.** The scenario [LINK: ARCH-SCN-ERASURE] shows the same erasure as a sequence diagram, with the code of each
    step under EVIDENCE.
 
-The gate checks every link of this chain: the ids exist, the paths exist, the test files exist, the test case proves a
-requirement of the unit, and the evidence texts occur in the code.
+The gate checks every link of this chain: the ids exist, the levels and parents fit, the paths exist, the test files
+exist, the test case proves a requirement of the unit, and the evidence texts occur in the code.
 <<<
 
 [[/SECTION]]
@@ -169,19 +326,74 @@ UID: ARCH-SYS
 LEVEL: system
 TITLE: leadfair
 STATEMENT: >>>
-leadfair captures leads at trade fairs on a phone that works offline, qualifies them and pushes them to the CRM. A phone app, a web console and one API server with a job worker share one Postgres database with row-level security.
+leadfair captures leads at trade fairs on a phone that works offline, qualifies them and pushes them to the CRM. Seven containers make it up: the phone app, the web console, the API server, the job worker, the schema migration job, the PowerSync service and one Postgres database with row-level security.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
-     x0["pretix"]:::ext
-     x1["Webhook endpoints of<br>customers"]:::ext
-     x2["Stripe"]:::ext
-     x3["PowerSync service"]:::ext
+     SYS["leadfair<br>ARCH-SYS"]:::focus
+     PER_BOOTH(["Booth staff"]):::ext
+     PER_VISITOR(["Visitor"]):::ext
+     PER_MARKETING(["Marketing"]):::ext
+     PER_SALES(["Sales"]):::ext
+     PER_ADMIN(["Admin"]):::ext
+     x0["OIDC identity provider<br>(Zitadel or another)"]:::ext
+     x1["pretix"]:::ext
+     x2["Webhook endpoints of<br>customers"]:::ext
+     x3["Stripe"]:::ext
+     x4["HubSpot API"]:::ext
+     x5["Salesforce API"]:::ext
+     x6["Anthropic models on AWS<br>Bedrock"]:::ext
+     x7["SMTP relay (Amazon SES)"]:::ext
+     x8["Firebase Cloud Messaging"]:::ext
+     x9["Apple Push Notification<br>service"]:::ext
+     x10["Microsoft Teams<br>Workflows"]:::ext
+     PER_BOOTH -->|"uses: Phone app"| SYS
+     PER_VISITOR -->|"uses: Phone app, API<br>server"| SYS
+     PER_MARKETING -->|"uses: Web console"| SYS
+     PER_SALES -->|"uses: Web console, Phone<br>app"| SYS
+     PER_ADMIN -->|"uses: Web console"| SYS
+     SYS --> x0
+     SYS --> x1
+     SYS --> x2
+     SYS --> x3
+     SYS --> x4
+     SYS --> x5
+     SYS --> x6
+     SYS --> x7
+     SYS --> x8
+     SYS --> x9
+     SYS --> x10
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+System context: the people who use leadfair ([LINK: ARCH-PER-BOOTH], [LINK: ARCH-PER-VISITOR], [LINK: ARCH-PER-MARKETING], [LINK: ARCH-PER-SALES], [LINK: ARCH-PER-ADMIN]) and the systems outside it (dashed) that it calls. The container view below shows what runs inside.
+
+.. end of the generated part
+<<<
+CONTAINER_VIEW: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     PER_BOOTH(["Booth staff"]):::ext
+     PER_VISITOR(["Visitor"]):::ext
+     PER_MARKETING(["Marketing"]):::ext
+     PER_SALES(["Sales"]):::ext
+     PER_ADMIN(["Admin"]):::ext
+     x0["OIDC identity provider<br>(Zitadel or another)"]:::ext
+     x1["pretix"]:::ext
+     x2["Webhook endpoints of<br>customers"]:::ext
+     x3["Stripe"]:::ext
      x4["HubSpot API"]:::ext
      x5["Salesforce API"]:::ext
      x6["Anthropic models on AWS<br>Bedrock"]:::ext
@@ -193,25 +405,36 @@ CONTEXT: >>>
        APP["Phone app<br>ARCH-APP"]:::other
        CON["Web console<br>ARCH-CON"]:::other
        API["API server<br>ARCH-API"]:::other
-       SYNC["Sync<br>ARCH-SYNC"]:::other
-       CRM["CRM connectors<br>ARCH-CRM"]:::other
-       AI["LLM gateway and<br>extraction<br>ARCH-AI"]:::other
-       JOB["Jobs, mail and<br>notifications<br>ARCH-JOB"]:::other
-       DATA["Data, security and<br>privacy<br>ARCH-DATA"]:::other
-       EVAL["Extraction eval<br>ARCH-EVAL"]:::other
-       OPS["Deploy and operations<br>ARCH-OPS"]:::other
+       WORKER["Job worker<br>ARCH-WORKER"]:::other
+       DB["Postgres database<br>ARCH-DB"]:::other
+       MIGRATE["Schema migration job<br>ARCH-MIGRATE"]:::other
+       PS["PowerSync service<br>ARCH-PS"]:::other
      end
+     CON -->|"HTTPS, JSON"| API
+     APP -->|"HTTPS, JSON"| API
+     API -->|"Postgres protocol"| DB
+     WORKER -->|"Postgres protocol"| DB
+     MIGRATE -->|"Postgres protocol"| DB
+     PS -->|"Postgres protocol"| DB
+     APP -->|"HTTPS, PowerSync<br>protocol"| PS
+     PER_BOOTH -->|"capture badges and<br>cards, fill in the ..."| APP
+     PER_VISITOR -->|"read the privacy notice<br>and give consent on ..."| APP
+     PER_VISITOR -->|"confirm the double<br>opt-in and read the ..."| API
+     PER_MARKETING -->|"set up events,<br>questionnaires, CRM<br>mapping, ..."| CON
+     PER_SALES -->|"work the leads grid and<br>the lead page, and ..."| CON
+     PER_SALES -->|"receive key-account and<br>hand-over alerts by push"| APP
+     PER_ADMIN -->|"manage the team, roles,<br>devices, privacy, ..."| CON
      API --> x0
      API --> x1
      API --> x2
-     SYNC --> x3
-     CRM --> x4
-     CRM --> x5
-     AI --> x6
-     JOB --> x7
-     JOB --> x8
-     JOB --> x9
-     JOB --> x10
+     API --> x3
+     API --> x4
+     API --> x5
+     API --> x6
+     API --> x7
+     API --> x8
+     API --> x9
+     API --> x10
      class g_self group
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
@@ -219,7 +442,7 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-The subsystems of leadfair and the systems outside leadfair (dashed) that each of them talks to. The page of a subsystem shows the interfaces between the subsystems.
+Container view: the containers of leadfair ([LINK: ARCH-APP], [LINK: ARCH-CON], [LINK: ARCH-API], [LINK: ARCH-WORKER], [LINK: ARCH-DB], [LINK: ARCH-MIGRATE], [LINK: ARCH-PS]). An arrow is a call across a process boundary, labelled with the technology. Code that runs in several containers is no arrow: see SHARED_WITH on the elements. A dashed box is a person or an outside system, drawn at the container whose code calls it. The job worker runs the code of the API server, so it calls the same outside systems when a job needs them.
 
 .. end of the generated part
 <<<
@@ -227,9 +450,7 @@ SOURCE: >>>
 - apps
 - packages
 - connectors
-- eval
 - infra
-- deploy
 <<<
 OFFERS: >>>
 The phone app for booth staff, the web console for the office, the public REST API /v1 and outbound webhooks for integrators.
@@ -237,26 +458,80 @@ The phone app for booth staff, the web console for the office, the public REST A
 DECISIONS: ADR-001, ADR-014, SPEC-27
 
 [[SECTION]]
+TITLE: People
+
+[TEXT]
+STATEMENT: >>>
+The roles of the people who use leadfair (C4 persons). USES names the containers each of them works with. The system context and the container view draw them.
+<<<
+
+[PERSON]
+UID: ARCH-PER-BOOTH
+TITLE: Booth staff
+STATEMENT: The people at the booth, often temporary and multilingual, who talk to visitors and capture them.
+USES: >>>
+- ARCH-APP: capture badges and cards, fill in the questionnaire, record consent and hand over conversations
+<<<
+
+[PERSON]
+UID: ARCH-PER-VISITOR
+TITLE: Visitor
+STATEMENT: The person who visits the booth. Their data is captured, and they are the data subject.
+USES: >>>
+- ARCH-APP: read the privacy notice and give consent on the booth phone
+- ARCH-API: confirm the double opt-in and read the privacy notice from the link in the e-mail
+<<<
+
+[PERSON]
+UID: ARCH-PER-MARKETING
+TITLE: Marketing
+STATEMENT: Event and marketing managers who prepare an event and evaluate it.
+USES: >>>
+- ARCH-CON: set up events, questionnaires, CRM mapping, branding and channels, review leads and read the reports
+<<<
+
+[PERSON]
+UID: ARCH-PER-SALES
+TITLE: Sales
+STATEMENT: Field sales reps, account owners and inside sales who follow up the leads.
+USES: >>>
+- ARCH-CON: work the leads grid and the lead page, and send follow-ups
+- ARCH-APP: receive key-account and hand-over alerts by push
+<<<
+
+[PERSON]
+UID: ARCH-PER-ADMIN
+TITLE: Admin
+STATEMENT: Workspace admins, CRM admins and data protection officers.
+USES: >>>
+- ARCH-CON: manage the team, roles, devices, privacy, billing, API keys and webhooks
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 TITLE: Phone app
 
 [ELEMENT]
 UID: ARCH-APP
-LEVEL: subsystem
+LEVEL: container
 TITLE: Phone app
 STATEMENT: >>>
-The Expo app that booth staff use to capture, qualify and follow up leads. It keeps an encrypted local copy of its data and works without a network.
+The Expo (React Native) app on Android phones that booth staff use to capture, qualify and hand over leads. It keeps an encrypted local copy of its data and works without a network. It talks to the API server over HTTPS and receives its data from the PowerSync service.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
-     CON["Web console<br>ARCH-CON"]:::other
+     CON_TOKENS["Design tokens (shared<br>library)<br>ARCH-CON-TOKENS"]:::other
      API["API server<br>ARCH-API"]:::other
-     SYNC["Sync<br>ARCH-SYNC"]:::other
-     JOB["Jobs, mail and<br>notifications<br>ARCH-JOB"]:::other
+     PS["PowerSync service<br>ARCH-PS"]:::other
+     PER_BOOTH(["Booth staff"]):::ext
+     PER_VISITOR(["Visitor"]):::ext
+     PER_SALES(["Sales"]):::ext
      subgraph g_self["Phone app"]
        APP_SHELL["App shell and session<br>ARCH-APP-SHELL"]:::other
        APP_CAPTURE["Capture screens<br>ARCH-APP-CAPTURE"]:::other
@@ -273,15 +548,19 @@ CONTEXT: >>>
      APP_CONV --> APP_CORE
      APP_CONSENT --> APP_CORE
      APP_DAY --> APP_CORE
-     APP_UI --> CON
-     APP_SHELL --> API
-     APP_CORE --> API
-     APP_UI --> API
-     APP_CORE --> SYNC
-     APP_CONV --> SYNC
-     APP_SHELL --> SYNC
-     APP_CONSENT --> SYNC
-     APP_PUSH --> JOB
+     APP_UI --> CON_TOKENS
+     APP_SHELL -->|"HTTPS, JSON"| API
+     APP_CORE -->|"HTTPS, JSON"| API
+     APP_UI -->|"HTTPS, JSON"| API
+     APP_CONV -->|"HTTPS, JSON"| API
+     APP_PUSH -->|"HTTPS, JSON"| API
+     APP_SHELL -->|"HTTPS, PowerSync<br>protocol"| PS
+     APP_CORE -->|"HTTPS, PowerSync<br>protocol"| PS
+     APP_CONV -->|"HTTPS, PowerSync<br>protocol"| PS
+     APP_CONSENT -->|"HTTPS, PowerSync<br>protocol"| PS
+     PER_BOOTH -->|"capture badges and<br>cards, fill in the ..."| g_self
+     PER_VISITOR -->|"read the privacy notice<br>and give consent on ..."| g_self
+     PER_SALES -->|"receive key-account and<br>hand-over alerts by push"| g_self
      class g_self group
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
@@ -289,7 +568,7 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed).
 
 .. end of the generated part
 <<<
@@ -298,6 +577,7 @@ SOURCE: >>>
 - packages/capture-core
 <<<
 OFFERS: Capture, conversation, consent and team screens on Android (and iOS, not yet built and run).
+DEPLOYED_AS: apps/mobile/app.json :: "package": "app.leadfair.capture"
 DECISIONS: ADR-002, ADR-007, SPEC-01, SPEC-02
 RELATIONS:
 - TYPE: Parent
@@ -314,7 +594,7 @@ STATEMENT: >>>
 Starts the app, signs a person in, opens the encrypted local store and connects it to the sync service.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -322,8 +602,8 @@ CONTEXT: >>>
    flowchart LR
      APP_SHELL["App shell and session<br>ARCH-APP-SHELL"]:::focus
      API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
-     APP_SHELL -->|"sign-in links, join<br>codes and session redeem<br>under /api/auth"| API_IAM
+     SYNC_READ["Sync rules (read path)<br>ARCH-SYNC-READ"]:::other
+     APP_SHELL -->|"sign-in links, join<br>codes and session redeem<br>under /api/auth, and ..."| API_IAM
      APP_SHELL -->|"the PowerSync token (GET<br>/api/sync/token) and the<br>sync stream"| SYNC_READ
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
@@ -476,7 +756,7 @@ STATEMENT: >>>
 The camera-first capture: shutter or auto-capture, the capture stack with undo, gallery and share-sheet import and the type-in form.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -598,7 +878,7 @@ STATEMENT: >>>
 An Expo native module that shows the camera, finds the card's edges, captures when the card is sharp, crops and straightens it, reads its text on the device and stores the image encrypted.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -755,7 +1035,7 @@ STATEMENT: >>>
 The platform-free logic of the phone: the local schema, the lead repository, capture and quick scan, the upload queue and the sync status. It runs unchanged on node:sqlite in the integration tests.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -768,7 +1048,7 @@ CONTEXT: >>>
      APP_DAY["Lead list and booth day<br>ARCH-APP-DAY"]:::other
      API_CAPTURE["Capture and<br>conversations<br>ARCH-API-CAPTURE"]:::other
      SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
+     SYNC_READ["Sync rules (read path)<br>ARCH-SYNC-READ"]:::other
      APP_CAPTURE -->|"CaptureFlow, the lead<br>repository and the<br>quick-scan loop"| APP_CORE
      APP_CONV -->|"LeadRepo and NoteRepo<br>writes, hand-over and<br>help rows"| APP_CORE
      APP_CONSENT -->|"the consent patch on the<br>lead"| APP_CORE
@@ -1006,7 +1286,7 @@ STATEMENT: >>>
 The lead form, the conversation with its note log, the duplicate hint, the team tab and the colleague features.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -1015,7 +1295,7 @@ CONTEXT: >>>
      APP_CONV["Conversation screens<br>ARCH-APP-CONV"]:::focus
      APP_CORE["Device logic<br>(capture-core)<br>ARCH-APP-CORE"]:::other
      SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
+     SYNC_READ["Sync rules (read path)<br>ARCH-SYNC-READ"]:::other
      APP_CONV -->|"LeadRepo and NoteRepo<br>writes, hand-over and<br>help rows"| APP_CORE
      APP_CONV -->|"the online person lookup<br>and the team members<br>(POST ..."| SYNC_WRITE
      APP_CONV -->|"the team view and the<br>note log of colleagues"| SYNC_READ
@@ -1207,7 +1487,7 @@ STATEMENT: >>>
 The staff-recorded consent step, the optional visitor screen with signature and the privacy notice with its QR code.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -1215,7 +1495,7 @@ CONTEXT: >>>
    flowchart LR
      APP_CONSENT["Consent and visitor<br>screens<br>ARCH-APP-CONSENT"]:::focus
      APP_CORE["Device logic<br>(capture-core)<br>ARCH-APP-CORE"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
+     SYNC_READ["Sync rules (read path)<br>ARCH-SYNC-READ"]:::other
      APP_CONSENT -->|"the consent patch on the<br>lead"| APP_CORE
      APP_CONSENT -->|"the published consent<br>texts (consent_texts<br>bucket)"| SYNC_READ
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
@@ -1320,7 +1600,7 @@ STATEMENT: >>>
 The lead list with its sync status, the end-of-day verdict, the unfinished list, reminders, delete with undo and the settings.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -1464,16 +1744,16 @@ STATEMENT: >>>
 The shared components, the theme from the design tokens, the EN and DE catalogues, the customer brand and member photos.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
      APP_UI["Phone UI kit, language<br>and branding<br>ARCH-APP-UI"]:::focus
-     CON_UI["Console UI kit and<br>design system<br>ARCH-CON-UI"]:::other
+     CON_TOKENS["Design tokens (shared<br>library)<br>ARCH-CON-TOKENS"]:::other
      API_OFFICE["Back office<br>ARCH-API-OFFICE"]:::other
-     APP_UI -->|"the design tokens<br>package<br>(packages/design-tokens)"| CON_UI
+     APP_UI -->|"the design tokens<br>package<br>(packages/design-tokens)"| CON_TOKENS
      APP_UI -->|"the synced event logo<br>and member photos"| API_OFFICE
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
@@ -1481,7 +1761,7 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Uses:** [LINK: ARCH-IF-CON-UI], [LINK: ARCH-IF-API-OFFICE].
+**Uses:** [LINK: ARCH-IF-CON-TOKENS], [LINK: ARCH-IF-API-OFFICE].
 
 .. end of the generated part
 <<<
@@ -1586,7 +1866,7 @@ STATEMENT: >>>
 Registers the phone for remote push, shows the notification settings and opens the right screen from a notification.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -1651,41 +1931,39 @@ TITLE: Web console
 
 [ELEMENT]
 UID: ARCH-CON
-LEVEL: subsystem
+LEVEL: container
 TITLE: Web console
 STATEMENT: >>>
-The React single-page app for event managers, CRM admins and the office, served by the API under /console.
+The React single-page app in the browser for event managers, CRM admins and the office. The API server serves its files under /console, and the page calls the API server over HTTPS.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
-     APP["Phone app<br>ARCH-APP"]:::other
+     APP_UI["Phone UI kit, language<br>and branding<br>ARCH-APP-UI"]:::other
      API["API server<br>ARCH-API"]:::other
-     CRM["CRM connectors<br>ARCH-CRM"]:::other
-     AI["LLM gateway and<br>extraction<br>ARCH-AI"]:::other
-     JOB["Jobs, mail and<br>notifications<br>ARCH-JOB"]:::other
-     DATA["Data, security and<br>privacy<br>ARCH-DATA"]:::other
+     PER_MARKETING(["Marketing"]):::ext
+     PER_SALES(["Sales"]):::ext
+     PER_ADMIN(["Admin"]):::ext
      subgraph g_self["Web console"]
        CON_SHELL["Console shell<br>ARCH-CON-SHELL"]:::other
        CON_SETUP["Setup pages<br>ARCH-CON-SETUP"]:::other
        CON_OFFICE["Office pages<br>ARCH-CON-OFFICE"]:::other
        CON_ADMIN["Admin pages<br>ARCH-CON-ADMIN"]:::other
-       CON_UI["Console UI kit and<br>design system<br>ARCH-CON-UI"]:::other
+       CON_UI["Console UI kit<br>ARCH-CON-UI"]:::other
+       CON_TOKENS["Design tokens (shared<br>library)<br>ARCH-CON-TOKENS"]:::other
      end
-     APP --> CON_UI
-     CON_SHELL --> API
-     CON_ADMIN --> API
-     CON_SETUP --> API
-     CON_OFFICE --> API
-     CON_SETUP --> CRM
-     CON_OFFICE --> CRM
-     CON_OFFICE --> AI
-     CON_SETUP --> JOB
-     CON_ADMIN --> DATA
+     APP_UI --> CON_TOKENS
+     CON_SHELL -->|"HTTPS, JSON"| API
+     CON_ADMIN -->|"HTTPS, JSON"| API
+     CON_SETUP -->|"HTTPS, JSON"| API
+     CON_OFFICE -->|"HTTPS, JSON"| API
+     PER_MARKETING -->|"set up events,<br>questionnaires, CRM<br>mapping, ..."| g_self
+     PER_SALES -->|"work the leads grid and<br>the lead page, and ..."| g_self
+     PER_ADMIN -->|"manage the team, roles,<br>devices, privacy, ..."| g_self
      class g_self group
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
@@ -1693,15 +1971,16 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed).
 
 .. end of the generated part
 <<<
 SOURCE: >>>
 - apps/console
-- packages/design-tokens
+- packages/design-tokens/src
 <<<
 OFFERS: Setup, office, review, privacy, billing and integration pages in the browser.
+DEPLOYED_AS: apps/api/src/http/console.ts :: export function serveConsole(
 DECISIONS: ADR-033, SPEC-04, SPEC-21
 RELATIONS:
 - TYPE: Parent
@@ -1716,7 +1995,7 @@ LEVEL: component
 TITLE: Console shell
 STATEMENT: Signs the user in, holds the workspace and the selected event and routes to the pages.
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -1803,7 +2082,7 @@ STATEMENT: >>>
 The setup wizard and the pages that configure an event, the CRM, branding, imports, routing and the Teams channel.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -1984,7 +2263,7 @@ STATEMENT: >>>
 The leads grid, the lead page with the follow-up draft, the review queues, the CRM error queue, analytics, the management report, exports and hand-over.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -2155,7 +2434,7 @@ LEVEL: component
 TITLE: Admin pages
 STATEMENT: Team and roles, devices, privacy, billing, webhooks and the own profile.
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -2279,32 +2558,30 @@ RELATIONS:
 [[/SECTION]]
 
 [[SECTION]]
-TITLE: Console UI kit and design system
+TITLE: Console UI kit
 
 [ELEMENT]
 UID: ARCH-CON-UI
 LEVEL: component
-TITLE: Console UI kit and design system
+TITLE: Console UI kit
 STATEMENT: >>>
-The console's components and language catalogues, and the design-token package that the phone and the console share.
+The console's components, styles and language catalogues.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
-     CON_UI["Console UI kit and<br>design system<br>ARCH-CON-UI"]:::focus
-     APP_UI["Phone UI kit, language<br>and branding<br>ARCH-APP-UI"]:::other
-     APP_UI -->|"the design tokens<br>package<br>(packages/design-tokens)"| CON_UI
+     CON_UI["Console UI kit<br>ARCH-CON-UI"]:::focus
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-CON-UI]. **Used by:** [LINK: ARCH-APP-UI].
+No interface with other elements.
 
 .. end of the generated part
 <<<
@@ -2313,27 +2590,11 @@ SOURCE: >>>
 - apps/console/src/ui.tsx
 - apps/console/src/i18n
 - apps/console/src/styles.css
-- packages/design-tokens/src
 <<<
 DECISIONS: ADR-035
 RELATIONS:
 - TYPE: Parent
   VALUE: ARCH-CON
-
-[INTERFACE]
-UID: ARCH-IF-CON-UI
-TITLE: Console UI kit and design system interface
-STATEMENT: Tokens as CSS, TypeScript and NativeWind, the UI lint and the shared vocabulary.
-CONSUMERS: >>>
-- ARCH-APP-UI: the design tokens package (packages/design-tokens)
-<<<
-TESTS: >>>
-- ARCH-APP-UI: apps/mobile/e2e/theme/theme-switch.yaml
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-CON-UI
-  ROLE: Provided by
 
 [ELEMENT]
 UID: ARCH-CON-UI-KIT
@@ -2370,6 +2631,73 @@ RELATIONS:
   VALUE: TST-064
   ROLE: Verified by
 
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Design tokens (shared library)
+
+[ELEMENT]
+UID: ARCH-CON-TOKENS
+LEVEL: component
+TITLE: Design tokens (shared library)
+STATEMENT: >>>
+The design-token package: colours, type, spacing and motion as CSS for the console and as TypeScript for the phone, the logo geometry, and the shared vocabulary of states, ratings and notes.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     CON_TOKENS["Design tokens (shared<br>library)<br>ARCH-CON-TOKENS"]:::focus
+     APP_UI["Phone UI kit, language<br>and branding<br>ARCH-APP-UI"]:::other
+     APP_UI -->|"the design tokens<br>package<br>(packages/design-tokens)"| CON_TOKENS
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Provides:** [LINK: ARCH-IF-CON-TOKENS]. **Used by:** [LINK: ARCH-APP-UI]. **Also runs in:** [LINK: ARCH-APP], [LINK: ARCH-API].
+
+.. end of the generated part
+<<<
+SOURCE: >>>
+- packages/design-tokens/src/build.ts
+- packages/design-tokens/src/lib.ts
+- packages/design-tokens/src/accent.ts
+- packages/design-tokens/src/format.ts
+- packages/design-tokens/src/vocab.ts
+- packages/design-tokens/src/notes.ts
+- packages/design-tokens/src/avatar.ts
+- packages/design-tokens/src/brand.ts
+- packages/design-tokens/src/brand-wordmark.ts
+<<<
+SHARED_WITH: >>>
+- ARCH-APP: the phone theme, rating colours, avatars and the shared vocabulary
+- ARCH-API: the logo in mails and the colours of the management report
+<<<
+DECISIONS: ADR-035
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-CON
+
+[INTERFACE]
+UID: ARCH-IF-CON-TOKENS
+TITLE: Design tokens interface
+STATEMENT: Tokens as CSS, TypeScript and NativeWind, the logo geometry and the shared vocabulary.
+CONSUMERS: >>>
+- ARCH-APP-UI: the design tokens package (packages/design-tokens)
+<<<
+TESTS: >>>
+- ARCH-APP-UI: apps/mobile/e2e/theme/theme-switch.yaml
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-CON-TOKENS
+  ROLE: Provided by
+
 [ELEMENT]
 UID: ARCH-CON-UI-TOKENS
 LEVEL: unit
@@ -2388,7 +2716,7 @@ UNIT_TESTS: >>>
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-CON-UI
+  VALUE: ARCH-CON-TOKENS
 - TYPE: Parent
   VALUE: REQ-NF-022
   ROLE: Allocated
@@ -2405,6 +2733,7 @@ SOURCE: >>>
 - packages/design-tokens/src/notes.ts
 - packages/design-tokens/src/avatar.ts
 - packages/design-tokens/src/brand.ts
+- packages/design-tokens/src/brand-wordmark.ts
 <<<
 UNIT_TESTS: >>>
 - packages/design-tokens/src/avatar.test.ts
@@ -2412,20 +2741,7 @@ UNIT_TESTS: >>>
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-CON-UI
-
-[ELEMENT]
-UID: ARCH-CON-UI-LINT
-LEVEL: unit
-TITLE: UI lint
-STATEMENT: >>>
-Fails a change that uses raw colours or sizes instead of tokens, against a baseline that may only shrink.
-<<<
-SOURCE: packages/design-tokens/src/lint
-UNIT_TESTS: packages/design-tokens/src/lint/lint.test.ts
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-CON-UI
+  VALUE: ARCH-CON-TOKENS
 
 [[/SECTION]]
 
@@ -2436,81 +2752,156 @@ TITLE: API server
 
 [ELEMENT]
 UID: ARCH-API
-LEVEL: subsystem
+LEVEL: container
 TITLE: API server
 STATEMENT: >>>
-One Node process (Hono) that serves the console, the device routes, the public API and, by default, the job worker.
+One Node.js process (Hono) that serves the routes under /api and /v1 and the console files under /console. It runs the job runner in-process too, unless WORKER=off. The self-hosting stack sets WORKER=off and runs the jobs in the job worker. Most libraries in packages/ and connectors/ run here.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
      CON["Web console<br>ARCH-CON"]:::other
-     OPS["Deploy and operations<br>ARCH-OPS"]:::other
      APP["Phone app<br>ARCH-APP"]:::other
-     SYNC["Sync<br>ARCH-SYNC"]:::other
-     DATA["Data, security and<br>privacy<br>ARCH-DATA"]:::other
-     CRM["CRM connectors<br>ARCH-CRM"]:::other
-     AI["LLM gateway and<br>extraction<br>ARCH-AI"]:::other
-     JOB["Jobs, mail and<br>notifications<br>ARCH-JOB"]:::other
-     x0["pretix"]:::ext
-     x1["Webhook endpoints of<br>customers"]:::ext
-     x2["Stripe"]:::ext
+     JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
+     EVAL_HARNESS["Eval harness<br>ARCH-EVAL-HARNESS"]:::other
+     DB["Postgres database<br>ARCH-DB"]:::other
+     PER_VISITOR(["Visitor"]):::ext
+     x0["OIDC identity provider<br>(Zitadel or another),<br>pretix, Webhook endpoints of<br>customers, Stripe"]:::ext
+     x1["HubSpot API, Salesforce API"]:::ext
+     x2["Anthropic models on AWS<br>Bedrock"]:::ext
+     x3["SMTP relay (Amazon SES),<br>Firebase Cloud Messaging,<br>Apple Push Notification<br>service, Microsoft Teams<br>Workflows"]:::ext
      subgraph g_self["API server"]
-       API_HTTP["HTTP core<br>ARCH-API-HTTP"]:::other
-       API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
-       API_CAPTURE["Capture and<br>conversations<br>ARCH-API-CAPTURE"]:::other
-       API_BADGE["Badges<br>ARCH-API-BADGE"]:::other
-       API_OFFICE["Back office<br>ARCH-API-OFFICE"]:::other
-       API_PUB["Public API and webhooks<br>ARCH-API-PUB"]:::other
-       API_BILL["Billing<br>ARCH-API-BILL"]:::other
+       subgraph g_api["HTTP API"]
+         API_HTTP["HTTP core<br>ARCH-API-HTTP"]:::other
+         API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
+         API_POLICY["Role and action policy<br>(shared library)<br>ARCH-API-POLICY"]:::other
+         API_CAPTURE["Capture and<br>conversations<br>ARCH-API-CAPTURE"]:::other
+         API_DOMAIN["Domain schemas (shared<br>library)<br>ARCH-API-DOMAIN"]:::other
+         API_QUEST["Questionnaire engine<br>(shared library)<br>ARCH-API-QUEST"]:::other
+         API_BADGE["Badges<br>ARCH-API-BADGE"]:::other
+         API_DECODE["Badge and QR decoder<br>(shared library)<br>ARCH-API-DECODE"]:::other
+         API_OFFICE["Back office<br>ARCH-API-OFFICE"]:::other
+         API_PUB["Public API and webhooks<br>ARCH-API-PUB"]:::other
+         API_BILL["Billing<br>ARCH-API-BILL"]:::other
+       end
+       subgraph g_sync["Sync"]
+         SYNC_CORE["Sync contract<br>(sync-core, shared<br>library)<br>ARCH-SYNC-CORE"]:::other
+         SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
+       end
+       subgraph g_crm["CRM connectors"]
+         CRM_SDK["Connector framework<br>(connector-sdk)<br>ARCH-CRM-SDK"]:::other
+         CRM_HUBSPOT["HubSpot connector<br>ARCH-CRM-HUBSPOT"]:::other
+         CRM_SF["Salesforce connector<br>ARCH-CRM-SF"]:::other
+         CRM_API["CRM module of the API<br>ARCH-CRM-API"]:::other
+       end
+       subgraph g_ai["LLM gateway and extraction"]
+         AI_GW["LLM gateway<br>ARCH-AI-GW"]:::other
+         AI_EXTRACT["Card extraction pipeline<br>ARCH-AI-EXTRACT"]:::other
+         AI_DRAFTS["Follow-up drafts<br>ARCH-AI-DRAFTS"]:::other
+       end
+       subgraph g_job["Jobs, mail and notifications"]
+         JOB_MAIL["Mail<br>ARCH-JOB-MAIL"]:::other
+         JOB_FOLLOW["Follow-up e-mail<br>ARCH-JOB-FOLLOW"]:::other
+         JOB_SIGNAL["Booth signals<br>ARCH-JOB-SIGNAL"]:::other
+         JOB_PUSH["Remote push<br>ARCH-JOB-PUSH"]:::other
+         JOB_TEAMS["Teams channel<br>ARCH-JOB-TEAMS"]:::other
+       end
+       subgraph g_data["Data, security and privacy"]
+         DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
+         DATA_PRIV["Privacy services<br>ARCH-DATA-PRIV"]:::other
+         DATA_SEC["Keys, secrets and egress<br>ARCH-DATA-SEC"]:::other
+       end
+       subgraph g_ops["Configuration and observability"]
+         OPS_RUN["Configuration and<br>observability<br>ARCH-OPS-RUN"]:::other
+       end
      end
-     CON --> API_HTTP
-     OPS --> API_HTTP
-     APP --> API_IAM
-     CON --> API_IAM
+     CON -->|"HTTPS, JSON"| g_api
+     g_ops --> g_api
+     APP -->|"HTTPS, JSON"| g_api
      API_HTTP --> API_IAM
      API_PUB --> API_IAM
-     SYNC --> API_IAM
-     APP --> API_CAPTURE
-     APP --> API_OFFICE
-     CON --> API_OFFICE
-     CON --> API_PUB
-     DATA --> API_PUB
-     CON --> API_BILL
-     API_CAPTURE --> SYNC
-     API_BADGE --> SYNC
-     API_OFFICE --> SYNC
-     API_CAPTURE --> CRM
-     API_OFFICE --> CRM
-     API_BILL --> CRM
-     API_CAPTURE --> AI
-     API_PUB --> JOB
-     API_IAM --> JOB
-     API_HTTP --> DATA
-     API_IAM --> DATA
-     API_OFFICE --> DATA
-     API_BADGE --> DATA
-     API_PUB --> DATA
-     API_BADGE --> x0
-     API_PUB --> x1
-     API_BILL --> x2
-     class g_self group
+     g_data --> g_api
+     SYNC_WRITE --> SYNC_CORE
+     APP -->|"HTTPS, JSON"| g_sync
+     g_api --> g_sync
+     CRM_HUBSPOT --> CRM_SDK
+     CRM_SF --> CRM_SDK
+     CRM_API --> CRM_SDK
+     CRM_API --> CRM_HUBSPOT
+     CRM_API --> CRM_SF
+     CON -->|"HTTPS, JSON"| g_crm
+     g_api --> g_crm
+     JOB_RUN --> g_crm
+     g_data --> g_crm
+     AI_EXTRACT --> AI_GW
+     AI_DRAFTS --> AI_GW
+     EVAL_HARNESS --> g_ai
+     g_api --> g_ai
+     JOB_RUN --> g_ai
+     CON -->|"HTTPS, JSON"| g_ai
+     CON -->|"HTTPS, JSON"| g_job
+     g_api --> g_job
+     g_ai --> g_job
+     JOB_FOLLOW --> JOB_MAIL
+     g_sync --> g_job
+     JOB_PUSH --> JOB_SIGNAL
+     JOB_TEAMS --> JOB_SIGNAL
+     APP -->|"HTTPS, JSON"| g_job
+     g_api --> g_data
+     g_sync --> g_data
+     JOB_RUN --> g_data
+     g_job --> g_data
+     DATA_PRIV --> DATA_DB
+     CON -->|"HTTPS, JSON"| g_data
+     g_crm --> g_data
+     g_api --> JOB_RUN
+     g_sync --> JOB_RUN
+     g_crm --> JOB_RUN
+     g_job --> JOB_RUN
+     g_data -->|"Postgres protocol"| DB
+     PER_VISITOR -->|"confirm the double<br>opt-in and read the ..."| g_self
+     g_api --> x0
+     g_crm --> x1
+     g_ai --> x2
+     g_job --> x3
+     class g_self,g_api,g_sync,g_crm,g_ai,g_job,g_data,g_ops group
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed). The components are grouped by the topic of their id, and an arrow between two topics stands for the interfaces between their components: the page of each component shows them one by one.
 
 .. end of the generated part
 <<<
-SOURCE: apps/api
+SOURCE: >>>
+- apps/api
+- packages/policy/src
+- packages/domain/src
+- packages/questionnaire-engine/src
+- packages/badge-decode/src
+- packages/badge/src
+- packages/sync-core/src
+- docs/sync-contract.md
+- packages/connector-sdk/src
+- connectors/hubspot/src
+- connectors/salesforce/src
+- packages/llm-gateway/src
+- packages/extraction/src
+- packages/jobs/src
+- packages/egress/src
+- packages/db/src
+<<<
 OFFERS: HTTP routes under /api, /v1 and /console.
+SHARED_WITH: >>>
+- ARCH-WORKER: the job worker runs this program with another entry point (apps/api/src/worker.ts), so every component of the API server can run there as part of a job
+<<<
+DEPLOYED_AS: deploy/docker-compose.yml :: WORKER: "off"
 DECISIONS: ADR-019, ADR-038, SPEC-06
 RELATIONS:
 - TYPE: Parent
@@ -2527,7 +2918,7 @@ STATEMENT: >>>
 The request pipeline: request id and trace id, authentication, the policy check, tenant-scoped database access and the route registry.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -2538,7 +2929,7 @@ CONTEXT: >>>
      OPS_RUN["Configuration and<br>observability<br>ARCH-OPS-RUN"]:::other
      OPS_DEPLOY["Image and self-hosting<br>stack<br>ARCH-OPS-DEPLOY"]:::other
      API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::other
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
      CON_SHELL -->|"the console host under<br>/console"| API_HTTP
      OPS_RUN -->|"request and trace ids<br>per request"| API_HTTP
      OPS_DEPLOY -->|"health, readiness and<br>the console behind Caddy"| API_HTTP
@@ -2571,6 +2962,7 @@ RELATIONS:
 UID: ARCH-IF-API-HTTP
 TITLE: HTTP core interface
 STATEMENT: The Hono app with typed context, JSON errors and rate limits to every route module.
+TECHNOLOGY: HTTPS
 CONSUMERS: >>>
 - ARCH-CON-SHELL: the console host under /console
 - ARCH-OPS-RUN: request and trace ids per request
@@ -2678,10 +3070,10 @@ UID: ARCH-API-IAM
 LEVEL: component
 TITLE: Identity and access
 STATEMENT: >>>
-Who is calling and what they may do: sign-up, sign-in sessions, invites and joins, second factor, API keys, devices and the role and action policy.
+Who is calling and what they may do: sign-up, sign-in sessions, invites and joins, second factor, API keys, devices and the sync token for PowerSync.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -2693,24 +3085,24 @@ CONTEXT: >>>
      CON_ADMIN["Admin pages<br>ARCH-CON-ADMIN"]:::other
      API_HTTP["HTTP core<br>ARCH-API-HTTP"]:::other
      API_PUB["Public API and webhooks<br>ARCH-API-PUB"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
      JOB_MAIL["Mail<br>ARCH-JOB-MAIL"]:::other
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::other
-     APP_SHELL -->|"sign-in links, join<br>codes and session redeem<br>under /api/auth"| API_IAM
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
+     x0["OIDC identity provider<br>(Zitadel or another)"]:::ext
+     APP_SHELL -->|"sign-in links, join<br>codes and session redeem<br>under /api/auth, and ..."| API_IAM
      CON_SHELL -->|"sign-in, GET /api/me and<br>the workspace list"| API_IAM
      CON_ADMIN -->|"invites, roles and<br>devices"| API_IAM
      API_HTTP -->|"bearer token to<br>principal"| API_IAM
      API_PUB -->|"API keys, OAuth client<br>credentials and user<br>tokens"| API_IAM
-     SYNC_READ -->|"the role and event scope<br>in the token"| API_IAM
      API_IAM -->|"sign-in and invite mails"| JOB_MAIL
      API_IAM -->|"identities, memberships,<br>sessions and keys"| DATA_DB
+     API_IAM --> x0
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-API-IAM]. **Used by:** [LINK: ARCH-APP-SHELL], [LINK: ARCH-CON-SHELL], [LINK: ARCH-CON-ADMIN], [LINK: ARCH-API-HTTP], [LINK: ARCH-API-PUB], [LINK: ARCH-SYNC-READ]. **Uses:** [LINK: ARCH-IF-JOB-MAIL], [LINK: ARCH-IF-DATA-DB].
+**Provides:** [LINK: ARCH-IF-API-IAM]. **Used by:** [LINK: ARCH-APP-SHELL], [LINK: ARCH-CON-SHELL], [LINK: ARCH-CON-ADMIN], [LINK: ARCH-API-HTTP], [LINK: ARCH-API-PUB]. **Uses:** [LINK: ARCH-IF-JOB-MAIL], [LINK: ARCH-IF-DATA-DB]. **Outside systems:** OIDC identity provider (Zitadel or another).
 
 .. end of the generated part
 <<<
@@ -2718,7 +3110,10 @@ SOURCE: >>>
 - apps/api/src/auth
 - apps/api/src/workspace
 - apps/api/src/devices
-- packages/policy/src
+- apps/api/src/sync/token.ts
+<<<
+EXTERNAL: >>>
+- OIDC identity provider (Zitadel or another): apps/api/src/auth/providers.ts :: createRemoteJWKSet(new URL(
 <<<
 DECISIONS: ADR-013, ADR-024, ADR-025, SPEC-20
 RELATIONS:
@@ -2728,14 +3123,14 @@ RELATIONS:
 [INTERFACE]
 UID: ARCH-IF-API-IAM
 TITLE: Identity and access interface
-STATEMENT: authenticate(token) to a Principal, can(role, action) and the identity routes.
+STATEMENT: authenticate(token) to a Principal, the identity routes and the sync token, which carries role and event scope for the sync rules.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
-- ARCH-APP-SHELL: sign-in links, join codes and session redeem under /api/auth
+- ARCH-APP-SHELL: sign-in links, join codes and session redeem under /api/auth, and the sync token (GET /api/sync/token)
 - ARCH-CON-SHELL: sign-in, GET /api/me and the workspace list
 - ARCH-CON-ADMIN: invites, roles and devices
 - ARCH-API-HTTP: bearer token to principal
 - ARCH-API-PUB: API keys, OAuth client credentials and user tokens
-- ARCH-SYNC-READ: the role and event scope in the token
 <<<
 TESTS: >>>
 - ARCH-APP-SHELL: apps/mobile/e2e/session/us122-reason.yaml
@@ -2746,9 +3141,6 @@ TESTS: >>>
 - ARCH-API-HTTP: tests/security/auth.int.test.ts
 - ARCH-API-PUB: tests/api/v1.int.test.ts
 - ARCH-API-PUB: tests/office/v1-console.int.test.ts
-- ARCH-SYNC-READ: tests/sync/sync-rules.int.test.ts
-- ARCH-SYNC-READ: tests/sync/team-view.int.test.ts
-- ARCH-SYNC-READ: tests/powersync/sync-stream.ps.test.ts
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -2859,6 +3251,67 @@ RELATIONS:
   ROLE: Allocated
 
 [ELEMENT]
+UID: ARCH-SYNC-READ-TOKEN
+LEVEL: unit
+TITLE: PowerSync token
+STATEMENT: >>>
+The API is the only issuer of the device's sync token and decides its workspace, events and team scope.
+<<<
+SOURCE: apps/api/src/sync/token.ts
+UNIT_TESTS: apps/api/src/config/deploy-stack.test.ts
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-API-IAM
+- TYPE: Parent
+  VALUE: REQ-F-130
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-NF-046
+  ROLE: Allocated
+- TYPE: Child
+  VALUE: TST-073
+  ROLE: Verified by
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Role and action policy (shared library)
+
+[ELEMENT]
+UID: ARCH-API-POLICY
+LEVEL: component
+TITLE: Role and action policy (shared library)
+STATEMENT: >>>
+The role and action table: which role may do which action, in which scope. The API server enforces it on every route. The console reads the same table to hide what a role may not do.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     API_POLICY["Role and action policy<br>(shared library)<br>ARCH-API-POLICY"]:::focus
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Also runs in:** [LINK: ARCH-CON].
+
+.. end of the generated part
+<<<
+SOURCE: packages/policy/src
+SHARED_WITH: >>>
+- ARCH-CON: hides actions the signed-in role may not take
+<<<
+DECISIONS: ADR-024, SPEC-20
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-API
+
+[ELEMENT]
 UID: ARCH-API-IAM-POLICY
 LEVEL: unit
 TITLE: Role and action policy
@@ -2869,7 +3322,7 @@ SOURCE: packages/policy/src/index.ts
 UNIT_TESTS: packages/policy/src/policy.test.ts
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-API-IAM
+  VALUE: ARCH-API-POLICY
 - TYPE: Parent
   VALUE: REQ-F-097
   ROLE: Allocated
@@ -2890,10 +3343,10 @@ UID: ARCH-API-CAPTURE
 LEVEL: component
 TITLE: Capture and conversations
 STATEMENT: >>>
-The capture API for card extraction and the web lead upsert, the questionnaire engine, rating, routing and hand-over, on the shared domain schemas.
+The capture API for card extraction and the web lead upsert, rating, routing and hand-over.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -2922,8 +3375,6 @@ SOURCE: >>>
 - apps/api/src/leads
 - apps/api/src/rating.ts
 - apps/api/src/routing
-- packages/questionnaire-engine/src
-- packages/domain/src
 <<<
 DECISIONS: ADR-027, SPEC-06, SPEC-07, SPEC-10
 RELATIONS:
@@ -2934,6 +3385,7 @@ RELATIONS:
 UID: ARCH-IF-API-CAPTURE
 TITLE: Capture and conversations interface
 STATEMENT: POST /api/extract, PUT /api/leads/:id, routing and hand-over routes, and the domain Zod schemas.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-APP-CORE: POST /api/extract with the OCR text and the card image
 <<<
@@ -2972,38 +3424,6 @@ RELATIONS:
 - TYPE: Child
   VALUE: TST-077
   ROLE: Verified by
-
-[ELEMENT]
-UID: ARCH-API-CAPTURE-QUEST
-LEVEL: unit
-TITLE: Questionnaire engine
-STATEMENT: >>>
-Evaluates show-if and required-if rules, required against important and the rule-based score, the same way on the phone and on the server.
-<<<
-SOURCE: >>>
-- packages/questionnaire-engine/src/index.ts
-- packages/questionnaire-engine/src/rules.ts
-- packages/questionnaire-engine/src/conformance.ts
-<<<
-UNIT_TESTS: >>>
-- packages/questionnaire-engine/src/engine.test.ts
-- packages/questionnaire-engine/src/rules.test.ts
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-API-CAPTURE
-- TYPE: Parent
-  VALUE: REQ-F-010
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-F-011
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-F-012
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-F-040
-  ROLE: Allocated
 
 [ELEMENT]
 UID: ARCH-API-CAPTURE-RATING
@@ -3051,6 +3471,52 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ARCH-API-CAPTURE
 
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Domain schemas (shared library)
+
+[ELEMENT]
+UID: ARCH-API-DOMAIN
+LEVEL: component
+TITLE: Domain schemas (shared library)
+STATEMENT: >>>
+The zod schemas of the domain: lead, conversation, questionnaire, CRM mapping, booth signal and account. The API server checks every write against them, and the phone writes the same shapes.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     API_DOMAIN["Domain schemas (shared<br>library)<br>ARCH-API-DOMAIN"]:::focus
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Also runs in:** [LINK: ARCH-APP].
+
+.. end of the generated part
+<<<
+SOURCE: >>>
+- packages/domain/src/index.ts
+- packages/domain/src/conversation.ts
+- packages/domain/src/primitives.ts
+- packages/domain/src/crm.ts
+- packages/domain/src/signal.ts
+- packages/domain/src/account.ts
+<<<
+SHARED_WITH: >>>
+- ARCH-APP: the phone and capture-core build their records from the same schemas
+<<<
+DECISIONS: SPEC-06
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-API
+
 [ELEMENT]
 UID: ARCH-API-CAPTURE-DOMAIN
 LEVEL: unit
@@ -3062,6 +3528,9 @@ SOURCE: >>>
 - packages/domain/src/index.ts
 - packages/domain/src/conversation.ts
 - packages/domain/src/primitives.ts
+- packages/domain/src/crm.ts
+- packages/domain/src/signal.ts
+- packages/domain/src/account.ts
 <<<
 UNIT_TESTS: >>>
 - packages/domain/src/limits.test.ts
@@ -3069,7 +3538,7 @@ UNIT_TESTS: >>>
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-API-CAPTURE
+  VALUE: ARCH-API-DOMAIN
 - TYPE: Parent
   VALUE: REQ-F-012
   ROLE: Allocated
@@ -3089,6 +3558,78 @@ RELATIONS:
 [[/SECTION]]
 
 [[SECTION]]
+TITLE: Questionnaire engine (shared library)
+
+[ELEMENT]
+UID: ARCH-API-QUEST
+LEVEL: component
+TITLE: Questionnaire engine (shared library)
+STATEMENT: >>>
+Visibility rules, required and important questions, scoring and the conformance check of a questionnaire. The server validates answers with it, the phone shows the lead form with it, and the console previews a questionnaire with it.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     API_QUEST["Questionnaire engine<br>(shared library)<br>ARCH-API-QUEST"]:::focus
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Also runs in:** [LINK: ARCH-APP], [LINK: ARCH-CON].
+
+.. end of the generated part
+<<<
+SOURCE: packages/questionnaire-engine/src
+SHARED_WITH: >>>
+- ARCH-APP: the lead form on the phone
+- ARCH-CON: the questionnaire preview in the setup wizard
+<<<
+DECISIONS: SPEC-07
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-API
+
+[ELEMENT]
+UID: ARCH-API-CAPTURE-QUEST
+LEVEL: unit
+TITLE: Questionnaire engine
+STATEMENT: >>>
+Evaluates show-if and required-if rules, required against important and the rule-based score, the same way on the phone and on the server.
+<<<
+SOURCE: >>>
+- packages/questionnaire-engine/src/index.ts
+- packages/questionnaire-engine/src/rules.ts
+- packages/questionnaire-engine/src/conformance.ts
+<<<
+UNIT_TESTS: >>>
+- packages/questionnaire-engine/src/engine.test.ts
+- packages/questionnaire-engine/src/rules.test.ts
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-API-QUEST
+- TYPE: Parent
+  VALUE: REQ-F-010
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-F-011
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-F-012
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-F-040
+  ROLE: Allocated
+
+[[/SECTION]]
+
+[[SECTION]]
 TITLE: Badges
 
 [ELEMENT]
@@ -3096,10 +3637,10 @@ UID: ARCH-API-BADGE
 LEVEL: component
 TITLE: Badges
 STATEMENT: >>>
-Badge and QR decoding on the phone and the server, and the badge-provider lookups that resolve a badge id to a contact after upload.
+The badge-provider lookups that resolve a badge id to a contact after upload, and the badge setup routes.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -3123,12 +3664,11 @@ CONTEXT: >>>
 .. end of the generated part
 <<<
 SOURCE: >>>
-- packages/badge-decode/src
 - packages/badge/src
 - apps/api/src/sync/badge.ts
 - apps/api/src/badge-setup
 <<<
-OFFERS: decode(code) offline, BadgeProvider adapters and the badge setup routes.
+OFFERS: BadgeProvider adapters and the badge setup routes.
 EXTERNAL: >>>
 - pretix: packages/badge/src/pretix.ts :: export class PretixProvider implements BadgeProvider
 <<<
@@ -3136,32 +3676,6 @@ DECISIONS: SPEC-13
 RELATIONS:
 - TYPE: Parent
   VALUE: ARCH-API
-
-[ELEMENT]
-UID: ARCH-API-BADGE-DECODE
-LEVEL: unit
-TITLE: Generic badge and QR decoder
-STATEMENT: Decodes vCard, MeCard, URLs and provider ids offline, shared by the phone and the server.
-SOURCE: packages/badge-decode/src
-UNIT_TESTS: >>>
-- packages/badge-decode/src/decode.test.ts
-- packages/badge-decode/src/qr.test.ts
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-API-BADGE
-- TYPE: Parent
-  VALUE: REQ-F-022
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-NF-006
-  ROLE: Allocated
-- TYPE: Child
-  VALUE: TST-015
-  ROLE: Verified by
-- TYPE: Child
-  VALUE: TST-054
-  ROLE: Verified by
 
 [ELEMENT]
 UID: ARCH-API-BADGE-PROVIDERS
@@ -3237,6 +3751,71 @@ RELATIONS:
 [[/SECTION]]
 
 [[SECTION]]
+TITLE: Badge and QR decoder (shared library)
+
+[ELEMENT]
+UID: ARCH-API-DECODE
+LEVEL: component
+TITLE: Badge and QR decoder (shared library)
+STATEMENT: >>>
+Decodes badge barcodes and QR codes offline into contact fields. The phone decodes a scan at once, and the server decodes it again when it resolves the badge.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     API_DECODE["Badge and QR decoder<br>(shared library)<br>ARCH-API-DECODE"]:::focus
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Also runs in:** [LINK: ARCH-APP].
+
+.. end of the generated part
+<<<
+SOURCE: packages/badge-decode/src
+SHARED_WITH: >>>
+- ARCH-APP: capture-core decodes badge and QR scans offline
+<<<
+DECISIONS: SPEC-13
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-API
+
+[ELEMENT]
+UID: ARCH-API-BADGE-DECODE
+LEVEL: unit
+TITLE: Generic badge and QR decoder
+STATEMENT: Decodes vCard, MeCard, URLs and provider ids offline, shared by the phone and the server.
+SOURCE: packages/badge-decode/src
+UNIT_TESTS: >>>
+- packages/badge-decode/src/decode.test.ts
+- packages/badge-decode/src/qr.test.ts
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-API-DECODE
+- TYPE: Parent
+  VALUE: REQ-F-022
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-NF-006
+  ROLE: Allocated
+- TYPE: Child
+  VALUE: TST-015
+  ROLE: Verified by
+- TYPE: Child
+  VALUE: TST-054
+  ROLE: Verified by
+
+[[/SECTION]]
+
+[[SECTION]]
 TITLE: Back office
 
 [ELEMENT]
@@ -3247,7 +3826,7 @@ STATEMENT: >>>
 The read models and commands of the console: dashboard and setup, the office grid, same-person suggestions, delete, exports, the organiser import, the management report, branding and member photos.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -3257,22 +3836,20 @@ CONTEXT: >>>
      APP_UI["Phone UI kit, language<br>and branding<br>ARCH-APP-UI"]:::other
      CON_SETUP["Setup pages<br>ARCH-CON-SETUP"]:::other
      CON_OFFICE["Office pages<br>ARCH-CON-OFFICE"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
      CRM_API["CRM module of the API<br>ARCH-CRM-API"]:::other
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::other
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
      APP_UI -->|"the synced event logo<br>and member photos"| API_OFFICE
      CON_SETUP -->|"event, questionnaire,<br>checklist, branding and<br>import routes"| API_OFFICE
      CON_OFFICE -->|"grid, lead, delete,<br>analytics, report and<br>export routes"| API_OFFICE
-     API_OFFICE -->|"branding and photos<br>projected to the phones"| SYNC_READ
      API_OFFICE -->|"the CRM view, delete<br>cases and CRM state per<br>lead"| CRM_API
-     API_OFFICE -->|"tenant-scoped reads and<br>commands"| DATA_DB
+     API_OFFICE -->|"tenant-scoped reads and<br>commands, and the<br>branding and photos ..."| DATA_DB
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-API-OFFICE]. **Used by:** [LINK: ARCH-APP-UI], [LINK: ARCH-CON-SETUP], [LINK: ARCH-CON-OFFICE]. **Uses:** [LINK: ARCH-IF-SYNC-READ], [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-DATA-DB].
+**Provides:** [LINK: ARCH-IF-API-OFFICE]. **Used by:** [LINK: ARCH-APP-UI], [LINK: ARCH-CON-SETUP], [LINK: ARCH-CON-OFFICE]. **Uses:** [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-DATA-DB].
 
 .. end of the generated part
 <<<
@@ -3294,6 +3871,7 @@ RELATIONS:
 UID: ARCH-IF-API-OFFICE
 TITLE: Back office interface
 STATEMENT: The /api routes behind the console's setup and office pages.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-APP-UI: the synced event logo and member photos
 - ARCH-CON-SETUP: event, questionnaire, checklist, branding and import routes
@@ -3522,7 +4100,7 @@ STATEMENT: >>>
 The /v1 REST API with its OpenAPI 3.1 document, parity with the console, and outbound webhooks signed by the Standard Webhooks scheme.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -3532,14 +4110,14 @@ CONTEXT: >>>
      CON_ADMIN["Admin pages<br>ARCH-CON-ADMIN"]:::other
      DATA_PRIV["Privacy services<br>ARCH-DATA-PRIV"]:::other
      API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
-     JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
      DATA_SEC["Keys, secrets and egress<br>ARCH-DATA-SEC"]:::other
+     JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
      x0["Webhook endpoints of<br>customers"]:::ext
      CON_ADMIN -->|"webhook subscriptions<br>and the delivery log"| API_PUB
      DATA_PRIV -->|"the webhook trail and<br>/v1 export files"| API_PUB
      API_PUB -->|"API keys, OAuth client<br>credentials and user<br>tokens"| API_IAM
-     API_PUB -->|"webhook delivery and<br>export jobs"| JOB_RUN
      API_PUB -->|"the egress guard for<br>subscriber URLs"| DATA_SEC
+     API_PUB -->|"webhook delivery and<br>export jobs"| JOB_RUN
      API_PUB --> x0
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
@@ -3547,7 +4125,7 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-API-PUB]. **Used by:** [LINK: ARCH-CON-ADMIN], [LINK: ARCH-DATA-PRIV]. **Uses:** [LINK: ARCH-IF-API-IAM], [LINK: ARCH-IF-JOB-RUN], [LINK: ARCH-IF-DATA-SEC]. **Outside systems:** Webhook endpoints of customers.
+**Provides:** [LINK: ARCH-IF-API-PUB]. **Used by:** [LINK: ARCH-CON-ADMIN], [LINK: ARCH-DATA-PRIV]. **Uses:** [LINK: ARCH-IF-API-IAM], [LINK: ARCH-IF-DATA-SEC], [LINK: ARCH-IF-JOB-RUN]. **Outside systems:** Webhook endpoints of customers.
 
 .. end of the generated part
 <<<
@@ -3569,6 +4147,7 @@ RELATIONS:
 UID: ARCH-IF-API-PUB
 TITLE: Public API and webhooks interface
 STATEMENT: /v1 operations, GET /v1/openapi.json and signed webhook deliveries.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-CON-ADMIN: webhook subscriptions and the delivery log
 - ARCH-DATA-PRIV: the webhook trail and /v1 export files
@@ -3763,7 +4342,7 @@ STATEMENT: >>>
 The plan catalogue, entitlements from the tenant's own ledger, Stripe Checkout in test mode and the usage view. The self-hosted edition has no billing.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -3802,6 +4381,7 @@ RELATIONS:
 UID: ARCH-IF-API-BILL
 TITLE: Billing interface
 STATEMENT: Entitlement checks for the CRM push and the billing routes.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-CON-ADMIN: catalogue, checkout and seats
 <<<
@@ -3891,90 +4471,24 @@ RELATIONS:
 
 [[/SECTION]]
 
-[[/SECTION]]
-
 [[SECTION]]
-TITLE: Sync
-
-[ELEMENT]
-UID: ARCH-SYNC
-LEVEL: subsystem
-TITLE: Sync
-STATEMENT: >>>
-Offline-first sync between the phones and Postgres: devices write through the API as idempotent mutations, and read back through PowerSync from a separate sync database that holds only device-visible columns.
-<<<
-CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
-
-.. raw:: html
-
-   <pre class="mermaid">
-   flowchart LR
-     API["API server<br>ARCH-API"]:::other
-     APP["Phone app<br>ARCH-APP"]:::other
-     DATA["Data, security and<br>privacy<br>ARCH-DATA"]:::other
-     OPS["Deploy and operations<br>ARCH-OPS"]:::other
-     JOB["Jobs, mail and<br>notifications<br>ARCH-JOB"]:::other
-     x0["PowerSync service"]:::ext
-     subgraph g_self["Sync"]
-       SYNC_CORE["Sync contract<br>(sync-core)<br>ARCH-SYNC-CORE"]:::other
-       SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
-       SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
-     end
-     SYNC_READ --> API
-     SYNC_WRITE --> SYNC_CORE
-     APP --> SYNC_WRITE
-     API --> SYNC_WRITE
-     APP --> SYNC_READ
-     API --> SYNC_READ
-     DATA --> SYNC_READ
-     OPS --> SYNC_READ
-     SYNC_WRITE --> JOB
-     SYNC_WRITE --> DATA
-     SYNC_READ --> DATA
-     SYNC_READ --> x0
-     class g_self group
-     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
-     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
-     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
-     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
-   </pre>
-
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
-
-.. end of the generated part
-<<<
-SOURCE: >>>
-- packages/sync-core/src
-- apps/api/src/sync
-- infra/powersync
-- packages/db/src/sync-db.ts
-- packages/db/src/sync-setup.ts
-<<<
-OFFERS: POST /api/sync/mutations and the sync streams of the PowerSync service.
-DECISIONS: ADR-003, ADR-021, ADR-022, ADR-023, SPEC-05
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYS
-
-[[SECTION]]
-TITLE: Sync contract (sync-core)
+TITLE: Sync contract (sync-core, shared library)
 
 [ELEMENT]
 UID: ARCH-SYNC-CORE
 LEVEL: component
-TITLE: Sync contract (sync-core)
+TITLE: Sync contract (sync-core, shared library)
 STATEMENT: >>>
 The wire contract shared by the device and the server: mutation shapes, the hybrid logical clock and the per-field merge rules, all pure.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
-     SYNC_CORE["Sync contract<br>(sync-core)<br>ARCH-SYNC-CORE"]:::focus
+     SYNC_CORE["Sync contract<br>(sync-core, shared<br>library)<br>ARCH-SYNC-CORE"]:::focus
      SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
      SYNC_WRITE -->|"merge() and the wire<br>schemas"| SYNC_CORE
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
@@ -3983,15 +4497,18 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-SYNC-CORE]. **Used by:** [LINK: ARCH-SYNC-WRITE].
+**Provides:** [LINK: ARCH-IF-SYNC-CORE]. **Used by:** [LINK: ARCH-SYNC-WRITE]. **Also runs in:** [LINK: ARCH-APP].
 
 .. end of the generated part
 <<<
 SOURCE: packages/sync-core/src
+SHARED_WITH: >>>
+- ARCH-APP: capture-core writes mutations and merges with the same rules
+<<<
 DECISIONS: ADR-022, ADR-023
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-SYNC
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-SYNC-CORE
@@ -4107,7 +4624,7 @@ STATEMENT: >>>
 The API side of uploads: it checks session, event scope and role per mutation, merges per field in one transaction and enqueues the follow-up jobs.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -4118,25 +4635,25 @@ CONTEXT: >>>
      APP_CONV["Conversation screens<br>ARCH-APP-CONV"]:::other
      API_CAPTURE["Capture and<br>conversations<br>ARCH-API-CAPTURE"]:::other
      API_BADGE["Badges<br>ARCH-API-BADGE"]:::other
-     SYNC_CORE["Sync contract<br>(sync-core)<br>ARCH-SYNC-CORE"]:::other
-     JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
+     SYNC_CORE["Sync contract<br>(sync-core, shared<br>library)<br>ARCH-SYNC-CORE"]:::other
      JOB_SIGNAL["Booth signals<br>ARCH-JOB-SIGNAL"]:::other
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::other
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
+     JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
      APP_CORE -->|"POST /api/sync/mutations<br>with per-field patches<br>and HLC stamps"| SYNC_WRITE
      APP_CONV -->|"the online person lookup<br>and the team members<br>(POST ..."| SYNC_WRITE
      API_CAPTURE -->|"server writes stamped<br>with server HLCs"| SYNC_WRITE
      API_BADGE -->|"badge lookups queued by<br>the upload"| SYNC_WRITE
      SYNC_WRITE -->|"merge() and the wire<br>schemas"| SYNC_CORE
-     SYNC_WRITE -->|"extraction backfill,<br>badge lookup, CRM push<br>and account match jobs"| JOB_RUN
      SYNC_WRITE -->|"the signal emit hook"| JOB_SIGNAL
      SYNC_WRITE -->|"one tenant-scoped<br>transaction per batch<br>under RLS"| DATA_DB
+     SYNC_WRITE -->|"extraction backfill,<br>badge lookup, CRM push<br>and account match jobs"| JOB_RUN
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-SYNC-WRITE]. **Used by:** [LINK: ARCH-APP-CORE], [LINK: ARCH-APP-CONV], [LINK: ARCH-API-CAPTURE], [LINK: ARCH-API-BADGE]. **Uses:** [LINK: ARCH-IF-SYNC-CORE], [LINK: ARCH-IF-JOB-RUN], [LINK: ARCH-IF-JOB-SIGNAL], [LINK: ARCH-IF-DATA-DB].
+**Provides:** [LINK: ARCH-IF-SYNC-WRITE]. **Used by:** [LINK: ARCH-APP-CORE], [LINK: ARCH-APP-CONV], [LINK: ARCH-API-CAPTURE], [LINK: ARCH-API-BADGE]. **Uses:** [LINK: ARCH-IF-SYNC-CORE], [LINK: ARCH-IF-JOB-SIGNAL], [LINK: ARCH-IF-DATA-DB], [LINK: ARCH-IF-JOB-RUN].
 
 .. end of the generated part
 <<<
@@ -4151,12 +4668,13 @@ SOURCE: >>>
 DECISIONS: ADR-003, ADR-022, SPEC-05
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-SYNC
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-SYNC-WRITE
 TITLE: Write path interface
 STATEMENT: POST /api/sync/mutations and the device read routes (token, person lookup, team, consent texts).
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-APP-CORE: POST /api/sync/mutations with per-field patches and HLC stamps
 - ARCH-APP-CONV: the online person lookup and the team members (POST /api/sync/person-lookup, GET /api/sync/team-members)
@@ -4294,261 +4812,6 @@ RELATIONS:
 [[/SECTION]]
 
 [[SECTION]]
-TITLE: Read path
-
-[ELEMENT]
-UID: ARCH-SYNC-READ
-LEVEL: component
-TITLE: Read path
-STATEMENT: >>>
-Triggers keep projections of the device-visible columns current, they are replicated into a separate sync database, and PowerSync streams them by sync rules keyed by workspace, event and user.
-<<<
-CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
-
-.. raw:: html
-
-   <pre class="mermaid">
-   flowchart LR
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::focus
-     APP_SHELL["App shell and session<br>ARCH-APP-SHELL"]:::other
-     APP_CORE["Device logic<br>(capture-core)<br>ARCH-APP-CORE"]:::other
-     APP_CONV["Conversation screens<br>ARCH-APP-CONV"]:::other
-     APP_CONSENT["Consent and visitor<br>screens<br>ARCH-APP-CONSENT"]:::other
-     API_OFFICE["Back office<br>ARCH-API-OFFICE"]:::other
-     DATA_PRIV["Privacy services<br>ARCH-DATA-PRIV"]:::other
-     OPS_DEPLOY["Image and self-hosting<br>stack<br>ARCH-OPS-DEPLOY"]:::other
-     API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::other
-     x0["PowerSync service"]:::ext
-     APP_SHELL -->|"the PowerSync token (GET<br>/api/sync/token) and the<br>sync stream"| SYNC_READ
-     APP_CORE -->|"the rows the sync rules<br>deliver to the device"| SYNC_READ
-     APP_CONV -->|"the team view and the<br>note log of colleagues"| SYNC_READ
-     APP_CONSENT -->|"the published consent<br>texts (consent_texts<br>bucket)"| SYNC_READ
-     API_OFFICE -->|"branding and photos<br>projected to the phones"| SYNC_READ
-     DATA_PRIV -->|"erasure in the sync<br>database"| SYNC_READ
-     OPS_DEPLOY -->|"the PowerSync service"| SYNC_READ
-     SYNC_READ -->|"the role and event scope<br>in the token"| API_IAM
-     SYNC_READ -->|"the projection triggers<br>and the sync database<br>feed"| DATA_DB
-     SYNC_READ --> x0
-     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
-     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
-     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
-     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
-   </pre>
-
-**Provides:** [LINK: ARCH-IF-SYNC-READ]. **Used by:** [LINK: ARCH-APP-SHELL], [LINK: ARCH-APP-CORE], [LINK: ARCH-APP-CONV], [LINK: ARCH-APP-CONSENT], [LINK: ARCH-API-OFFICE], [LINK: ARCH-DATA-PRIV], [LINK: ARCH-OPS-DEPLOY]. **Uses:** [LINK: ARCH-IF-API-IAM], [LINK: ARCH-IF-DATA-DB]. **Outside systems:** PowerSync service.
-
-.. end of the generated part
-<<<
-SOURCE: >>>
-- apps/api/src/sync/token.ts
-- packages/db/src/sync-db.ts
-- packages/db/src/sync-setup.ts
-- infra/powersync
-<<<
-EXTERNAL: >>>
-- PowerSync service: apps/api/src/sync/token.ts :: endpoint: env.POWERSYNC_URL ?? "http://localhost:8792",
-<<<
-DECISIONS: ADR-021, SPEC-05
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYNC
-
-[INTERFACE]
-UID: ARCH-IF-SYNC-READ
-TITLE: Read path interface
-STATEMENT: The PowerSync token and the buckets of the sync rules.
-CONSUMERS: >>>
-- ARCH-APP-SHELL: the PowerSync token (GET /api/sync/token) and the sync stream
-- ARCH-APP-CORE: the rows the sync rules deliver to the device
-- ARCH-APP-CONV: the team view and the note log of colleagues
-- ARCH-APP-CONSENT: the published consent texts (consent_texts bucket)
-- ARCH-API-OFFICE: branding and photos projected to the phones
-- ARCH-DATA-PRIV: erasure in the sync database
-- ARCH-OPS-DEPLOY: the PowerSync service
-<<<
-TESTS: >>>
-- ARCH-APP-SHELL: apps/mobile/e2e/smoke/01-login-event.yaml
-- ARCH-APP-SHELL: apps/mobile/e2e/session/us411-wipe.yaml
-- ARCH-APP-CORE: tests/e2e/card-consent-team-erasure.int.test.ts
-- ARCH-APP-CORE: tests/sync/same-person-suggestion.int.test.ts
-- ARCH-APP-CONV: apps/mobile/e2e/team/us241-receive.yaml
-- ARCH-APP-CONV: apps/mobile/e2e/conversation/run.sh
-- ARCH-APP-CONSENT: apps/mobile/e2e/consent/us231-visitor.yaml
-- ARCH-API-OFFICE: tests/branding/branding.int.test.ts
-- ARCH-API-OFFICE: tests/photos/photos.int.test.ts
-- ARCH-DATA-PRIV: tests/sync/erasure-persons.int.test.ts
-- ARCH-OPS-DEPLOY: apps/api/src/config/deploy-stack.test.ts
-<<<
-TEST_GAPS: >>>
-- ARCH-OPS-DEPLOY: The wiring is checked from the configuration files only. No test starts the self-hosting stack and syncs a phone through Caddy. tests/powersync runs against the development stack.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYNC-READ
-  ROLE: Provided by
-
-[ELEMENT]
-UID: ARCH-SYNC-READ-TOKEN
-LEVEL: unit
-TITLE: PowerSync token
-STATEMENT: >>>
-The API is the only issuer of the device's sync token and decides its workspace, events and team scope.
-<<<
-SOURCE: apps/api/src/sync/token.ts
-UNIT_TESTS: apps/api/src/config/deploy-stack.test.ts
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYNC-READ
-- TYPE: Parent
-  VALUE: REQ-F-130
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-NF-046
-  ROLE: Allocated
-- TYPE: Child
-  VALUE: TST-073
-  ROLE: Verified by
-
-[ELEMENT]
-UID: ARCH-SYNC-READ-PROJECTION
-LEVEL: unit
-TITLE: Sync projections
-STATEMENT: >>>
-SQL triggers that keep sync.lead_v, sync.event_v, the team view, the note log and the consent texts equal to their base rows, with sync.rebuild() to repair drift.
-<<<
-SOURCE: packages/db/migrations/0001_baseline.sql
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYNC-READ
-- TYPE: Parent
-  VALUE: REQ-F-130
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-NF-046
-  ROLE: Allocated
-- TYPE: Child
-  VALUE: TST-073
-  ROLE: Verified by
-
-[ELEMENT]
-UID: ARCH-SYNC-READ-SYNCDB
-LEVEL: unit
-TITLE: Sync database and replication role
-STATEMENT: >>>
-Creates the separate database PowerSync replicates from and a source role that can read only the projections.
-<<<
-SOURCE: >>>
-- packages/db/src/sync-db.ts
-- packages/db/src/sync-setup.ts
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYNC-READ
-- TYPE: Parent
-  VALUE: REQ-NF-043
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-NF-046
-  ROLE: Allocated
-- TYPE: Child
-  VALUE: TST-073
-  ROLE: Verified by
-
-[ELEMENT]
-UID: ARCH-SYNC-READ-RULES
-LEVEL: unit
-TITLE: Sync rules
-STATEMENT: The PowerSync service configuration and the bucket queries per workspace, event and user.
-SOURCE: >>>
-- infra/powersync/sync-rules.yaml
-- infra/powersync/powersync.yaml
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYNC-READ
-- TYPE: Parent
-  VALUE: REQ-F-130
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-NF-046
-  ROLE: Allocated
-- TYPE: Child
-  VALUE: TST-073
-  ROLE: Verified by
-
-[[/SECTION]]
-
-[[/SECTION]]
-
-[[SECTION]]
-TITLE: CRM connectors
-
-[ELEMENT]
-UID: ARCH-CRM
-LEVEL: subsystem
-TITLE: CRM connectors
-STATEMENT: >>>
-The connector framework, the HubSpot and Salesforce connectors and the CRM module of the API that connects, maps, pushes and recovers.
-<<<
-CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
-
-.. raw:: html
-
-   <pre class="mermaid">
-   flowchart LR
-     CON["Web console<br>ARCH-CON"]:::other
-     API["API server<br>ARCH-API"]:::other
-     JOB["Jobs, mail and<br>notifications<br>ARCH-JOB"]:::other
-     DATA["Data, security and<br>privacy<br>ARCH-DATA"]:::other
-     x0["HubSpot API"]:::ext
-     x1["Salesforce API"]:::ext
-     subgraph g_self["CRM connectors"]
-       CRM_SDK["Connector framework<br>(connector-sdk)<br>ARCH-CRM-SDK"]:::other
-       CRM_HUBSPOT["HubSpot connector<br>ARCH-CRM-HUBSPOT"]:::other
-       CRM_SF["Salesforce connector<br>ARCH-CRM-SF"]:::other
-       CRM_API["CRM module of the API<br>ARCH-CRM-API"]:::other
-     end
-     CRM_HUBSPOT --> CRM_SDK
-     CRM_SF --> CRM_SDK
-     CRM_API --> CRM_SDK
-     CRM_API --> CRM_HUBSPOT
-     CRM_API --> CRM_SF
-     CON --> CRM_API
-     API --> CRM_API
-     JOB --> CRM_API
-     DATA --> CRM_API
-     CRM_API --> JOB
-     CRM_API --> DATA
-     CRM_HUBSPOT --> x0
-     CRM_SF --> x1
-     class g_self group
-     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
-     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
-     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
-     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
-   </pre>
-
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
-
-.. end of the generated part
-<<<
-SOURCE: >>>
-- packages/connector-sdk/src
-- connectors/hubspot/src
-- connectors/salesforce/src
-- apps/api/src/crm
-- apps/api/src/accounts
-<<<
-OFFERS: Push of a completed conversation to the CRM, exactly once, with a review step for unsure matches.
-DECISIONS: ADR-011, ADR-012, ADR-029, SPEC-11, SPEC-12
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYS
-
-[[SECTION]]
 TITLE: Connector framework (connector-sdk)
 
 [ELEMENT]
@@ -4559,7 +4822,7 @@ STATEMENT: >>>
 What every CRM adapter implements, plus the shared mapping engine, entity resolution, push planning and execution with its step journal, the HTTP client and the test kit.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -4582,14 +4845,11 @@ CONTEXT: >>>
 
 .. end of the generated part
 <<<
-SOURCE: >>>
-- packages/connector-sdk/src
-- packages/domain/src/crm.ts
-<<<
+SOURCE: packages/connector-sdk/src
 DECISIONS: ADR-012, ADR-029, SPEC-12
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-CRM
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-CRM-SDK
@@ -4646,10 +4906,7 @@ TITLE: Mapping engine
 STATEMENT: >>>
 Maps the canonical lead to remote payloads with complement-only updates, and the dry-run that lists every invalid mapping per field.
 <<<
-SOURCE: >>>
-- packages/connector-sdk/src/mapping.ts
-- packages/domain/src/crm.ts
-<<<
+SOURCE: packages/connector-sdk/src/mapping.ts
 UNIT_TESTS: >>>
 - packages/connector-sdk/src/account.test.ts
 - packages/connector-sdk/src/framework.test.ts
@@ -4807,7 +5064,7 @@ STATEMENT: >>>
 The HubSpot CRM v3 and v4 adapter with OAuth, default mapping templates, rate limits and an in-process API simulator.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -4837,7 +5094,7 @@ EXTERNAL: >>>
 DECISIONS: ADR-012, SPEC-12
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-CRM
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-CRM-HUBSPOT
@@ -4967,7 +5224,7 @@ STATEMENT: >>>
 The Salesforce REST adapter (Lead or Contact with Account) with OAuth and PKCE, a host allowlist, default mapping templates and an in-process simulator.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -4997,7 +5254,7 @@ EXTERNAL: >>>
 DECISIONS: ADR-012, SPEC-12
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-CRM
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-CRM-SF
@@ -5127,7 +5384,7 @@ STATEMENT: >>>
 Connections and OAuth, the mapping API, the push and backfill with local entity resolution, the error queue and outage handling, account recognition and the CRM side of erasure.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -5155,32 +5412,32 @@ CONTEXT: >>>
      CRM_API -->|"push(), dryRun() and the<br>registry"| CRM_SDK
      CRM_API -->|"the HubSpot definition"| CRM_HUBSPOT
      CRM_API -->|"the Salesforce<br>definition"| CRM_SF
-     CRM_API -->|"the CRM push, backfill<br>and consent update jobs"| JOB_RUN
      CRM_API -->|"sealed CRM tokens"| DATA_SEC
+     CRM_API -->|"the CRM push, backfill<br>and consent update jobs"| JOB_RUN
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-CRM-API]. **Used by:** [LINK: ARCH-CON-SETUP], [LINK: ARCH-CON-OFFICE], [LINK: ARCH-API-CAPTURE], [LINK: ARCH-API-OFFICE], [LINK: ARCH-API-BILL], [LINK: ARCH-JOB-RUN], [LINK: ARCH-DATA-PRIV]. **Uses:** [LINK: ARCH-IF-CRM-SDK], [LINK: ARCH-IF-CRM-HUBSPOT], [LINK: ARCH-IF-CRM-SF], [LINK: ARCH-IF-JOB-RUN], [LINK: ARCH-IF-DATA-SEC].
+**Provides:** [LINK: ARCH-IF-CRM-API]. **Used by:** [LINK: ARCH-CON-SETUP], [LINK: ARCH-CON-OFFICE], [LINK: ARCH-API-CAPTURE], [LINK: ARCH-API-OFFICE], [LINK: ARCH-API-BILL], [LINK: ARCH-JOB-RUN], [LINK: ARCH-DATA-PRIV]. **Uses:** [LINK: ARCH-IF-CRM-SDK], [LINK: ARCH-IF-CRM-HUBSPOT], [LINK: ARCH-IF-CRM-SF], [LINK: ARCH-IF-DATA-SEC], [LINK: ARCH-IF-JOB-RUN].
 
 .. end of the generated part
 <<<
 SOURCE: >>>
 - apps/api/src/crm
 - apps/api/src/accounts
-- packages/domain/src/account.ts
 <<<
 DECISIONS: ADR-011, ADR-029, SPEC-11, SPEC-12
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-CRM
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-CRM-API
 TITLE: CRM module of the API interface
 STATEMENT: The /api/crm routes and the CRM push used by the jobs.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-CON-SETUP: CRM connect, discovery, mapping and dry-run
 - ARCH-CON-OFFICE: the CRM error queue and the review decisions
@@ -5370,75 +5627,12 @@ TITLE: Account recognition and key accounts
 STATEMENT: >>>
 Matches a conversation's company against the CRM's accounts, resolves the account owner and raises a key-account signal once per account, event and day.
 <<<
-SOURCE: >>>
-- apps/api/src/accounts
-- packages/domain/src/account.ts
-<<<
+SOURCE: apps/api/src/accounts
 RELATIONS:
 - TYPE: Parent
   VALUE: ARCH-CRM-API
 
 [[/SECTION]]
-
-[[/SECTION]]
-
-[[SECTION]]
-TITLE: LLM gateway and extraction
-
-[ELEMENT]
-UID: ARCH-AI
-LEVEL: subsystem
-TITLE: LLM gateway and extraction
-STATEMENT: >>>
-Every model call goes through one gateway with a residency rule per workspace, a cost budget and recorded replays. The card pipeline and the follow-up drafts use it.
-<<<
-CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
-
-.. raw:: html
-
-   <pre class="mermaid">
-   flowchart LR
-     EVAL["Extraction eval<br>ARCH-EVAL"]:::other
-     API["API server<br>ARCH-API"]:::other
-     JOB["Jobs, mail and<br>notifications<br>ARCH-JOB"]:::other
-     CON["Web console<br>ARCH-CON"]:::other
-     x0["Anthropic models on AWS<br>Bedrock"]:::ext
-     subgraph g_self["LLM gateway and extraction"]
-       AI_GW["LLM gateway<br>ARCH-AI-GW"]:::other
-       AI_EXTRACT["Card extraction pipeline<br>ARCH-AI-EXTRACT"]:::other
-       AI_DRAFTS["Follow-up drafts<br>ARCH-AI-DRAFTS"]:::other
-     end
-     AI_EXTRACT --> AI_GW
-     AI_DRAFTS --> AI_GW
-     EVAL --> AI_GW
-     API --> AI_EXTRACT
-     JOB --> AI_EXTRACT
-     EVAL --> AI_EXTRACT
-     CON --> AI_DRAFTS
-     AI_DRAFTS --> JOB
-     AI_GW --> x0
-     class g_self group
-     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
-     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
-     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
-     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
-   </pre>
-
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
-
-.. end of the generated part
-<<<
-SOURCE: >>>
-- packages/llm-gateway/src
-- packages/extraction/src
-- apps/api/src/drafts
-<<<
-OFFERS: Card fields with evidence and confidence, and checked follow-up drafts.
-DECISIONS: ADR-007, ADR-008, ADR-009, ADR-037, SPEC-08, SPEC-26
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYS
 
 [[SECTION]]
 TITLE: LLM gateway
@@ -5451,7 +5645,7 @@ STATEMENT: >>>
 The single way to call models: provider-neutral requests, a task registry that fixes model and prompt per task, EU routing, budgets and cost accounting.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -5472,7 +5666,7 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-AI-GW]. **Used by:** [LINK: ARCH-AI-EXTRACT], [LINK: ARCH-AI-DRAFTS], [LINK: ARCH-EVAL-HARNESS]. **Outside systems:** Anthropic models on AWS Bedrock.
+**Provides:** [LINK: ARCH-IF-AI-GW]. **Used by:** [LINK: ARCH-AI-EXTRACT], [LINK: ARCH-AI-DRAFTS], [LINK: ARCH-EVAL-HARNESS]. **Outside systems:** Anthropic models on AWS Bedrock. **Also runs in:** [LINK: ARCH-EVAL].
 
 .. end of the generated part
 <<<
@@ -5480,10 +5674,13 @@ SOURCE: packages/llm-gateway/src
 EXTERNAL: >>>
 - Anthropic models on AWS Bedrock: packages/llm-gateway/src/providers.ts :: import { AnthropicBedrockMantle } from "@anthropic-ai/bedrock-sdk";
 <<<
+SHARED_WITH: >>>
+- ARCH-EVAL: the eval harness runs and records model calls through the gateway
+<<<
 DECISIONS: ADR-008, ADR-009, ADR-037, SPEC-26
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-AI
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-AI-GW
@@ -5614,7 +5811,7 @@ STATEMENT: >>>
 Card to contact fields: the fast model reads the OCR text and the image, every value must carry evidence from the OCR text, values are normalised and unsure cards go to a stronger model or to a person.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -5635,15 +5832,18 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-AI-EXTRACT]. **Used by:** [LINK: ARCH-API-CAPTURE], [LINK: ARCH-JOB-RUN], [LINK: ARCH-EVAL-HARNESS]. **Uses:** [LINK: ARCH-IF-AI-GW].
+**Provides:** [LINK: ARCH-IF-AI-EXTRACT]. **Used by:** [LINK: ARCH-API-CAPTURE], [LINK: ARCH-JOB-RUN], [LINK: ARCH-EVAL-HARNESS]. **Uses:** [LINK: ARCH-IF-AI-GW]. **Also runs in:** [LINK: ARCH-EVAL].
 
 .. end of the generated part
 <<<
 SOURCE: packages/extraction/src
+SHARED_WITH: >>>
+- ARCH-EVAL: the eval harness scores this pipeline
+<<<
 DECISIONS: ADR-007, ADR-008, SPEC-08
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-AI
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-AI-EXTRACT
@@ -5800,7 +6000,7 @@ STATEMENT: >>>
 Writes a follow-up mail draft from the conversation's record, checks it with an independent verifier pass and a UWG guard, and lets the owner send it from their own mailbox.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -5827,12 +6027,13 @@ SOURCE: apps/api/src/drafts
 DECISIONS: SPEC-23, SPEC-26
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-AI
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-AI-DRAFTS
 TITLE: Follow-up drafts interface
 STATEMENT: POST /api/drafts and the stored AI draft with model, time and prompt version.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-CON-OFFICE: the follow-up draft
 <<<
@@ -5906,226 +6107,6 @@ RELATIONS:
 
 [[/SECTION]]
 
-[[/SECTION]]
-
-[[SECTION]]
-TITLE: Jobs, mail and notifications
-
-[ELEMENT]
-UID: ARCH-JOB
-LEVEL: subsystem
-TITLE: Jobs, mail and notifications
-STATEMENT: >>>
-Background work on graphile-worker in Postgres: extraction backfill, CRM push, mail with double opt-in, follow-up e-mail and the booth signals that reach phones by push and Teams channels.
-<<<
-CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
-
-.. raw:: html
-
-   <pre class="mermaid">
-   flowchart LR
-     CRM["CRM connectors<br>ARCH-CRM"]:::other
-     AI["LLM gateway and<br>extraction<br>ARCH-AI"]:::other
-     API["API server<br>ARCH-API"]:::other
-     SYNC["Sync<br>ARCH-SYNC"]:::other
-     CON["Web console<br>ARCH-CON"]:::other
-     APP["Phone app<br>ARCH-APP"]:::other
-     DATA["Data, security and<br>privacy<br>ARCH-DATA"]:::other
-     x0["SMTP relay (Amazon SES)"]:::ext
-     x1["Firebase Cloud Messaging"]:::ext
-     x2["Apple Push Notification<br>service"]:::ext
-     x3["Microsoft Teams<br>Workflows"]:::ext
-     subgraph g_self["Jobs, mail and notifications"]
-       JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
-       JOB_MAIL["Mail<br>ARCH-JOB-MAIL"]:::other
-       JOB_FOLLOW["Follow-up e-mail<br>ARCH-JOB-FOLLOW"]:::other
-       JOB_SIGNAL["Booth signals<br>ARCH-JOB-SIGNAL"]:::other
-       JOB_PUSH["Remote push<br>ARCH-JOB-PUSH"]:::other
-       JOB_TEAMS["Teams channel<br>ARCH-JOB-TEAMS"]:::other
-     end
-     JOB_RUN --> CRM
-     JOB_RUN --> AI
-     API --> JOB_RUN
-     SYNC --> JOB_RUN
-     CRM --> JOB_RUN
-     JOB_SIGNAL --> JOB_RUN
-     CON --> JOB_MAIL
-     API --> JOB_MAIL
-     AI --> JOB_MAIL
-     JOB_FOLLOW --> JOB_MAIL
-     SYNC --> JOB_SIGNAL
-     JOB_PUSH --> JOB_SIGNAL
-     JOB_TEAMS --> JOB_SIGNAL
-     APP --> JOB_PUSH
-     CON --> JOB_TEAMS
-     JOB_RUN --> DATA
-     JOB_MAIL --> DATA
-     JOB_FOLLOW --> DATA
-     JOB_TEAMS --> DATA
-     JOB_MAIL --> x0
-     JOB_PUSH --> x1
-     JOB_PUSH --> x2
-     JOB_TEAMS --> x3
-     class g_self group
-     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
-     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
-     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
-     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
-   </pre>
-
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
-
-.. end of the generated part
-<<<
-SOURCE: >>>
-- packages/jobs/src
-- apps/api/src/jobs
-- apps/api/src/worker.ts
-- apps/api/src/mail
-- apps/api/src/followup
-- apps/api/src/signals
-- apps/api/src/push
-- apps/api/src/teams
-<<<
-OFFERS: Durable, idempotent jobs and every mail and notification the platform sends.
-DECISIONS: ADR-005, ADR-006, ADR-034, SPEC-23
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYS
-
-[[SECTION]]
-TITLE: Job runner
-
-[ELEMENT]
-UID: ARCH-JOB-RUN
-LEVEL: component
-TITLE: Job runner
-STATEMENT: >>>
-The JobRunner seam on graphile-worker, the job registry and the handlers for extraction backfill, CRM push and CRM backfill.
-<<<
-CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
-
-.. raw:: html
-
-   <pre class="mermaid">
-   flowchart LR
-     JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::focus
-     API_PUB["Public API and webhooks<br>ARCH-API-PUB"]:::other
-     SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
-     CRM_API["CRM module of the API<br>ARCH-CRM-API"]:::other
-     JOB_SIGNAL["Booth signals<br>ARCH-JOB-SIGNAL"]:::other
-     AI_EXTRACT["Card extraction pipeline<br>ARCH-AI-EXTRACT"]:::other
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::other
-     API_PUB -->|"webhook delivery and<br>export jobs"| JOB_RUN
-     SYNC_WRITE -->|"extraction backfill,<br>badge lookup, CRM push<br>and account match jobs"| JOB_RUN
-     CRM_API -->|"the CRM push, backfill<br>and consent update jobs"| JOB_RUN
-     JOB_SIGNAL -->|"the dispatch jobs"| JOB_RUN
-     JOB_RUN -->|"the CRM push and<br>backfill"| CRM_API
-     JOB_RUN -->|"the extraction backfill"| AI_EXTRACT
-     JOB_RUN -->|"graphile-worker queues<br>in Postgres"| DATA_DB
-     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
-     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
-     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
-     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
-   </pre>
-
-**Provides:** [LINK: ARCH-IF-JOB-RUN]. **Used by:** [LINK: ARCH-API-PUB], [LINK: ARCH-SYNC-WRITE], [LINK: ARCH-CRM-API], [LINK: ARCH-JOB-SIGNAL]. **Uses:** [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-AI-EXTRACT], [LINK: ARCH-IF-DATA-DB].
-
-.. end of the generated part
-<<<
-SOURCE: >>>
-- packages/jobs/src
-- apps/api/src/jobs
-- apps/api/src/worker.ts
-<<<
-DECISIONS: ADR-005
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-JOB
-
-[INTERFACE]
-UID: ARCH-IF-JOB-RUN
-TITLE: Job runner interface
-STATEMENT: enqueue(job, payload) and the worker process.
-CONSUMERS: >>>
-- ARCH-API-PUB: webhook delivery and export jobs
-- ARCH-SYNC-WRITE: extraction backfill, badge lookup, CRM push and account match jobs
-- ARCH-CRM-API: the CRM push, backfill and consent update jobs
-- ARCH-JOB-SIGNAL: the dispatch jobs
-<<<
-TESTS: >>>
-- ARCH-API-PUB: tests/webhooks/webhooks.int.test.ts
-- ARCH-API-PUB: tests/webhooks/webhook-latency.int.test.ts
-- ARCH-API-PUB: tests/chaos/webhook-chaos.int.test.ts
-- ARCH-SYNC-WRITE: tests/sync/chaos-pg.int.test.ts
-- ARCH-SYNC-WRITE: tests/accounts/accounts.int.test.ts
-- ARCH-CRM-API: tests/crm/error-queue.int.test.ts
-- ARCH-CRM-API: tests/crm/outage.int.test.ts
-- ARCH-CRM-API: tests/crm/crm-consent.int.test.ts
-- ARCH-CRM-API: tests/load/crm-latency.int.test.ts
-- ARCH-JOB-SIGNAL: tests/signals/dispatcher.int.test.ts
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-JOB-RUN
-  ROLE: Provided by
-
-[ELEMENT]
-UID: ARCH-JOB-RUN-SEAM
-LEVEL: unit
-TITLE: JobRunner seam
-STATEMENT: The interface the API uses to enqueue and run jobs, implemented on graphile-worker.
-SOURCE: packages/jobs/src/index.ts
-UNIT_TESTS: packages/jobs/src/jobs.test.ts
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-JOB-RUN
-
-[ELEMENT]
-UID: ARCH-JOB-RUN-REGISTRY
-LEVEL: unit
-TITLE: Job registry and worker
-STATEMENT: Registers every background job once, for the in-process worker and the standalone worker.
-SOURCE: >>>
-- apps/api/src/jobs/index.ts
-- apps/api/src/worker.ts
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-JOB-RUN
-
-[ELEMENT]
-UID: ARCH-JOB-RUN-PIPELINE
-LEVEL: unit
-TITLE: Extraction and CRM job handlers
-STATEMENT: >>>
-Idempotent handlers for the extraction backfill, the CRM push with its review hold and the CRM backfill.
-<<<
-SOURCE: apps/api/src/jobs/pipeline.ts
-UNIT_TESTS: apps/api/src/jobs/limits.test.ts
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-JOB-RUN
-- TYPE: Parent
-  VALUE: REQ-F-060
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-F-071
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-NF-003
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-NF-004
-  ROLE: Allocated
-- TYPE: Parent
-  VALUE: REQ-NF-067
-  ROLE: Allocated
-
-[[/SECTION]]
-
 [[SECTION]]
 TITLE: Mail
 
@@ -6137,7 +6118,7 @@ STATEMENT: >>>
 Sending domains with DKIM, double opt-in, the anti-abuse gate for every mail sent for a tenant and bounce handling, behind one provider seam.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -6148,7 +6129,7 @@ CONTEXT: >>>
      API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
      AI_DRAFTS["Follow-up drafts<br>ARCH-AI-DRAFTS"]:::other
      JOB_FOLLOW["Follow-up e-mail<br>ARCH-JOB-FOLLOW"]:::other
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::other
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
      x0["SMTP relay (Amazon SES)"]:::ext
      CON_SETUP -->|"sending-domain setup"| JOB_MAIL
      API_IAM -->|"sign-in and invite mails"| JOB_MAIL
@@ -6173,12 +6154,13 @@ EXTERNAL: >>>
 DECISIONS: SPEC-23, SPEC-24
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-JOB
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-JOB-MAIL
 TITLE: Mail interface
 STATEMENT: send(mail) through the gate, the DOI pages and the sending-domain routes.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-CON-SETUP: sending-domain setup
 - ARCH-API-IAM: sign-in and invite mails
@@ -6296,7 +6278,7 @@ STATEMENT: >>>
 Follow-up templates with variants by answers and language and conditional attachments, sent only with a valid marketing permission.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -6325,7 +6307,7 @@ OFFERS: Preview and send of a follow-up e-mail.
 DECISIONS: SPEC-23
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-JOB
+  VALUE: ARCH-API
 
 [ELEMENT]
 UID: ARCH-JOB-FOLLOW-TEMPLATE
@@ -6383,7 +6365,7 @@ STATEMENT: >>>
 One outbox for everything at the booth that needs a person's attention, and a dispatcher that hands each signal to its channels.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -6408,14 +6390,11 @@ CONTEXT: >>>
 
 .. end of the generated part
 <<<
-SOURCE: >>>
-- packages/domain/src/signal.ts
-- apps/api/src/signals
-<<<
+SOURCE: apps/api/src/signals
 DECISIONS: ADR-034
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-JOB
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-JOB-SIGNAL
@@ -6444,10 +6423,7 @@ TITLE: Signal outbox and emit hook
 STATEMENT: >>>
 The signal contract and the hook the sync write path installs to emit signals in the same transaction.
 <<<
-SOURCE: >>>
-- packages/domain/src/signal.ts
-- apps/api/src/signals/hooks.ts
-<<<
+SOURCE: apps/api/src/signals/hooks.ts
 RELATIONS:
 - TYPE: Parent
   VALUE: ARCH-JOB-SIGNAL
@@ -6481,7 +6457,7 @@ LEVEL: component
 TITLE: Remote push
 STATEMENT: The push signal channel and its providers: FCM for Android, APNs for iOS and a mock for dev and CI.
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -6514,12 +6490,13 @@ EXTERNAL: >>>
 DECISIONS: ADR-034
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-JOB
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-JOB-PUSH
 TITLE: Remote push interface
 STATEMENT: The push channel and /api/push routes for token registration and switches.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-APP-PUSH: push token registration and switches under /api/push
 <<<
@@ -6583,7 +6560,7 @@ STATEMENT: >>>
 Booth cards in the customer's Microsoft Teams channel through a Workflows flow, and members' Teams addresses.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -6618,12 +6595,13 @@ EXTERNAL: >>>
 DECISIONS: ADR-030, ADR-034
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-JOB
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-JOB-TEAMS
 TITLE: Teams channel interface
 STATEMENT: The Teams signal channel and the console routes for Teams channels.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-CON-SETUP: Teams channel setup
 <<<
@@ -6674,122 +6652,60 @@ RELATIONS:
 
 [[/SECTION]]
 
-[[/SECTION]]
-
 [[SECTION]]
-TITLE: Data, security and privacy
-
-[ELEMENT]
-UID: ARCH-DATA
-LEVEL: subsystem
-TITLE: Data, security and privacy
-STATEMENT: >>>
-Postgres with row-level security on every tenant table, migrations, the tamper-evident audit log, sealed secrets, the egress guard and the privacy services for consent, retention, access and erasure.
-<<<
-CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
-
-.. raw:: html
-
-   <pre class="mermaid">
-   flowchart LR
-     API["API server<br>ARCH-API"]:::other
-     SYNC["Sync<br>ARCH-SYNC"]:::other
-     CRM["CRM connectors<br>ARCH-CRM"]:::other
-     JOB["Jobs, mail and<br>notifications<br>ARCH-JOB"]:::other
-     CON["Web console<br>ARCH-CON"]:::other
-     subgraph g_self["Data, security and privacy"]
-       DATA_DB["Database<br>ARCH-DATA-DB"]:::other
-       DATA_PRIV["Privacy services<br>ARCH-DATA-PRIV"]:::other
-       DATA_SEC["Keys, secrets and egress<br>ARCH-DATA-SEC"]:::other
-     end
-     DATA_PRIV --> API
-     DATA_PRIV --> SYNC
-     DATA_PRIV --> CRM
-     API --> DATA_DB
-     SYNC --> DATA_DB
-     JOB --> DATA_DB
-     DATA_PRIV --> DATA_DB
-     CON --> DATA_PRIV
-     JOB --> DATA_PRIV
-     API --> DATA_SEC
-     CRM --> DATA_SEC
-     JOB --> DATA_SEC
-     class g_self group
-     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
-     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
-     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
-     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
-   </pre>
-
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
-
-.. end of the generated part
-<<<
-SOURCE: >>>
-- packages/db
-- apps/api/src/privacy
-- apps/api/src/keys.ts
-- packages/egress/src
-<<<
-OFFERS: >>>
-Tenant-scoped transactions, audit, secret sealing, safe outbound HTTP and erasure across every table.
-<<<
-DECISIONS: ADR-004, ADR-020, ADR-026, ADR-030, ADR-031, ADR-032, SPEC-16, SPEC-24
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-SYS
-
-[[SECTION]]
-TITLE: Database
+TITLE: Database access
 
 [ELEMENT]
 UID: ARCH-DATA-DB
 LEVEL: component
-TITLE: Database
+TITLE: Database access
 STATEMENT: >>>
-The runtime role without BYPASSRLS, tenant-scoped transactions, forward-only SQL migrations and the hash-chained audit log.
+Tenant-scoped transactions as the runtime role without BYPASSRLS, and the hash-chained audit log.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::focus
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::focus
      API_HTTP["HTTP core<br>ARCH-API-HTTP"]:::other
      API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
      API_OFFICE["Back office<br>ARCH-API-OFFICE"]:::other
      SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
      JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
-     more_in["2 more users"]:::other
+     JOB_MAIL["Mail<br>ARCH-JOB-MAIL"]:::other
+     DATA_PRIV["Privacy services<br>ARCH-DATA-PRIV"]:::other
+     DB_SCHEMA["Schema, row-level<br>security and sync<br>projections<br>ARCH-DB-SCHEMA"]:::other
      API_HTTP -->|"the tenant-scoped pool<br>with a bounded wait"| DATA_DB
      API_IAM -->|"identities, memberships,<br>sessions and keys"| DATA_DB
-     API_OFFICE -->|"tenant-scoped reads and<br>commands"| DATA_DB
+     API_OFFICE -->|"tenant-scoped reads and<br>commands, and the<br>branding and photos ..."| DATA_DB
      SYNC_WRITE -->|"one tenant-scoped<br>transaction per batch<br>under RLS"| DATA_DB
-     SYNC_READ -->|"the projection triggers<br>and the sync database<br>feed"| DATA_DB
-     JOB_RUN -->|"graphile-worker queues<br>in Postgres"| DATA_DB
-     more_in --> DATA_DB
+     JOB_RUN -->|"tenant-scoped<br>transactions of the job<br>handlers"| DATA_DB
+     JOB_MAIL -->|"consent records,<br>suppression list and<br>send counters"| DATA_DB
+     DATA_PRIV -->|"every personal-data<br>table, also in the sync<br>database"| DATA_DB
+     DATA_DB -->|"tenant-scoped<br>transactions as<br>leadfair_app, under<br>row-level security"| DB_SCHEMA
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-DATA-DB]. **Used by:** [LINK: ARCH-API-HTTP], [LINK: ARCH-API-IAM], [LINK: ARCH-API-OFFICE], [LINK: ARCH-SYNC-WRITE], [LINK: ARCH-SYNC-READ], [LINK: ARCH-JOB-RUN], [LINK: ARCH-JOB-MAIL], [LINK: ARCH-DATA-PRIV].
+**Provides:** [LINK: ARCH-IF-DATA-DB]. **Used by:** [LINK: ARCH-API-HTTP], [LINK: ARCH-API-IAM], [LINK: ARCH-API-OFFICE], [LINK: ARCH-SYNC-WRITE], [LINK: ARCH-JOB-RUN], [LINK: ARCH-JOB-MAIL], [LINK: ARCH-DATA-PRIV]. **Uses:** [LINK: ARCH-IF-DB-SQL].
 
 .. end of the generated part
 <<<
 SOURCE: >>>
-- packages/db/src
-- packages/db/migrations
+- packages/db/src/db.ts
+- packages/db/src/index.ts
+- packages/db/src/audit.ts
+- packages/db/src/canonical.ts
 <<<
-DECISIONS: ADR-004, ADR-020, ADR-026, SPEC-16
+DECISIONS: ADR-004, ADR-026, SPEC-16
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-DATA
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-DATA-DB
@@ -6798,12 +6714,11 @@ STATEMENT: Db.command() and Db.query() on a tenant context, audit.append() and a
 CONSUMERS: >>>
 - ARCH-API-HTTP: the tenant-scoped pool with a bounded wait
 - ARCH-API-IAM: identities, memberships, sessions and keys
-- ARCH-API-OFFICE: tenant-scoped reads and commands
+- ARCH-API-OFFICE: tenant-scoped reads and commands, and the branding and photos projected to the phones
 - ARCH-SYNC-WRITE: one tenant-scoped transaction per batch under RLS
-- ARCH-SYNC-READ: the projection triggers and the sync database feed
-- ARCH-JOB-RUN: graphile-worker queues in Postgres
+- ARCH-JOB-RUN: tenant-scoped transactions of the job handlers
 - ARCH-JOB-MAIL: consent records, suppression list and send counters
-- ARCH-DATA-PRIV: every personal-data table
+- ARCH-DATA-PRIV: every personal-data table, also in the sync database
 <<<
 TESTS: >>>
 - ARCH-API-HTTP: tests/e2e/pool-exhaustion.int.test.ts
@@ -6820,11 +6735,6 @@ TESTS: >>>
 - ARCH-SYNC-WRITE: tests/sync/sync-hardening.int.test.ts
 - ARCH-SYNC-WRITE: tests/sync/note-log.int.test.ts
 - ARCH-SYNC-WRITE: tests/sync/person-conversation.int.test.ts
-- ARCH-SYNC-READ: tests/sync/sync-projection.int.test.ts
-- ARCH-SYNC-READ: tests/sync/sync-role.int.test.ts
-- ARCH-SYNC-READ: tests/sync/sync-contract.int.test.ts
-- ARCH-SYNC-READ: tests/sync/feed-wait.int.test.ts
-- ARCH-SYNC-READ: tests/powersync/fresh-instance.ps.test.ts
 - ARCH-JOB-RUN: tests/e2e/capture-flow.int.test.ts
 - ARCH-JOB-RUN: tests/signals/dispatcher.int.test.ts
 - ARCH-JOB-MAIL: tests/mail/doi.int.test.ts
@@ -6834,6 +6744,9 @@ TESTS: >>>
 - ARCH-DATA-PRIV: tests/privacy/erasure.int.test.ts
 - ARCH-DATA-PRIV: tests/privacy/retention.int.test.ts
 - ARCH-DATA-PRIV: tests/privacy/statistics-consent-deletion.int.test.ts
+- ARCH-API-OFFICE: tests/branding/branding.int.test.ts
+- ARCH-API-OFFICE: tests/photos/photos.int.test.ts
+- ARCH-DATA-PRIV: tests/sync/erasure-persons.int.test.ts
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -6855,41 +6768,6 @@ RELATIONS:
   VALUE: ARCH-DATA-DB
 - TYPE: Parent
   VALUE: REQ-NF-043
-  ROLE: Allocated
-
-[ELEMENT]
-UID: ARCH-DATA-DB-RLS
-LEVEL: unit
-TITLE: RLS policies and schema
-STATEMENT: >>>
-The baseline schema with row-level security enabled and forced on every table in public, and the grants of the runtime role.
-<<<
-SOURCE: >>>
-- packages/db/migrations/0001_baseline.sql
-- packages/db/migrations/0002_connector_kind.sql
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-DATA-DB
-- TYPE: Parent
-  VALUE: REQ-NF-043
-  ROLE: Allocated
-
-[ELEMENT]
-UID: ARCH-DATA-DB-MIGRATE
-LEVEL: unit
-TITLE: Migrations and bootstrap
-STATEMENT: The idempotent cluster setup (roles, database, rights) and the forward-only migration runner.
-SOURCE: >>>
-- packages/db/src/migrate.ts
-- packages/db/src/bootstrap.ts
-- packages/db/src/env.ts
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-DATA-DB
-- TYPE: Parent
-  VALUE: REQ-NF-046
   ROLE: Allocated
 
 [ELEMENT]
@@ -6927,7 +6805,7 @@ STATEMENT: >>>
 Consent notices, the personal-data inventory, data-subject access and erasure across every table and the sync database, retention sweeps and works-council-safe statistics.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -6937,22 +6815,20 @@ CONTEXT: >>>
      CON_ADMIN["Admin pages<br>ARCH-CON-ADMIN"]:::other
      JOB_FOLLOW["Follow-up e-mail<br>ARCH-JOB-FOLLOW"]:::other
      API_PUB["Public API and webhooks<br>ARCH-API-PUB"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
      CRM_API["CRM module of the API<br>ARCH-CRM-API"]:::other
-     DATA_DB["Database<br>ARCH-DATA-DB"]:::other
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
      CON_ADMIN -->|"notices, retention,<br>access and erasure"| DATA_PRIV
      JOB_FOLLOW -->|"the consent and<br>withdrawal state"| DATA_PRIV
      DATA_PRIV -->|"the webhook trail and<br>/v1 export files"| API_PUB
-     DATA_PRIV -->|"erasure in the sync<br>database"| SYNC_READ
      DATA_PRIV -->|"erasure propagated to<br>the CRM"| CRM_API
-     DATA_PRIV -->|"every personal-data<br>table"| DATA_DB
+     DATA_PRIV -->|"every personal-data<br>table, also in the sync<br>database"| DATA_DB
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-**Provides:** [LINK: ARCH-IF-DATA-PRIV]. **Used by:** [LINK: ARCH-CON-ADMIN], [LINK: ARCH-JOB-FOLLOW]. **Uses:** [LINK: ARCH-IF-API-PUB], [LINK: ARCH-IF-SYNC-READ], [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-DATA-DB].
+**Provides:** [LINK: ARCH-IF-DATA-PRIV]. **Used by:** [LINK: ARCH-CON-ADMIN], [LINK: ARCH-JOB-FOLLOW]. **Uses:** [LINK: ARCH-IF-API-PUB], [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-DATA-DB].
 
 .. end of the generated part
 <<<
@@ -6967,12 +6843,13 @@ SOURCE: >>>
 DECISIONS: ADR-032, SPEC-24
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-DATA
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-DATA-PRIV
 TITLE: Privacy services interface
 STATEMENT: The privacy routes, erase(subject), export(subject) and the retention sweep.
+TECHNOLOGY: HTTPS, JSON
 CONSUMERS: >>>
 - ARCH-CON-ADMIN: notices, retention, access and erasure
 - ARCH-JOB-FOLLOW: the consent and withdrawal state
@@ -7116,7 +6993,7 @@ STATEMENT: >>>
 One master key with per-workspace derived keys that seal stored secrets, and the egress guard that refuses private addresses and pins DNS for outbound HTTP.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -7150,7 +7027,7 @@ SOURCE: >>>
 DECISIONS: ADR-030, ADR-031
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-DATA
+  VALUE: ARCH-API
 
 [INTERFACE]
 UID: ARCH-IF-DATA-SEC
@@ -7231,31 +7108,136 @@ RELATIONS:
 
 [[/SECTION]]
 
-[[/SECTION]]
-
 [[SECTION]]
-TITLE: Extraction eval
+TITLE: Configuration and observability
 
 [ELEMENT]
-UID: ARCH-EVAL
-LEVEL: subsystem
-TITLE: Extraction eval
+UID: ARCH-OPS-RUN
+LEVEL: component
+TITLE: Configuration and observability
 STATEMENT: >>>
-The card benchmark and the eval gate: synthetic and held-out datasets with datasheets, a scorer, recorded model answers for replay in CI and thresholds against a baseline.
+Every environment variable in one catalogue parsed once at start-up, structured JSON logs with request, tenant and trace ids, and optional OpenTelemetry.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
-     AI["LLM gateway and<br>extraction<br>ARCH-AI"]:::other
-     subgraph g_self["Extraction eval"]
-       EVAL_HARNESS["Eval harness<br>ARCH-EVAL-HARNESS"]:::other
-       EVAL_DATA["Eval datasets<br>ARCH-EVAL-DATA"]:::other
+     OPS_RUN["Configuration and<br>observability<br>ARCH-OPS-RUN"]:::focus
+     API_HTTP["HTTP core<br>ARCH-API-HTTP"]:::other
+     OPS_RUN -->|"request and trace ids<br>per request"| API_HTTP
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Uses:** [LINK: ARCH-IF-API-HTTP].
+
+.. end of the generated part
+<<<
+SOURCE: >>>
+- apps/api/src/config
+- apps/api/src/obs
+<<<
+OFFERS: config() and log() to every module.
+DECISIONS: ADR-016
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-API
+
+[ELEMENT]
+UID: ARCH-OPS-RUN-CONFIG
+LEVEL: unit
+TITLE: Configuration catalogue
+STATEMENT: >>>
+The list of environment variables, the zod parse at start-up, the rendered .env.example and the local setup of .env.
+<<<
+SOURCE: >>>
+- apps/api/src/config/catalogue.ts
+- apps/api/src/config/index.ts
+- apps/api/src/config/render.ts
+- apps/api/src/config/setup-env.ts
+- apps/api/src/config/service.ts
+<<<
+UNIT_TESTS: apps/api/src/config/config.test.ts
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-OPS-RUN
+
+[ELEMENT]
+UID: ARCH-OPS-RUN-LOG
+LEVEL: unit
+TITLE: Structured logs
+STATEMENT: One JSON line per event with request id, tenant id and trace id and no contact data.
+SOURCE: apps/api/src/obs/log.ts
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-OPS-RUN
+- TYPE: Parent
+  VALUE: REQ-NF-070
+  ROLE: Allocated
+- TYPE: Child
+  VALUE: TST-085
+  ROLE: Verified by
+
+[ELEMENT]
+UID: ARCH-OPS-RUN-OTEL
+LEVEL: unit
+TITLE: OpenTelemetry
+STATEMENT: Traces from capture through the job to the CRM write, off by default.
+SOURCE: apps/api/src/obs/otel.ts
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-OPS-RUN
+- TYPE: Parent
+  VALUE: REQ-NF-070
+  ROLE: Allocated
+- TYPE: Child
+  VALUE: TST-085
+  ROLE: Verified by
+
+[[/SECTION]]
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Job worker
+
+[ELEMENT]
+UID: ARCH-WORKER
+LEVEL: container
+TITLE: Job worker
+STATEMENT: >>>
+A second Node.js process of the API server program, started with apps/api/src/worker.ts. It runs graphile-worker on the job queue in Postgres: extraction backfill, CRM push, mail, booth signals, webhooks, retention and the other jobs that the API server queues. In development the API server runs the same job runner in-process.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     CRM_API["CRM module of the API<br>ARCH-CRM-API"]:::other
+     AI_EXTRACT["Card extraction pipeline<br>ARCH-AI-EXTRACT"]:::other
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
+     API_PUB["Public API and webhooks<br>ARCH-API-PUB"]:::other
+     SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
+     JOB_SIGNAL["Booth signals<br>ARCH-JOB-SIGNAL"]:::other
+     DB["Postgres database<br>ARCH-DB"]:::other
+     subgraph g_self["Job worker"]
+       JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
      end
-     EVAL_HARNESS --> AI
+     JOB_RUN --> CRM_API
+     JOB_RUN --> AI_EXTRACT
+     JOB_RUN --> DATA_DB
+     API_PUB --> JOB_RUN
+     SYNC_WRITE --> JOB_RUN
+     CRM_API --> JOB_RUN
+     JOB_SIGNAL --> JOB_RUN
+     JOB_RUN -->|"Postgres protocol"| DB
      class g_self group
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
@@ -7263,16 +7245,892 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed).
+
+.. end of the generated part
+<<<
+SOURCE: >>>
+- apps/api/src/worker.ts
+- apps/api/src/jobs
+- packages/jobs/src
+<<<
+OFFERS: Durable, idempotent jobs, retried with back-off.
+DEPLOYED_AS: deploy/docker-compose.yml :: command: ["node", "apps/api/src/worker.ts"]
+DECISIONS: ADR-005
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-SYS
+
+[[SECTION]]
+TITLE: Job runner
+
+[ELEMENT]
+UID: ARCH-JOB-RUN
+LEVEL: component
+TITLE: Job runner
+STATEMENT: >>>
+The JobRunner seam on graphile-worker, the job registry that every feature module adds its jobs to, the worker entry point and the handlers for extraction backfill, CRM push and CRM backfill.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::focus
+     API_PUB["Public API and webhooks<br>ARCH-API-PUB"]:::other
+     SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
+     CRM_API["CRM module of the API<br>ARCH-CRM-API"]:::other
+     JOB_SIGNAL["Booth signals<br>ARCH-JOB-SIGNAL"]:::other
+     AI_EXTRACT["Card extraction pipeline<br>ARCH-AI-EXTRACT"]:::other
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
+     DB_SCHEMA["Schema, row-level<br>security and sync<br>projections<br>ARCH-DB-SCHEMA"]:::other
+     API_PUB -->|"webhook delivery and<br>export jobs"| JOB_RUN
+     SYNC_WRITE -->|"extraction backfill,<br>badge lookup, CRM push<br>and account match jobs"| JOB_RUN
+     CRM_API -->|"the CRM push, backfill<br>and consent update jobs"| JOB_RUN
+     JOB_SIGNAL -->|"the dispatch jobs"| JOB_RUN
+     JOB_RUN -->|"the CRM push and<br>backfill"| CRM_API
+     JOB_RUN -->|"the extraction backfill"| AI_EXTRACT
+     JOB_RUN -->|"tenant-scoped<br>transactions of the job<br>handlers"| DATA_DB
+     JOB_RUN -->|"the graphile-worker job<br>queue as leadfair_jobs"| DB_SCHEMA
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Provides:** [LINK: ARCH-IF-JOB-RUN]. **Used by:** [LINK: ARCH-API-PUB], [LINK: ARCH-SYNC-WRITE], [LINK: ARCH-CRM-API], [LINK: ARCH-JOB-SIGNAL]. **Uses:** [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-AI-EXTRACT], [LINK: ARCH-IF-DATA-DB], [LINK: ARCH-IF-DB-SQL]. **Also runs in:** [LINK: ARCH-API].
+
+.. end of the generated part
+<<<
+SOURCE: >>>
+- packages/jobs/src
+- apps/api/src/jobs
+- apps/api/src/worker.ts
+<<<
+SHARED_WITH: >>>
+- ARCH-API: every route queues jobs through the JobRunner seam, and the API server runs this job runner in-process unless WORKER=off
+<<<
+DECISIONS: ADR-005
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-WORKER
+
+[INTERFACE]
+UID: ARCH-IF-JOB-RUN
+TITLE: Job runner interface
+STATEMENT: enqueue(job, payload) and the worker process.
+CONSUMERS: >>>
+- ARCH-API-PUB: webhook delivery and export jobs
+- ARCH-SYNC-WRITE: extraction backfill, badge lookup, CRM push and account match jobs
+- ARCH-CRM-API: the CRM push, backfill and consent update jobs
+- ARCH-JOB-SIGNAL: the dispatch jobs
+<<<
+TESTS: >>>
+- ARCH-API-PUB: tests/webhooks/webhooks.int.test.ts
+- ARCH-API-PUB: tests/webhooks/webhook-latency.int.test.ts
+- ARCH-API-PUB: tests/chaos/webhook-chaos.int.test.ts
+- ARCH-SYNC-WRITE: tests/sync/chaos-pg.int.test.ts
+- ARCH-SYNC-WRITE: tests/accounts/accounts.int.test.ts
+- ARCH-CRM-API: tests/crm/error-queue.int.test.ts
+- ARCH-CRM-API: tests/crm/outage.int.test.ts
+- ARCH-CRM-API: tests/crm/crm-consent.int.test.ts
+- ARCH-CRM-API: tests/load/crm-latency.int.test.ts
+- ARCH-JOB-SIGNAL: tests/signals/dispatcher.int.test.ts
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-JOB-RUN
+  ROLE: Provided by
+
+[ELEMENT]
+UID: ARCH-JOB-RUN-SEAM
+LEVEL: unit
+TITLE: JobRunner seam
+STATEMENT: The interface the API uses to enqueue and run jobs, implemented on graphile-worker.
+SOURCE: packages/jobs/src/index.ts
+UNIT_TESTS: packages/jobs/src/jobs.test.ts
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-JOB-RUN
+
+[ELEMENT]
+UID: ARCH-JOB-RUN-REGISTRY
+LEVEL: unit
+TITLE: Job registry and worker
+STATEMENT: Registers every background job once, for the in-process worker and the standalone worker.
+SOURCE: >>>
+- apps/api/src/jobs/index.ts
+- apps/api/src/worker.ts
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-JOB-RUN
+
+[ELEMENT]
+UID: ARCH-JOB-RUN-PIPELINE
+LEVEL: unit
+TITLE: Extraction and CRM job handlers
+STATEMENT: >>>
+Idempotent handlers for the extraction backfill, the CRM push with its review hold and the CRM backfill.
+<<<
+SOURCE: apps/api/src/jobs/pipeline.ts
+UNIT_TESTS: apps/api/src/jobs/limits.test.ts
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-JOB-RUN
+- TYPE: Parent
+  VALUE: REQ-F-060
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-F-071
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-NF-003
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-NF-004
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-NF-067
+  ROLE: Allocated
+
+[[/SECTION]]
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Postgres database
+
+[ELEMENT]
+UID: ARCH-DB
+LEVEL: container
+TITLE: Postgres database
+STATEMENT: >>>
+Postgres 17 holds every record of leadfair. The main database has row-level security on every tenant table and the job queue of graphile-worker. The sync database holds only the device-visible projections that PowerSync replicates, and a third database is the storage of the PowerSync service.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     API["API server<br>ARCH-API"]:::other
+     WORKER["Job worker<br>ARCH-WORKER"]:::other
+     MIGRATE["Schema migration job<br>ARCH-MIGRATE"]:::other
+     PS["PowerSync service<br>ARCH-PS"]:::other
+     subgraph g_self["Postgres database"]
+       DB_SCHEMA["Schema, row-level<br>security and sync<br>projections<br>ARCH-DB-SCHEMA"]:::other
+     end
+     API -->|"Postgres protocol"| DB_SCHEMA
+     WORKER -->|"Postgres protocol"| DB_SCHEMA
+     MIGRATE -->|"Postgres protocol"| DB_SCHEMA
+     PS -->|"Postgres protocol"| DB_SCHEMA
+     class g_self group
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed).
+
+.. end of the generated part
+<<<
+SOURCE: packages/db/migrations
+OFFERS: SQL over the Postgres protocol, logical replication for PowerSync.
+DEPLOYED_AS: deploy/docker-compose.yml :: image: postgres:17-alpine
+DECISIONS: ADR-004, ADR-020, ADR-021, ADR-026
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-SYS
+
+[[SECTION]]
+TITLE: Schema, row-level security and sync projections
+
+[ELEMENT]
+UID: ARCH-DB-SCHEMA
+LEVEL: component
+TITLE: Schema, row-level security and sync projections
+STATEMENT: >>>
+The forward-only SQL migrations: every table, the row-level security policies on every tenant table, the triggers that keep the device-visible sync projections current, and the publication that feeds the sync database.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     DB_SCHEMA["Schema, row-level<br>security and sync<br>projections<br>ARCH-DB-SCHEMA"]:::focus
+     DATA_DB["Database access<br>ARCH-DATA-DB"]:::other
+     JOB_RUN["Job runner<br>ARCH-JOB-RUN"]:::other
+     MIGRATE_DB["Bootstrap and migrations<br>ARCH-MIGRATE-DB"]:::other
+     SYNC_READ["Sync rules (read path)<br>ARCH-SYNC-READ"]:::other
+     DATA_DB -->|"tenant-scoped<br>transactions as<br>leadfair_app, under<br>row-level security"| DB_SCHEMA
+     JOB_RUN -->|"the graphile-worker job<br>queue as leadfair_jobs"| DB_SCHEMA
+     MIGRATE_DB -->|"roles, databases,<br>migrations and the sync<br>feed, as the admin and<br>..."| DB_SCHEMA
+     SYNC_READ -->|"logical replication from<br>the sync database as<br>leadfair_ps_source"| DB_SCHEMA
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Provides:** [LINK: ARCH-IF-DB-SQL]. **Used by:** [LINK: ARCH-DATA-DB], [LINK: ARCH-JOB-RUN], [LINK: ARCH-MIGRATE-DB], [LINK: ARCH-SYNC-READ].
+
+.. end of the generated part
+<<<
+SOURCE: packages/db/migrations
+DECISIONS: ADR-004, ADR-020, ADR-021, SPEC-16
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-DB
+
+[INTERFACE]
+UID: ARCH-IF-DB-SQL
+TITLE: SQL interface of the database
+STATEMENT: SQL over the Postgres protocol, one role per container, row-level security on every tenant table, and logical replication from the sync database.
+TECHNOLOGY: Postgres protocol
+CONSUMERS: >>>
+- ARCH-DATA-DB: tenant-scoped transactions as leadfair_app, under row-level security
+- ARCH-JOB-RUN: the graphile-worker job queue as leadfair_jobs
+- ARCH-MIGRATE-DB: roles, databases, migrations and the sync feed, as the admin and owner roles
+- ARCH-SYNC-READ: logical replication from the sync database as leadfair_ps_source
+<<<
+TESTS: >>>
+- ARCH-DATA-DB: tests/security/cross-tenant.int.test.ts
+- ARCH-DATA-DB: tests/e2e/pool-exhaustion.int.test.ts
+- ARCH-JOB-RUN: tests/e2e/capture-flow.int.test.ts
+- ARCH-JOB-RUN: tests/signals/dispatcher.int.test.ts
+- ARCH-MIGRATE-DB: tests/sync/sync-role.int.test.ts
+- ARCH-MIGRATE-DB: apps/api/src/config/deploy-stack.test.ts
+- ARCH-SYNC-READ: tests/sync/sync-projection.int.test.ts
+- ARCH-SYNC-READ: tests/sync/sync-role.int.test.ts
+- ARCH-SYNC-READ: tests/sync/sync-contract.int.test.ts
+- ARCH-SYNC-READ: tests/sync/feed-wait.int.test.ts
+- ARCH-SYNC-READ: tests/powersync/fresh-instance.ps.test.ts
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-DB-SCHEMA
+  ROLE: Provided by
+
+[ELEMENT]
+UID: ARCH-SYNC-READ-PROJECTION
+LEVEL: unit
+TITLE: Sync projections
+STATEMENT: >>>
+SQL triggers that keep sync.lead_v, sync.event_v, the team view, the note log and the consent texts equal to their base rows, with sync.rebuild() to repair drift.
+<<<
+SOURCE: packages/db/migrations/0001_baseline.sql
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-DB-SCHEMA
+- TYPE: Parent
+  VALUE: REQ-F-130
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-NF-046
+  ROLE: Allocated
+- TYPE: Child
+  VALUE: TST-073
+  ROLE: Verified by
+
+[ELEMENT]
+UID: ARCH-DATA-DB-RLS
+LEVEL: unit
+TITLE: RLS policies and schema
+STATEMENT: >>>
+The baseline schema with row-level security enabled and forced on every table in public, and the grants of the runtime role.
+<<<
+SOURCE: >>>
+- packages/db/migrations/0001_baseline.sql
+- packages/db/migrations/0002_connector_kind.sql
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-DB-SCHEMA
+- TYPE: Parent
+  VALUE: REQ-NF-043
+  ROLE: Allocated
+
+[[/SECTION]]
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Schema migration job
+
+[ELEMENT]
+UID: ARCH-MIGRATE
+LEVEL: container
+TITLE: Schema migration job
+STATEMENT: >>>
+A short-lived process that runs on every start of the stack before the API server, the job worker and PowerSync start: it creates the roles and databases, applies the migrations and sets up the sync database and its feed. It is idempotent and exits.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     DB["Postgres database<br>ARCH-DB"]:::other
+     subgraph g_self["Schema migration job"]
+       MIGRATE_DB["Bootstrap and migrations<br>ARCH-MIGRATE-DB"]:::other
+     end
+     MIGRATE_DB -->|"Postgres protocol"| DB
+     class g_self group
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed).
+
+.. end of the generated part
+<<<
+SOURCE: >>>
+- packages/db/src
+<<<
+DEPLOYED_AS: deploy/docker-compose.yml :: node packages/db/src/bootstrap.ts && node packages/db/src/migrate.ts && node packages/db/src/sync-setup.ts
+DECISIONS: ADR-020, ADR-021
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-SYS
+
+[[SECTION]]
+TITLE: Bootstrap and migrations
+
+[ELEMENT]
+UID: ARCH-MIGRATE-DB
+LEVEL: component
+TITLE: Bootstrap and migrations
+STATEMENT: >>>
+Creates the roles (the runtime role has no BYPASSRLS) and the databases, applies the migrations in order, and sets up the sync database with its subscription and the publication for PowerSync.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     MIGRATE_DB["Bootstrap and migrations<br>ARCH-MIGRATE-DB"]:::focus
+     DB_SCHEMA["Schema, row-level<br>security and sync<br>projections<br>ARCH-DB-SCHEMA"]:::other
+     MIGRATE_DB -->|"roles, databases,<br>migrations and the sync<br>feed, as the admin and<br>..."| DB_SCHEMA
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Uses:** [LINK: ARCH-IF-DB-SQL].
+
+.. end of the generated part
+<<<
+SOURCE: >>>
+- packages/db/src/migrate.ts
+- packages/db/src/bootstrap.ts
+- packages/db/src/env.ts
+- packages/db/src/sync-db.ts
+- packages/db/src/sync-setup.ts
+<<<
+DECISIONS: ADR-020, ADR-021
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-MIGRATE
+
+[ELEMENT]
+UID: ARCH-SYNC-READ-SYNCDB
+LEVEL: unit
+TITLE: Sync database and replication role
+STATEMENT: >>>
+Creates the separate database PowerSync replicates from and a source role that can read only the projections.
+<<<
+SOURCE: >>>
+- packages/db/src/sync-db.ts
+- packages/db/src/sync-setup.ts
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-MIGRATE-DB
+- TYPE: Parent
+  VALUE: REQ-NF-043
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-NF-046
+  ROLE: Allocated
+- TYPE: Child
+  VALUE: TST-073
+  ROLE: Verified by
+
+[ELEMENT]
+UID: ARCH-DATA-DB-MIGRATE
+LEVEL: unit
+TITLE: Migrations and bootstrap
+STATEMENT: The idempotent cluster setup (roles, database, rights) and the forward-only migration runner.
+SOURCE: >>>
+- packages/db/src/migrate.ts
+- packages/db/src/bootstrap.ts
+- packages/db/src/env.ts
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-MIGRATE-DB
+- TYPE: Parent
+  VALUE: REQ-NF-046
+  ROLE: Allocated
+
+[[/SECTION]]
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: PowerSync service
+
+[ELEMENT]
+UID: ARCH-PS
+LEVEL: container
+TITLE: PowerSync service
+STATEMENT: >>>
+The PowerSync service (the unchanged journeyapps/powersync-service image) streams the rows of the sync database to the phones by the sync rules of leadfair. It checks the sync token that the API server signs.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     DB["Postgres database<br>ARCH-DB"]:::other
+     APP["Phone app<br>ARCH-APP"]:::other
+     subgraph g_self["PowerSync service"]
+       SYNC_READ["Sync rules (read path)<br>ARCH-SYNC-READ"]:::other
+     end
+     SYNC_READ -->|"Postgres protocol"| DB
+     APP -->|"HTTPS, PowerSync<br>protocol"| SYNC_READ
+     class g_self group
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed).
+
+.. end of the generated part
+<<<
+SOURCE: infra/powersync
+OFFERS: The sync stream to the phones.
+DEPLOYED_AS: deploy/docker-compose.yml :: image: journeyapps/powersync-service:1.29.1
+DECISIONS: ADR-003, ADR-021
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-SYS
+
+[[SECTION]]
+TITLE: Sync rules (read path)
+
+[ELEMENT]
+UID: ARCH-SYNC-READ
+LEVEL: component
+TITLE: Sync rules (read path)
+STATEMENT: >>>
+The configuration and the sync rules of the PowerSync service: which rows of the sync database a phone receives, keyed by workspace, event and user from the sync token.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     SYNC_READ["Sync rules (read path)<br>ARCH-SYNC-READ"]:::focus
+     APP_SHELL["App shell and session<br>ARCH-APP-SHELL"]:::other
+     APP_CORE["Device logic<br>(capture-core)<br>ARCH-APP-CORE"]:::other
+     APP_CONV["Conversation screens<br>ARCH-APP-CONV"]:::other
+     APP_CONSENT["Consent and visitor<br>screens<br>ARCH-APP-CONSENT"]:::other
+     OPS_DEPLOY["Image and self-hosting<br>stack<br>ARCH-OPS-DEPLOY"]:::other
+     DB_SCHEMA["Schema, row-level<br>security and sync<br>projections<br>ARCH-DB-SCHEMA"]:::other
+     APP_SHELL -->|"the PowerSync token (GET<br>/api/sync/token) and the<br>sync stream"| SYNC_READ
+     APP_CORE -->|"the rows the sync rules<br>deliver to the device"| SYNC_READ
+     APP_CONV -->|"the team view and the<br>note log of colleagues"| SYNC_READ
+     APP_CONSENT -->|"the published consent<br>texts (consent_texts<br>bucket)"| SYNC_READ
+     OPS_DEPLOY -->|"the PowerSync service"| SYNC_READ
+     SYNC_READ -->|"logical replication from<br>the sync database as<br>leadfair_ps_source"| DB_SCHEMA
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+**Provides:** [LINK: ARCH-IF-SYNC-READ]. **Used by:** [LINK: ARCH-APP-SHELL], [LINK: ARCH-APP-CORE], [LINK: ARCH-APP-CONV], [LINK: ARCH-APP-CONSENT], [LINK: ARCH-OPS-DEPLOY]. **Uses:** [LINK: ARCH-IF-DB-SQL].
+
+.. end of the generated part
+<<<
+SOURCE: infra/powersync
+DECISIONS: ADR-021, SPEC-05
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-PS
+
+[INTERFACE]
+UID: ARCH-IF-SYNC-READ
+TITLE: Sync stream interface
+STATEMENT: The buckets of the sync rules, streamed to a phone that shows a valid sync token.
+TECHNOLOGY: HTTPS, PowerSync protocol
+CONSUMERS: >>>
+- ARCH-APP-SHELL: the PowerSync token (GET /api/sync/token) and the sync stream
+- ARCH-APP-CORE: the rows the sync rules deliver to the device
+- ARCH-APP-CONV: the team view and the note log of colleagues
+- ARCH-APP-CONSENT: the published consent texts (consent_texts bucket)
+- ARCH-OPS-DEPLOY: the PowerSync service
+<<<
+TESTS: >>>
+- ARCH-APP-SHELL: apps/mobile/e2e/smoke/01-login-event.yaml
+- ARCH-APP-SHELL: apps/mobile/e2e/session/us411-wipe.yaml
+- ARCH-APP-CORE: tests/e2e/card-consent-team-erasure.int.test.ts
+- ARCH-APP-CORE: tests/sync/same-person-suggestion.int.test.ts
+- ARCH-APP-CONV: apps/mobile/e2e/team/us241-receive.yaml
+- ARCH-APP-CONV: apps/mobile/e2e/conversation/run.sh
+- ARCH-APP-CONSENT: apps/mobile/e2e/consent/us231-visitor.yaml
+- ARCH-OPS-DEPLOY: apps/api/src/config/deploy-stack.test.ts
+- ARCH-APP-CORE: tests/sync/sync-rules.int.test.ts
+- ARCH-APP-CONV: tests/sync/team-view.int.test.ts
+- ARCH-APP-SHELL: tests/powersync/sync-stream.ps.test.ts
+<<<
+TEST_GAPS: >>>
+- ARCH-OPS-DEPLOY: The wiring is checked from the configuration files only. No test starts the self-hosting stack and syncs a phone through Caddy. tests/powersync runs against the development stack.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-SYNC-READ
+  ROLE: Provided by
+
+[ELEMENT]
+UID: ARCH-SYNC-READ-RULES
+LEVEL: unit
+TITLE: Sync rules
+STATEMENT: The PowerSync service configuration and the bucket queries per workspace, event and user.
+SOURCE: >>>
+- infra/powersync/sync-rules.yaml
+- infra/powersync/powersync.yaml
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-SYNC-READ
+- TYPE: Parent
+  VALUE: REQ-F-130
+  ROLE: Allocated
+- TYPE: Parent
+  VALUE: REQ-NF-046
+  ROLE: Allocated
+- TYPE: Child
+  VALUE: TST-073
+  ROLE: Verified by
+
+[[/SECTION]]
+
+[[/SECTION]]
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Views
+
+[TEXT]
+STATEMENT: >>>
+The deployment view and the cross-cutting views. A cross-cutting view lists the elements that matter for one concern,
+in every container where they are. It adds no element of its own: the elements and their records are in the containers
+above.
+<<<
+
+[[SECTION]]
+TITLE: Deployment view
+
+[TEXT]
+STATEMENT: >>>
+Where each container runs in the self-hosting stack (deploy/docker-compose.yml, see deploy/README.md). One host runs
+the server containers with docker compose. Only the reverse proxy Caddy listens on public ports, and it is
+infrastructure, not a container of leadfair. The phone app runs on the booth staff's Android phones, and the web console
+runs in the browser of the office.
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     subgraph phone["Android phone"]
+       APP["Phone app<br>ARCH-APP"]:::other
+     end
+     subgraph browser["Web browser"]
+       CON["Web console<br>ARCH-CON"]:::other
+     end
+     subgraph host["Server host: docker compose"]
+       PROXY["Caddy reverse proxy<br>(infrastructure, TLS)"]:::ext
+       API["api: API server<br>ARCH-API"]:::other
+       WORKER["worker: Job worker<br>ARCH-WORKER"]:::other
+       MIGRATE["migrate: Schema migration<br>job, runs once per start<br>ARCH-MIGRATE"]:::other
+       PS["powersync: PowerSync<br>service<br>ARCH-PS"]:::other
+       DB["db: Postgres 17<br>ARCH-DB"]:::other
+       IDP["zitadel (profile idp):<br>OIDC identity provider"]:::ext
+     end
+     APP -->|"HTTPS, LEADFAIR_DOMAIN"| PROXY
+     APP -->|"HTTPS, SYNC_DOMAIN"| PROXY
+     CON -->|"HTTPS, LEADFAIR_DOMAIN/console"| PROXY
+     PROXY --> API
+     PROXY --> PS
+     PROXY --> IDP
+     API --> DB
+     WORKER --> DB
+     MIGRATE --> DB
+     PS --> DB
+     IDP --> DB
+     class phone,browser,host group
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+- **api** runs the API server ([LINK: ARCH-API]) with WORKER=off and serves the console files. It listens on
+  127.0.0.1:8787 behind Caddy.
+- **worker** runs the job worker ([LINK: ARCH-WORKER]) from the same image.
+- **migrate** runs the schema migration job ([LINK: ARCH-MIGRATE]) from the same image before api, worker and powersync
+  start, and exits.
+- **powersync** runs the PowerSync service ([LINK: ARCH-PS]) with the configuration from infra/powersync.
+- **db** runs the Postgres database ([LINK: ARCH-DB]) with logical replication switched on.
+- **zitadel** is an optional identity provider. Any OIDC provider works, and it is an outside system for leadfair.
+- **proxy** is Caddy with TLS for the leadfair domain, the sync domain and the identity domain.
+
+The container image is built from the Dockerfile ([LINK: ARCH-OPS-DEPLOY-IMAGE]). The development stack
+(docker-compose.yml in the repository root, [LINK: ARCH-OPS-DEPLOY-DEV]) starts Postgres and, by profile, PowerSync, the
+identity provider and the API server on local ports. There the API server usually runs the job runner in its own
+process. [LINK: ARCH-OPS-DEPLOY-SMOKE] checks a deployed stack.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Offline sync
+
+[TEXT]
+STATEMENT: >>>
+Offline-first sync between the phones and Postgres. A phone writes to its encrypted local database first, with or
+without a network. It uploads its changes to the API server as idempotent mutations, and reads back through PowerSync
+from a separate sync database that holds only device-visible columns.
+
+- On the phone: [LINK: ARCH-APP-CORE] (local repository and upload queue) and [LINK: ARCH-APP-SHELL] (encrypted store
+  and the sync connector).
+- The contract that both sides share: [LINK: ARCH-SYNC-CORE].
+- Write path in the API server: [LINK: ARCH-SYNC-WRITE]. The sync token: [LINK: ARCH-SYNC-READ-TOKEN] in
+  [LINK: ARCH-API-IAM].
+- Read path: the projections in the database ([LINK: ARCH-DB-SCHEMA]), the sync database and its feed
+  ([LINK: ARCH-SYNC-READ-SYNCDB] in [LINK: ARCH-MIGRATE-DB]) and the sync rules of the PowerSync service
+  ([LINK: ARCH-SYNC-READ]).
+- Flows: [LINK: ARCH-SCN-CAPTURE] and [LINK: ARCH-SCN-OUTBOX].
+
+Decisions: ADR-003, ADR-021, ADR-022, ADR-023, SPEC-05.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: CRM integration
+
+[TEXT]
+STATEMENT: >>>
+The connector framework, the HubSpot and Salesforce connectors and the CRM module of the API server that connects,
+maps, pushes and recovers. A completed conversation is pushed to the CRM exactly once, with a review step for unsure
+matches. The pushes run as jobs.
+
+- In the API server: [LINK: ARCH-CRM-SDK], [LINK: ARCH-CRM-HUBSPOT], [LINK: ARCH-CRM-SF] and [LINK: ARCH-CRM-API].
+- In the job worker: [LINK: ARCH-JOB-RUN] runs the CRM push and backfill.
+- In the web console: the mapping and the OAuth return in [LINK: ARCH-CON-SETUP], the error queue in
+  [LINK: ARCH-CON-OFFICE].
+- Flow: [LINK: ARCH-SCN-CRM-STATUS].
+
+Decisions: ADR-011, ADR-012, ADR-029, SPEC-11, SPEC-12.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: LLM use and card extraction
+
+[TEXT]
+STATEMENT: >>>
+Every model call goes through one gateway with a residency rule per workspace, a cost budget and recorded replays. The
+card pipeline and the follow-up drafts use it.
+
+- In the API server: [LINK: ARCH-AI-GW], [LINK: ARCH-AI-EXTRACT] and [LINK: ARCH-AI-DRAFTS], and the capture API
+  [LINK: ARCH-API-CAPTURE] that starts an extraction.
+- In the job worker: [LINK: ARCH-JOB-RUN] runs the extraction backfill.
+- In the tooling: the eval harness [LINK: ARCH-EVAL] runs the gateway and the pipeline as libraries.
+
+Decisions: ADR-007, ADR-008, ADR-009, ADR-037, SPEC-08, SPEC-26.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Jobs, mail and notifications
+
+[TEXT]
+STATEMENT: >>>
+Background work on graphile-worker in Postgres: extraction backfill, CRM push, mail with double opt-in, follow-up
+e-mail and the booth signals that reach phones by push and Teams channels.
+
+- The job runner: [LINK: ARCH-JOB-RUN] in the job worker [LINK: ARCH-WORKER].
+- In the API server: [LINK: ARCH-JOB-MAIL], [LINK: ARCH-JOB-FOLLOW], [LINK: ARCH-JOB-SIGNAL], [LINK: ARCH-JOB-PUSH] and
+  [LINK: ARCH-JOB-TEAMS]. Their jobs run in the job worker.
+- On the phone: [LINK: ARCH-APP-PUSH].
+- Flows: [LINK: ARCH-SCN-CONSENT] and [LINK: ARCH-SCN-CONSENT-STATE].
+
+Decisions: ADR-005, ADR-006, ADR-034, SPEC-23.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Data, security and privacy
+
+[TEXT]
+STATEMENT: >>>
+Postgres with row-level security on every tenant table, migrations, the tamper-evident audit log, sealed secrets, the
+egress guard and the privacy services for consent, retention, access and erasure.
+
+- In the database: [LINK: ARCH-DB-SCHEMA] (tables, row-level security policies, sync projections).
+- In the schema migration job: [LINK: ARCH-MIGRATE-DB] (roles without BYPASSRLS, migrations).
+- In the API server: [LINK: ARCH-DATA-DB] (tenant-scoped transactions, audit), [LINK: ARCH-DATA-PRIV] (consent
+  notices, retention, access and erasure), [LINK: ARCH-DATA-SEC] (keys, sealed secrets, egress guard),
+  [LINK: ARCH-API-IAM] (identity and access) and [LINK: ARCH-API-POLICY] (roles and actions).
+- On the phone: [LINK: ARCH-APP-SHELL-STORE] (encrypted local store), [LINK: ARCH-APP-CARD-STORE] (encrypted card
+  images) and [LINK: ARCH-APP-CONSENT].
+- Flow: [LINK: ARCH-SCN-ERASURE].
+
+Decisions: ADR-004, ADR-020, ADR-026, ADR-030, ADR-031, ADR-032, SPEC-16, SPEC-24.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Configuration and observability
+
+[TEXT]
+STATEMENT: >>>
+Every environment variable is in one catalogue that is parsed once at start-up. Logs are structured JSON with request,
+tenant and trace ids, and OpenTelemetry is optional.
+
+- [LINK: ARCH-OPS-RUN] in the API server. The job worker runs the same code.
+- The configuration files of the stacks: [LINK: ARCH-OPS-DEPLOY] in the tooling.
+
+Decisions: ADR-016.
+<<<
+
+[[/SECTION]]
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Development and verification tooling
+
+[ELEMENT]
+UID: ARCH-DEV
+LEVEL: system
+TITLE: leadfair development and verification tooling
+STATEMENT: >>>
+The tools that build, deploy and check leadfair but never run in a deployment: the extraction eval, the container image and the compose stacks, the CI workflows and the trace gates. It is a second software system in the C4 sense, owned by the same team.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     API["API server<br>ARCH-API"]:::other
+     AI_GW["LLM gateway<br>ARCH-AI-GW"]:::other
+     AI_EXTRACT["Card extraction pipeline<br>ARCH-AI-EXTRACT"]:::other
+     PS["PowerSync service<br>ARCH-PS"]:::other
+     x0["Anthropic models on AWS<br>Bedrock"]:::ext
+     subgraph g_self["leadfair development and verification<br>tooling"]
+       EVAL["Extraction eval<br>ARCH-EVAL"]:::other
+       OPS["Build, deployment and CI<br>ARCH-OPS"]:::other
+     end
+     OPS -->|"HTTPS"| API
+     EVAL -->|"runs the code in-process"| AI_GW
+     EVAL -->|"runs the code in-process"| AI_EXTRACT
+     OPS -->|"HTTPS, PowerSync<br>protocol"| PS
+     EVAL --> x0
+     class g_self group
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+Container view: the containers of leadfair development and verification tooling ([LINK: ARCH-EVAL], [LINK: ARCH-OPS]). An arrow is a call across a process boundary, labelled with the technology. An arrow labelled in-process points at a component of leadfair whose code the tool runs as a library. A dashed box is an outside system.
+
+.. end of the generated part
+<<<
+SOURCE: >>>
+- eval
+- tools
+- .github/workflows
+- Dockerfile
+- deploy
+<<<
+OFFERS: pnpm eval:extraction, the container image, docker compose stacks and the CI checks.
+DECISIONS: ADR-014, ADR-015, ADR-018, ADR-039, SPEC-08
+
+[[SECTION]]
+TITLE: Extraction eval
+
+[ELEMENT]
+UID: ARCH-EVAL
+LEVEL: container
+TITLE: Extraction eval
+STATEMENT: >>>
+The card benchmark and the eval gate, a command-line program run by developers and by CI: synthetic and held-out datasets with datasheets, a scorer, recorded model answers for replay and thresholds against a baseline. It runs the LLM gateway and the card pipeline of the API server as libraries.
+<<<
+CONTEXT: >>>
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     AI_GW["LLM gateway<br>ARCH-AI-GW"]:::other
+     AI_EXTRACT["Card extraction pipeline<br>ARCH-AI-EXTRACT"]:::other
+     subgraph g_self["Extraction eval"]
+       EVAL_HARNESS["Eval harness<br>ARCH-EVAL-HARNESS"]:::other
+       EVAL_DATA["Eval datasets<br>ARCH-EVAL-DATA"]:::other
+     end
+     EVAL_HARNESS --> AI_GW
+     EVAL_HARNESS --> AI_EXTRACT
+     class g_self group
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
+   </pre>
+
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed).
 
 .. end of the generated part
 <<<
 SOURCE: eval
 OFFERS: pnpm eval:extraction and the replay gate in CI.
+DEPLOYED_AS: package.json :: "eval:extraction": "node --env-file-if-exists=.env eval/src/run.ts"
 DECISIONS: SPEC-08, ADR-037
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-SYS
+  VALUE: ARCH-DEV
 
 [[SECTION]]
 TITLE: Eval harness
@@ -7285,7 +8143,7 @@ STATEMENT: >>>
 Runs the real card pipeline over a dataset, live or from recorded answers, scores it and gates it against the baseline.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -7411,7 +8269,7 @@ STATEMENT: >>>
 Synthetic card sets and the held-out set, rendered from generated identities with fictional phone numbers and .example domains, each with a datasheet.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -7497,32 +8355,30 @@ RELATIONS:
 [[/SECTION]]
 
 [[SECTION]]
-TITLE: Deploy and operations
+TITLE: Build, deployment and CI
 
 [ELEMENT]
 UID: ARCH-OPS
-LEVEL: subsystem
-TITLE: Deploy and operations
+LEVEL: container
+TITLE: Build, deployment and CI
 STATEMENT: >>>
-How leadfair is configured, observed, built, shipped and checked: the configuration catalogue, structured logs and traces, the container image, the self-hosting stack and the CI with its trace gates.
+How leadfair is built, shipped and checked: the container image, the development and the self-hosting compose stacks, the smoke check, the CI workflows with the trace and story gates, the UI lint and the requirements pages. These files run on a developer machine, a CI runner or the operator's host during a deploy, never as part of the running system.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
    <pre class="mermaid">
    flowchart LR
      API["API server<br>ARCH-API"]:::other
-     SYNC["Sync<br>ARCH-SYNC"]:::other
-     subgraph g_self["Deploy and operations"]
-       OPS_RUN["Configuration and<br>observability<br>ARCH-OPS-RUN"]:::other
+     PS["PowerSync service<br>ARCH-PS"]:::other
+     subgraph g_self["Build, deployment and CI"]
        OPS_DEPLOY["Image and self-hosting<br>stack<br>ARCH-OPS-DEPLOY"]:::other
        OPS_CI["CI and trace gates<br>ARCH-OPS-CI"]:::other
      end
-     OPS_RUN --> API
-     OPS_DEPLOY --> API
-     OPS_DEPLOY --> SYNC
+     OPS_DEPLOY -->|"HTTPS"| API
+     OPS_DEPLOY -->|"HTTPS, PowerSync<br>protocol"| PS
      class g_self group
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
@@ -7530,117 +8386,26 @@ CONTEXT: >>>
      classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
-The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside leadfair.
+Component view: the components of this container and the interfaces between them, the other containers it calls or that call it (labelled with the technology), the components of other containers whose code runs here in-process, the people who use it and the outside systems (dashed).
 
 .. end of the generated part
 <<<
 SOURCE: >>>
-- apps/api/src/config
-- apps/api/src/obs
 - Dockerfile
 - docker-compose.yml
 - deploy
+- tools
+- tests/smoke
 - .github/workflows
-- tools/trace
+- docs/requirements
+- packages/design-tokens/src/lint
 <<<
-OFFERS: A container image, a docker compose stack for self-hosting and the CI checks.
-DECISIONS: ADR-014, ADR-015, ADR-016, ADR-018, ADR-039, SPEC-27
+OFFERS: A container image, docker compose stacks and the CI checks.
+DEPLOYED_AS: .github/workflows/tests.yml :: name: Tests
+DECISIONS: ADR-014, ADR-015, ADR-018, ADR-039, SPEC-27
 RELATIONS:
 - TYPE: Parent
-  VALUE: ARCH-SYS
-
-[[SECTION]]
-TITLE: Configuration and observability
-
-[ELEMENT]
-UID: ARCH-OPS-RUN
-LEVEL: component
-TITLE: Configuration and observability
-STATEMENT: >>>
-Every environment variable in one catalogue parsed once at start-up, structured JSON logs with request, tenant and trace ids, and optional OpenTelemetry.
-<<<
-CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
-
-.. raw:: html
-
-   <pre class="mermaid">
-   flowchart LR
-     OPS_RUN["Configuration and<br>observability<br>ARCH-OPS-RUN"]:::focus
-     API_HTTP["HTTP core<br>ARCH-API-HTTP"]:::other
-     OPS_RUN -->|"request and trace ids<br>per request"| API_HTTP
-     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
-     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
-     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
-     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
-   </pre>
-
-**Uses:** [LINK: ARCH-IF-API-HTTP].
-
-.. end of the generated part
-<<<
-SOURCE: >>>
-- apps/api/src/config
-- apps/api/src/obs
-<<<
-OFFERS: config() and log() to every module.
-DECISIONS: ADR-016
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-OPS
-
-[ELEMENT]
-UID: ARCH-OPS-RUN-CONFIG
-LEVEL: unit
-TITLE: Configuration catalogue
-STATEMENT: >>>
-The list of environment variables, the zod parse at start-up, the rendered .env.example and the local setup of .env.
-<<<
-SOURCE: >>>
-- apps/api/src/config/catalogue.ts
-- apps/api/src/config/index.ts
-- apps/api/src/config/render.ts
-- apps/api/src/config/setup-env.ts
-- apps/api/src/config/service.ts
-<<<
-UNIT_TESTS: apps/api/src/config/config.test.ts
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-OPS-RUN
-
-[ELEMENT]
-UID: ARCH-OPS-RUN-LOG
-LEVEL: unit
-TITLE: Structured logs
-STATEMENT: One JSON line per event with request id, tenant id and trace id and no contact data.
-SOURCE: apps/api/src/obs/log.ts
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-OPS-RUN
-- TYPE: Parent
-  VALUE: REQ-NF-070
-  ROLE: Allocated
-- TYPE: Child
-  VALUE: TST-085
-  ROLE: Verified by
-
-[ELEMENT]
-UID: ARCH-OPS-RUN-OTEL
-LEVEL: unit
-TITLE: OpenTelemetry
-STATEMENT: Traces from capture through the job to the CRM write, off by default.
-SOURCE: apps/api/src/obs/otel.ts
-RELATIONS:
-- TYPE: Parent
-  VALUE: ARCH-OPS-RUN
-- TYPE: Parent
-  VALUE: REQ-NF-070
-  ROLE: Allocated
-- TYPE: Child
-  VALUE: TST-085
-  ROLE: Verified by
-
-[[/SECTION]]
+  VALUE: ARCH-DEV
 
 [[SECTION]]
 TITLE: Image and self-hosting stack
@@ -7653,7 +8418,7 @@ STATEMENT: >>>
 The container image, the development stack and the self-hosting stack with Caddy, Postgres, PowerSync and the identity provider, and the smoke check after a deploy.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -7661,7 +8426,7 @@ CONTEXT: >>>
    flowchart LR
      OPS_DEPLOY["Image and self-hosting<br>stack<br>ARCH-OPS-DEPLOY"]:::focus
      API_HTTP["HTTP core<br>ARCH-API-HTTP"]:::other
-     SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
+     SYNC_READ["Sync rules (read path)<br>ARCH-SYNC-READ"]:::other
      OPS_DEPLOY -->|"health, readiness and<br>the console behind Caddy"| API_HTTP
      OPS_DEPLOY -->|"the PowerSync service"| SYNC_READ
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
@@ -7679,6 +8444,8 @@ SOURCE: >>>
 - docker-compose.yml
 - deploy
 - tools/zitadel
+- tools/db
+- tests/smoke
 <<<
 OFFERS: docker compose up for a complete installation.
 DECISIONS: ADR-014, ADR-015
@@ -7759,10 +8526,10 @@ UID: ARCH-OPS-CI
 LEVEL: component
 TITLE: CI and trace gates
 STATEMENT: >>>
-The GitHub workflows for tests, releases and the requirements pages, and the trace tools that tie requirements, stories, architecture, code and tests together.
+The CI workflows for tests, releases and the requirements pages, the trace tools that tie requirements, stories, architecture, code and tests together, and the UI lint.
 <<<
 CONTEXT: >>>
-.. generated by tools/trace/arch-diagrams.ts from the INTERFACE and EXTERNAL records: do not edit
+.. generated by tools/trace/arch-diagrams.ts from the PERSON, INTERFACE and EXTERNAL records: do not edit
 
 .. raw:: html
 
@@ -7782,13 +8549,27 @@ No interface with other elements.
 SOURCE: >>>
 - .github/workflows
 - tools/trace
-- docs/requirements/render.sh
+- docs/requirements
+- packages/design-tokens/src/lint
 <<<
 OFFERS: The quick, integration, console and gates jobs and the published requirements pages.
 DECISIONS: ADR-018, ADR-039
 RELATIONS:
 - TYPE: Parent
   VALUE: ARCH-OPS
+
+[ELEMENT]
+UID: ARCH-CON-UI-LINT
+LEVEL: unit
+TITLE: UI lint
+STATEMENT: >>>
+Fails a change that uses raw colours or sizes instead of tokens, against a baseline that may only shrink.
+<<<
+SOURCE: packages/design-tokens/src/lint
+UNIT_TESTS: packages/design-tokens/src/lint/lint.test.ts
+RELATIONS:
+- TYPE: Parent
+  VALUE: ARCH-OPS-CI
 
 [ELEMENT]
 UID: ARCH-OPS-CI-WORKFLOWS

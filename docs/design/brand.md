@@ -3,8 +3,7 @@
 The logo is "viewfinder + card".
 It was drawn by hand from shapes, not traced: four camera-viewfinder brackets frame a business card tilted -28°,
 and the card's upper-right corner is saffron. Next to the mark is the wordmark "leadfair".
-The name is written all lowercase since 2026-12-29. The wordmark outlines still draw the old spelling "LeadFair"
-until they are generated again with `tools/brand/outline-wordmark.py`.
+The name is written all lowercase since 2026-12-29, and so is the wordmark.
 
 ## Files
 

@@ -46,6 +46,63 @@ trace gate (tools/trace/trace.ts) checks that every cited id exists here.
 <<<
 
 [[SECTION]]
+TITLE: How the documents fit together
+
+[TEXT]
+STATEMENT: >>>
+Four documents describe leadfair, and the tests in the code prove it. Each link in the chain below is a relation that
+StrictDoc shows on both pages, or an id that a test carries in its name.
+
+- A **user story** (stories.sdoc) says who needs what and why. Its **acceptance criteria** say when the story is done.
+  Each criterion has a test level and lists the tests that cite it.
+- A **requirement** (requirements.sdoc) says what the system must do, with one acceptance criterion and a verification
+  method. Its text may name the stories it serves (US ids). There is no formal relation from a story to a requirement.
+- The **architecture** (architecture.sdoc) says how the system is built: one system, its containers, their components
+  and their units. Each built requirement is allocated to one or more **units** (relation Allocated).
+- A **test case** (tests.sdoc) is a registered check that verifies one or more requirements. A unit names the test cases
+  that prove its requirements (relation Verified by).
+- **Tests** in the code carry the ids they prove in their names: a criterion as US-229/AC2, a test case as TST-047, a
+  requirement as REQ-F-102. The trace gate (tools/trace/trace.ts) and the story gate (tools/trace/stories-gate.ts) check
+  that every cited id exists and that the criteria of the current round have passing tests.
+
+.. raw:: html
+
+   <pre class="mermaid">
+   flowchart LR
+     ST["User story<br>stories.sdoc"]:::other
+     AC["Acceptance criterion<br>stories.sdoc"]:::other
+     RQ["Requirement<br>requirements.sdoc"]:::focus
+     UN["Unit<br>architecture.sdoc"]:::other
+     CP["Component"]:::other
+     CT["Container"]:::other
+     SY["System"]:::other
+     TC["Test case<br>tests.sdoc"]:::other
+     TS["Test in the code"]:::ext
+     ST -->|"has"| AC
+     RQ -.->|"names in its text"| ST
+     RQ -->|"allocated to"| UN
+     UN -->|"part of"| CP
+     CP -->|"part of"| CT
+     CT -->|"part of"| SY
+     TC -->|"verifies"| RQ
+     UN -->|"verified by"| TC
+     TS -->|"cites"| AC
+     TS -->|"cites"| TC
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+   </pre>
+
+The words mean the same in every document: a **system** is leadfair as a whole, a **container** runs or stores data on
+its own (the phone app, the web console, the API server, the job worker, the schema migration job, the PowerSync service,
+the Postgres database), a **component** is a group of functions inside one container, and a **unit** is a module with one
+job inside one component. A **unit test** tests one unit or a few units without a database. An **integration test** runs
+the API server's code against Postgres.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 TITLE: Setup and configuration
 
 [REQUIREMENT]

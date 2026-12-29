@@ -1,4 +1,5 @@
-// The architecture gate must be live: every rule fails on a seeded fault (ARCH-OPS-CI-TRACE). The fixtures reuse real
+// The architecture gate must be live: every rule fails on a seeded fault (ARCH-OPS-CI-TRACE). The levels are the C4
+// levels: system, container, component, unit. The fixtures reuse real
 // ARCH ids so that the trace gate, which checks every ARCH id this file names, stays green.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -28,14 +29,18 @@ const alloc = (v: string) => ["- TYPE: Parent", `  VALUE: ${v}`, "  ROLE: Alloca
 const verified = (v: string) => ["- TYPE: Child", `  VALUE: ${v}`, "  ROLE: Verified by"];
 
 const system = el(["UID: ARCH-SYS", "LEVEL: system", "TITLE: S", "STATEMENT: s", "SOURCE: src"]);
-const subsystem = el([
-  "UID: ARCH-API",
-  "LEVEL: subsystem",
-  "TITLE: A",
-  "STATEMENT: a",
-  "SOURCE: src",
-  ...rel(parent("ARCH-SYS")),
-]);
+const tooling = el(["UID: ARCH-DEV", "LEVEL: system", "TITLE: T", "STATEMENT: t", "SOURCE: src"]);
+const container = (extra: string[] = [], id = "ARCH-API", sys = "ARCH-SYS") =>
+  el([
+    `UID: ${id}`,
+    "LEVEL: container",
+    "TITLE: A",
+    "STATEMENT: a",
+    "SOURCE: src",
+    ...extra,
+    "DEPLOYED_AS: src/c/flow.ts :: queued",
+    ...rel(parent(sys)),
+  ]);
 const component = (extra: string[] = []) =>
   el([
     "UID: ARCH-API-HTTP",
@@ -134,20 +139,31 @@ const input = (doc: string[], root = repo(files), extra: Partial<ArchInput> = {}
   cited: new Set(),
   ...extra,
 });
+const otherUnit = el([
+  "UID: ARCH-API-IAM-KEYS",
+  "LEVEL: unit",
+  "TITLE: K",
+  "STATEMENT: k",
+  "SOURCE: src/d/x.ts",
+  ...rel(parent("ARCH-API-IAM")),
+]);
+/** index: 0 system, 1 container, 2 component, 3 unit, 4 other component, 5 unallocated, 6 interface, 7 tooling, 8 unit of the other component */
 const clean = () => [
   system,
-  subsystem,
+  container(),
   component(),
   unit(),
   other,
   unallocated([`- ${R2}: Deferred: pilot.`]),
   iface(),
+  tooling,
+  otherUnit,
 ];
 
 test("ARCH-OPS-CI-TRACE arch gate: a consistent document passes and reports counts, allocation and interfaces", () => {
   const r = archCheck(input(clean()));
   assert.deepEqual(r.errors, []);
-  assert.deepEqual(r.counts, { system: 1, subsystem: 1, component: 2, unit: 1 });
+  assert.deepEqual(r.counts, { system: 2, container: 1, component: 2, unit: 2 });
   assert.deepEqual(r.built, [R1]);
   assert.deepEqual(r.allocated, [R1]);
   assert.deepEqual(r.unallocated, [{ id: R2, reason: "Deferred: pilot." }]);
@@ -159,6 +175,8 @@ test("ARCH-OPS-CI-TRACE arch gate: a consistent document passes and reports coun
     "ARCH-API-HTTP",
     "ARCH-API-HTTP-APP",
     "ARCH-API-IAM",
+    "ARCH-API-IAM-KEYS",
+    "ARCH-DEV",
     "ARCH-IF-API-IAM",
     "ARCH-SYS",
   ]);
@@ -167,17 +185,17 @@ test("ARCH-OPS-CI-TRACE arch gate: a consistent document passes and reports coun
 test("ARCH-OPS-CI-TRACE arch gate: an unknown ARCH id fails (parent, provider and consumer)", () => {
   const doc = clean();
   doc[3] = doc[3]!.replace("VALUE: ARCH-API-HTTP\n", "VALUE: ARCH-OPS\n");
-  doc[6] = iface(undefined, "ARCH-JOB").replace("- ARCH-API-HTTP: the d", "- ARCH-OPS: the d");
+  doc[6] = iface(undefined, "ARCH-WORKER").replace("- ARCH-API-HTTP: the d", "- ARCH-OPS: the d");
   const e = archCheck(input(doc)).errors;
   assert.ok(e.includes("(a3) ARCH-API-HTTP-APP: unknown parent ARCH-OPS"), e.join("\n"));
-  assert.ok(e.includes("(a3) ARCH-IF-API-IAM: unknown provider ARCH-JOB"), e.join("\n"));
+  assert.ok(e.includes("(a3) ARCH-IF-API-IAM: unknown provider ARCH-WORKER"), e.join("\n"));
   assert.ok(e.includes("(a3) ARCH-IF-API-IAM: unknown consumer ARCH-OPS"), e.join("\n"));
 });
 
 test("ARCH-OPS-CI-TRACE arch gate: a parent on the wrong level fails", () => {
   const doc = clean();
   doc[3] = doc[3]!.replace("VALUE: ARCH-API-HTTP\n", "VALUE: ARCH-API\n");
-  assert.ok(archCheck(input(doc)).errors.includes("(a2) ARCH-API-HTTP-APP (unit): parent ARCH-API is a subsystem"));
+  assert.ok(archCheck(input(doc)).errors.includes("(a2) ARCH-API-HTTP-APP (unit): parent ARCH-API is a container"));
 });
 
 test("ARCH-OPS-CI-TRACE arch gate: a SOURCE path that does not exist fails", () => {
@@ -271,7 +289,7 @@ test("ARCH-OPS-CI-TRACE arch gate: every state of a state diagram must occur in 
   assert.deepEqual(diagramStates(scenario(states, [])), ["queued", "sent"]);
   const doc = [...clean(), scenario(states, ["src/c/flow.ts :: status = 'queued'"])];
   assert.deepEqual(archCheck(input(doc)).errors, ["(a11) ARCH-SCN-OUTBOX: state sent occurs in no EVIDENCE text"]);
-  doc[7] = scenario(states, ["src/c/flow.ts :: status = 'queued'", "src/c/flow.ts :: status = 'sent'"]);
+  doc[9] = scenario(states, ["src/c/flow.ts :: status = 'queued'", "src/c/flow.ts :: status = 'sent'"]);
   const r = archCheck(input(doc));
   assert.deepEqual(r.errors, []);
   assert.equal(r.scenarios, 1);
@@ -293,15 +311,16 @@ test("ARCH-OPS-CI-TRACE arch diagrams: a component shows its users, what it uses
   doc[2] = component(["EXTERNAL: >>>", "- A CRM: src/c/flow.ts :: queued", "<<<"]);
   const m = readModel(writeContexts(doc.join("\n\n")));
   const c = contexts(m);
-  assert.deepEqual([...c.keys()], ["ARCH-SYS", "ARCH-API", "ARCH-API-HTTP", "ARCH-API-IAM"]);
+  assert.deepEqual([...c.keys()], ["ARCH-SYS", "ARCH-API", "ARCH-API-HTTP", "ARCH-API-IAM", "ARCH-DEV"]);
   const http = c.get("ARCH-API-HTTP")!;
-  assert.match(http, /API_HTTP\["C<br>ARCH-API-HTTP"\]:::focus/);
-  assert.match(http, /API_HTTP -->\|"the d interface"\| API_IAM/);
-  assert.match(http, /x0\["A CRM"\]:::ext/);
-  assert.match(http, /\*\*Uses:\*\* \[LINK: ARCH-IF-API-IAM\]/);
-  assert.match(c.get("ARCH-API-IAM")!, /API_HTTP -->\|"the d interface"\| API_IAM/);
-  assert.match(c.get("ARCH-API")!, /subgraph g_self\["A"\]/);
-  assert.match(c.get("ARCH-SYS")!, /API --> x0/);
+  assert.match(http.context!, /API_HTTP\["C<br>ARCH-API-HTTP"\]:::focus/);
+  assert.match(http.context!, /API_HTTP -->\|"the d interface"\| API_IAM/);
+  assert.match(http.context!, /x0\["A CRM"\]:::ext/);
+  assert.match(http.context!, /\*\*Uses:\*\* \[LINK: ARCH-IF-API-IAM\]/);
+  assert.match(c.get("ARCH-API-IAM")!.context!, /API_HTTP -->\|"the d interface"\| API_IAM/);
+  assert.match(c.get("ARCH-API")!.context!, /subgraph g_self\["A"\]/);
+  assert.match(c.get("ARCH-SYS")!.context!, /SYS --> x0/);
+  assert.match(c.get("ARCH-SYS")!.containerView!, /API --> x0/);
 });
 
 test("ARCH-OPS-CI-TRACE arch diagrams: many users become one 'N more' box, labels wrap and stay short", () => {
@@ -318,7 +337,7 @@ test("ARCH-OPS-CI-TRACE arch diagrams: many users become one 'N more' box, label
   ];
   const doc = [
     system,
-    subsystem,
+    container(),
     other,
     ...users.map((u) =>
       el([`UID: ${u}`, "LEVEL: component", "TITLE: U", "STATEMENT: u", "SOURCE: src", ...rel(parent("ARCH-API"))]),
@@ -328,7 +347,7 @@ test("ARCH-OPS-CI-TRACE arch diagrams: many users become one 'N more' box, label
       users.map((u) => `- ${u}: x`).join("\n"),
     ),
   ];
-  const d = contexts(readModel(doc.join("\n\n"))).get("ARCH-API-IAM")!;
+  const d = contexts(readModel(doc.join("\n\n"))).get("ARCH-API-IAM")!.context!;
   assert.match(d, new RegExp(`more_in\\["${users.length - MAX_SIDE + 1} more users"\\]`));
   assert.equal((d.match(/-->\|"x"\|/g) ?? []).length, MAX_SIDE - 1);
   assert.equal(label("one two three four five six seven", 10), "one two<br>three four<br>five six<br>seven");
@@ -356,4 +375,112 @@ test("ARCH-OPS-CI-TRACE arch gate: the list of requirements without a unit must 
   const doc = clean();
   doc[5] = unallocated([`- ${R1}: Deferred.`, `- ${R2}: Deferred: pilot.`]);
   assert.deepEqual(archCheck(input(doc)).errors, [`(a9) ${R1} is listed as without a unit but is allocated`]);
+});
+
+test("ARCH-OPS-CI-TRACE arch gate: the systems are exactly ARCH-SYS and ARCH-DEV", () => {
+  const doc = clean();
+  doc[7] = "";
+  assert.ok(archCheck(input(doc)).errors.includes("(a1) the systems are ARCH-SYS, expected ARCH-SYS and ARCH-DEV"));
+});
+
+test("ARCH-OPS-CI-TRACE arch gate: a SOURCE path outside the container's SOURCE fails", () => {
+  const doc = clean();
+  doc[1] = container().replace("SOURCE: src", "SOURCE: src/c");
+  const e = archCheck(input(doc)).errors;
+  assert.ok(
+    e.includes("(a13) ARCH-API-IAM: SOURCE src/d lies outside the SOURCE of its container ARCH-API"),
+    e.join("\n"),
+  );
+  assert.ok(e.includes("(a13) ARCH-API-IAM-KEYS: SOURCE src/d/x.ts lies outside the SOURCE of its container ARCH-API"));
+});
+
+test("ARCH-OPS-CI-TRACE arch gate: a container needs DEPLOYED_AS whose text occurs, no other element has one", () => {
+  const doc = clean();
+  doc[1] = container().replace("DEPLOYED_AS: src/c/flow.ts :: queued", "DEPLOYED_AS: src/c/flow.ts :: started");
+  doc[2] = component(["DEPLOYED_AS: src/c/flow.ts :: queued"]);
+  const e = archCheck(input(doc)).errors;
+  assert.ok(e.includes('(a14) ARCH-API: "started" not found in src/c/flow.ts'), e.join("\n"));
+  assert.ok(e.includes("(a14) ARCH-API-HTTP: only a container has DEPLOYED_AS"), e.join("\n"));
+});
+
+test("ARCH-OPS-CI-TRACE arch gate: SHARED_WITH names other containers, on containers and components only", () => {
+  const doc = clean();
+  doc[2] = component(["SHARED_WITH: >>>", "- ARCH-API: same", "- ARCH-API-IAM: no container", "<<<"]);
+  doc[3] = unit().replace("SOURCE: src/c/u.ts", "SOURCE: src/c/u.ts\nSHARED_WITH: ARCH-API: x");
+  const e = archCheck(input(doc)).errors;
+  assert.ok(e.includes("(a15) ARCH-API-HTTP: SHARED_WITH names its own container ARCH-API"), e.join("\n"));
+  assert.ok(e.includes("(a15) ARCH-API-HTTP: SHARED_WITH ARCH-API-IAM is a component, not a container"), e.join("\n"));
+  assert.ok(e.includes("(a15) ARCH-API-HTTP-APP: SHARED_WITH is for containers and components only"), e.join("\n"));
+});
+
+test("ARCH-OPS-CI-TRACE arch gate: a call from another container needs a TECHNOLOGY, a call in-process does not", () => {
+  const worker = [
+    container([], "ARCH-WORKER"),
+    el([
+      "UID: ARCH-JOB-RUN",
+      "LEVEL: component",
+      "TITLE: J",
+      "STATEMENT: j",
+      "SOURCE: src/j",
+      ...rel(parent("ARCH-WORKER")),
+    ]),
+    el([
+      "UID: ARCH-JOB-RUN-SEAM",
+      "LEVEL: unit",
+      "TITLE: S",
+      "STATEMENT: s",
+      "SOURCE: src/j/s.ts",
+      ...rel(parent("ARCH-JOB-RUN")),
+    ]),
+  ];
+  const call = iface(["TEST_GAPS: >>>", "- ARCH-JOB-RUN: none", "<<<"]).replace(
+    "- ARCH-API-HTTP: the d interface",
+    "- ARCH-JOB-RUN: d",
+  );
+  const root = repo({ ...files, "src/j/s.ts": "" });
+  const doc = [...clean().slice(0, 6), call, ...clean().slice(7), ...worker];
+  assert.deepEqual(archCheck(input(doc, root)).errors, [
+    "(a16) ARCH-IF-API-IAM: ARCH-JOB-RUN call it from another container, so it needs a TECHNOLOGY",
+  ]);
+  doc[6] = call.replace("STATEMENT: the d contract", "STATEMENT: the d contract\nTECHNOLOGY: HTTPS");
+  assert.deepEqual(archCheck(input(doc, root)).errors, []);
+  // the job worker runs the code of the API server: the same use is an in-process call
+  doc[1] = container(["SHARED_WITH: ARCH-WORKER: runs this program"]);
+  doc[6] = call;
+  assert.deepEqual(archCheck(input(doc, root)).errors, []);
+  const views = contexts(readModel(writeContexts(doc.join("\n\n"))));
+  assert.doesNotMatch(views.get("ARCH-SYS")!.containerView!, /WORKER -->/);
+});
+
+test("ARCH-OPS-CI-TRACE arch gate: a person uses containers of leadfair and says what for", () => {
+  const person = (uses: string[]) =>
+    [
+      "[PERSON]",
+      "UID: ARCH-PER-BOOTH",
+      "TITLE: Booth staff",
+      "STATEMENT: p",
+      "USES: >>>",
+      ...uses.map((u) => `- ${u}`),
+      "<<<",
+    ].join("\n");
+  const doc = [...clean(), person(["ARCH-API: capture", "ARCH-API-HTTP: x", "ARCH-API"])];
+  const e = archCheck(input(doc)).errors;
+  assert.ok(e.includes("(a17) ARCH-PER-BOOTH: ARCH-API-HTTP is no container of ARCH-SYS"), e.join("\n"));
+  assert.ok(e.includes("(a17) ARCH-PER-BOOTH: the use of ARCH-API says not what for"), e.join("\n"));
+  doc[9] = person(["ARCH-API: capture"]);
+  const r = archCheck(input(doc));
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.persons, 1);
+  const views = contexts(readModel(writeContexts(doc.join("\n\n"))));
+  assert.match(views.get("ARCH-SYS")!.context!, /PER_BOOTH\(\["Booth staff"\]\):::ext/);
+  assert.match(views.get("ARCH-SYS")!.containerView!, /PER_BOOTH -->\|"capture"\| API/);
+});
+
+test("ARCH-OPS-CI-TRACE arch gate: a container without a component and a component without a unit fail", () => {
+  const doc = clean();
+  doc[8] = "";
+  doc.push(container([], "ARCH-WORKER"));
+  const e = archCheck(input(doc)).errors;
+  assert.ok(e.includes("(a18) ARCH-API-IAM: a component without a unit"), e.join("\n"));
+  assert.ok(e.includes("(a18) ARCH-WORKER: a container without a component"), e.join("\n"));
 });

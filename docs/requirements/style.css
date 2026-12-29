@@ -25,3 +25,10 @@ sdoc-node-content[node-view="table"]>*{order:3}
 sdoc-node-content[node-view="table"]>sdoc-node-title{order:0}
 sdoc-node-content[node-view="table"]>sdoc-node-field:is([data-field-label="UID"],[data-field-label="STATUS"],[data-field-label="PRIORITY"],[data-field-label="RELEASE"]){order:1}
 sdoc-node-content[node-view="table"]>:is(sdoc-node-field[data-field-label="STATEMENT"],sdoc-node-field[data-field-label="statement"],sdoc-node-field-label:has(+[data-field-label="STATEMENT"],+[data-field-label="statement"])){order:2}
+/* an acceptance criterion sits under its story: normal-size statement, a thin line, its level as a small label, no file list (TESTS names the same tests) */
+sdoc-node-content[show-node-type-name="CRITERION"][node-view="table"]{margin-left:28px;padding:14px 20px 12px}
+sdoc-node-content[show-node-type-name="CRITERION"][node-view="table"]>sdoc-node-field:is([data-field-label="STATEMENT"],[data-field-label="statement"]){margin:6px 0 4px;padding:0 0 0 12px;border-left:2px solid #b9cbe4;font-size:1rem;line-height:1.5;color:#1c1c1a}
+sdoc-node-content[show-node-type-name="CRITERION"]>sdoc-node-field-label:has(+[data-field-label="LEVEL"]){display:none!important}
+sdoc-node-content[show-node-type-name="CRITERION"][node-view="table"]>sdoc-node-field[data-field-label="LEVEL"]{order:1;flex:0 0 auto;width:max-content;min-width:max-content;padding:1px 9px;border:1px solid #d5d5ce;border-radius:20px;font-size:.78rem;line-height:1.6;color:#55554f}
+sdoc-node-content[show-node-type-name="CRITERION"]>sdoc-node-field[data-field-label="LEVEL"] *{container-type:normal!important;white-space:nowrap!important}
+sdoc-node-content[show-node-type-name="CRITERION"]>:is(sdoc-node-field[data-field-label="file relations"],sdoc-node-field-label:has(+[data-field-label="file relations"])){display:none!important}

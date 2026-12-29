@@ -20,7 +20,7 @@ CI, the build transcripts, the agent briefs, the recorded decisions and the priv
 
 **Plan.** Three agents wrote the spec together: requirements and architecture on Claude Opus, delivery on Claude
 Sonnet, with an orchestrating agent on Opus. The result is 147 requirements, 132 user stories with acceptance criteria,
-18 architecture decisions and 28 component specs, all linked by ID. A script fails the plan when any reference does
+18 architecture decisions and 28 specs, all linked by ID. A script fails the plan when any reference does
 not resolve.
 
 **Build.** The work was cut into packages by file ownership. Each package got its own paths, its own range of database

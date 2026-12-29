@@ -68,6 +68,9 @@ own node, in order: US-208-AC1, US-208-AC2, ... Its LEVEL is the lowest test lev
 and database with a fake CRM), e2e-web (Playwright on the console), e2e-device (Maestro on an Android emulator) or
 device-lab (a physical phone, checked before a release, not on every merge).
 
+A LEVEL of unit means a unit test: it tests one unit of the architecture, or a few, without a database. The page of
+the requirements shows how stories, requirements, the architecture and the tests fit together.
+
 ROUND is the target: now (must pass before a merge to the main branch), R+1 (the next round), pilot (before the first
 pilot fair) or later. STATUS is the state of the build: done, done-code (in the code, not run on a device), partial,
 missing or broken. A story that left round "now" names the decision that moved it (DECIDED_BY, see decisions.sdoc).

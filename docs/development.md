@@ -56,7 +56,7 @@ recorded model answers: `pnpm eval:extraction` ([eval/README.md](../eval/README.
 ## Requirements and the gates
 
 Requirements, test cases, user stories and product decisions are StrictDoc files in
-[`docs/requirements`](requirements). Architecture decisions are in [`docs/adr`](adr), component specs in
+[`docs/requirements`](requirements). Architecture decisions are in [`docs/adr`](adr), specs in
 [`docs/spec`](spec), experience goals (`XG-*`) in [experience-goals.md](spec/experience-goals.md). Render the
 requirement pages locally with `docs/requirements/render.sh <empty folder>` (needs uv). `docs/site/build.sh <empty folder>`
 builds the whole GitHub Pages site: the start page from [`docs/site`](site) at the top and the requirement pages in
@@ -73,8 +73,10 @@ each criterion, linked to their source lines.
 - **Trace gate** (`pnpm trace:gate`, `tools/trace/trace.ts`): every cited REQ, TST, SPEC, ADR, XG and ARCH id exists, and
   a test that cites a TST also cites its requirement. With JUnit files it also fails when a gated test case fails.
 - **Architecture gate** (`pnpm trace:arch`, `tools/trace/arch.ts`): `docs/requirements/architecture.sdoc` matches the
-  repository. Every SOURCE path and listed test exists, every consumer of an interface has an integration test or a
-  listed gap, every evidence text of a scenario occurs in its file, the generated context diagrams are current
+  repository and the C4 levels (system, container, component, unit). Every element has a parent one level up, every
+  SOURCE path and listed test exists and lies inside its container, every container names how it is deployed, every
+  consumer of an interface has an integration test or a listed gap, a call from another container names its
+  technology, every evidence text of a scenario occurs in its file, the generated diagrams are current
   (`node tools/trace/arch-diagrams.ts` writes them), and every built requirement is allocated to a unit.
 - **Story gate** (`pnpm gate:stories`, `tools/trace/stories-gate.ts`): every acceptance criterion of a story in round
   "now" has a passing test at its level or higher, no tagged test of such a story fails, a story leaves "now" only with

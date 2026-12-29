@@ -174,9 +174,9 @@ Planned, not built yet. Details in the open
 Every table carries the workspace id, and Postgres row-level security keeps workspaces apart for every query of the API
 and the worker. Phones never read base tables: PowerSync reads a projection with only the columns a device may see.
 Writes from the phone go through the API, which checks the session, the event and the row-level security for each
-change. More in [docs/architecture.md](docs/architecture.md), the decisions in [docs/adr](docs/adr) and the component
+change. More in [docs/architecture.md](docs/architecture.md), the decisions in [docs/adr](docs/adr) and the
 specs in [docs/spec](docs/spec).
-Every module down to single units, with its requirements and integration tests: [architecture pages](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/architecture.sdoc.html).
+Every container, component and unit (C4 model), with its requirements and integration tests: [architecture pages](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/architecture.sdoc.html).
 
 | | |
 |---|---|

@@ -1,4 +1,4 @@
-// Mail subsystem wiring: sending domains, mail policy + DOI overview, public DOI pages,
+// Mail wiring: sending domains, mail policy + DOI overview, public DOI pages,
 // provider notifications, and the jobs (DOI, reminder, notice, sweep, CRM consent update). Called
 // from followup/routes.ts so the shared wiring stays unchanged.
 import type { App, RouteHelpers } from "../http/index.ts";

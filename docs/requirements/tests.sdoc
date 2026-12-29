@@ -33,7 +33,8 @@ ELEMENTS:
 STATEMENT: >>>
 The registered test cases (TST ids). Each one proves one or more requirements (its parents). A test file that cites a
 TST id must also cite the requirement of that test case. GATE yes means the trace gate fails when a JUnit case that
-carries this id fails. LEVEL is the lowest test level that can prove the case.
+carries this id fails. LEVEL is the lowest test level that can prove the case. The page of the requirements shows how
+test cases, requirements, the architecture and the tests in the code fit together.
 <<<
 
 [[SECTION]]

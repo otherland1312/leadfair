@@ -1,6 +1,7 @@
-# Component specifications
+# Specifications
 
-One file per component: purpose, interfaces, data owned, behaviour and rules, the requirements it serves, its build status and where the code lives. The code is the source of truth. When a spec and the code disagree, fix the spec. Architecture decisions are in [`../adr/`](../adr/README.md).
+One file per part of the product (a container, a component or a concern across several of them, in the words of
+[architecture.sdoc](../requirements/architecture.sdoc)): purpose, interfaces, data owned, behaviour and rules, the requirements it serves, its build status and where the code lives. The code is the source of truth. When a spec and the code disagree, fix the spec. Architecture decisions are in [`../adr/`](../adr/README.md).
 
 Requirement ids (REQ-F-nnn, REQ-NF-nnn) refer to the requirements registry in `requirements/`.
 

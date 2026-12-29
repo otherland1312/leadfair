@@ -41,7 +41,7 @@ test("brand: the mail logo URL comes from config (BRAND_ASSET_URL, else the cons
   const img = mailLogoImg({ base: "https://app.leadfair.example/brand" });
   assert.match(
     img,
-    /^<img src="https:\/\/app\.leadfair\.example\/brand\/leadfair-mail\.png" width="131" height="40" alt="leadfair"/,
+    /^<img src="https:\/\/app\.leadfair\.example\/brand\/leadfair-mail\.png" width="124" height="40" alt="leadfair"/,
   );
   assert.doesNotMatch(img, /\?/);
 });
