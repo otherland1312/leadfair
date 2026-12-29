@@ -112,14 +112,31 @@ h2 + p:not(.intro) { margin-top: 1.25rem; }
   .phones-scroll { padding-bottom: 0.5rem; }
   .phones-scroll picture { display: block; width: 640px; }
 }
-.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem 1.5rem; padding: 0; margin: 1rem 0 0.75rem; }
-.steps li { counter-increment: step; color: var(--muted); }
-.steps li::before { content: counter(step); font-family: var(--serif); font-size: 1.35rem; color: var(--ink); margin-right: 0.5rem; }
-.steps strong { color: var(--text); font-weight: 600; }
 .note { color: var(--muted); font-size: 0.9375rem; margin-top: 1.5rem; }
 
 /* Sections */
 .section { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+
+/* Where it works: the context picture and its numbered stories */
+.status { color: var(--muted); max-width: 40rem; font-size: 0.9375rem; border-left: 3px solid var(--line-strong); padding-left: 0.9rem; margin-top: 1.25rem; }
+.status strong { color: var(--text); }
+.context-fig picture img { width: 100%; max-width: 60rem; border-radius: 12px; }
+.context-fig { margin-top: 2.5rem; }
+.describe { margin-top: 0.85rem; color: var(--muted); font-size: 0.9375rem; max-width: 48rem; }
+.describe summary { cursor: pointer; color: var(--ink); font-weight: 600; min-height: 24px; }
+.describe ul { padding-left: 1.25rem; }
+.describe li { margin-bottom: 0.5rem; }
+.stories { list-style: none; counter-reset: st; padding: 0; margin: 1rem 0 0; display: grid; gap: 0 3rem; }
+@media (min-width: 56rem) { .stories { grid-template-columns: 1fr 1fr; } }
+.stories li { counter-increment: st; display: grid; grid-template-columns: 2.5rem 1fr; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.stories li::before { content: counter(st); font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; color: var(--ink); }
+.stories-intro { margin: 2.5rem 0 0; color: var(--muted); }
+.diff { padding: 0; list-style: none; margin: 2rem 0 0; display: grid; gap: 1rem 3rem; max-width: 60rem; }
+@media (min-width: 56rem) { .diff { grid-template-columns: 1fr 1fr; } }
+.diff li { padding-left: 1rem; border-left: 3px solid var(--ink); }
+.diff strong { font-weight: 600; }
+.more-links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 2rem; font-weight: 600; }
+.more-links a::after { content: " \2192"; }
 
 /* Lessons band */
 .band + .section { border-top: 0; }

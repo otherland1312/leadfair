@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 456" width="800" height="456" role="img" aria-labelledby="title desc">
+<!-- figure-style:start v1 (managed: edit ~/.claude/skills/figure-style/style-block.svg, then run apply_style.py) -->
+<style>
+  /* Roles: blue = AI agents, amber = humans, green = automatic or passed, neutral = code and infrastructure, grey dashed = planned or optional */
+  .bg { fill: #ffffff; }
+  .grp { fill: #f4f6fb; stroke: #c9d1e3; stroke-width: 1.5; }
+  .box { fill: #ffffff; stroke: #c9d1e3; stroke-width: 1.5; }
+  .gate { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .store { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .agent { fill: #e6edff; stroke: #2f62e8; stroke-width: 1.5; }
+  .agent-in { fill: #ffffff; stroke: #2f62e8; stroke-width: 1.2; }
+  .human { fill: #fff1d9; stroke: #b86a00; stroke-width: 1.5; }
+  .ok { fill: #dcf7ea; stroke: #0b8f55; stroke-width: 1.5; }
+  .plan { fill: none; stroke: #8a93ab; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #0d1b4a; }
+  .t { font-size: 13px; }
+  .b { font-size: 14px; font-weight: 600; }
+  .h1 { font-size: 16px; font-weight: 700; }
+  .s { font-size: 11.5px; fill: #566180; }
+  .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #566180; }
+  .c-agent { fill: #2f62e8; } .c-human { fill: #b86a00; } .c-ok { fill: #0b8f55; } .c-plan { fill: #8a93ab; }
+  .a { stroke: #0d1b4a; stroke-width: 1.5; fill: none; }
+  .a-agent { stroke: #2f62e8; stroke-width: 1.8; fill: none; }
+  .a-human { stroke: #b86a00; stroke-width: 1.8; fill: none; }
+  .a-ok { stroke: #0b8f55; stroke-width: 1.8; fill: none; }
+  .a-plan { stroke: #8a93ab; stroke-width: 1.5; fill: none; }
+  .dash { stroke-dasharray: 5 4; }
+  .hd { fill: #0d1b4a; } .hd-agent { fill: #2f62e8; } .hd-human { fill: #b86a00; } .hd-ok { fill: #0b8f55; } .hd-plan { fill: #8a93ab; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; }
+    .grp { fill: #151b2e; stroke: #30363d; }
+    .box, .gate, .store, .agent-in { fill: #0d1117; }
+    .box { stroke: #30363d; }
+    .gate, .store { stroke: #e6edf3; }
+    .agent { fill: #172554; stroke: #82a6ff; } .agent-in { stroke: #82a6ff; }
+    .human { fill: #3a2a0c; stroke: #ffbf55; }
+    .ok { fill: #0f3a2a; stroke: #3ee39a; }
+    .plan { stroke: #7480a3; }
+    text { fill: #e6edf3; }
+    .s, .m { fill: #9ba7c0; }
+    .c-agent { fill: #82a6ff; } .c-human { fill: #ffbf55; } .c-ok { fill: #3ee39a; } .c-plan { fill: #7480a3; }
+    .a { stroke: #e6edf3; } .a-agent { stroke: #82a6ff; } .a-human { stroke: #ffbf55; } .a-ok { stroke: #3ee39a; } .a-plan { stroke: #7480a3; }
+    .hd { fill: #e6edf3; } .hd-agent { fill: #82a6ff; } .hd-human { fill: #ffbf55; } .hd-ok { fill: #3ee39a; } .hd-plan { fill: #7480a3; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker>
+  <marker id="ah-agent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-agent"/></marker>
+  <marker id="ah-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-human"/></marker>
+  <marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-ok"/></marker>
+  <marker id="ah-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-plan"/></marker>
+</defs>
+<!-- figure-style:end -->
+<title id="title">Where leadfair works</title>
+<desc id="desc">Three areas and the visitor&#39;s inbox. At the fair, booth staff scan a visitor&#39;s badge or business card with the leadfair app, which keeps working without a signal, the visitor gives consent on the phone, and a colleague gets a push to come over. The leadfair server syncs the leads and calls an LLM gateway with an EU route, a push service, Microsoft Teams and mail. Back at the company, marketing and sales see the hottest leads first in the web console, each lead goes to HubSpot or Salesforce as one record, the account owner hears that a key account is at the booth, and the sales channel gets booth news as cards. The visitor confirms consent by mail. Numbers 1 to 7 mark the stories listed below the picture.</desc>
+<rect class="bg" x="0" y="0" width="800" height="456" rx="12"/>
+
+<!-- At the fair -->
+<rect class="grp" x="12" y="12" width="236" height="432" rx="14"/>
+<text class="h1" x="28" y="40">At the fair</text>
+<text class="s" x="28" y="58">the hall often has no signal</text>
+
+<circle class="human" cx="56" cy="104" r="10"/>
+<rect class="human" x="41" y="118" width="30" height="30" rx="10"/>
+<text class="b c-human" x="56" y="170" text-anchor="middle">Booth staff</text>
+<text class="s" x="56" y="188" text-anchor="middle">scans</text>
+
+<rect class="box" x="116" y="98" width="28" height="44" rx="5"/>
+<path class="a-ok" d="M122,121 L128,127 L138,113"/>
+<text class="s" x="130" y="160" text-anchor="middle">consent</text>
+
+<circle class="human" cx="204" cy="104" r="10"/>
+<rect class="human" x="189" y="118" width="30" height="30" rx="10"/>
+<rect class="box" x="197" y="126" width="14" height="10" rx="2"/>
+<text class="b c-human" x="204" y="170" text-anchor="middle">Visitor</text>
+<text class="s" x="200" y="188" text-anchor="middle">badge or card</text>
+
+<line class="a" x1="56" y1="194" x2="56" y2="212" marker-end="url(#ah)"/>
+<rect class="box" x="28" y="214" width="204" height="100" rx="12"/>
+<text class="b" x="44" y="238">leadfair app</text>
+<text class="s" x="44" y="258">Android phone</text>
+<text class="s" x="44" y="276">scan, questions, rating</text>
+<text class="s" x="44" y="294">works offline, syncs later</text>
+
+<circle class="human" cx="54" cy="372" r="10"/>
+<rect class="human" x="40" y="386" width="28" height="28" rx="10"/>
+<text class="b c-human" x="82" y="380">Colleague</text>
+<text class="s" x="82" y="398">gets a push, comes over</text>
+
+<!-- Servers and services -->
+<rect class="grp" x="264" y="12" width="248" height="432" rx="14"/>
+<text class="h1" x="280" y="40">Servers and services</text>
+<text class="s" x="280" y="58">your own server, and what it calls</text>
+
+<rect class="box" x="280" y="74" width="216" height="90" rx="12"/>
+<text class="b" x="296" y="96">leadfair server</text>
+<text class="s" x="296" y="114">API, sync, job worker</text>
+<text class="s" x="296" y="132">Postgres database</text>
+<text class="s" x="296" y="150">one container, self-hosted</text>
+
+<line class="a" x1="388" y1="164" x2="388" y2="184" marker-end="url(#ah)"/>
+<text class="s" x="398" y="180">calls</text>
+<rect class="grp" x="272" y="188" width="232" height="248" rx="12"/>
+<text class="s" x="288" y="208">Services it calls</text>
+<rect class="box" x="288" y="218" width="200" height="44" rx="10"/>
+<text class="b" x="302" y="236">LLM gateway</text>
+<text class="s" x="302" y="253">reads cards, EU route</text>
+<rect class="box" x="288" y="272" width="200" height="44" rx="10"/>
+<text class="b" x="302" y="290">Push service</text>
+<text class="s" x="302" y="307">Firebase</text>
+<rect class="box" x="288" y="326" width="200" height="44" rx="10"/>
+<text class="b" x="302" y="344">Microsoft Teams</text>
+<text class="s" x="302" y="361">cards in a channel</text>
+<rect class="box" x="288" y="380" width="200" height="44" rx="10"/>
+<text class="b" x="302" y="398">Mail</text>
+<text class="s" x="302" y="415">from your own domain</text>
+
+<!-- Back at the company -->
+<rect class="grp" x="528" y="12" width="260" height="364" rx="14"/>
+<text class="h1" x="544" y="40">Back at the company</text>
+<text class="s" x="544" y="58">marketing, sales and the CRM</text>
+
+<rect class="box" x="544" y="74" width="228" height="90" rx="12"/>
+<text class="b" x="560" y="96">Web console</text>
+<text class="s" x="560" y="114">marketing and sales</text>
+<text class="s" x="560" y="132">hottest leads first</text>
+<text class="s" x="560" y="150">AI-read fields checked</text>
+<circle class="human" cx="716" cy="94" r="7"/>
+<rect class="human" x="706" y="104" width="20" height="18" rx="7"/>
+<circle class="human" cx="742" cy="94" r="7"/>
+<rect class="human" x="732" y="104" width="20" height="18" rx="7"/>
+
+<ellipse class="store" cx="656" cy="190" rx="110" ry="9"/>
+<path class="store" d="M546,190 V236 A110,9 0 0 0 766,236 V190"/>
+<text class="b" x="656" y="216" text-anchor="middle">HubSpot or Salesforce</text>
+<text class="s" x="656" y="233" text-anchor="middle">one record per person</text>
+
+<circle class="human" cx="568" cy="282" r="10"/>
+<rect class="human" x="554" y="296" width="28" height="28" rx="10"/>
+<text class="b c-human" x="596" y="290">Account owner</text>
+<text class="s" x="596" y="308">hears a key account is here</text>
+
+<rect class="box" x="550" y="338" width="30" height="20" rx="6"/>
+<path class="box" d="M556,358 L556,365 L564,358"/>
+<text class="b" x="596" y="346">Sales channel</text>
+<text class="s" x="596" y="364">booth news as cards</text>
+
+<!-- The visitor's inbox -->
+<rect class="grp" x="528" y="388" width="260" height="56" rx="12"/>
+<rect class="box" x="550" y="398" width="30" height="20" rx="3"/>
+<path class="a" d="M550,399 L565,410 L580,399"/>
+<text class="b" x="596" y="410">Visitor's inbox</text>
+<text class="s" x="596" y="428">confirm, then follow-up</text>
+
+<!-- Arrows between the areas -->
+<path class="a" d="M232,240 H256 V120 H278" marker-end="url(#ah)"/>
+<path class="a" d="M288,294 H256 V376 H178" marker-end="url(#ah)"/>
+<line class="a" x1="496" y1="110" x2="542" y2="110" marker-end="url(#ah)"/>
+<path class="a" d="M496,148 H520 V212 H544" marker-end="url(#ah)"/>
+<line class="a" x1="488" y1="294" x2="548" y2="294" marker-end="url(#ah)"/>
+<line class="a" x1="488" y1="348" x2="546" y2="348" marker-end="url(#ah)"/>
+<line class="a" x1="488" y1="408" x2="546" y2="408" marker-end="url(#ah)"/>
+
+<!-- Story markers, on the top-left corner of their object, in reading order -->
+<circle class="gate" cx="34" cy="92" r="11"/><text class="b" x="34" y="97" text-anchor="middle">1</text>
+<circle class="gate" cx="114" cy="96" r="11"/><text class="b" x="114" y="101" text-anchor="middle">2</text>
+<circle class="gate" cx="30" cy="362" r="11"/><text class="b" x="30" y="367" text-anchor="middle">3</text>
+<circle class="gate" cx="544" cy="74" r="11"/><text class="b" x="544" y="79" text-anchor="middle">4</text>
+<circle class="gate" cx="546" cy="180" r="11"/><text class="b" x="546" y="185" text-anchor="middle">5</text>
+<circle class="gate" cx="546" cy="272" r="11"/><text class="b" x="546" y="277" text-anchor="middle">6</text>
+<circle class="gate" cx="546" cy="394" r="11"/><text class="b" x="546" y="399" text-anchor="middle">7</text>
+</svg>

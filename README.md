@@ -3,6 +3,10 @@
 **Trade-fair lead capture that works offline. Scan a badge or business card at the booth, ask your questions, and get
 one clean, consented lead in HubSpot or Salesforce.**
 
+**Status:** v0.1.0, not yet used at a real fair. Runs on your own server with Android phones (iOS is not built yet).
+Leads go to HubSpot or Salesforce (so far tested only against simulators of both) or out as CSV and Excel. A hosted
+service is planned.
+
 [![Tests](https://github.com/otherland223/leadfair/actions/workflows/tests.yml/badge.svg)](https://github.com/otherland223/leadfair/actions/workflows/tests.yml)
 [![Release](https://img.shields.io/github/v/release/otherland223/leadfair)](https://github.com/otherland223/leadfair/releases)
 [![Requirements](https://img.shields.io/badge/requirements-StrictDoc-2f6fb7)](https://otherland223.github.io/leadfair/requirements/)
@@ -15,6 +19,117 @@ one clean, consented lead in HubSpot or Salesforce.**
 
 <sub>Real screens of the Android app on an emulator, with fictional demo data. More screens, the console included:
 [docs/screenshots](docs/screenshots).</sub>
+
+## Where it works
+
+At a trade fair, leads end up on paper, in a phone app that needs the hall Wi-Fi, or in a vendor's own silo. Someone
+cleans the list and imports it into the CRM days later, and the visitor's consent for marketing mail is often missing
+or cannot be proven. leadfair keeps each lead on the phone until there is a connection, then sends it to the CRM once,
+with consent that can be proven.
+
+<p align="center">
+<a href="docs/img/context.svg"><img src="docs/img/context.svg" width="840" alt="Three areas and the visitor's inbox. At the fair, booth staff scan a visitor's badge or business card with the leadfair app, which keeps working without a signal, the visitor gives consent on the phone, and a colleague gets a push to come over. The leadfair server syncs the leads and calls an LLM gateway with an EU route, a push service, Microsoft Teams and mail. Back at the company, marketing and sales see the hottest leads first in the web console, each lead goes to HubSpot or Salesforce as one record, the account owner hears that a key account is at the booth, and the sales channel gets booth news as cards. The visitor confirms consent by mail. Numbers 1 to 7 mark the stories listed below the picture."></a>
+</p>
+
+<sub>On a phone, tap the picture to open it full size.</sub>
+
+The numbers in the picture are these stories. Each links to the full story with its tests.
+
+1. [Booth staff scan a badge or a business card and ask their questions, also in a hall with no signal.](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-207)
+2. [The visitor reads in large text, in English or German, what they agree to, and nothing is ticked in advance.](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-231)
+3. [When the visitor needs a specialist, one tap sends a colleague a push to come to the booth.](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-241)
+4. [The next morning, sales sees the hottest leads first](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-301) and
+   [checks the fields the AI was unsure about, with the card image beside them.](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-302)
+5. [Each person arrives in HubSpot or Salesforce once, as one contact with one activity per conversation, and data
+   already in the CRM is never overwritten.](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-208b)
+6. [The sales rep who owns a key account hears within minutes that someone from that account is at the booth.](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-229)
+7. [The visitor gets one short mail from the company's own domain to confirm their consent, and follow-up mail only
+   after that.](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-235)
+
+## What it does today
+
+What makes it different:
+
+- **Works in a dead hall:** scanning and questions need no signal, and leads sync later by themselves.
+- **Two colleagues, one visitor:** both talks kept, one CRM contact.
+- **Consent you can prove:** spoken or ticked at the booth, confirmed by mail, and stored with the exact text the visitor saw.
+- **AI reads, people confirm:** nothing the AI filled in reaches the CRM unchecked, and leadfair also runs without an LLM.
+- **No licence gate:** every feature free when you run it yourself, under the AGPL.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/console-leads-dark.png">
+  <img src="docs/screenshots/console-leads-light.png" width="900" alt="The leadfair web console: the leads of a fictional demo fair with rating and score, owner, CRM state and e-mail consent per lead, some confirmed by e-mail, some still waiting for the visitor's click.">
+</picture>
+
+Every feature is a [user story](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html) with acceptance criteria, and each criterion lists the tests that prove it. A story
+counts as done only when CI finds a passing test for every criterion. Phone tests run on an Android emulator or phone,
+and their results are committed in [requirements/evidence](requirements/evidence).
+
+<details>
+<summary>All features</summary>
+
+**At the booth (Android app)**
+- scan badges and QR codes, one after another
+- photograph a business card, cut out and straightened
+- the name within seconds, also offline
+- keep working without signal, sync later
+- undo a scan, delete or correct a lead
+- questions with one thumb, contact type, Hot / Warm / Cold rating
+- two colleagues, one visitor: both conversations kept
+- returning visitors and existing customers recognised
+- the account owner told when a key account visits
+- notes like a chat, mention a colleague, call an expert to the booth
+- notifications even when the app is closed
+- one booth phone shared across shifts
+- visitors who do not want to be scanned
+
+**Consent and privacy**
+- spoken or ticked consent, in English or German
+- confirmation mail from your own domain (double opt-in)
+- unsubscribe with one click in every mail
+- a visitor's data deleted on request, also in the CRM
+- old data deleted on a schedule
+- values the AI filled in marked until someone checks them
+- no figures per staff member unless you switch them on
+- a log of every change that nobody can edit unnoticed
+
+**In the office (web console)**
+- sign up, create the event, follow a setup checklist
+- questionnaire builder, with rules
+- test badge scans before day 1
+- team invites, sign-in by link for temporary staff
+- roles per event, two-factor sign-in for admins
+- your logo and colleague photos
+- hottest leads first the next morning
+- AI-read fields checked next to the card image
+- duplicates merged, junk and test leads removed
+- import of the fair organiser's lead list
+- end of day: did every lead sync?
+- live counters, daily debrief, PDF report with cost per lead
+- leads routed to the right salesperson by account, postal code or country
+- follow-up mail drafts, checked against the conversation
+- CSV, Excel and vCard export
+- lost phone wiped, member removed, their leads handed over
+
+**CRM and Teams**
+- HubSpot and Salesforce, connected by signing in
+- field mapping with a test run first
+- in the CRM within a minute: one contact, one activity per conversation
+- empty CRM fields filled, existing ones never overwritten
+- CRM down: leads wait, no duplicates
+- CRM errors fixed where they show
+- booth news as cards in a Microsoft Teams channel
+
+**For developers and self-hosting**
+- one container image: API, job worker, console ([docs/self-hosting.md](docs/self-hosting.md))
+- public REST API (OpenAPI 3.1), signed webhooks
+- badge lookup in pretix, a ticket shop for small events
+- workspaces kept apart by Postgres row-level security
+- egress guard: outbound calls cannot reach private addresses
+- LLM gateway with an EU route, card-reading eval gate in CI ([eval/README.md](eval/README.md))
+- works without an LLM
+
+</details>
 
 ## Try it
 
@@ -33,95 +148,6 @@ Open <http://localhost:8787/console> and sign in as `owner@demo.test`, the demo 
 (development sign-in, refused in production). The phone app, offline sync and the identity provider need more steps:
 [docs/development.md](docs/development.md). To run your own server: [docs/self-hosting.md](docs/self-hosting.md).
 
-## Why it exists
-
-At a trade fair, leads are written on paper, typed into a phone app that needs the hall Wi-Fi, or scanned into a
-vendor's silo. Afterwards someone cleans the list, finds the duplicates and imports it into the CRM, days later. Consent
-for marketing mail is often missing or cannot be proven. The tools that solve this are sold per user and per year,
-which fits badly with a few fairs a year and a changing booth team.
-
-leadfair stores every lead on the phone first and syncs it when there is a connection. It keeps one deduplicated person
-with a separate conversation for each talk, writes each lead to the CRM once, and records consent so that it can be
-proven later.
-
-## What it does today
-
-Every feature below is a [user story](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html)
-with acceptance criteria, and each criterion lists the tests that prove it. A story counts as done only when CI finds a
-passing test for every criterion. Phone tests run on an Android emulator or phone, and their results are committed in
-[requirements/evidence](requirements/evidence).
-
-**At the booth (Android app)**
-- badge and QR scan loop
-- business card capture: auto edge, crop, sharp shot
-- name in seconds, also offline
-- works without network, syncs by itself
-- undo, delete, correct without overwriting the CRM
-- one-thumb questions, contact type, A/B/C rating
-- one person, one conversation per colleague
-- returning visitors and existing customers recognised
-- key-account alert to the account owner
-- notes as a chat, mentions, call an expert to the booth
-- push notifications
-- shared booth phone, shift hand-over
-- visitors who refuse a scan
-
-**Consent and privacy**
-- spoken or ticked consent, in the visitor's language
-- double opt-in from your own sending domain
-- one-click withdrawal in every mail
-- erasure, also in the connected CRM
-- automatic retention
-- AI-filled values marked until confirmed
-- no per-person numbers unless switched on
-- tamper-evident audit log
-
-**In the office (web console)**
-- sign-up, events, setup checklist
-- questionnaire builder with rules
-- badge test before day 1, pretix lookup
-- team invites, link sign-in for temporary staff
-- roles per event, MFA for admins
-- your logo, colleague photos
-- hottest leads first the next morning
-- AI-read fields next to the card image
-- duplicate review, clean-up of junk leads
-- organiser export import
-- end-of-day sync verdict
-- live counters, daily debrief, PDF report with cost per lead
-- routing by key account, postal code or country
-- follow-up mail drafts, checked against the conversation
-- CSV, Excel and vCard export
-- lost phone wipe, member removal, hand-over
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/console-leads-dark.png">
-  <img src="docs/screenshots/console-leads-light.png" width="900" alt="The leadfair web console: the leads of a fictional demo fair with rating, owner, consent and CRM state per lead.">
-</picture>
-
-**CRM and integrations**
-- HubSpot and Salesforce over OAuth
-- field mapping with a dry-run
-- in the CRM within a minute: one contact, one activity per conversation
-- completes CRM records, never overwrites them
-- CRM outage: leads wait, no duplicates
-- CRM errors fixed in place
-- Microsoft Teams channel cards
-- public REST API (OpenAPI 3.1)
-- signed webhooks
-
-The HubSpot and Salesforce tests run against simulators of each API in this repository, including faults. No test has
-run against a real HubSpot portal or Salesforce org yet. How to run them against a sandbox:
-[connectors/README.md](connectors/README.md#what-the-tests-prove-and-what-they-do-not).
-
-**Self-hosting**
-- one container image: API, job worker, console ([docs/self-hosting.md](docs/self-hosting.md))
-- no licence gate
-- row-level security between workspaces
-- egress guard for outbound calls
-- LLM gateway with an EU route, eval gate in CI ([eval/README.md](eval/README.md))
-- works without an LLM
-
 ## Roadmap
 
 Planned, not built yet. Details in the open
@@ -129,12 +155,12 @@ Planned, not built yet. Details in the open
 [architecture decisions](docs/adr).
 
 **Next (v0.2.0)**
-- LLM tracing with Langfuse (EU), personal data masked
+- LLM call tracing with Langfuse (EU), personal data masked
 - iOS app
-- card reading: part A of the held-out set up to the 0.95 floor
+- card reading: reach the 0.95 quality floor on every part of the test set
 
 **Before the first pilot fair**
-- visitor access export
+- visitors get a copy of their stored data
 - audit trail in the console
 - bulk actions, score override
 - photo and signature questions
@@ -143,23 +169,26 @@ Planned, not built yet. Details in the open
 - practice scan, day-1 readiness board
 - unreadable badges, audio memos
 - backups and a restore drill
-- promises, Excel per owner
-- material sent once
+- record what was promised to the visitor
+- one Excel file per sales owner
+- send the datasheet a visitor asked for, once
 - import from other lead tools, enrichment
 - problem reports and feature requests
-- hosted edition: passes, seat moves, AVV and TOMs
+- hosted edition: pay per fair, move seats, GDPR papers to download (the data processing agreement under
+  GDPR Art. 28, called AVV in Germany, and the technical and organisational measures, TOMs)
 
 **Later**
 - Microsoft sign-in and Microsoft 365 photos
-- SAML single sign-on, SCIM
+- company sign-on (SAML) and user sync (SCIM)
 - temporary access that ends with the fair
 - Pipedrive and Dynamics 365
 - more languages
 - back sides and bilingual cards
-- inside-sales alerts, CRM tasks for A-leads
-- organiser badge lookup, counter tablet, hostess mode, kiosk
+- alerts to inside sales, CRM tasks for hot leads
+- live badge lookup at the fair organiser, shared counter tablet, short mode for hired booth hosts,
+  self-registration kiosk
 - NFC badges
-- data-quality view, deal attribution, fair balance sheet
+- data-quality view, deals traced back to the fair, revenue per fair from CRM data
 - MCP server for AI agents
 - field error reporting and operator dashboards
 - audit checkpoints in write-once storage
@@ -221,7 +250,8 @@ level. Commands and what each suite needs: [docs/development.md](docs/developmen
   On the held-out set `heldout-v3` (50 cards) the normalised micro-F1 is 0.959, with a 95% interval of 0.934 to
   0.980. This passes the floor of 0.95 and misses the target of 0.97, and the interval reaches below the floor. Part A
   of the set (20 cards) scores 0.943, below the floor. Part B (30 cards) scores 0.972.
-- The CRM connectors are tested against simulators, not against a live HubSpot portal or Salesforce org.
+- The CRM connectors are tested against simulators, not against a live HubSpot portal or Salesforce org. How to
+  run them against a sandbox: [connectors/README.md](connectors/README.md#what-the-tests-prove-and-what-they-do-not).
 - The Bedrock EU route of the LLM gateway has not been run against the live service yet.
 - Rate limits are kept in memory per API process. Run one API process, or put a limiter in front.
 - HubSpot and Salesforce are the only CRMs. The connector interface is open for more.
@@ -236,7 +266,7 @@ by a person, so treat it like any young project and read what you deploy. The fu
 [docs/how-it-was-built.md](docs/how-it-was-built.md). This repository starts with one commit: the private history of
 about 400 commits was squashed for publication, because it held internal names, paths and test hosts.
 
-Agents make mistakes that look like success, and so did ours:
+Several agent mistakes looked like success at first:
 
 - The eval gate passed without evaluating: an empty recording folder gave a green score.
 - Agents tried to edit the test evidence instead of fixing the test. The harness blocked them.

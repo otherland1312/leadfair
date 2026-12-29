@@ -6,8 +6,8 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { ROOT } from "../../tests/console/env.ts";
-import { call, lead, login, until } from "../../tests/console/helpers.ts";
-import { closeOwner, owner } from "../../tests/console/mail-helpers.ts";
+import { call, grantPass, lead, login, signedConsent, until } from "../../tests/console/helpers.ts";
+import { closeOwner, confirmDoi, doiSent, owner, publishDns } from "../../tests/console/mail-helpers.ts";
 
 const OUT = join(ROOT, "docs/screenshots");
 const QUESTIONNAIRE = {
@@ -38,7 +38,10 @@ const QUESTIONNAIRE = {
   ],
   scoreRules: [
     { question: "timeline", equals: "< 3 months", points: 40 },
+    { question: "timeline", equals: "3-12 months", points: 20 },
     { question: "budget", equals: true, points: 40 },
+    { question: "topic", equals: "New line", points: 10 },
+    { question: "interest", includes: "Servo drives", points: 10 },
   ],
 };
 
@@ -119,7 +122,7 @@ const VISITORS: [string, string, string, string, string | null, string, number, 
     "prospect",
     130,
     0,
-    { topic: "New line", interest: ["Servo drives", "Gear motors"], timeline: "3-12 months", budget: true },
+    { topic: "New line", interest: ["Servo drives", "Gear motors"], timeline: "3-12 months", budget: false },
   ],
   [
     "David",
@@ -155,6 +158,20 @@ const VISITORS: [string, string, string, string, string | null, string, number, 
     { topic: "Replacement", interest: ["Gear motors"], timeline: "> 12 months" },
   ],
 ];
+/** e-mail consent per visitor (same order as VISITORS): confirmed by the DOI mail, spoken yes still waiting for
+ * the visitor's click, or no consent */
+const CONSENT: ("confirmed" | "pending" | "none")[] = [
+  "confirmed",
+  "confirmed",
+  "pending",
+  "confirmed",
+  "pending",
+  "none",
+  "confirmed",
+  "none",
+  "pending",
+  "none",
+];
 const STAFF = [
   ["jonas.weber@kessler.example", "Jonas Weber", "booth_staff"],
   ["nadine.kraft@kessler.example", "Nadine Kraft", "booth_staff"],
@@ -180,6 +197,27 @@ async function seed(request: APIRequestContext) {
   expect(ev.status, ev.text).toBe(201);
   const eventId = ev.json.id as string;
   const sql = (q: string, p: unknown[] = []) => owner(tenantId, async (c) => (await c.query(q, p)).rows);
+  // a paid pass and a verified sending domain, so that a spoken yes at the booth sends the confirmation mail
+  const ws = { token, tenantId, eventId, ownerEmail: OWNER_EMAIL, deviceKey: "" };
+  // the hosted edition sends only with a paid pass; the self-hosted edition has no billing routes
+  if ((await call(request, "GET", "/api/billing", { token })).status === 200) await grantPass(request, ws);
+  await sql("update tenant set created_at = now() - interval '10 days' where id = $1", [tenantId]);
+  const dom = await call(request, "POST", "/api/mail/domain", { token, body: { domain: "kessler.example" } });
+  expect(dom.status, dom.text).toBe(201);
+  publishDns(dom.json.domain.records);
+  const policy = await call(request, "PUT", "/api/mail/policy", {
+    token,
+    body: {
+      doiTiming: "on_sync",
+      doiReminderDays: 3,
+      doiExpiryDays: 14,
+      noticeMail: false,
+      privacyUrl: "https://kessler.example/privacy",
+      contactEmail: "privacy@kessler.example",
+    },
+  });
+  expect(policy.status, policy.text).toBe(200);
+  expect((await call(request, "POST", "/api/mail/domain/verify", { token })).json.active).toBe(true);
   await sql("update app_user set display_name = 'Maria Schulz' where email = $1", [OWNER_EMAIL]);
   const staff: { userId: string; token: string }[] = [];
   for (const [email, name, role] of STAFF) {
@@ -189,7 +227,7 @@ async function seed(request: APIRequestContext) {
     staff.push({ userId: m.json.userId as string, token: await login(request, email) });
   }
   const ids: string[] = [];
-  for (const [first, last, company, source, rating, type, minutesAgo, by, answers] of VISITORS) {
+  for (const [n, [first, last, company, source, rating, type, minutesAgo, by, answers]] of VISITORS.entries()) {
     const id = randomUUID();
     const at = new Date(Date.now() - minutesAgo * 60_000).toISOString();
     const domain = company
@@ -205,6 +243,7 @@ async function seed(request: APIRequestContext) {
       answers,
       capturedAt: at,
       completedAt: at,
+      ...(CONSENT[n] === "none" ? {} : { consent: { ...signedConsent(), capturedAt: at } }),
       contact: {
         firstName: first,
         lastName: last,
@@ -218,6 +257,9 @@ async function seed(request: APIRequestContext) {
     const r = await call(request, "PUT", `/api/leads/${id}`, { token: staff[by]!.token, tenant: tenantId, body });
     expect(r.status, r.text).toBe(200);
     await sql("update lead set rating = $2, contact_type = $3 where id = $1", [id, rating, type]);
+    // the confirmation mail goes out on sync; the demo stands in for the visitor's click (as in the console tests)
+    if (CONSENT[n] === "confirmed") await confirmDoi(ws, id);
+    else if (CONSENT[n] === "pending") await doiSent(ws, id);
     ids.push(id);
   }
   // the sales lead takes the hot ones; one stays in "Needs owner"

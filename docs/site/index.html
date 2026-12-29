@@ -32,8 +32,10 @@
     <nav aria-label="Sections">
       <ul>
         <li><a href="#screens">Screens</a></li>
-        <li><a href="#lessons">Lessons</a></li>
+        <li><a href="#context">Where it works</a></li>
+        <li><a href="#today">What it does</a></li>
         <li><a href="#get">Get it</a></li>
+        <li><a href="#lessons">Lessons</a></li>
         <li><a href="https://github.com/otherland223/leadfair">GitHub</a></li>
       </ul>
     </nav>
@@ -48,6 +50,9 @@
     <h1 id="title">From the booth to your CRM, one clean lead per conversation.</h1>
     <p class="lede">Scan a badge or business card at the booth, even offline, ask your questions, and get one consented
       lead in HubSpot or Salesforce.</p>
+    <p class="status"><strong>Status:</strong> v0.1.0, not yet used at a real fair. Runs on your own server with
+      Android phones (iOS is not built yet). Leads go to HubSpot or Salesforce (so far tested only against simulators
+      of both) or out as CSV and Excel. A hosted service is planned.</p>
     <p class="actions">
       <a class="button" href="https://github.com/otherland223/leadfair#readme">Read the README</a>
       <a class="button quiet" href="#get">Try it on your machine</a>
@@ -73,14 +78,6 @@
       <img src="screenshots/phone-screens-light.png" width="1352" height="693" loading="lazy" alt="Four screenshots of the phone app: quick scan of a business card, the lead form with rating and questions as chips, the consent screen that the visitor reads and ticks, and the lead list while the phone is offline.">
     </picture>
     </div>
-    <figcaption>
-      <ol class="steps">
-        <li><strong>Quick scan.</strong> The camera stays open for the next card.</li>
-        <li><strong>Lead form.</strong> Rating and questions as chips.</li>
-        <li><strong>Consent.</strong> The visitor reads and ticks it on the phone.</li>
-        <li><strong>Offline.</strong> Every lead shows where it is.</li>
-      </ol>
-    </figcaption>
   </figure>
 
   <figure class="shot console">
@@ -94,12 +91,91 @@
     <a href="https://github.com/otherland223/leadfair/tree/main/docs/screenshots">More screens</a></p>
 </section>
 
+<section id="context" class="section wrap" aria-labelledby="context-title">
+  <p class="eyebrow">Where it works</p>
+  <h2 id="context-title">From the hall to the CRM, and to the visitor&#39;s inbox</h2>
+  <p class="intro">Paper lists, apps that stop without the hall Wi-Fi, a CRM import days later and consent nobody can
+    prove: that is lead capture at many fairs. With leadfair the phone keeps each lead until it has a connection, and
+    the server hands it to the CRM once.</p>
+
+  <figure class="shot context-fig">
+    <picture>
+      <source media="(max-width: 700px)" srcset="img/context-narrow.svg">
+      <img src="img/context.svg" width="800" height="456" alt="Where leadfair works: at the fair, the servers and services, and back at the company. Numbers 1 to 7 mark the stories in the list below." aria-describedby="context-desc">
+    </picture>
+    <details class="describe">
+      <summary>Describe the picture</summary>
+      <div id="context-desc">
+        <p>The picture has three areas and the visitor&#39;s inbox.</p>
+        <ul>
+          <li><strong>At the fair</strong>, where the hall often has no signal: the booth staff member who scans
+            (marker 1), the consent on the phone (marker 2), the visitor with a badge or business card, the leadfair
+            app on an Android phone, which works offline and syncs later, and a colleague who gets a push and comes
+            over (marker 3).</li>
+          <li><strong>Servers and services</strong>: the leadfair server (API, sync, job worker and a Postgres
+            database, one container that you host yourself), and the services it calls: an LLM gateway that reads
+            cards through an EU route, a push service (Firebase), Microsoft Teams and mail from your own domain.</li>
+          <li><strong>Back at the company</strong>: the web console where marketing and sales see the hottest leads
+            first and check the fields the AI read (marker 4), HubSpot or Salesforce with one record per person
+            (marker 5), the account owner, who hears that a key account is at the booth (marker 6), and the sales
+            channel in Teams with booth news as cards.</li>
+          <li><strong>The visitor&#39;s inbox</strong> with the mail to confirm consent, and follow-up mail after that
+            (marker 7).</li>
+        </ul>
+      </div>
+    </details>
+  </figure>
+
+  <p class="stories-intro">The numbers are these stories. Each links to the full story with its tests.</p>
+  <ol class="stories">
+    <li><span><a href="requirements/leadfair/docs/requirements/stories.sdoc.html#US-207">Booth staff scan a badge or a business card and ask their questions, also in a hall with no signal.</a></span></li>
+    <li><span><a href="requirements/leadfair/docs/requirements/stories.sdoc.html#US-231">The visitor reads in large text, in English or German, what they agree to, and nothing is ticked in advance.</a></span></li>
+    <li><span><a href="requirements/leadfair/docs/requirements/stories.sdoc.html#US-241">When the visitor needs a specialist, one tap sends a colleague a push to come to the booth.</a></span></li>
+    <li><span><a href="requirements/leadfair/docs/requirements/stories.sdoc.html#US-301">The next morning, sales sees the hottest leads first</a> and
+      <a href="requirements/leadfair/docs/requirements/stories.sdoc.html#US-302">checks the fields the AI was unsure about, with the card image beside them.</a></span></li>
+    <li><span><a href="requirements/leadfair/docs/requirements/stories.sdoc.html#US-208b">Each person arrives in HubSpot or Salesforce once, as one contact with one activity per conversation, and data already in the CRM is never overwritten.</a></span></li>
+    <li><span><a href="requirements/leadfair/docs/requirements/stories.sdoc.html#US-229">The sales rep who owns a key account hears within minutes that someone from that account is at the booth.</a></span></li>
+    <li><span><a href="requirements/leadfair/docs/requirements/stories.sdoc.html#US-235">The visitor gets one short mail from the company&#39;s own domain to confirm their consent, and follow-up mail only after that.</a></span></li>
+  </ol>
+</section>
+
+<section id="today" class="section wrap" aria-labelledby="today-title">
+  <p class="eyebrow">What it does today</p>
+  <h2 id="today-title">What makes it different</h2>
+  <ul class="diff">
+    <li><strong>Works in a dead hall:</strong> scanning and questions need no signal, and leads sync later by
+      themselves.</li>
+    <li><strong>Two colleagues, one visitor:</strong> both talks kept, one CRM contact.</li>
+    <li><strong>Consent you can prove:</strong> spoken or ticked at the booth, confirmed by mail, and stored with the
+      exact text the visitor saw.</li>
+    <li><strong>AI reads, people confirm:</strong> nothing the AI filled in reaches the CRM unchecked, and leadfair
+      also runs without an LLM.</li>
+    <li><strong>No licence gate:</strong> every feature free when you run it yourself, under the AGPL.</li>
+  </ul>
+  <p class="more-links"><a href="https://github.com/otherland223/leadfair#what-it-does-today">All features in the
+    README</a> <a href="requirements/leadfair/docs/requirements/stories.sdoc.html">All user stories with their
+    tests</a></p>
+</section>
+
+<section id="get" class="section wrap" aria-labelledby="get-title">
+  <p class="eyebrow">How to get it</p>
+  <h2 id="get-title">Try it</h2>
+  <p>With Node 26, pnpm 12 and Docker:</p>
+  <pre tabindex="0" role="region" aria-label="Commands to install and start leadfair"><code>git clone https://github.com/otherland223/leadfair.git &amp;&amp; cd leadfair
+pnpm install &amp;&amp; cp .env.example .env &amp;&amp; pnpm setup:env
+pnpm db:up &amp;&amp; pnpm db:setup &amp;&amp; pnpm start</code></pre>
+  <p>Then open <code>http://localhost:8787/console</code> as <code>owner@demo.test</code>. The phone app, self-hosting,
+    the <a href="https://github.com/otherland223/leadfair#limits">limits</a> and the
+    <a href="https://github.com/otherland223/leadfair#roadmap">roadmap</a> are in the
+    <a href="https://github.com/otherland223/leadfair#readme">README</a>.</p>
+</section>
+
 <section id="lessons" class="band" aria-labelledby="lessons-title">
   <div class="wrap">
     <p class="eyebrow">How it was built</p>
     <h2 id="lessons-title">What we learned building it with agents</h2>
-    <p class="intro">Coding agents (Claude) built leadfair in about ten days, directed by one person. Agents make
-      mistakes that look like success, and so did ours.</p>
+    <p class="intro">Coding agents (Claude) built leadfair in about ten days, directed by one person. Several agent
+      mistakes looked like success at first.</p>
 
     <div class="lessons">
       <blockquote>
@@ -130,19 +206,6 @@
     <p class="more"><a href="https://github.com/otherland223/leadfair/blob/main/docs/how-it-was-built.md">The full
       story, with cost and every incident</a></p>
   </div>
-</section>
-
-<section id="get" class="section wrap" aria-labelledby="get-title">
-  <p class="eyebrow">How to get it</p>
-  <h2 id="get-title">Try it</h2>
-  <p>With Node 26, pnpm 12 and Docker:</p>
-  <pre tabindex="0" role="region" aria-label="Commands to install and start leadfair"><code>git clone https://github.com/otherland223/leadfair.git &amp;&amp; cd leadfair
-pnpm install &amp;&amp; cp .env.example .env &amp;&amp; pnpm setup:env
-pnpm db:up &amp;&amp; pnpm db:setup &amp;&amp; pnpm start</code></pre>
-  <p>Then open <code>http://localhost:8787/console</code> as <code>owner@demo.test</code>. The phone app, self-hosting,
-    the <a href="https://github.com/otherland223/leadfair#limits">limits</a> and the
-    <a href="https://github.com/otherland223/leadfair#roadmap">roadmap</a> are in the
-    <a href="https://github.com/otherland223/leadfair#readme">README</a>.</p>
 </section>
 
 </main>
