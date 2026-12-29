@@ -3,42 +3,17 @@
 **Trade-fair lead capture that works offline. Scan a badge or business card at the booth, ask your questions, and get
 one clean, consented lead in HubSpot or Salesforce.**
 
-[![Tests](https://github.com/otherland1312/leadfair/actions/workflows/tests.yml/badge.svg)](https://github.com/otherland1312/leadfair/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/otherland1312/leadfair)](https://github.com/otherland1312/leadfair/releases)
-[![Requirements](https://img.shields.io/badge/requirements-StrictDoc-2f6fb7)](https://otherland1312.github.io/leadfair/requirements/)
+[![Tests](https://github.com/otherland223/leadfair/actions/workflows/tests.yml/badge.svg)](https://github.com/otherland223/leadfair/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/otherland223/leadfair)](https://github.com/otherland223/leadfair/releases)
+[![Requirements](https://img.shields.io/badge/requirements-StrictDoc-2f6fb7)](https://otherland223.github.io/leadfair/requirements/)
 [![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
-<p align="center">
-<img src="docs/screenshots/capture-demo.gif" width="300" alt="A screen recording of the phone app: a business card is captured by itself, the lead opens, and the questions are answered with chips.">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-screens-dark.png">
+  <img src="docs/screenshots/phone-screens-light.png" alt="Four screens of the phone app: quick scan of a business card, the lead form with rating and questions as chips, the consent screen that the visitor reads and ticks, and the lead list while the phone is offline.">
+</picture>
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-capture-dark.png">
-  <img src="docs/screenshots/phone-capture-light.png" alt="The phone camera screen: a business card was captured by itself, and a toast says who was captured, with an undo link.">
-</picture>
-<br><b>Capture.</b> Hold the card flat and the phone takes it by itself. The questions can wait.
-</td>
-<td width="33%" valign="top">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-consent-dark.png">
-  <img src="docs/screenshots/phone-consent-light.png" alt="The consent screen the visitor sees: a ticked box for information by e-mail, the note that it can be withdrawn at any time, and a link to the privacy notice.">
-</picture>
-<br><b>Consent.</b> The visitor ticks or says yes in their language. Mail waits for the double opt-in.
-</td>
-<td width="33%" valign="top">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/console-lead-dark.png">
-  <img src="docs/screenshots/console-lead-light.png" alt="The console page of one lead: contact fields, questionnaire answers and the follow-up card.">
-</picture>
-<br><b>Follow-up.</b> Next morning the lead is in the console and the CRM, with its answers.
-</td>
-</tr>
-</table>
-
-<sub>Real screens of the Android app (on an emulator) and the console, with fictional demo data. More screens:
+<sub>Real screens of the Android app on an emulator, with fictional demo data. More screens, the console included:
 [docs/screenshots](docs/screenshots).</sub>
 
 ## Try it
@@ -46,7 +21,7 @@ one clean, consented lead in HubSpot or Salesforce.**
 You need Node 26, pnpm 12 (`corepack enable`) and Docker.
 
 ```bash
-git clone https://github.com/otherland1312/leadfair.git && cd leadfair
+git clone https://github.com/otherland223/leadfair.git && cd leadfair
 pnpm install
 cp .env.example .env && pnpm setup:env   # fills every secret in .env with a generated value
 pnpm db:up                               # Postgres 17 in Docker on port 55432
@@ -238,7 +213,7 @@ and the worker. Phones never read base tables: PowerSync reads a projection with
 Writes from the phone go through the API, which checks the session, the event and the row-level security for each
 change. More in [docs/architecture.md](docs/architecture.md), the decisions in [docs/adr](docs/adr) and the component
 specs in [docs/spec](docs/spec).
-Every module down to single units, with its requirements and integration tests: [architecture pages](https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/architecture.sdoc.html).
+Every module down to single units, with its requirements and integration tests: [architecture pages](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/architecture.sdoc.html).
 
 | | |
 |---|---|
@@ -256,7 +231,7 @@ Every module down to single units, with its requirements and integration tests: 
 | `packages/*` | shared, platform-free logic: domain schemas, sync contract, policy, LLM gateway, extraction, badges |
 | `connectors/*` | HubSpot and Salesforce connectors with in-repo simulators. How to add one: [connectors/README.md](connectors/README.md) |
 | `eval/` | card-reading evaluation: synthetic datasets, recorded model answers, thresholds ([eval/README.md](eval/README.md)) |
-| `docs/requirements` | requirements, test cases, user stories and decisions in StrictDoc ([web pages](https://otherland1312.github.io/leadfair/requirements/)) |
+| `docs/requirements` | requirements, test cases, user stories and decisions in StrictDoc ([web pages](https://otherland223.github.io/leadfair/requirements/)) |
 
 ## Self-hosted or hosted
 
@@ -264,8 +239,8 @@ The code is under the [GNU AGPL-3.0](LICENSE). You can run it yourself, change i
 self-hosted edition (`EDITION=selfhosted`, the default) has no licence gate: every feature works without a payment.
 If you offer a changed version to others over a network, the AGPL asks you to publish your changes.
 
-The author offers a hosted service (EU hosting, updates, support) and a commercial licence for companies that cannot
-use the AGPL. Billing with Stripe, seats and event passes are only active in the hosted edition (`EDITION=hosted`).
+A hosted service (EU hosting, updates, support) is planned. The author offers a commercial licence for companies that
+cannot use the AGPL. Billing with Stripe, seats and event passes are only active in the hosted edition (`EDITION=hosted`).
 
 ## Tests
 
@@ -295,7 +270,8 @@ Coding agents (Claude) wrote the requirements and the architecture, built the pa
 other's work for correctness, security and usability before a merge. One person set goals, took the product decisions,
 tested the app on a real phone and approved merges, in about ten days. The code was reviewed by agents, not line by line
 by a person, so treat it like any young project and read what you deploy. Process, cost and incidents:
-[docs/how-it-was-built.md](docs/how-it-was-built.md).
+[docs/how-it-was-built.md](docs/how-it-was-built.md). This repository starts with one commit: the private history of
+about 400 commits was squashed for publication, because it held internal names, paths and test hosts.
 
 ## Contributing and security
 
@@ -310,140 +286,140 @@ licence is available on request.
 
 <!-- Requirement links: rendered StrictDoc pages. -->
 
-[REQ-F-009]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-009
-[REQ-F-025]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-025
-[REQ-F-063]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-063
-[REQ-F-080]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-080
-[REQ-F-081]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-081
-[REQ-F-082]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-082
-[REQ-F-098]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-098
-[REQ-F-099]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-099
-[REQ-NF-005]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-005
-[REQ-NF-014]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-014
-[REQ-NF-041]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-041
-[REQ-NF-043]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-043
-[REQ-NF-065]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-065
-[REQ-NF-072]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-072
-[US-101]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-101
-[US-102]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-102
-[US-104]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-104
-[US-110]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-110
-[US-111]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-111
-[US-112]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-112
-[US-112b]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-112b
-[US-112c]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-112c
-[US-113]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-113
-[US-114]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-114
-[US-115]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-115
-[US-116]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-116
-[US-116b]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-116b
-[US-117]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-117
-[US-118]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-118
-[US-119]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-119
-[US-121]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-121
-[US-122]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-122
-[US-123]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-123
-[US-124]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-124
-[US-125]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-125
-[US-131]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-131
-[US-132]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-132
-[US-201]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-201
-[US-202]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-202
-[US-202b]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-202b
-[US-203]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-203
-[US-203b]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-203b
-[US-204]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-204
-[US-205]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-205
-[US-205b]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-205b
-[US-206]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-206
-[US-207]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-207
-[US-208]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-208
-[US-208b]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-208b
-[US-209]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-209
-[US-210]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-210
-[US-210a]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-210a
-[US-211]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-211
-[US-212]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-212
-[US-213]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-213
-[US-214]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-214
-[US-215]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-215
-[US-216]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-216
-[US-217]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-217
-[US-218]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-218
-[US-219]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-219
-[US-221]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-221
-[US-221b]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-221b
-[US-222]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-222
-[US-223]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-223
-[US-224]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-224
-[US-225]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-225
-[US-226]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-226
-[US-227]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-227
-[US-229]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-229
-[US-230]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-230
-[US-231]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-231
-[US-232]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-232
-[US-234]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-234
-[US-235]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-235
-[US-236]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-236
-[US-241]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-241
-[US-242]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-242
-[US-243]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-243
-[US-244]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-244
-[US-246]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-246
-[US-247]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-247
-[US-248]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-248
-[US-249]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-249
-[US-260]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-260
-[US-261]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-261
-[US-262]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-262
-[US-263]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-263
-[US-301]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-301
-[US-302]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-302
-[US-303]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-303
-[US-311]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-311
-[US-312]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-312
-[US-313]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-313
-[US-314]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-314
-[US-315]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-315
-[US-316]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-316
-[US-317]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-317
-[US-318]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-318
-[US-331]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-331
-[US-332]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-332
-[US-334]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-334
-[US-335]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-335
-[US-336]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-336
-[US-337]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-337
-[US-338]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-338
-[US-341]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-341
-[US-342]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-342
-[US-343]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-343
-[US-344]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-344
-[US-346]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-346
-[US-351]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-351
-[US-352]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-352
-[US-353]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-353
-[US-355]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-355
-[US-356]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-356
-[US-357]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-357
-[US-361]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-361
-[US-362]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-362
-[US-363]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-363
-[US-401]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-401
-[US-402]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-402
-[US-403]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-403
-[US-404]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-404
-[US-405]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-405
-[US-406]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-406
-[US-411]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-411
-[US-412]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-412
-[US-413]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-413
-[US-414]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-414
-[US-415]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-415
-[US-416]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-416
-[US-417]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-417
-[US-421]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-421
-[US-501]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-501
-[US-502]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-502
-[US-503]: https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-503
+[REQ-F-009]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-009
+[REQ-F-025]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-025
+[REQ-F-063]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-063
+[REQ-F-080]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-080
+[REQ-F-081]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-081
+[REQ-F-082]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-082
+[REQ-F-098]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-098
+[REQ-F-099]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-F-099
+[REQ-NF-005]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-005
+[REQ-NF-014]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-014
+[REQ-NF-041]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-041
+[REQ-NF-043]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-043
+[REQ-NF-065]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-065
+[REQ-NF-072]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/requirements.sdoc.html#REQ-NF-072
+[US-101]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-101
+[US-102]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-102
+[US-104]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-104
+[US-110]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-110
+[US-111]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-111
+[US-112]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-112
+[US-112b]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-112b
+[US-112c]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-112c
+[US-113]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-113
+[US-114]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-114
+[US-115]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-115
+[US-116]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-116
+[US-116b]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-116b
+[US-117]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-117
+[US-118]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-118
+[US-119]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-119
+[US-121]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-121
+[US-122]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-122
+[US-123]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-123
+[US-124]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-124
+[US-125]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-125
+[US-131]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-131
+[US-132]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-132
+[US-201]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-201
+[US-202]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-202
+[US-202b]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-202b
+[US-203]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-203
+[US-203b]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-203b
+[US-204]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-204
+[US-205]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-205
+[US-205b]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-205b
+[US-206]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-206
+[US-207]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-207
+[US-208]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-208
+[US-208b]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-208b
+[US-209]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-209
+[US-210]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-210
+[US-210a]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-210a
+[US-211]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-211
+[US-212]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-212
+[US-213]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-213
+[US-214]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-214
+[US-215]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-215
+[US-216]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-216
+[US-217]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-217
+[US-218]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-218
+[US-219]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-219
+[US-221]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-221
+[US-221b]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-221b
+[US-222]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-222
+[US-223]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-223
+[US-224]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-224
+[US-225]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-225
+[US-226]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-226
+[US-227]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-227
+[US-229]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-229
+[US-230]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-230
+[US-231]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-231
+[US-232]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-232
+[US-234]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-234
+[US-235]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-235
+[US-236]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-236
+[US-241]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-241
+[US-242]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-242
+[US-243]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-243
+[US-244]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-244
+[US-246]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-246
+[US-247]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-247
+[US-248]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-248
+[US-249]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-249
+[US-260]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-260
+[US-261]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-261
+[US-262]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-262
+[US-263]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-263
+[US-301]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-301
+[US-302]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-302
+[US-303]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-303
+[US-311]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-311
+[US-312]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-312
+[US-313]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-313
+[US-314]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-314
+[US-315]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-315
+[US-316]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-316
+[US-317]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-317
+[US-318]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-318
+[US-331]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-331
+[US-332]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-332
+[US-334]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-334
+[US-335]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-335
+[US-336]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-336
+[US-337]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-337
+[US-338]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-338
+[US-341]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-341
+[US-342]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-342
+[US-343]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-343
+[US-344]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-344
+[US-346]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-346
+[US-351]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-351
+[US-352]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-352
+[US-353]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-353
+[US-355]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-355
+[US-356]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-356
+[US-357]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-357
+[US-361]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-361
+[US-362]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-362
+[US-363]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-363
+[US-401]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-401
+[US-402]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-402
+[US-403]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-403
+[US-404]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-404
+[US-405]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-405
+[US-406]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-406
+[US-411]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-411
+[US-412]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-412
+[US-413]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-413
+[US-414]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-414
+[US-415]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-415
+[US-416]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-416
+[US-417]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-417
+[US-421]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-421
+[US-501]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-501
+[US-502]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-502
+[US-503]: https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/stories.sdoc.html#US-503

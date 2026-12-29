@@ -12,12 +12,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { readModel, type ArchElement, type ArchModel } from "./arch-model.ts";
 
-/** Neutral ink colours of packages/design-tokens/tokens.json. Every text has its own fill behind it. */
+/** The element in focus is pale yellow with a thick border, its neighbours grey, groups and outside systems dashed. Every text has its own fill behind it. */
 export const CLASS_DEFS = [
-  "classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF",
-  "classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E",
-  "classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641",
-  "classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C",
+  "classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000",
+  "classDef other fill:#F5F7F9,stroke:#56616C,color:#000000",
+  "classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000",
+  "classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333",
 ];
 /** At most this many neighbours on one side; the rest are one "N more" box. */
 export const MAX_SIDE = 7;

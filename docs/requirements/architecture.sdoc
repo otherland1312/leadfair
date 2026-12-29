@@ -213,10 +213,10 @@ CONTEXT: >>>
      JOB --> x9
      JOB --> x10
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The subsystems of LeadFair and the systems outside LeadFair (dashed) that each of them talks to. The page of a subsystem shows the interfaces between the subsystems.
@@ -283,10 +283,10 @@ CONTEXT: >>>
      APP_CONSENT --> SYNC
      APP_PUSH --> JOB
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -325,10 +325,10 @@ CONTEXT: >>>
      SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
      APP_SHELL -->|"sign-in links, join<br>codes and session redeem<br>under /api/auth"| API_IAM
      APP_SHELL -->|"the PowerSync token (GET<br>/api/sync/token) and the<br>sync stream"| SYNC_READ
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-API-IAM], [LINK: ARCH-IF-SYNC-READ].
@@ -487,10 +487,10 @@ CONTEXT: >>>
      APP_CORE["Device logic<br>(capture-core)<br>ARCH-APP-CORE"]:::other
      APP_CAPTURE -->|"the native camera view,<br>card crop and on-device<br>OCR"| APP_CARD
      APP_CAPTURE -->|"CaptureFlow, the lead<br>repository and the<br>quick-scan loop"| APP_CORE
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-APP-CARD], [LINK: ARCH-IF-APP-CORE].
@@ -607,10 +607,10 @@ CONTEXT: >>>
      APP_CARD["Native card capture<br>module<br>ARCH-APP-CARD"]:::focus
      APP_CAPTURE["Capture screens<br>ARCH-APP-CAPTURE"]:::other
      APP_CAPTURE -->|"the native camera view,<br>card crop and on-device<br>OCR"| APP_CARD
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-APP-CARD]. **Used by:** [LINK: ARCH-APP-CAPTURE].
@@ -776,10 +776,10 @@ CONTEXT: >>>
      APP_CORE -->|"POST /api/extract with<br>the OCR text and the<br>card image"| API_CAPTURE
      APP_CORE -->|"POST /api/sync/mutations<br>with per-field patches<br>and HLC stamps"| SYNC_WRITE
      APP_CORE -->|"the rows the sync rules<br>deliver to the device"| SYNC_READ
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-APP-CORE]. **Used by:** [LINK: ARCH-APP-CAPTURE], [LINK: ARCH-APP-CONV], [LINK: ARCH-APP-CONSENT], [LINK: ARCH-APP-DAY]. **Uses:** [LINK: ARCH-IF-API-CAPTURE], [LINK: ARCH-IF-SYNC-WRITE], [LINK: ARCH-IF-SYNC-READ].
@@ -1019,10 +1019,10 @@ CONTEXT: >>>
      APP_CONV -->|"LeadRepo and NoteRepo<br>writes, hand-over and<br>help rows"| APP_CORE
      APP_CONV -->|"the online person lookup<br>and the team members<br>(POST ..."| SYNC_WRITE
      APP_CONV -->|"the team view and the<br>note log of colleagues"| SYNC_READ
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-APP-CORE], [LINK: ARCH-IF-SYNC-WRITE], [LINK: ARCH-IF-SYNC-READ].
@@ -1218,10 +1218,10 @@ CONTEXT: >>>
      SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
      APP_CONSENT -->|"the consent patch on the<br>lead"| APP_CORE
      APP_CONSENT -->|"the published consent<br>texts (consent_texts<br>bucket)"| SYNC_READ
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-APP-CORE], [LINK: ARCH-IF-SYNC-READ].
@@ -1329,10 +1329,10 @@ CONTEXT: >>>
      APP_DAY["Lead list and booth day<br>ARCH-APP-DAY"]:::focus
      APP_CORE["Device logic<br>(capture-core)<br>ARCH-APP-CORE"]:::other
      APP_DAY -->|"the status model, the<br>lead repository and<br>tombstones"| APP_CORE
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-APP-CORE].
@@ -1475,10 +1475,10 @@ CONTEXT: >>>
      API_OFFICE["Back office<br>ARCH-API-OFFICE"]:::other
      APP_UI -->|"the design tokens<br>package<br>(packages/design-tokens)"| CON_UI
      APP_UI -->|"the synced event logo<br>and member photos"| API_OFFICE
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-CON-UI], [LINK: ARCH-IF-API-OFFICE].
@@ -1595,10 +1595,10 @@ CONTEXT: >>>
      APP_PUSH["Push on the phone<br>ARCH-APP-PUSH"]:::focus
      JOB_PUSH["Remote push<br>ARCH-JOB-PUSH"]:::other
      APP_PUSH -->|"push token registration<br>and switches under<br>/api/push"| JOB_PUSH
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-JOB-PUSH].
@@ -1687,10 +1687,10 @@ CONTEXT: >>>
      CON_SETUP --> JOB
      CON_ADMIN --> DATA
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -1727,10 +1727,10 @@ CONTEXT: >>>
      API_IAM["Identity and access<br>ARCH-API-IAM"]:::other
      CON_SHELL -->|"the console host under<br>/console"| API_HTTP
      CON_SHELL -->|"sign-in, GET /api/me and<br>the workspace list"| API_IAM
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-API-HTTP], [LINK: ARCH-IF-API-IAM].
@@ -1818,10 +1818,10 @@ CONTEXT: >>>
      CON_SETUP -->|"CRM connect, discovery,<br>mapping and dry-run"| CRM_API
      CON_SETUP -->|"sending-domain setup"| JOB_MAIL
      CON_SETUP -->|"Teams channel setup"| JOB_TEAMS
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-API-OFFICE], [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-JOB-MAIL], [LINK: ARCH-IF-JOB-TEAMS].
@@ -1997,10 +1997,10 @@ CONTEXT: >>>
      CON_OFFICE -->|"grid, lead, delete,<br>analytics, report and<br>export routes"| API_OFFICE
      CON_OFFICE -->|"the CRM error queue and<br>the review decisions"| CRM_API
      CON_OFFICE -->|"the follow-up draft"| AI_DRAFTS
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-API-OFFICE], [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-AI-DRAFTS].
@@ -2170,10 +2170,10 @@ CONTEXT: >>>
      CON_ADMIN -->|"webhook subscriptions<br>and the delivery log"| API_PUB
      CON_ADMIN -->|"catalogue, checkout and<br>seats"| API_BILL
      CON_ADMIN -->|"notices, retention,<br>access and erasure"| DATA_PRIV
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-API-IAM], [LINK: ARCH-IF-API-PUB], [LINK: ARCH-IF-API-BILL], [LINK: ARCH-IF-DATA-PRIV].
@@ -2298,10 +2298,10 @@ CONTEXT: >>>
      CON_UI["Console UI kit and<br>design system<br>ARCH-CON-UI"]:::focus
      APP_UI["Phone UI kit, language<br>and branding<br>ARCH-APP-UI"]:::other
      APP_UI -->|"the design tokens<br>package<br>(packages/design-tokens)"| CON_UI
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-CON-UI]. **Used by:** [LINK: ARCH-APP-UI].
@@ -2499,10 +2499,10 @@ CONTEXT: >>>
      API_PUB --> x1
      API_BILL --> x2
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -2544,10 +2544,10 @@ CONTEXT: >>>
      OPS_DEPLOY -->|"health, readiness and<br>the console behind Caddy"| API_HTTP
      API_HTTP -->|"bearer token to<br>principal"| API_IAM
      API_HTTP -->|"the tenant-scoped pool<br>with a bounded wait"| DATA_DB
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-API-HTTP]. **Used by:** [LINK: ARCH-CON-SHELL], [LINK: ARCH-OPS-RUN], [LINK: ARCH-OPS-DEPLOY]. **Uses:** [LINK: ARCH-IF-API-IAM], [LINK: ARCH-IF-DATA-DB].
@@ -2704,10 +2704,10 @@ CONTEXT: >>>
      SYNC_READ -->|"the role and event scope<br>in the token"| API_IAM
      API_IAM -->|"sign-in and invite mails"| JOB_MAIL
      API_IAM -->|"identities, memberships,<br>sessions and keys"| DATA_DB
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-API-IAM]. **Used by:** [LINK: ARCH-APP-SHELL], [LINK: ARCH-CON-SHELL], [LINK: ARCH-CON-ADMIN], [LINK: ARCH-API-HTTP], [LINK: ARCH-API-PUB], [LINK: ARCH-SYNC-READ]. **Uses:** [LINK: ARCH-IF-JOB-MAIL], [LINK: ARCH-IF-DATA-DB].
@@ -2908,10 +2908,10 @@ CONTEXT: >>>
      API_CAPTURE -->|"server writes stamped<br>with server HLCs"| SYNC_WRITE
      API_CAPTURE -->|"the CRM owner on routing<br>and hand-over"| CRM_API
      API_CAPTURE -->|"the card pipeline on the<br>fast path"| AI_EXTRACT
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-API-CAPTURE]. **Used by:** [LINK: ARCH-APP-CORE]. **Uses:** [LINK: ARCH-IF-SYNC-WRITE], [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-AI-EXTRACT].
@@ -3112,10 +3112,10 @@ CONTEXT: >>>
      API_BADGE -->|"badge lookups queued by<br>the upload"| SYNC_WRITE
      API_BADGE -->|"the egress guard and the<br>sealed provider<br>credentials"| DATA_SEC
      API_BADGE --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-SYNC-WRITE], [LINK: ARCH-IF-DATA-SEC]. **Outside systems:** pretix.
@@ -3266,10 +3266,10 @@ CONTEXT: >>>
      API_OFFICE -->|"branding and photos<br>projected to the phones"| SYNC_READ
      API_OFFICE -->|"the CRM view, delete<br>cases and CRM state per<br>lead"| CRM_API
      API_OFFICE -->|"tenant-scoped reads and<br>commands"| DATA_DB
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-API-OFFICE]. **Used by:** [LINK: ARCH-APP-UI], [LINK: ARCH-CON-SETUP], [LINK: ARCH-CON-OFFICE]. **Uses:** [LINK: ARCH-IF-SYNC-READ], [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-DATA-DB].
@@ -3541,10 +3541,10 @@ CONTEXT: >>>
      API_PUB -->|"webhook delivery and<br>export jobs"| JOB_RUN
      API_PUB -->|"the egress guard for<br>subscriber URLs"| DATA_SEC
      API_PUB --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-API-PUB]. **Used by:** [LINK: ARCH-CON-ADMIN], [LINK: ARCH-DATA-PRIV]. **Uses:** [LINK: ARCH-IF-API-IAM], [LINK: ARCH-IF-JOB-RUN], [LINK: ARCH-IF-DATA-SEC]. **Outside systems:** Webhook endpoints of customers.
@@ -3776,10 +3776,10 @@ CONTEXT: >>>
      CON_ADMIN -->|"catalogue, checkout and<br>seats"| API_BILL
      API_BILL -->|"the licence gate before<br>a CRM push and the<br>backfill after purchase"| CRM_API
      API_BILL --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-API-BILL]. **Used by:** [LINK: ARCH-CON-ADMIN]. **Uses:** [LINK: ARCH-IF-CRM-API]. **Outside systems:** Stripe.
@@ -3934,10 +3934,10 @@ CONTEXT: >>>
      SYNC_READ --> DATA
      SYNC_READ --> x0
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -3977,10 +3977,10 @@ CONTEXT: >>>
      SYNC_CORE["Sync contract<br>(sync-core)<br>ARCH-SYNC-CORE"]:::focus
      SYNC_WRITE["Write path<br>ARCH-SYNC-WRITE"]:::other
      SYNC_WRITE -->|"merge() and the wire<br>schemas"| SYNC_CORE
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-SYNC-CORE]. **Used by:** [LINK: ARCH-SYNC-WRITE].
@@ -4130,10 +4130,10 @@ CONTEXT: >>>
      SYNC_WRITE -->|"extraction backfill,<br>badge lookup, CRM push<br>and account match jobs"| JOB_RUN
      SYNC_WRITE -->|"the signal emit hook"| JOB_SIGNAL
      SYNC_WRITE -->|"one tenant-scoped<br>transaction per batch<br>under RLS"| DATA_DB
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-SYNC-WRITE]. **Used by:** [LINK: ARCH-APP-CORE], [LINK: ARCH-APP-CONV], [LINK: ARCH-API-CAPTURE], [LINK: ARCH-API-BADGE]. **Uses:** [LINK: ARCH-IF-SYNC-CORE], [LINK: ARCH-IF-JOB-RUN], [LINK: ARCH-IF-JOB-SIGNAL], [LINK: ARCH-IF-DATA-DB].
@@ -4331,10 +4331,10 @@ CONTEXT: >>>
      SYNC_READ -->|"the role and event scope<br>in the token"| API_IAM
      SYNC_READ -->|"the projection triggers<br>and the sync database<br>feed"| DATA_DB
      SYNC_READ --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-SYNC-READ]. **Used by:** [LINK: ARCH-APP-SHELL], [LINK: ARCH-APP-CORE], [LINK: ARCH-APP-CONV], [LINK: ARCH-APP-CONSENT], [LINK: ARCH-API-OFFICE], [LINK: ARCH-DATA-PRIV], [LINK: ARCH-OPS-DEPLOY]. **Uses:** [LINK: ARCH-IF-API-IAM], [LINK: ARCH-IF-DATA-DB]. **Outside systems:** PowerSync service.
@@ -4525,10 +4525,10 @@ CONTEXT: >>>
      CRM_HUBSPOT --> x0
      CRM_SF --> x1
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -4572,10 +4572,10 @@ CONTEXT: >>>
      CRM_HUBSPOT -->|"the CrmConnector seam,<br>the HTTP client and the<br>contract suite"| CRM_SDK
      CRM_SF -->|"the CrmConnector seam,<br>the HTTP client and the<br>contract suite"| CRM_SDK
      CRM_API -->|"push(), dryRun() and the<br>registry"| CRM_SDK
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-CRM-SDK]. **Used by:** [LINK: ARCH-CRM-HUBSPOT], [LINK: ARCH-CRM-SF], [LINK: ARCH-CRM-API].
@@ -4820,10 +4820,10 @@ CONTEXT: >>>
      CRM_API -->|"the HubSpot definition"| CRM_HUBSPOT
      CRM_HUBSPOT -->|"the CrmConnector seam,<br>the HTTP client and the<br>contract suite"| CRM_SDK
      CRM_HUBSPOT --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-CRM-HUBSPOT]. **Used by:** [LINK: ARCH-CRM-API]. **Uses:** [LINK: ARCH-IF-CRM-SDK]. **Outside systems:** HubSpot API.
@@ -4980,10 +4980,10 @@ CONTEXT: >>>
      CRM_API -->|"the Salesforce<br>definition"| CRM_SF
      CRM_SF -->|"the CrmConnector seam,<br>the HTTP client and the<br>contract suite"| CRM_SDK
      CRM_SF --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-CRM-SF]. **Used by:** [LINK: ARCH-CRM-API]. **Uses:** [LINK: ARCH-IF-CRM-SDK]. **Outside systems:** Salesforce API.
@@ -5157,10 +5157,10 @@ CONTEXT: >>>
      CRM_API -->|"the Salesforce<br>definition"| CRM_SF
      CRM_API -->|"the CRM push, backfill<br>and consent update jobs"| JOB_RUN
      CRM_API -->|"sealed CRM tokens"| DATA_SEC
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-CRM-API]. **Used by:** [LINK: ARCH-CON-SETUP], [LINK: ARCH-CON-OFFICE], [LINK: ARCH-API-CAPTURE], [LINK: ARCH-API-OFFICE], [LINK: ARCH-API-BILL], [LINK: ARCH-JOB-RUN], [LINK: ARCH-DATA-PRIV]. **Uses:** [LINK: ARCH-IF-CRM-SDK], [LINK: ARCH-IF-CRM-HUBSPOT], [LINK: ARCH-IF-CRM-SF], [LINK: ARCH-IF-JOB-RUN], [LINK: ARCH-IF-DATA-SEC].
@@ -5419,10 +5419,10 @@ CONTEXT: >>>
      AI_DRAFTS --> JOB
      AI_GW --> x0
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -5466,10 +5466,10 @@ CONTEXT: >>>
      AI_DRAFTS -->|"the followup.draft and<br>followup.verify tasks on<br>the EU route"| AI_GW
      EVAL_HARNESS -->|"the replay of recorded<br>model answers"| AI_GW
      AI_GW --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-AI-GW]. **Used by:** [LINK: ARCH-AI-EXTRACT], [LINK: ARCH-AI-DRAFTS], [LINK: ARCH-EVAL-HARNESS]. **Outside systems:** Anthropic models on AWS Bedrock.
@@ -5629,10 +5629,10 @@ CONTEXT: >>>
      JOB_RUN -->|"the extraction backfill"| AI_EXTRACT
      EVAL_HARNESS -->|"CardPipeline"| AI_EXTRACT
      AI_EXTRACT -->|"the card.extract.fast<br>and card.extract.slow<br>tasks"| AI_GW
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-AI-EXTRACT]. **Used by:** [LINK: ARCH-API-CAPTURE], [LINK: ARCH-JOB-RUN], [LINK: ARCH-EVAL-HARNESS]. **Uses:** [LINK: ARCH-IF-AI-GW].
@@ -5813,10 +5813,10 @@ CONTEXT: >>>
      CON_OFFICE -->|"the follow-up draft"| AI_DRAFTS
      AI_DRAFTS -->|"the followup.draft and<br>followup.verify tasks on<br>the EU route"| AI_GW
      AI_DRAFTS -->|"the marketing permission<br>the UWG guard works from"| JOB_MAIL
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-AI-DRAFTS]. **Used by:** [LINK: ARCH-CON-OFFICE]. **Uses:** [LINK: ARCH-IF-AI-GW], [LINK: ARCH-IF-JOB-MAIL].
@@ -5968,10 +5968,10 @@ CONTEXT: >>>
      JOB_PUSH --> x2
      JOB_TEAMS --> x3
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -6025,10 +6025,10 @@ CONTEXT: >>>
      JOB_RUN -->|"the CRM push and<br>backfill"| CRM_API
      JOB_RUN -->|"the extraction backfill"| AI_EXTRACT
      JOB_RUN -->|"graphile-worker queues<br>in Postgres"| DATA_DB
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-JOB-RUN]. **Used by:** [LINK: ARCH-API-PUB], [LINK: ARCH-SYNC-WRITE], [LINK: ARCH-CRM-API], [LINK: ARCH-JOB-SIGNAL]. **Uses:** [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-AI-EXTRACT], [LINK: ARCH-IF-DATA-DB].
@@ -6156,10 +6156,10 @@ CONTEXT: >>>
      JOB_FOLLOW -->|"the gated send"| JOB_MAIL
      JOB_MAIL -->|"consent records,<br>suppression list and<br>send counters"| DATA_DB
      JOB_MAIL --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-JOB-MAIL]. **Used by:** [LINK: ARCH-CON-SETUP], [LINK: ARCH-API-IAM], [LINK: ARCH-AI-DRAFTS], [LINK: ARCH-JOB-FOLLOW]. **Uses:** [LINK: ARCH-IF-DATA-DB]. **Outside systems:** SMTP relay (Amazon SES).
@@ -6307,10 +6307,10 @@ CONTEXT: >>>
      DATA_PRIV["Privacy services<br>ARCH-DATA-PRIV"]:::other
      JOB_FOLLOW -->|"the gated send"| JOB_MAIL
      JOB_FOLLOW -->|"the consent and<br>withdrawal state"| DATA_PRIV
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-JOB-MAIL], [LINK: ARCH-IF-DATA-PRIV].
@@ -6398,10 +6398,10 @@ CONTEXT: >>>
      JOB_PUSH -->|"the channel interface"| JOB_SIGNAL
      JOB_TEAMS -->|"the channel interface"| JOB_SIGNAL
      JOB_SIGNAL -->|"the dispatch jobs"| JOB_RUN
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-JOB-SIGNAL]. **Used by:** [LINK: ARCH-SYNC-WRITE], [LINK: ARCH-JOB-PUSH], [LINK: ARCH-JOB-TEAMS]. **Uses:** [LINK: ARCH-IF-JOB-RUN].
@@ -6496,10 +6496,10 @@ CONTEXT: >>>
      JOB_PUSH -->|"the channel interface"| JOB_SIGNAL
      JOB_PUSH --> x0
      JOB_PUSH --> x1
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-JOB-PUSH]. **Used by:** [LINK: ARCH-APP-PUSH]. **Uses:** [LINK: ARCH-IF-JOB-SIGNAL]. **Outside systems:** Firebase Cloud Messaging, Apple Push Notification service.
@@ -6598,10 +6598,10 @@ CONTEXT: >>>
      JOB_TEAMS -->|"the channel interface"| JOB_SIGNAL
      JOB_TEAMS -->|"the egress guard and the<br>Workflows host allowlist"| DATA_SEC
      JOB_TEAMS --> x0
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-JOB-TEAMS]. **Used by:** [LINK: ARCH-CON-SETUP]. **Uses:** [LINK: ARCH-IF-JOB-SIGNAL], [LINK: ARCH-IF-DATA-SEC]. **Outside systems:** Microsoft Teams Workflows.
@@ -6716,10 +6716,10 @@ CONTEXT: >>>
      CRM --> DATA_SEC
      JOB --> DATA_SEC
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -6772,10 +6772,10 @@ CONTEXT: >>>
      SYNC_READ -->|"the projection triggers<br>and the sync database<br>feed"| DATA_DB
      JOB_RUN -->|"graphile-worker queues<br>in Postgres"| DATA_DB
      more_in --> DATA_DB
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-DATA-DB]. **Used by:** [LINK: ARCH-API-HTTP], [LINK: ARCH-API-IAM], [LINK: ARCH-API-OFFICE], [LINK: ARCH-SYNC-WRITE], [LINK: ARCH-SYNC-READ], [LINK: ARCH-JOB-RUN], [LINK: ARCH-JOB-MAIL], [LINK: ARCH-DATA-PRIV].
@@ -6946,10 +6946,10 @@ CONTEXT: >>>
      DATA_PRIV -->|"erasure in the sync<br>database"| SYNC_READ
      DATA_PRIV -->|"erasure propagated to<br>the CRM"| CRM_API
      DATA_PRIV -->|"every personal-data<br>table"| DATA_DB
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-DATA-PRIV]. **Used by:** [LINK: ARCH-CON-ADMIN], [LINK: ARCH-JOB-FOLLOW]. **Uses:** [LINK: ARCH-IF-API-PUB], [LINK: ARCH-IF-SYNC-READ], [LINK: ARCH-IF-CRM-API], [LINK: ARCH-IF-DATA-DB].
@@ -7131,10 +7131,10 @@ CONTEXT: >>>
      API_PUB -->|"the egress guard for<br>subscriber URLs"| DATA_SEC
      CRM_API -->|"sealed CRM tokens"| DATA_SEC
      JOB_TEAMS -->|"the egress guard and the<br>Workflows host allowlist"| DATA_SEC
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Provides:** [LINK: ARCH-IF-DATA-SEC]. **Used by:** [LINK: ARCH-API-BADGE], [LINK: ARCH-API-PUB], [LINK: ARCH-CRM-API], [LINK: ARCH-JOB-TEAMS].
@@ -7257,10 +7257,10 @@ CONTEXT: >>>
      end
      EVAL_HARNESS --> AI
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -7296,10 +7296,10 @@ CONTEXT: >>>
      AI_EXTRACT["Card extraction pipeline<br>ARCH-AI-EXTRACT"]:::other
      EVAL_HARNESS -->|"the replay of recorded<br>model answers"| AI_GW
      EVAL_HARNESS -->|"CardPipeline"| AI_EXTRACT
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-AI-GW], [LINK: ARCH-IF-AI-EXTRACT].
@@ -7418,10 +7418,10 @@ CONTEXT: >>>
    <pre class="mermaid">
    flowchart LR
      EVAL_DATA["Eval datasets<br>ARCH-EVAL-DATA"]:::focus
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 No interface with other elements.
@@ -7524,10 +7524,10 @@ CONTEXT: >>>
      OPS_DEPLOY --> API
      OPS_DEPLOY --> SYNC
      class g_self group
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 The components of this subsystem, the interfaces between them, and the other subsystems they use or that use them. A dashed box is a system outside LeadFair.
@@ -7569,10 +7569,10 @@ CONTEXT: >>>
      OPS_RUN["Configuration and<br>observability<br>ARCH-OPS-RUN"]:::focus
      API_HTTP["HTTP core<br>ARCH-API-HTTP"]:::other
      OPS_RUN -->|"request and trace ids<br>per request"| API_HTTP
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-API-HTTP].
@@ -7664,10 +7664,10 @@ CONTEXT: >>>
      SYNC_READ["Read path<br>ARCH-SYNC-READ"]:::other
      OPS_DEPLOY -->|"health, readiness and<br>the console behind Caddy"| API_HTTP
      OPS_DEPLOY -->|"the PowerSync service"| SYNC_READ
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 **Uses:** [LINK: ARCH-IF-API-HTTP], [LINK: ARCH-IF-SYNC-READ].
@@ -7769,10 +7769,10 @@ CONTEXT: >>>
    <pre class="mermaid">
    flowchart LR
      OPS_CI["CI and trace gates<br>ARCH-OPS-CI"]:::focus
-     classDef focus fill:#1C2630,stroke:#0A0F14,stroke-width:2px,color:#FFFFFF
-     classDef other fill:#F3F5F7,stroke:#8A96A3,color:#10171E
-     classDef ext fill:#FFFFFF,stroke:#5E6B78,stroke-dasharray:5 4,color:#2B3641
-     classDef group fill:#FFFFFF,stroke:#B2BCC6,stroke-dasharray:4 4,color:#44505C
+     classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
+     classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
+     classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
+     classDef group fill:#FFFFFF,stroke:#8B949E,stroke-dasharray:4 3,color:#333333
    </pre>
 
 No interface with other elements.

@@ -35,8 +35,9 @@ jobs:
           cat notes.md
       - name: Requirements of this version, to keep
         run: |
-          docs/requirements/render.sh requirements
-          zip -qr "leadfair-requirements-$GITHUB_REF_NAME.zip" requirements
+          # the repository has its own requirements/ folder: render into the runner's temp folder
+          docs/requirements/render.sh "$RUNNER_TEMP/requirements"
+          (cd "$RUNNER_TEMP" && zip -qr "$GITHUB_WORKSPACE/leadfair-requirements-$GITHUB_REF_NAME.zip" requirements)
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}

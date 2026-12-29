@@ -57,7 +57,7 @@ needs and works without a connection.
 ## Element view
 
 [requirements/architecture.sdoc](requirements/architecture.sdoc) breaks the parts above down into subsystems,
-components and units ([web page](https://otherland1312.github.io/leadfair/requirements/leadfair/docs/requirements/architecture.sdoc.html)).
+components and units ([web page](https://otherland223.github.io/leadfair/requirements/leadfair/docs/requirements/architecture.sdoc.html)).
 Each element names the paths that implement it and the requirements it carries. Each interface names its provider, its
 consumers and the integration tests of each use. Generated context diagrams show who uses an element and what it uses,
 and sequence and state diagrams show the main flows (capture to CRM, consent and double opt-in, erasure) and the state
@@ -65,4 +65,4 @@ machines of the code. The architecture gate (`node tools/trace/arch.ts --gate`, 
 code.
 
 All decisions: [adr/README.md](adr/README.md). All component specs: [spec/README.md](spec/README.md). Requirements and
-user stories: [requirements](requirements) (also as [web pages](https://otherland1312.github.io/leadfair/requirements/)).
+user stories: [requirements](requirements) (also as [web pages](https://otherland223.github.io/leadfair/requirements/)).
