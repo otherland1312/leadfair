@@ -1,4 +1,5 @@
-// Console UI catalogue (REQ-NF-023), split into one namespace file per area.
+// @relation(REQ-NF-023, scope=file)
+// Console UI catalogue, split into one namespace file per area.
 // Keys live in their area's namespace (`<area>.en.ts` + `<area>.de.ts`); this file only
 // merges them. Messages use `{name}` placeholders and ICU plurals (`{n, plural, one {…} other {…}}`).
 import { format } from "@leadfair/design-tokens/format";

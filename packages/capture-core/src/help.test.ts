@@ -1,4 +1,5 @@
-// US-247 offline queue: a help request and "On my way" are queued with the other writes and uploaded as
+// @relation(US-247, scope=file)
+// Offline queue: a help request and "On my way" are queued with the other writes and uploaded as
 // `help_request` / `help_answer` mutations; "On my way" shows at once on the phone.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -11,7 +12,8 @@ import { SqliteLocalDb } from "./testing/sqlite.ts";
 
 const EVENT = "0193a6c0-0000-7000-8000-0000000000e1";
 
-test("US-247/AC2 offline: a help request shows at once and is queued; 'On my way' to a colleague's request is queued as help_answer", async () => {
+// @relation(US-247-AC2, scope=range_start)
+test("offline: a help request shows at once and is queued; 'On my way' to a colleague's request is queued as help_answer", async () => {
   const db = new SqliteLocalDb();
   const device = await openDevice(db, {
     clock: { now: () => Date.now() },
@@ -53,3 +55,4 @@ test("US-247/AC2 offline: a help request shows at once and is queued; 'On my way
   );
   assert.equal(ms[1]!.id, "0193a6c0-0000-7000-8000-00000000beef");
 });
+// @relation(US-247-AC2, scope=range_end)

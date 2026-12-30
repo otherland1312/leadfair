@@ -1,8 +1,9 @@
+// @relation(REQ-NF-004, scope=file)
 // SPEC-08 card extraction pipeline (ADR-007, ADR-008):
 //   preprocess OCR -> fast path (Haiku 5.5: device OCR text + image) -> normalise/validate ->
 //   escalate to the slow path (Sonnet 5.5 on the image) when fields are missing, confidence is low,
 //   the card is unreadable or the script is not Latin -> merge -> review flags.
-// Latency budget (REQ-NF-004): the fast call has its own deadline (2.5 s); a caller-supplied total
+// Latency budget: the fast call has its own deadline (2.5 s); a caller-supplied total
 // deadline bounds the slow call. A fast path that times out, is rate-limited or finds the process
 // saturated raises ExtractionQueuedError, so the API answers 202 and the backfill job takes over.
 import { createHash, createHmac } from "node:crypto";
@@ -48,13 +49,15 @@ export interface CardInput {
   qrText?: string;
 }
 
-/** REQ-NF-060 provenance of AI-filled values. */
+// @relation(REQ-NF-060, scope=range_start)
+/** Provenance of AI-filled values. */
 export interface Provenance {
   model: string;
   route: string; // provider route, e.g. bedrock-eu-central-1
   region: string;
   promptVersion: string;
 }
+// @relation(REQ-NF-060, scope=range_end)
 
 export type FieldSource = "fast" | "slow" | "both" | "qr";
 export interface FieldDetail extends FieldValue {
@@ -92,8 +95,10 @@ export interface ExtractionResult {
   fallbackUsed: boolean;
   ms: number;
   provenance: Provenance;
-  /** per-field value, confidence, evidence, source and provenance (REQ-F-021, REQ-NF-060) */
+  // @relation(REQ-F-021, REQ-NF-060, scope=range_start)
+  /** per-field value, confidence, evidence, source and provenance */
   detail: Partial<Record<DetailKey, FieldDetail>>;
+  // @relation(REQ-F-021, REQ-NF-060, scope=range_end)
   /** all emails/phones found (the first ones are in `fields`) */
   extras: { emails: string[]; phones: { e164: string; type: string }[] };
   /** field keys below the review threshold, plus "card" for card-level problems */
@@ -122,8 +127,10 @@ export interface ExtractContext {
   tenant?: TenantRouting;
   /** per-tenant key for the input hash (HMAC); unkeyed sha256 when absent (eval, tests) */
   hashKey?: string;
-  /** REQ-F-021: tenant review threshold 0.50-0.99 (default 0.85) */
+  // @relation(REQ-F-021, scope=range_start)
+  /** Tenant review threshold 0.50-0.99 (default 0.85) */
   reviewThreshold?: number;
+  // @relation(REQ-F-021, scope=range_end)
 }
 
 export interface RunOptions {

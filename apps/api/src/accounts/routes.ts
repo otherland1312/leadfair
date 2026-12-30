@@ -1,4 +1,5 @@
-// Account recognition + key accounts REST (US-210, US-229):
+// @relation(US-210, US-229, US-229-AC2, US-210-AC7, scope=file)
+// Account recognition + key accounts REST:
 //   GET /api/accounts/match?event=&company=&email=&website=&city=&zip=   the phone's online label ("Customer · owner:
 //                                                             M. Schulz", or "Possible customer: X?") right after
 //                                                             capture, before the conversation syncs (AC1, < 3 s).
@@ -12,9 +13,9 @@
 //   GET /api/accounts/top?event=                              the phone's offline top-account cache: name, domain, owner
 //                                                             display name only (AC6); key-account rule, else most recent
 //   GET /api/accounts/status                                  console: "Customer recognition off: CRM not connected / scope missing"
-//   GET /api/key-accounts/rule?event=   PUT ...               the key-account rule and the alert switch (US-229/AC2)
+//   GET /api/key-accounts/rule?event=   PUT ...               the key-account rule and the alert switch
 //   POST /api/dev/fake-crm/accounts                           dev/test only: seed the demo CRM's accounts and owners
-// No CRM, missing scope or an outage never fails a phone request: status "off" and no label (US-210/AC7).
+// No CRM, missing scope or an outage never fails a phone request: status "off" and no label.
 import { z } from "zod";
 import type { Db } from "@leadfair/db";
 import type { JobRunner } from "@leadfair/jobs";
@@ -37,8 +38,10 @@ import { accountSource, matchAccount, offReason, ownerLabel, resolveOwners } fro
 import { isKeyAccount, loadRule, parseAccountList, ruleFields } from "./rule.ts";
 import { TEAMS_ADDRESS_SQL } from "../teams/address.ts";
 
-/** the phone's label must not wait longer than this (US-210/AC1: within 3 s); a slower CRM answers "off" */
+// @relation(US-210-AC1, scope=range_start)
+/** the phone's label must not wait longer than this (within 3 s); a slower CRM answers "off" */
 export const MATCH_BUDGET_MS = 2_500;
+// @relation(US-210-AC1, scope=range_end)
 
 const eventParam = (v: string | undefined) => {
   if (!v || !UUID.test(v)) fail(400, "event required");
@@ -253,7 +256,8 @@ export function registerAccountRoutes(
       const capId = /^user:[0-9a-f-]{36}$/.test(ev.captured_by_principal ?? "")
         ? String(ev.captured_by_principal).slice(5)
         : null;
-      // the capturer's own contact (US-248: the number they set for colleagues; their effective Teams address
+      // @relation(US-248, scope=range_start)
+      // the capturer's own contact (the number they set for colleagues; their effective Teams address
       // AC4/AC5: own or admin-set, else the sign-in e-mail, none when switched off)
       const capturer =
         viewerIsOwner && capId && capId !== me
@@ -264,6 +268,7 @@ export function registerAccountRoutes(
               )
             ).rows[0]
           : null;
+      // @relation(US-248, scope=range_end)
       return {
         status: a.status,
         reason: a.reason,

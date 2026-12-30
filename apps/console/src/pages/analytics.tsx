@@ -1,7 +1,8 @@
-// Live analytics + daily debrief (REQ-F-072, US-351): counters per event and source, CRM status, the
+// @relation(REQ-F-072, US-351, US-356, US-351-AC2, scope=file)
+// Live analytics + daily debrief: counters per event and source, CRM status, the
 // debrief numbers (today by contact type and rating, A-leads, promises open, unassigned, in the CRM).
-// US-356 (works council): team totals by default; per-person rows only when an owner switched
-// them on. At phone width the numbers come first (US-351 AC2). Polls 15 s.
+// works council: team totals by default; per-person rows only when an owner switched
+// them on. At phone width the numbers come first. Polls 15 s.
 import { useEffect } from "react";
 import { api } from "../api.ts";
 import type { Analytics } from "../api-types.ts";

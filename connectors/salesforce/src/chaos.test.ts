@@ -1,7 +1,8 @@
-// TST-031 REQ-F-062 idempotency chaos against the Salesforce simulator, in both modes and with and
+// @relation(TST-031, REQ-F-062, scope=file)
+// Idempotency chaos against the Salesforce simulator, in both modes and with and
 // without the external-id field: 503s, connection resets, 429s and Composite / create responses lost
 // after the write was applied. Each lead is retried until it syncs. Expect 0 duplicate records.
-// CHAOS_RUNS (default 2000 per variant; TST-031 asks for 10,000) sets the number of leads.
+// CHAOS_RUNS (default 2000 per variant; the test case asks for 10,000) sets the number of leads.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MappingDoc, type MappingDocInput } from "@leadfair/domain";
@@ -19,7 +20,8 @@ const variants: [string, MappingDocInput, boolean][] = [
 ];
 
 for (const [name, template, ext] of variants) {
-  test(`TST-031 REQ-F-062 Salesforce ${name}: ${RUNS} leads, 3 forced failures each plus random faults -> 0 duplicates`, async (t) => {
+  // @relation(TST-031, REQ-F-062, scope=range_start)
+  test(`Salesforce ${name}: ${RUNS} leads, 3 forced failures each plus random faults -> 0 duplicates`, async (t) => {
     const sim = new SalesforceSimulator(ext ? { externalIdField: SF_EXTERNAL_ID } : {});
     const rnd = prng(7);
     const forced = new Map<string, number>();
@@ -86,4 +88,5 @@ for (const [name, template, ext] of variants) {
     assert.ok(stats.lost > RUNS / 2, JSON.stringify(stats));
     t.diagnostic(JSON.stringify({ variant: name, runs: RUNS, attempts, faults: stats, requests: sim.log.length }));
   });
+  // @relation(TST-031, REQ-F-062, scope=range_end)
 }

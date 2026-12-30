@@ -1,4 +1,5 @@
-// US-125 unit: the member photo pipeline (PNG in -> centre square -> 256 px -> baseline JPEG; EXIF / GPS /
+// @relation(US-125, scope=file)
+// unit: the member photo pipeline (PNG in -> centre square -> 256 px -> baseline JPEG; EXIF / GPS /
 // text chunks never reach the output), the JPEG encoder's tables, and the signed short-lived photo URLs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -33,7 +34,8 @@ const EXIF = Buffer.concat([
 const TEXT = Buffer.from("Comment\0GPS 52.3759,9.7320 home address Musterstr. 1", "latin1");
 const portrait = (w: number, h: number) => img(w, h, (x, y) => [(x * 255) / w, (y * 255) / h, 128, 255]);
 
-test("US-125/AC1 stored small: any PNG becomes a 256 px square baseline JPEG; EXIF, GPS and text chunks are stripped", () => {
+// @relation(US-125-AC1, scope=range_start)
+test("stored small: any PNG becomes a 256 px square baseline JPEG; EXIF, GPS and text chunks are stripped", () => {
   const src = withChunks(encodePng(portrait(640, 480)), [
     ["eXIf", EXIF],
     ["tEXt", TEXT],
@@ -56,8 +58,10 @@ test("US-125/AC1 stored small: any PNG becomes a 256 px square baseline JPEG; EX
   assert.ok(p.bytes.length < 64 * 1024, `small: ${p.bytes.length} bytes`);
   assert.match(p.sha, /^[0-9a-f]{64}$/);
 });
+// @relation(US-125-AC1, scope=range_end)
 
-test("US-125/AC1 square crop: the centre square is kept, transparency is flattened on white, small images are not upscaled", () => {
+// @relation(US-125-AC1, scope=range_start)
+test("square crop: the centre square is kept, transparency is flattened on white, small images are not upscaled", () => {
   // left and right thirds red, centre blue: the centre square of a 300x100 image is all blue
   const wide = img(300, 100, (x) => (x >= 100 && x < 200 ? [0, 0, 255, 255] : [255, 0, 0, 255]));
   const sq = centreSquare(wide);
@@ -75,8 +79,10 @@ test("US-125/AC1 square crop: the centre square is kept, transparency is flatten
   assert.deepEqual([half.rgba[0], half.rgba[4]], [0, 255], "area average");
   assert.equal(preparePhoto(encodePng(portrait(100, 120))).width, 100, "no upscaling");
 });
+// @relation(US-125-AC1, scope=range_end)
 
-test("US-125/AC1 refusals say why: not a PNG (JPEG with EXIF), too small, empty, unreadable", () => {
+// @relation(US-125-AC1, scope=range_start)
+test("refusals say why: not a PNG (JPEG with EXIF), too small, empty, unreadable", () => {
   const code = (b: Buffer) => {
     try {
       preparePhoto(b);
@@ -94,8 +100,10 @@ test("US-125/AC1 refusals say why: not a PNG (JPEG with EXIF), too small, empty,
   assert.equal(code(Buffer.alloc(0)), "400 photo_empty");
   assert.equal(code(Buffer.concat([encodePng(portrait(80, 80)).subarray(0, 40)])), "400 photo_unreadable");
 });
+// @relation(US-125-AC1, scope=range_end)
 
-test("US-125 JPEG encoder: zig-zag is a permutation, the Annex K tables cover every symbol, edge blocks repeat", () => {
+// @relation(US-125, scope=range_start)
+test("JPEG encoder: zig-zag is a permutation, the Annex K tables cover every symbol, edge blocks repeat", () => {
   assert.deepEqual(
     [...ZIGZAG].sort((a, b) => a - b),
     [...Array(64).keys()],
@@ -120,8 +128,10 @@ test("US-125 JPEG encoder: zig-zag is a permutation, the Annex K tables cover ev
   const sof = odd.indexOf(Buffer.from([0xff, 0xc0]));
   assert.deepEqual([odd.readUInt16BE(sof + 5), odd.readUInt16BE(sof + 7)], [7, 13]);
 });
+// @relation(US-125, scope=range_end)
 
-test("US-125/AC4 signed photo URLs: short-lived, bound to tenant, member and photo; tampering or another tenant fails", () => {
+// @relation(US-125-AC4, scope=range_start)
+test("signed photo URLs: short-lived, bound to tenant, member and photo; tampering or another tenant fails", () => {
   const secret = "s3cret";
   const t = "11111111-1111-4111-8111-111111111111",
     u = "22222222-2222-4222-8222-222222222222",
@@ -152,3 +162,4 @@ test("US-125/AC4 signed photo URLs: short-lived, bound to tenant, member and pho
   );
   assert.equal(photoSigOk(secret, t, file, undefined, s, now), false);
 });
+// @relation(US-125-AC4, scope=range_end)

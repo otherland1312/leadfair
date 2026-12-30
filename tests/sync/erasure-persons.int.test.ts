@@ -1,4 +1,5 @@
-// SPEC-24 (REQ-F-102, TST-047): erasure reaches persons, conversations and note entries, in the
+// @relation(REQ-F-102, TST-047, scope=file)
+// SPEC-24: erasure reaches persons, conversations and note entries, in the
 // main database and in <db>_sync. Erasing one of a person's two conversations keeps the person but
 // recomputes it from the remaining one (no value of the erased conversation survives); erasing the last
 // one removes the person and its keys. The Art. 15 export lists persons and note entries.
@@ -70,7 +71,8 @@ after(async () => {
   await h?.stop();
 });
 
-describe("TST-047 REQ-F-102 erasure: persons, conversations, note entries, both databases", () => {
+// @relation(TST-047, REQ-F-102, scope=range_start)
+describe("erasure: persons, conversations, note entries, both databases", () => {
   test("before: the subject is in person, person_key, note_entry and the three projections (both databases)", async () => {
     const hits = await mainHits(`secret-a-${tag}`);
     for (const t of ["note_entry", "sync.note_entry_v"]) assert.ok(hits.includes(t), `${t}: ${hits}`);
@@ -170,3 +172,4 @@ describe("TST-047 REQ-F-102 erasure: persons, conversations, note entries, both 
     );
   });
 });
+// @relation(TST-047, REQ-F-102, scope=range_end)

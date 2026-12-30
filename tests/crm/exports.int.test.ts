@@ -1,4 +1,5 @@
-// Exports on all plans (REQ-F-066, TST-035): CSV, Excel and vCard contain every report of the
+// @relation(REQ-F-066, TST-035, scope=file)
+// Exports on all plans: CSV, Excel and vCard contain every report of the
 // selection with all contact fields, score, consent, notes and questionnaire answers.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -41,7 +42,8 @@ before(async () => {
 });
 after(() => h?.stop());
 
-test("TST-035 REQ-F-066 CSV: every report, all fields, answer columns, formula injection neutralised", async () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("CSV: every report, all fields, answer columns, formula injection neutralised", async () => {
   const r = await h.call("GET", "/api/leads.csv", { token: ws.deviceKey });
   assert.equal(r.status, 200);
   assert.ok(r.text.startsWith("﻿"), "UTF-8 BOM for Excel");
@@ -70,8 +72,10 @@ test("TST-035 REQ-F-066 CSV: every report, all fields, answer columns, formula i
   assert.match(r.text, /"'=cmd\(\)"/);
   assert.match(r.text, /"Software; Service"/);
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)
 
-test("TST-035 REQ-F-066 Excel: a valid XLSX package with a bold header row and every report", async () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("Excel: a valid XLSX package with a bold header row and every report", async () => {
   const r = await h.call("GET", "/api/leads.xlsx", { token: ws.deviceKey });
   assert.equal(r.status, 200);
   assert.equal(r.headers.get("content-type"), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
@@ -94,8 +98,10 @@ test("TST-035 REQ-F-066 Excel: a valid XLSX package with a bold header row and e
   // consent = the derived marketing permission (false here: no DOI click), still a boolean cell
   assert.match(sheet, /<c r="T\d" t="b"><v>[01]<\/v><\/c>/, "booleans are booleans (consent)");
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)
 
-test("TST-035 REQ-F-066 vCard 3.0: one card per report, escaped, folded at 75 octets, note with score and consent", async () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("vCard 3.0: one card per report, escaped, folded at 75 octets, note with score and consent", async () => {
   const r = await h.call("GET", "/api/leads.vcf", { token: ws.deviceKey });
   assert.equal(r.status, 200);
   const cards = r.text.split("END:VCARD\r\n").filter(Boolean);
@@ -121,3 +127,4 @@ test("TST-035 REQ-F-066 vCard 3.0: one card per report, escaped, folded at 75 oc
     "xlsx",
   ]);
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)

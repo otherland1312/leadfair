@@ -1,11 +1,12 @@
+// @relation(US-122, US-242, US-123, US-413, US-411, scope=file)
 // App session provider: the encrypted local store (session/store.ts), the device context (id, HLC, clock offset),
 // the lead repository, the uploader, and the sign-in state.
-// Sign-in (US-122): an invite link, the event's join QR or an e-mail link opens login.tsx with a token; redeem()
+// Sign-in: an invite link, the event's join QR or an e-mail link opens login.tsx with a token; redeem()
 // turns it into a Core session bound to this device. Every step has a deadline: sign-in completes or names a
 // reason within 10 s (a sign-out never waits on a sleeping upload backoff).
-// Sign-out (US-242): with unsent leads the guard asks first ("Send now" / "Sign out anyway"); "anyway" keeps
+// Sign-out: with unsent leads the guard asks first ("Send now" / "Sign out anyway"); "anyway" keeps
 // that person's part of the queue and their session, and it uploads as theirs after the next person signs in.
-// Access ending (US-123, US-413) and remote wipe (US-411): the session check on connect sends what is left,
+// Access ending and remote wipe: the session check on connect sends what is left,
 // then signs out (or empties the phone for a wipe).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as SecureStore from "expo-secure-store";
@@ -44,8 +45,10 @@ export { reachableEndpoint } from "./session/connector";
 export { SignInError, signInReason, type Preview, type SignInReason } from "./session/signin";
 export type { Ending, Guard, Notice, SessionState } from "./session/types";
 
-/** US-122/AC2: sign-in completes or shows a reason within this time */
+// @relation(US-122-AC2, scope=range_start)
+/** sign-in completes or shows a reason within this time */
 export const SIGN_IN_DEADLINE_MS = 10_000;
+// @relation(US-122-AC2, scope=range_end)
 const FIRST_SYNC_WAIT_MS = 4_000;
 const CHECK_EVERY_MS = 5 * 60_000;
 
@@ -145,8 +148,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setToken(null);
     setWiped(true);
     setStatus("signedOut");
-    // US-411/AC2: leave the camera / list at once and say why, also after a restart
+    // @relation(US-411-AC2, scope=range_start)
+    // Leave the camera / list at once and say why, also after a restart
     await kvSet(c.local, "wiped", "1").catch(() => {});
+    // @relation(US-411-AC2, scope=range_end)
     try {
       nav.replace("/login");
     } catch {
@@ -186,7 +191,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [wipe, routerOf, reportStatus],
   );
 
-  /** Local sign-out (no guard). keep = the leads stay and upload as this person (US-242). */
+  // @relation(US-242, scope=range_start)
+  /** Local sign-out (no guard). keep = the leads stay and upload as this person. */
   const finishSignOut = useCallback(
     async (keep: boolean, o: { held?: boolean; notice?: Notice } = {}) => {
       const c = coreRef.current;
@@ -233,10 +239,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     },
     [disconnect, routerOf],
   );
+  // @relation(US-242, scope=range_end)
 
+  // @relation(US-242, scope=range_start)
   /**
    * The server no longer knows this session (401 on the sync token, an upload or an API call). Once: the sync
-   * stops, the unsent leads are held for this person (never sent as the next one, US-242) and upload as theirs
+   * stops, the unsent leads are held for this person (never sent as the next one) and upload as theirs
    * after they sign in again; the sign-in screen says "Signed out — sign in again" with the count, also after a restart.
    */
   const authLost = useCallback(async () => {
@@ -251,6 +259,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       ending.current = false;
     }
   }, [finishSignOut]);
+  // @relation(US-242, scope=range_end)
   authLostRef.current = () => void authLost();
 
   /** Session check (on connect and every 5 min): ending access, wipe, refresh, unsent count. */
@@ -279,8 +288,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setNotice({ kind: "pending" });
     }
     if (s.ending && s.ending !== "kept") {
-      // US-123 / US-413: send what is left as this person, then sign out
+      // @relation(US-123, US-413, scope=range_start)
+      // Send what is left as this person, then sign out
       ending.current = true;
+      // @relation(US-123, US-413, scope=range_end)
       try {
         const out = await routerOf(c).drain();
         if (out.deferred || (await myPendingRef.current()) > 0) return;
@@ -497,8 +508,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (mode === "keep") return finishSignOut(true).then(() => true);
       const pending = await myPending().catch(() => 0);
       if (pending === 0) return finishSignOut(false).then(() => true);
-      // US-242/AC1: say it once, plainly, before anything happens
+      // @relation(US-242-AC1, scope=range_start)
+      // Say it once, plainly, before anything happens
       guardResolve.current?.(false);
+      // @relation(US-242-AC1, scope=range_end)
       setGuardState({ open: true, pending, sending: false, sent: 0, error: null });
       return new Promise<boolean>((resolve) => {
         guardResolve.current = resolve;

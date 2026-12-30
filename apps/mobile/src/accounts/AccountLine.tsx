@@ -1,11 +1,12 @@
-// The conversation's customer line (D36, US-210 / US-229; a label, not a dialog: XG-CL-1; it never delays capture,
+// @relation(US-210, US-229, US-248, scope=file)
+// The conversation's customer line (D36; a label, not a dialog: XG-CL-1; it never delays capture,
 // XG-SP-2):
 //   - ONE line that names the account and says who knows and how: "Customer Müller Hydraulik GmbH · Jonas
 //     Weber knows (push)" / "· Petra Schulz was e-mailed" / "· not reachable" / "· is coming";
 //   - a name-only match is a question, "Possible customer: Weber Pumpen AG?" with one tap "Yes, customer"
 //     (POST /api/accounts/lead/:id/confirm; before the conversation synced the tap is kept and sent after sync);
 //   - the account owner opening the alert sees "Your customer … · Nadine is talking to them" with one tap
-//     "Call Nadine" (phone, else Teams: US-248) and "I'm coming" (tells Nadine, adds a note). `act=call` / `act=coming`
+//     "Call Nadine" (phone, else Teams:) and "I'm coming" (tells Nadine, adds a note). `act=call` / `act=coming`
 //     from the push actions do it on arrival;
 //   - an anchored match sets the contact type "customer" on the phone when nobody chose one;
 //   - the line refreshes while the alert is on its way and when the phone is back online / in front.

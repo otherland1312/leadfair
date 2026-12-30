@@ -1,4 +1,5 @@
-// Load-shape model of SPEC-08 under burst (REQ-NF-004; burst profile of REQ-NF-012): the real CardPipeline
+// @relation(REQ-NF-004, REQ-NF-012, scope=file)
+// Load-shape model of SPEC-08 under burst (burst profile): the real CardPipeline
 // runs against a mocked LLM with configurable latency and a provider concurrency quota, in virtual
 // time. Scans arrive at a fixed rate; each calls the synchronous API path (fast deadline, total
 // budget, admission gate). Scans that come back queued (202) or not authoritative go to a FIFO

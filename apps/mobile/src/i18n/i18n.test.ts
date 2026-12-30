@@ -1,4 +1,5 @@
-// REQ-NF-023: the mobile catalogue is complete in EN and DE, namespaces do not overlap, and every key
+// @relation(REQ-NF-023, scope=file)
+// The mobile catalogue is complete in EN and DE, namespaces do not overlap, and every key
 // sits in the namespace whose prefixes it uses (so parallel changes never edit the same file).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +9,8 @@ import { placeholders } from "@leadfair/design-tokens/format";
 import { RETIRED_STATUS_WORDS } from "@leadfair/design-tokens/vocab";
 import { CATALOGUE, LANGS, NAMESPACES, translate } from "./catalogue.ts";
 
-test("REQ-NF-023 EN and DE have the same keys and placeholders; nothing is empty", () => {
+// @relation(REQ-NF-023, US-207, scope=range_start)
+test("EN and DE have the same keys and placeholders; nothing is empty", () => {
   for (const lang of LANGS) {
     for (const [k, v] of Object.entries(CATALOGUE.en)) {
       const other = CATALOGUE[lang][k as keyof typeof CATALOGUE.en];
@@ -23,9 +25,10 @@ test("REQ-NF-023 EN and DE have the same keys and placeholders; nothing is empty
   assert.equal(
     translate("en", "banner.offline", { n: 1 }),
     "Offline. 1 lead is safe on this phone. Sync starts by itself.",
-    "US-207: ICU plural, not '1 leads'",
+    "ICU plural, not '1 leads'",
   );
 });
+// @relation(REQ-NF-023, US-207, scope=range_end)
 
 test("i18n split: no key is defined in two namespaces; each namespace keeps to its own key prefixes", () => {
   const owner = new Map<string, string>();
@@ -43,7 +46,8 @@ test("i18n split: no key is defined in two namespaces; each namespace keeps to i
   }
 });
 
-test("REQ-NF-023 every literal t('key') used in the app exists in the catalogue", () => {
+// @relation(REQ-NF-023, scope=range_start)
+test("every literal t('key') used in the app exists in the catalogue", () => {
   const files: string[] = [];
   const walk = (d: string) => {
     for (const n of readdirSync(d)) {
@@ -63,6 +67,7 @@ test("REQ-NF-023 every literal t('key') used in the app exists in the catalogue"
     [],
   );
 });
+// @relation(REQ-NF-023, scope=range_end)
 
 test("one status vocabulary: no catalogue value is a retired v0.1 status word", () => {
   for (const lang of LANGS)

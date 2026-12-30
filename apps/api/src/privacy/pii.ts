@@ -1,4 +1,5 @@
-// Personal-data inventory (SPEC-24, REQ-F-102): EVERY table in schemas public and sync, classified. The CRM
+// @relation(REQ-F-102, scope=file)
+// Personal-data inventory (SPEC-24): EVERY table in schemas public and sync, classified. The CRM
 // list (crm/erasure.ts CRM_PII_PLAN) is merged in. tests/privacy/erasure.int.test.ts fails when a
 // table exists that is not listed here (a new migration must classify its tables), and seeds one
 // subject into every table, erases it and scans every row of every table for the subject's values.
@@ -163,7 +164,8 @@ const MAIL_PII_PLAN: Record<string, { class: PiiClass; how: string }> = {
   },
 };
 
-// US-124 (migration 0805): the workspace's logo files and accent colour; `created_by` / `updated_by` name the admin
+// @relation(US-124, scope=range_start)
+// Migration 0805: the workspace's logo files and accent colour; `created_by` / `updated_by` name the admin
 const CB_PII_PLAN: Record<string, { class: PiiClass; how: string }> = {
   brand_asset: {
     class: "staff",
@@ -172,6 +174,7 @@ const CB_PII_PLAN: Record<string, { class: PiiClass; how: string }> = {
   brand_logo: { class: "staff", how: "which logo the workspace or an event shows, and the admin who set it" },
   brand_setting: { class: "staff", how: "the workspace's accent colour and the admin who set it" },
 };
+// @relation(US-124, scope=range_end)
 
 // Booth signal outbox (migration 0810). Pointer only: ids, the colleague's first name and a dedupe key;
 // the company a channel shows is read from the live conversation at delivery time (erased conversation -> nothing sent)
@@ -186,7 +189,9 @@ const SIGNAL_PII_PLAN: Record<string, { class: PiiClass; how: string }> = {
   },
   teams_channel: {
     class: "staff",
-    how: "US-261: a Teams Workflows channel: name, sealed flow URL (a secret, last 6 characters shown), card types, status; created_by = the member who set it up; deleted with DELETE /api/teams/channels/:id",
+    // @relation(US-261, scope=range_start)
+    how: "a Teams Workflows channel: name, sealed flow URL (a secret, last 6 characters shown), card types, status; created_by = the member who set it up; deleted with DELETE /api/teams/channels/:id",
+    // @relation(US-261, scope=range_end)
   },
   teams_post: {
     class: "pseudonymous",
@@ -204,7 +209,9 @@ const SIGNAL_PII_PLAN: Record<string, { class: PiiClass; how: string }> = {
   },
   booth_signal_open_count: {
     class: "none",
-    how: "opened counts per event, kind and day (no signal, no person; US-229/AC6)",
+    // @relation(US-229-AC6, scope=range_start)
+    how: "opened counts per event, kind and day (no signal, no person)",
+    // @relation(US-229-AC6, scope=range_end)
   },
   lead_account: {
     class: "pseudonymous",

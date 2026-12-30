@@ -1,4 +1,5 @@
-// Visitor frame (visitor-frame.md, B7, US-223/231): the screen the visitor holds is "a different room".
+// @relation(US-223, scope=file)
+// Visitor frame (visitor-frame.md, B7, /231): the screen the visitor holds is "a different room".
 // Header in `visitor-surface` with "For you / Für Sie" and a language switch (Deutsch · English as words,
 // 56 dp, top right of the visitor header only); the visitor content in between (body at font.size.visitor,
 // see `visitorText`); one bottom button "Give back to staff / Zurück an das Team". The system back is
@@ -43,8 +44,10 @@ export function VisitorFrame({
   const t = useTheme();
   const c = t.color;
   const reduced = useReducedMotion();
-  // US-124: the visitor sees the company they talk to, not the tool: its logo opens the visitor content
+  // @relation(US-124, scope=range_start)
+  // The visitor sees the company they talk to, not the tool: its logo opens the visitor content
   const customer = useCustomerBrand();
+  // @relation(US-124, scope=range_end)
   const { width } = useWindowDimensions();
   const fade = useRef(new Animated.Value(reduced ? 1 : 0)).current;
   useEffect(() => {

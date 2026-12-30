@@ -1,4 +1,5 @@
-// Push provider configuration (US-249). PUSH_PROVIDER = mock | fcm-apns | off.
+// @relation(US-249, scope=file)
+// Push provider configuration. PUSH_PROVIDER = mock | fcm-apns | off.
 //   default: mock in dev/test, off in production (nothing leaves silently; deliveries go dead "push_not_configured")
 //   mock is refused in production
 //   fcm-apns: FCM_PROJECT_ID + FCM_SERVICE_ACCOUNT_FILE (Android), APNS_KEY_FILE + APNS_KEY_ID + APNS_TEAM_ID +

@@ -1,3 +1,4 @@
+// @relation(REQ-F-037, scope=file)
 // Per-field merge (SPEC-05 "Apply", ADR-003 conflict model). Pure: the server runs it inside the
 // batch transaction, the chaos harness runs it in memory, and both give the same result.
 //
@@ -13,7 +14,7 @@
 //
 // No-data-loss rule: a merge never throws a device's data away silently. A patch that loses the
 // HLC comparison, or that overwrites a concurrent value from another writer, is returned in
-// `lost` so the caller can keep it (conflict_log) and flag the record (REQ-F-037).
+// `lost` so the caller can keep it (conflict_log) and flag the record.
 import { compareHlc, hlcNode, isHlc } from "./hlc.ts";
 import type { z } from "zod";
 

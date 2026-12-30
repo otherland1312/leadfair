@@ -1,4 +1,5 @@
-// /v1 leads (SPEC-17, REQ-F-080): list with cursor pagination and filters, get (ETag), create
+// @relation(REQ-F-080, scope=file)
+// /v1 leads (SPEC-17): list with cursor pagination and filters, get (ETag), create
 // (Idempotency-Key), update (If-Match, complement semantics by default), consent, CRM sync state.
 // The write rules are the ones of the device and console write paths: event scope and RLS, ownership (booth
 // staff and API keys change only leads they captured; managers and reviewers change all leads of

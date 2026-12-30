@@ -1,4 +1,5 @@
-// US-249/AC2 + AC4: the APNs provider against recorded API fixtures (fixtures/apns/*.json): request shape (ES256
+// @relation(US-249, scope=file)
+// The APNs provider against recorded API fixtures (fixtures/apns/*.json): request shape (ES256
 // provider JWT, apns-* headers, collapse id, expiration, payload with only the given data keys) and the result mapping.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -68,41 +69,50 @@ function jwtOf(r: ApnsRequest) {
   };
 }
 
-for (const fx of fixtures) {
-  const tag = fx.expect.status === "sent" ? "US-249/AC2" : "US-249/AC4";
-  test(`${tag} APNs fixture ${fx.name}: request shape and result ${fx.expect.status}`, async () => {
-    const t = NOW;
-    const { p, reqs } = harness(fx.responses, () => t);
-    const res = await p.send(msg);
-    assert.deepEqual(res, fx.expect);
-    assert.equal(reqs.length, fx.responses.length);
-    for (const r of reqs) {
-      assert.equal(r.method, fx.request.method);
-      assert.equal(r.path, fx.request.path);
-      subset(r.headers, fx.request.headers);
-      assert.equal(r.headers["apns-expiration"], String(NOW / 1000 + 900));
-      const body = JSON.parse(r.body);
-      subset(body, fx.request.body);
-      assert.equal(body.aps["thread-id"], "lead-1");
-      const { aps: _a, ...data } = body;
-      assert.deepEqual(data, msg.data, "only the given data keys next to aps");
-      const j = jwtOf(r);
-      assert.deepEqual(j.head, { alg: "ES256", kid: "ABC123DEFG" });
-      assert.deepEqual(j.claims, { iss: "TEAM123456", iat: NOW / 1000 });
-      assert.equal(j.sigBytes, 64, "JOSE r||s signature");
-      assert.ok(j.ok, "the provider JWT verifies with the key's public part");
-    }
-    if (reqs.length === 2)
-      assert.notEqual(
-        reqs[0]!.headers.authorization,
-        reqs[1]!.headers.authorization,
-        "ExpiredProviderToken makes a fresh JWT",
-      );
-    assert.ok(!JSON.stringify(res).includes(msg.token));
-  });
-}
+/** One recorded fixture: the request the provider sends and the result it reads from the answer. */
+const fixtureTest = (fx: (typeof fixtures)[number]) => async () => {
+  const t = NOW;
+  const { p, reqs } = harness(fx.responses, () => t);
+  const res = await p.send(msg);
+  assert.deepEqual(res, fx.expect);
+  assert.equal(reqs.length, fx.responses.length);
+  for (const r of reqs) {
+    assert.equal(r.method, fx.request.method);
+    assert.equal(r.path, fx.request.path);
+    subset(r.headers, fx.request.headers);
+    assert.equal(r.headers["apns-expiration"], String(NOW / 1000 + 900));
+    const body = JSON.parse(r.body);
+    subset(body, fx.request.body);
+    assert.equal(body.aps["thread-id"], "lead-1");
+    const { aps: _a, ...data } = body;
+    assert.deepEqual(data, msg.data, "only the given data keys next to aps");
+    const j = jwtOf(r);
+    assert.deepEqual(j.head, { alg: "ES256", kid: "ABC123DEFG" });
+    assert.deepEqual(j.claims, { iss: "TEAM123456", iat: NOW / 1000 });
+    assert.equal(j.sigBytes, 64, "JOSE r||s signature");
+    assert.ok(j.ok, "the provider JWT verifies with the key's public part");
+  }
+  if (reqs.length === 2)
+    assert.notEqual(
+      reqs[0]!.headers.authorization,
+      reqs[1]!.headers.authorization,
+      "ExpiredProviderToken makes a fresh JWT",
+    );
+  assert.ok(!JSON.stringify(res).includes(msg.token));
+};
 
-test("US-249/AC2 APNs provider JWT is reused for 50 minutes, then renewed", async () => {
+// @relation(US-249-AC2, scope=range_start)
+for (const fx of fixtures.filter((f) => f.expect.status === "sent"))
+  test(`APNs fixture ${fx.name}: request shape and result sent`, fixtureTest(fx));
+// @relation(US-249-AC2, scope=range_end)
+
+// @relation(US-249-AC4, scope=range_start)
+for (const fx of fixtures.filter((f) => f.expect.status !== "sent"))
+  test(`APNs fixture ${fx.name}: request shape and error result ${fx.expect.status}`, fixtureTest(fx));
+// @relation(US-249-AC4, scope=range_end)
+
+// @relation(US-249-AC2, scope=range_start)
+test("APNs provider JWT is reused for 50 minutes, then renewed", async () => {
   let t = NOW;
   const ok: ApnsResponse = { status: 200, headers: {}, body: "" };
   const { p, reqs } = harness([ok, ok, ok], () => t);
@@ -114,8 +124,10 @@ test("US-249/AC2 APNs provider JWT is reused for 50 minutes, then renewed", asyn
   assert.equal(reqs[0]!.headers.authorization, reqs[1]!.headers.authorization);
   assert.notEqual(reqs[1]!.headers.authorization, reqs[2]!.headers.authorization);
 });
+// @relation(US-249-AC2, scope=range_end)
 
-test("US-249/AC4 APNs: a transport error is a retry; the collapse id is cut to 64 bytes", async () => {
+// @relation(US-249-AC4, scope=range_start)
+test("APNs: a transport error is a retry; the collapse id is cut to 64 bytes", async () => {
   const p = new ApnsProvider({
     keyId: "K",
     teamId: "T",
@@ -128,3 +140,4 @@ test("US-249/AC4 APNs: a transport error is a retry; the collapse id is cut to 6
   assert.ok(Buffer.byteLength(reqs[0]!.headers["apns-collapse-id"]!) <= 64);
   assert.equal(utf8Truncate("abc", 64), "abc");
 });
+// @relation(US-249-AC4, scope=range_end)

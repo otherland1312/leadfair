@@ -4,7 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { makeExtractor } from "./runtime.ts";
 
-test("REQ-NF-041 LLM_MODE record/replay/mock are refused when NODE_ENV=production", () => {
+// @relation(REQ-NF-041, scope=range_start)
+test("LLM_MODE record/replay/mock are refused when NODE_ENV=production", () => {
   const prev = { ...process.env };
   try {
     process.env.NODE_ENV = "production";
@@ -17,6 +18,7 @@ test("REQ-NF-041 LLM_MODE record/replay/mock are refused when NODE_ENV=productio
     Object.assign(process.env, prev);
   }
 });
+// @relation(REQ-NF-041, scope=range_end)
 
 // the tenant LLM budget cache does not let a burst pass the limit
 test("PgBudgetGuard: cached far from the limit, read on every check from 80 %; recorded spend counts at once in every guard", async () => {

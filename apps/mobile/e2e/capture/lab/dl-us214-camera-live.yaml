@@ -1,9 +1,9 @@
-# PENDING (device-lab): US-214 AC3 camera live <= 1 s warm, <= 1.5 s after 30 min in the background;
+# @relation(US-214-AC3, scope=file)
+# PENDING (device-lab): camera live <= 1 s warm, <= 1.5 s after 30 min in the background;
 # also badge throughput on the real camera (>= 20 badges/min). camera.ready INS (startMs) per resume.
 appId: app.leadfair.capture
-name: "US-214/AC3 device-lab: camera live warm and after 30 min in the background"
+name: "device-lab: camera live warm and after 30 min in the background"
 tags:
-  - US-214/AC3
   - device-lab
   - pending
 ---

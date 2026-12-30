@@ -1,6 +1,6 @@
+// @relation(REQ-NF-043, REQ-NF-047, REQ-F-023, REQ-F-035, REQ-F-037, REQ-F-022, scope=file)
 // Security and correctness regression tests for the offline sync path against the real API,
-// Postgres (RLS forced) and graphile-worker. REQ-NF-043, REQ-NF-047,
-// REQ-F-023, REQ-F-035, REQ-F-037, REQ-F-022.
+// Postgres (RLS forced) and graphile-worker.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -75,7 +75,8 @@ const member = async (role: string, eventScopes: string[] | null = [W.eventId]) 
   return h.login(email, role === "owner" || role === "admin");
 };
 
-describe("REQ-NF-043 badge provider credentials and egress", () => {
+// @relation(REQ-NF-043, scope=range_start)
+describe("badge provider credentials and egress", () => {
   test("env: references are refused; badge config needs admin + MFA; secrets are write-only", async () => {
     const manager = await member("event_manager");
     const env = {
@@ -200,8 +201,10 @@ describe("REQ-NF-043 badge provider credentials and egress", () => {
     assert.ok(performance.now() - t0 < 1000, `request took ${Math.round(performance.now() - t0)} ms`);
   });
 });
+// @relation(REQ-NF-043, scope=range_end)
 
-describe("REQ-NF-043 write authorisation", () => {
+// @relation(REQ-NF-043, scope=range_start)
+describe("write authorisation", () => {
   test("a duplicate eventId patch cannot move a lead into an event outside the scope", async () => {
     const evB = (
       await h.call("POST", "/api/events", {
@@ -245,8 +248,10 @@ describe("REQ-NF-043 write authorisation", () => {
     assert.equal((await dmg.send(h, manager, [dmg.edit(m.id, { notes: "manager note" })])).json.applied.length, 1);
   });
 });
+// @relation(REQ-NF-043, scope=range_end)
 
-describe("REQ-NF-047 clock and abuse limits", () => {
+// @relation(REQ-NF-047, scope=range_start)
+describe("clock and abuse limits", () => {
   test("forged future 'server' stamps are refused and never move another tenant's clock", async () => {
     const W2 = await h.workspace("Review2");
     const d = new TestDevice();
@@ -314,8 +319,10 @@ describe("REQ-NF-047 clock and abuse limits", () => {
     assert.deepEqual(Object.keys(log.rows[0].losing_value).sort(), ["bytes", "sha256"], "a hash, not the image");
   });
 });
+// @relation(REQ-NF-047, scope=range_end)
 
-describe("REQ-F-035 REQ-NF-001 the upload path never blocks or loses", () => {
+// @relation(REQ-F-035, REQ-NF-001, scope=range_start)
+describe("the upload path never blocks or loses", () => {
   test("a NUL character rejects that one mutation; the good lead and the queue go through", async () => {
     const d = new TestDevice();
     const good = d.create(W.eventId, { contact: { lastName: "Good" } });
@@ -373,8 +380,10 @@ describe("REQ-F-035 REQ-NF-001 the upload path never blocks or loses", () => {
     app.close();
   });
 });
+// @relation(REQ-F-035, REQ-NF-001, scope=range_end)
 
-describe("REQ-F-037 background jobs never overwrite device edits", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("background jobs never overwrite device edits", () => {
   test("an e-mail typed while extraction runs survives it, and the CRM gets the e-mail", async () => {
     const started = new Promise<void>((r) => (extractStarted = r));
     const d = new TestDevice();
@@ -413,6 +422,7 @@ describe("REQ-F-037 background jobs never overwrite device edits", () => {
     }, 20_000);
   });
 });
+// @relation(REQ-F-037, scope=range_end)
 
 test("erasing a lead also erases its conflict_log copies", async () => {
   const a = new TestDevice();
@@ -436,10 +446,12 @@ test("erasing a lead also erases its conflict_log copies", async () => {
   assert.equal(await n(), 0);
 });
 
-test("REQ-NF-047 sync token carries issuer and device id", async () => {
+// @relation(REQ-NF-047, scope=range_start)
+test("sync token carries issuer and device id", async () => {
   const r = await syncTokenFor(h, W.deviceKey);
   const claims = JSON.parse(Buffer.from(r.json.token.split(".")[1], "base64url").toString());
   assert.equal(claims.iss, "leadfair-api");
   assert.match(claims.did, /^t[0-9a-f]{15}$/);
   assert.ok(claims.exp - claims.iat <= 300);
 });
+// @relation(REQ-NF-047, scope=range_end)

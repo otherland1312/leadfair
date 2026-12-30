@@ -1,4 +1,5 @@
-// Shared conformance suite for the "show if" rules (US-112/AC1, [unit]). Every consumer of the rule
+// @relation(US-112-AC1, scope=file)
+// Shared conformance suite for the "show if" rules ([unit]). Every consumer of the rule
 // model runs these cases: the engine itself (engine.test.ts), the console builder preview and the
 // server write path (PUT /api/leads validate) import the same engine; the phone imports it in
 // app/lead/[id].tsx. A case is (questionnaire, answers) -> the visible question ids and the

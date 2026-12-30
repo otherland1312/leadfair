@@ -1,4 +1,5 @@
-// US-261 console routes for Teams channels. Permission teams.manage (owner, admin, event manager; event-scoped):
+// @relation(US-261, scope=file)
+// Console routes for Teams channels. Permission teams.manage (owner, admin, event manager; event-scoped):
 // a channel for the whole workspace needs a workspace-wide role (owner / admin), a channel for one event the event in
 // the caller's scope. The flow URL is a bearer secret: sealed on write (keyring purpose teams.webhook), never returned
 // (only its last 6 characters), never logged or audited.

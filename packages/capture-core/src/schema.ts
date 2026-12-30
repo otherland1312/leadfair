@@ -112,10 +112,11 @@ export const LOCAL_KV: TableDef = {
   columns: [t("value")],
 };
 
+// @relation(REQ-F-036, scope=range_start)
 /**
  * Capture bookkeeping, one row per card capture (id = lead id), never uploaded: the encrypted
  * image ref, the on-device OCR text and the provisional fields parsed from it (never written to the
- * synced lead), values applied from the server, suggestions (REQ-F-036), retry state, undo time.
+ * synced lead), values applied from the server, suggestions, retry state, undo time.
  */
 export const CAPTURE_META: TableDef = {
   name: "capture_meta",
@@ -137,6 +138,7 @@ export const CAPTURE_META: TableDef = {
     i("undone_ms"),
   ],
 };
+// @relation(REQ-F-036, scope=range_end)
 
 /**
  * The note log (sync contract §2/§4): the contract's `note_entries` columns, plus the device's
@@ -162,8 +164,9 @@ export const NOTE_ENTRIES: TableDef = {
   ],
 };
 
+// @relation(US-247, scope=range_start)
 /**
- * US-247: the event team's "Need help at the booth" requests (contract columns) plus `edit_meta` = the queued
+ * The event team's "Need help at the booth" requests (contract columns) plus `edit_meta` = the queued
  * mutation of the last local write (a new request, or "On my way"); help.ts.
  */
 export const HELP_REQUESTS: TableDef = {
@@ -185,9 +188,11 @@ export const HELP_REQUESTS: TableDef = {
     t("edit_meta"),
   ],
 };
+// @relation(US-247, scope=range_end)
 
+// @relation(US-241, scope=range_start)
 /**
- * US-241: queued hand-overs (upload only: no bucket downloads it, so PowerSync drops a row once the server
+ * Queued hand-overs (upload only: no bucket downloads it, so PowerSync drops a row once the server
  * took it). `payload` = the `entity: "handover"` mutation as built offline (handover.ts).
  */
 export const HANDOVERS: TableDef = {
@@ -195,6 +200,7 @@ export const HANDOVERS: TableDef = {
   uploads: true,
   columns: [t("lead_id"), t("to_user_id"), t("to_label"), t("note"), t("created_at"), t("payload")],
 };
+// @relation(US-241, scope=range_end)
 
 export const TABLES: TableDef[] = [
   LEADS,
@@ -221,8 +227,10 @@ export interface NoteRow {
   edited_at: string | null;
   updated_at: string | null;
   edit_meta: string | null;
-  /** US-246: JSON array of mentioned user ids */
+  // @relation(US-246, scope=range_start)
+  /** JSON array of mentioned user ids */
   mentions?: string | null;
+  // @relation(US-246, scope=range_end)
 }
 
 /** A lead row as stored locally (all columns nullable as in SQLite). */

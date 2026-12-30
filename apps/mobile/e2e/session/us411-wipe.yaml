@@ -1,10 +1,10 @@
+# @relation(US-411-AC2, scope=file)
 # A phone signed in by invite (a member, not a device key) is in the console's device
 # list (it used to fail with 500); the owner wipes it; on its next start the phone is empty and the sign-in screen says
 # "Signed out by your admin."; the device list reports the wipe as done.
 appId: app.leadfair.capture
-name: "US-411/AC2 a member's phone wiped from the device list: empty, signed out by your admin, reported as wiped"
+name: "a member's phone wiped from the device list: empty, signed out by your admin, reported as wiped"
 tags:
-  - US-411/AC2
   - e2e-device
 ---
 - launchApp:

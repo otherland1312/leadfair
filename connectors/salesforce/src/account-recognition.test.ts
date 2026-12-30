@@ -1,4 +1,5 @@
-// US-210 on the Salesforce simulator: Account search by website domain and name token with the owner
+// @relation(US-210, scope=file)
+// On the Salesforce simulator: Account search by website domain and name token with the owner
 // inline (Owner.Name / Owner.Email), the top accounts for the phone's offline cache (OwnerId != NULL or a field
 // condition, ORDER BY LastActivityDate DESC NULLS LAST) and owners (User) by id.
 import { test } from "node:test";
@@ -21,7 +22,8 @@ function setup() {
   return { sim, connector, jonas, maria };
 }
 
-test("US-210/AC4 Salesforce findAccounts: domain hit, name-token hit, no hit, extra field, owner inline", async () => {
+// @relation(US-210-AC4, scope=range_start)
+test("Salesforce findAccounts: domain hit, name-token hit, no hit, extra field, owner inline", async () => {
   const { sim, connector, jonas } = setup();
   const a = sim.seed("Account", {
     Name: "Müller Hydraulik GmbH",
@@ -63,8 +65,10 @@ test("US-210/AC4 Salesforce findAccounts: domain hit, name-token hit, no hit, ex
   assert.deepEqual(await connector.findAccounts({ domain: "nobody.example", name: "Nobody" }), []);
   assert.deepEqual(await connector.findAccounts({}), []);
 });
+// @relation(US-210-AC4, scope=range_end)
 
-test("US-210/AC4 Salesforce findAccounts: significant token, indexable Website IN, most recent first, city and postcode", async () => {
+// @relation(US-210-AC4, scope=range_start)
+test("Salesforce findAccounts: significant token, indexable Website IN, most recent first, city and postcode", async () => {
   const sim = new SalesforceSimulator();
   const seen: string[] = [];
   const connector = new SalesforceConnector({
@@ -101,8 +105,10 @@ test("US-210/AC4 Salesforce findAccounts: significant token, indexable Website I
     "no leading wildcard on Website",
   );
 });
+// @relation(US-210-AC4, scope=range_end)
 
-test("US-210/AC4 Salesforce getOwners: names and e-mails by id, unknown ids left out, chunks of 200", async () => {
+// @relation(US-210-AC4, scope=range_start)
+test("Salesforce getOwners: names and e-mails by id, unknown ids left out, chunks of 200", async () => {
   const { sim, connector, jonas, maria } = setup();
   const many = Array.from({ length: 250 }, (_, i) =>
     sim.seed("User", { Name: `User ${i}`, Email: `u${i}@vendor.test`, IsActive: true }),
@@ -116,8 +122,10 @@ test("US-210/AC4 Salesforce getOwners: names and e-mails by id, unknown ids left
   assert.equal((await connector.getOwners(many)).length, 250);
   assert.deepEqual(await connector.getOwners([]), []);
 });
+// @relation(US-210-AC4, scope=range_end)
 
-test("US-210/AC6 Salesforce listAccounts: owned accounts, most recent activity first (nulls last); field condition", async () => {
+// @relation(US-210-AC6, scope=range_start)
+test("Salesforce listAccounts: owned accounts, most recent activity first (nulls last); field condition", async () => {
   const { sim, connector, jonas, maria } = setup();
   for (let i = 0; i < 120; i++) {
     const day = String(1 + (i % 28)).padStart(2, "0");
@@ -158,3 +166,4 @@ test("US-210/AC6 Salesforce listAccounts: owned accounts, most recent activity f
     nullsLast: false,
   });
 });
+// @relation(US-210-AC6, scope=range_end)

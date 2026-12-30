@@ -4,7 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MockExtractor } from "./index.ts";
 
-test("US-203 mock extraction from OCR text: name, company, e-mail from the text; image path unchanged", async () => {
+// @relation(US-203, scope=range_start)
+test("mock extraction from OCR text: name, company, e-mail from the text; image path unchanged", async () => {
   const m = new MockExtractor(0);
   const full = await m.extract({
     ocrText: "Dr. Emily Wilson\nBusiness Development Manager\nThames Systems Ltd\nE wilson@thames-systems.example",
@@ -22,3 +23,4 @@ test("US-203 mock extraction from OCR text: name, company, e-mail from the text;
   const img = await m.extract({ image: { mediaType: "image/jpeg", base64: "AAAA" }, ocrText: "Anna Becker" });
   assert.equal(img.fields.lastName, "Mustermann");
 });
+// @relation(US-203, scope=range_end)

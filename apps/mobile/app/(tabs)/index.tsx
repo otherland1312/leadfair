@@ -1,10 +1,11 @@
-// The lead list, titled with the leadfair logo lockup (brand.md; the event is the subtitle) (flow c): the end-of-day verdict pinned on top (US-331) in a reserved slot; offline it says
-// the banner's sentence, never pushing the list (US-207 AC2/AC3); "Type in" / "No scan" as labelled entries
-// (US-213, US-206); today's unfinished conversations as a sheet (US-211); "Needs you" grouped on top with
-// "needs 2 answers" rows opening at the missing step (US-303); card thumbnails and provisional names;
-// a quiet rating badge per row that opens a compact picker with the event's levels (D27, US-219/AC2; unrated:
-// "Rate the conversation" in the row's "⋯" sheet; D29: none of it when the event switched the rating off) + type icon (US-218); delete by swipe or the "⋯" twin with a case-specific
-// confirmation and Undo (US-205); in-app reminders (US-303 AC2). Works the same online and offline.
+// @relation(US-331, US-207-AC2, US-207-AC3, US-213, US-206, US-211, US-303, US-219-AC2, US-218, US-205, US-303-AC2, scope=file)
+// The lead list, titled with the leadfair logo lockup (brand.md; the event is the subtitle) (flow c): the end-of-day verdict pinned on top in a reserved slot; offline it says
+// the banner's sentence, never pushing the list; "Type in" / "No scan" as labelled entries
+// ; today's unfinished conversations as a sheet; "Needs you" grouped on top with
+// "needs 2 answers" rows opening at the missing step; card thumbnails and provisional names;
+// a quiet rating badge per row that opens a compact picker with the event's levels (D27; unrated:
+// "Rate the conversation" in the row's "⋯" sheet; D29: none of it when the event switched the rating off) + type icon; delete by swipe or the "⋯" twin with a case-specific
+// confirmation and Undo; in-app reminders. Works the same online and offline.
 import { useEffect, useMemo, useState } from "react";
 import { Alert, SectionList, Text, View } from "react-native";
 import { router } from "expo-router";
@@ -80,8 +81,10 @@ export default function Leads() {
   const noScan = useNoScanIds();
   const groups = useMemo(() => groupList(items), [items]);
   const unfinished = useMemo(() => unfinishedRows(items), [items]);
-  // US-209/AC2: card scans the server linked to an earlier conversation of mine ("Same person as …? Link")
+  // @relation(US-209-AC2, scope=range_start)
+  // Card scans the server linked to an earlier conversation of mine ("Same person as …? Link")
   const samePerson = useSamePersonSuggestions(items);
+  // @relation(US-209-AC2, scope=range_end)
   // desk captures with an open match carry the "known" badge in their row
   const knownIds = useMemo(() => new Set(samePerson.map((x) => x.leadId)), [samePerson]);
   // badge IDs the badge service cannot resolve say so (take the card or type the name)
@@ -95,8 +98,10 @@ export default function Leads() {
   });
   const [more, setMore] = useState<Item | null>(null);
   const [rateFor, setRateFor] = useState<Item | null>(null);
-  // US-241 (D30): "Hand to…" from the row's "⋯" sheet
+  // @relation(US-241, scope=range_start)
+  // D30: "Hand to…" from the row's "⋯" sheet
   const [handFor, setHandFor] = useState<Item | null>(null);
+  // @relation(US-241, scope=range_end)
   const [confirm, setConfirm] = useState<Item | null>(null);
   const [toast, setToast] = useState<ToastModel | null>(null);
   const [deleted, clearDeleted] = useDeleted();
@@ -171,7 +176,9 @@ export default function Leads() {
     if ((i.row.conflicts ?? 0) > 0) return tr("reason.conflict");
     if (badgeNotFound.has(i.row.id)) return tr("reason.badgeNotFound");
     if (boothState(i) === "crmerror") return tr("reason.crm"); // the office's job, said plainly
-    if (boothState(i) === "csvonly") return tr("reason.csvonly"); // US-206/AC2: no matching CRM account
+    // @relation(US-206-AC2, scope=range_start)
+    if (boothState(i) === "csvonly") return tr("reason.csvonly"); // no matching CRM account
+    // @relation(US-206-AC2, scope=range_end)
     return undefined;
   };
   const metaOf = (i: Item) => {
@@ -201,10 +208,11 @@ export default function Leads() {
       : []),
   ];
 
+  // @relation(US-207-AC2, US-207-AC3, scope=range_start)
   return (
     <Screen title={tr("list.title")} titleTestID="list-title" brand subtitle={event?.name}>
       {/* one sentence in a reserved slot: offline it is the banner's sentence, so nothing covers or contradicts it
-          and the list below never moves (US-207 AC2/AC3) */}
+          and the list below never moves */}
       <View testID="verdict-slot" style={{ minHeight: t.touch.booth }}>
         <VerdictLine
           v={v}
@@ -422,4 +430,5 @@ export default function Leads() {
       </ToastHost>
     </Screen>
   );
+  // @relation(US-207-AC2, US-207-AC3, scope=range_end)
 }

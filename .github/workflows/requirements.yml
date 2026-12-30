@@ -5,9 +5,9 @@ name: Requirements
 on:
   push:
     branches: [main]
-    paths: ["docs/requirements/**", "docs/site/**", "docs/screenshots/**", "docs/img/**", "packages/design-tokens/brand/**", "package.json", ".github/workflows/requirements.yml", "tools/trace/**", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "apps/mobile/e2e/**"]
+    paths: ["docs/requirements/**", "docs/site/**", "docs/screenshots/**", "docs/img/**", "packages/design-tokens/brand/**", "package.json", ".github/workflows/requirements.yml", "apps/**", "connectors/**", "eval/src/**", "packages/**", "tests/**", "tools/**"]
   pull_request:
-    paths: ["docs/requirements/**", "docs/site/**", "docs/screenshots/**", "docs/img/**", "packages/design-tokens/brand/**", "package.json", ".github/workflows/requirements.yml", "tools/trace/**", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "apps/mobile/e2e/**"]
+    paths: ["docs/requirements/**", "docs/site/**", "docs/screenshots/**", "docs/img/**", "packages/design-tokens/brand/**", "package.json", ".github/workflows/requirements.yml", "apps/**", "connectors/**", "eval/src/**", "packages/**", "tests/**", "tools/**"]
   workflow_dispatch:
 
 permissions:

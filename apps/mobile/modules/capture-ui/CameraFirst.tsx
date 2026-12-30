@@ -1,7 +1,8 @@
+// @relation(US-214, US-212, scope=file)
 // Mounted once in the root layout:
-// - US-214 (D26): back from the pocket the app shows the screen that was active (no jump to the camera; a cold start
+// - D26: back from the pocket the app shows the screen that was active (no jump to the camera; a cold start
 //   with an active event opens the camera, app/index.tsx); choosing an event opens the camera.
-// - US-212: a share that arrives (also after > 30 s in the background, also while the
+// -: a share that arrives (also after > 30 s in the background, also while the
 //   camera is not mounted) goes to the import screen; camera-first never overrides it.
 // - Sign-out and remote wipe delete every stored card and its key.
 import { useEffect, useRef } from "react";

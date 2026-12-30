@@ -1,10 +1,10 @@
-# US-249/AC6 (D36): a tapped push is routed once. After sign-out and another person's sign-in on the same
+# @relation(US-249-AC6, scope=file)
+# D36: a tapped push is routed once. After sign-out and another person's sign-in on the same
 # phone, the app opens the camera, not the previous person's conversation; the previous person's notifications are
 # gone from the shade (run.sh checks).
 appId: app.leadfair.capture
-name: "US-249/AC6 no replay of the previous person's push after sign-in"
+name: "no replay of the previous person's push after sign-in"
 tags:
-  - US-249/AC6
   - e2e-device
 ---
 - runFlow: _dev.yaml

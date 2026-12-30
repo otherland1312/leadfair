@@ -1,4 +1,5 @@
-// US-346 console E2E: the follow-up draft on the lead page. "Draft follow-up" shows a progress line and
+// @relation(US-346, scope=file)
+// Console E2E: the follow-up draft on the lead page. "Draft follow-up" shows a progress line and
 // the draft (marked as AI-written, removed sentences struck through in place), options regenerate it, the text can be
 // edited, and "Open in Outlook" / "Open in Gmail" / "Open in mail app" / "Copy" carry recipient, subject and body (a
 // body too long for a link is copied with a notice; no address -> copy only). LLM_MODE=mock (deterministic EU mock).
@@ -12,7 +13,8 @@ const params = (href: string) =>
   href.startsWith("mailto:") ? new URLSearchParams(href.split("?")[1]) : new URL(href).searchParams;
 const readClipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
 
-test("US-346/AC4 'Open in Outlook', 'Open in Gmail', 'Open in mail app' and 'Copy' carry recipient, subject and body; a body too long for a link is copied with a notice", async ({
+// @relation(US-346-AC4, scope=range_start)
+test("'Open in Outlook', 'Open in Gmail', 'Open in mail app' and 'Copy' carry recipient, subject and body; a body too long for a link is copied with a notice", async ({
   page,
   request,
   context,
@@ -129,8 +131,10 @@ test("US-346/AC4 'Open in Outlook', 'Open in Gmail', 'Open in mail app' and 'Cop
   await expect(panel.getByText(/too long for this mail link/)).toBeVisible();
   expect(await readClipboard(page)).toBe(long);
 });
+// @relation(US-346-AC4, scope=range_end)
 
-test("US-346/AC5 'Shorter', 'More formal', 'Sie / Du' and the language change and regenerate the draft; the text is editable before it is opened", async ({
+// @relation(US-346-AC5, scope=range_start)
+test("'Shorter', 'More formal', 'Sie / Du' and the language change and regenerate the draft; the text is editable before it is opened", async ({
   page,
   request,
 }) => {
@@ -185,12 +189,10 @@ test("US-346/AC5 'Shorter', 'More formal', 'Sie / Du' and the language change an
     "Dear Lena Hoffmann,\n\nhere is my own sentence.\n\nBest regards",
   );
 });
+// @relation(US-346-AC5, scope=range_end)
 
-test("US-346/AC7 a visitor without an e-mail address: no compose link, copy only", async ({
-  page,
-  request,
-  context,
-}) => {
+// @relation(US-346-AC7, scope=range_start)
+test("a visitor without an e-mail address: no compose link, copy only", async ({ page, request, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const ws = await workspace(request);
   const l = await putLead(
@@ -211,8 +213,10 @@ test("US-346/AC7 a visitor without an e-mail address: no compose link, copy only
   expect(copied).not.toContain("To:");
   expect(copied).toContain("Subject:");
 });
+// @relation(US-346-AC7, scope=range_end)
 
-test("US-346 one follow-up card on the lead page: one consent line naming the double opt-in, the personal mail and the event's template mail", async ({
+// @relation(US-346, scope=range_start)
+test("one follow-up card on the lead page: one consent line naming the double opt-in, the personal mail and the event's template mail", async ({
   page,
   request,
 }) => {
@@ -241,8 +245,10 @@ test("US-346 one follow-up card on the lead page: one consent line naming the do
   await expect(area.locator(".btn-primary")).toHaveCount(1);
   await axe(page, "lead-followup-area");
 });
+// @relation(US-346, scope=range_end)
 
-test("US-346/AC1 with the AI budget used up the panel says so in words and the user can write the mail by hand", async ({
+// @relation(US-346-AC1, scope=range_start)
+test("with the AI budget used up the panel says so in words and the user can write the mail by hand", async ({
   page,
   request,
 }) => {
@@ -269,8 +275,10 @@ test("US-346/AC1 with the AI budget used up the panel says so in words and the u
   expect(q.get("to")).toBe(email);
   expect(q.get("body")).toContain("thank you for your visit");
 });
+// @relation(US-346-AC1, scope=range_end)
 
-test("US-346/AC3 consent withdrawn after drafting: the stored draft cannot be opened or copied; the panel asks to write it again", async ({
+// @relation(US-346-AC3, scope=range_start)
+test("consent withdrawn after drafting: the stored draft cannot be opened or copied; the panel asks to write it again", async ({
   page,
   request,
 }) => {
@@ -308,8 +316,10 @@ test("US-346/AC3 consent withdrawn after drafting: the stored draft cannot be op
   await expect(panel.getByTestId("draft-mark-sent")).toHaveCount(0);
   await expect(panel.getByTestId("draft-create")).toHaveClass(/btn-primary/);
 });
+// @relation(US-346-AC3, scope=range_end)
 
-test("US-346/AC3 with confirmed DOI a sentence the record does not support can be inserted (reason shown); an expired double opt-in is named as such", async ({
+// @relation(US-346-AC3, scope=range_start)
+test("with confirmed DOI a sentence the record does not support can be inserted (reason shown); an expired double opt-in is named as such", async ({
   page,
   request,
 }) => {
@@ -354,3 +364,4 @@ test("US-346/AC3 with confirmed DOI a sentence the record does not support can b
     "did not confirm the double opt-in mail in time (expired)",
   );
 });
+// @relation(US-346-AC3, scope=range_end)

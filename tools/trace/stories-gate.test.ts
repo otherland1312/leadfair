@@ -11,7 +11,8 @@ import {
   satisfies,
   staticTags,
   storyGate,
-  tagsIn,
+  storyTag,
+  tagsOf,
   type Baseline,
   type Case,
   type GateInput,
@@ -25,6 +26,10 @@ import {
   type StoriesFile,
 } from "./stories-sync.ts";
 import { validateUsability } from "./usability.ts";
+import { idsIn } from "./markers.ts";
+
+/** Marker text built from pieces, so that StrictDoc and the gates do not read the fixtures as markers. */
+const REL = "@" + "relation";
 
 /** A fixture story as in stories.sdoc: a composite [[STORY]] holding one [CRITERION] per acceptance criterion. For
  *  short fixtures, `rest` may end with the criteria as "ACCEPTANCE: >>> AC1 [level] text ... <<<", one paragraph each. */
@@ -88,7 +93,14 @@ const base = (over: Partial<GateInput> = {}): GateInput => {
     ...over,
   };
 };
-const pass = (name: string, level: Case["level"]): Case => ({ name, level, status: "pass" });
+/** A JUnit case and the UIDs that the markers around its test give it (here: the ids written in the fixture name). */
+const kase = (name: string, level: Case["level"], status: Case["status"]): Case => ({
+  name,
+  level,
+  status,
+  uids: idsIn(name),
+});
+const pass = (name: string, level: Case["level"]): Case => kase(name, level, "pass");
 const all101 = (lvl: { e2e?: Case["level"] } = {}) => [
   pass("US-101/AC1 web", lvl.e2e ?? "e2e-web"),
   pass("US-101/AC2 api", "int"),
@@ -157,17 +169,28 @@ test("stories.json: content hash catches hand edits; regeneration is determinist
   assert.ok(validateStoriesFile(edited, f.decisions).some((e) => /D77 is not in decisions/.test(e)));
 });
 
-test("tags: US-xxx/ACn and bare ids; suffix letters; no match inside longer numbers", () => {
-  assert.deepEqual(tagsIn("US-101/AC2 and US-104b/AC1, bare US-102; US-1010 no"), [
-    { story: "US-101", ac: 2 },
-    { story: "US-104b", ac: 1 },
-    { story: "US-102", ac: null },
-  ]);
+test("tags: criterion and story UIDs of the markers; suffix letters; other UIDs are no story tags", () => {
+  assert.deepEqual(storyTag("US-101-AC2"), { story: "US-101", ac: 2 });
+  assert.deepEqual(storyTag("US-104b-AC1"), { story: "US-104b", ac: 1 });
+  assert.deepEqual(storyTag("US-102"), { story: "US-102", ac: null });
+  assert.equal(storyTag("REQ-F-001"), null);
+  assert.equal(storyTag("US-101/AC2"), null, "the old tag form is no UID");
+  assert.deepEqual(tagsOf(["TST-001", "US-102-AC1"]), [{ story: "US-102", ac: 1 }]);
+});
+
+test("a case proves only the UIDs of its markers: an id in its name counts for nothing", () => {
+  const named: Case = { name: "US-101/AC1 web", level: "e2e-web", status: "pass" };
+  const r = storyGate(base({ cases: [named, ...all101().slice(1), ...all102()], usability: UX_OK }));
+  assert.ok(
+    r.errors.some((e) => e.startsWith("(G2) US-101/AC1 [e2e-web]: no tagged test")),
+    r.errors.join("\n"),
+  );
 });
 
 test("JUnit: node (suite names apply to cases, file -> level), Playwright, Maestro status attributes", () => {
   const node = `<testsuites><testsuite name="US-101/AC2 suite"><testcase name="a" file="/r/tests/x.int.test.ts"/><testcase name="b" file="/r/p/y.test.ts" failure="x"><failure message="x"/></testcase><testcase name="c" file="/r/p/y.test.ts"><skipped/></testcase></testsuite><testcase name="top &amp; US-102/AC2" file="/r/p/z.test.ts"/></testsuites>`;
   const c = junitCases(node);
+  assert.deepEqual(c[0]!.path, ["US-101/AC2 suite", "a"], "the suite names and the own name, for markers.ts");
   assert.deepEqual(
     c.map((x) => [x.name, x.level, x.status]),
     [
@@ -186,6 +209,14 @@ test("JUnit: node (suite names apply to cases, file -> level), Playwright, Maest
     "raw > in attribute values",
   );
   const pw = `<testsuites><testsuite name="setup.spec.ts"><testcase name="US-101/AC1 create" classname="setup.spec.ts"></testcase><testcase name="US-101/AC1 other"><failure message="t"/></testcase></testsuite></testsuites>`;
+  assert.equal(junitCases(pw)[0]!.classname, "setup.spec.ts");
+  assert.deepEqual(
+    junitCases(
+      `<testsuites><testsuite name="a.spec.ts"><testcase name="group › title" classname="a.spec.ts"/></testsuite></testsuites>`,
+    )[0]!.path,
+    ["a.spec.ts", "group", "title"],
+    "Playwright joins describe and title with ›",
+  );
   assert.deepEqual(
     junitCases(pw, "e2e-web").map((x) => [x.level, x.status]),
     [
@@ -263,12 +294,16 @@ test("G2 false-pass guards: lower level, wrong branch, bare tag, static tag with
   assert.equal(r4.nonNowTags.length, 1);
 });
 
-test("G1 unknown story or AC number (source and JUnit); G3 failing or skipped tagged case", () => {
+test("G1 unknown story or AC number in a marker; G3 failing or skipped tagged case", () => {
   const ghost = ["US", "999"].join("-");
   const r = storyGate(
     base({
-      cases: [...all101(), ...all102(), pass(`${ghost}/AC1 x`, "unit"), pass("US-102/AC9 x", "unit")],
-      tags: [{ file: "a.test.ts", story: "US-105", ac: 1 }],
+      cases: [...all101(), ...all102()],
+      tags: [
+        { file: "a.test.ts", story: "US-105", ac: 1 },
+        { file: "b.test.ts", story: ghost, ac: 1 },
+        { file: "c.test.ts", story: "US-102", ac: 9 },
+      ],
       usability: UX_OK,
     }),
   );
@@ -278,15 +313,15 @@ test("G1 unknown story or AC number (source and JUnit); G3 failing or skipped ta
     r.errors.some((e) => e === "(G1) a.test.ts: US-105 has no AC1"),
     "deprecated stories have no ACs",
   );
-  const f: Case = { name: "US-102/AC2 flaky", level: "unit", status: "fail" };
-  const s: Case = { name: "US-102/AC2 skipped", level: "unit", status: "skip" };
+  const f = kase("US-102/AC2 flaky", "unit", "fail");
+  const s = kase("US-102/AC2 skipped", "unit", "skip");
   const r2 = storyGate(base({ cases: [...all101(), ...all102(), f, s], usability: UX_OK }));
   assert.ok(r2.errors.some((e) => e.startsWith("(G3) US-102/AC2: case failed")));
   assert.ok(r2.errors.some((e) => e.startsWith("(G3) US-102/AC2: case skipped")));
   assert.equal(r2.rows[1]!.acs[1]!.state, "failing", "one passing case does not outweigh a failing one");
   const bare = storyGate(
     base({
-      cases: [...all101(), ...all102(), { name: "US-102 bare but failing", level: "int", status: "fail" }],
+      cases: [...all101(), ...all102(), kase("US-102 bare but failing", "int", "fail")],
       usability: UX_OK,
     }),
   );
@@ -471,33 +506,42 @@ test("usability.json validator: fields, enums, dates, findings consistent with t
   );
 });
 
-test("Maestro flows: tags must be in the flow name (JUnit reports the name) and the other way round", () => {
-  const ok = 'appId: a\nname: "US-101/AC1 works"\ntags:\n  - US-101/AC1\n---\n- launchApp\n';
+test("Maestro flows: a flow with a story marker needs a name:; ids in name: or tags: are refused", () => {
+  const ok = `# ${REL}(US-101-AC1, scope=file)\nappId: a\nname: "works"\ntags:\n  - e2e-device\n---\n- launchApp\n`;
   assert.deepEqual(flowTagErrors("f.yaml", ok), []);
   assert.ok(
-    flowTagErrors("f.yaml", 'appId: a\nname: "works"\ntags:\n  - US-101/AC1\n---\n').some((e) =>
-      e.includes("missing from the flow name"),
+    flowTagErrors("f.yaml", `# ${REL}(US-101-AC1, scope=file)\nappId: a\n---\n- launchApp\n`).some((e) =>
+      e.includes("needs a name:"),
     ),
   );
-  assert.ok(flowTagErrors("f.yaml", 'appId: a\nname: "US-101/AC1"\n---\n').some((e) => e.includes("not in tags")));
   assert.ok(
-    flowTagErrors("f.yaml", "appId: a\n---\n# proves US-101/AC1\n- launchApp\n").some((e) =>
-      e.includes("flow body only"),
-    ),
+    flowTagErrors("f.yaml", 'appId: a\nname: "US-101/AC1 works"\n---\n').some((e) => e.includes("links nothing")),
+  );
+  assert.ok(
+    flowTagErrors("f.yaml", "appId: a\nname: x\ntags:\n  - US-101/AC1\n---\n").some((e) => e.includes("links nothing")),
+  );
+  assert.deepEqual(
+    flowTagErrors("f.yaml", "appId: a\nname: x\n---\n- runFlow: US-249-tap.yaml\n"),
+    [],
+    "a file name is no id",
   );
 });
 
-test("source scan: test files and e2e flows only; tools/trace fixtures are skipped", () => {
+test("source scan: the markers of test files and e2e flows only; tools/trace fixtures are skipped", () => {
   const d = mkdtempSync(join(tmpdir(), "lc-stories-"));
   const put = (p: string, c: string) => (
     mkdirSync(join(d, p, ".."), { recursive: true }),
     writeFileSync(join(d, p), c)
   );
-  put("tests/a.int.test.ts", 'test("US-101/AC2 x")');
-  put("tests/console/b.spec.ts", 'test("US-101/AC1 y")');
-  put("apps/mobile/e2e/c.yaml", 'name: "US-102/AC1"');
-  put("apps/api/src/x.ts", "// US-101/AC3 in source is not a test");
-  put("tools/trace/fixture.test.ts", 'test("US-101/AC3 fixture")');
+  put(
+    "tests/a.int.test.ts",
+    `// ${REL}(US-101-AC2, scope=range_start)\ntest("x")\n// ${REL}(US-101-AC2, scope=range_end)\n`,
+  );
+  put("tests/console/b.spec.ts", `// ${REL}(US-101-AC1, REQ-F-001, scope=file)\ntest("y")`);
+  put("apps/mobile/e2e/c.yaml", `# ${REL}(US-102-AC1, scope=file)\nname: "z"`);
+  put("tests/d.int.test.ts", 'test("US-101/AC3 an id in a name is no link")');
+  put("apps/api/src/x.ts", `// ${REL}(US-101-AC3, scope=file)`);
+  put("tools/trace/fixture.test.ts", `// ${REL}(US-101-AC3, scope=file)`);
   assert.deepEqual(
     staticTags(d)
       .map((t) => `${t.file} ${t.story}/AC${t.ac}`)

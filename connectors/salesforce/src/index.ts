@@ -1,9 +1,10 @@
-// Salesforce connector (REQ-F-002), REST API. OAuth 2.0 web-server flow with PKCE, refresh on 401.
-// Modes (REQ-F-003 templates): Lead, or Contact + Account. Composite API for the create chain
+// @relation(REQ-F-002, REQ-F-003, REQ-F-061, REQ-F-062, scope=file)
+// Salesforce connector, REST API. OAuth 2.0 web-server flow with PKCE, refresh on 401.
+// Modes (templates): Lead, or Contact + Account. Composite API for the create chain
 // (Account -> Contact -> Task in one round trip, all or nothing), sObject Collections for batches.
-// Duplicates (REQ-F-061): our scored matching first; Salesforce duplicate-rule responses
+// Duplicates: our scored matching first; Salesforce duplicate-rule responses
 // (DUPLICATES_DETECTED) are scored too and end as a link or a review item, never a blind bypass.
-// Idempotency (REQ-F-062): upsert by an external-id field (`Leadfair_Id__c`) when the org has it,
+// Idempotency: upsert by an external-id field (`Leadfair_Id__c`) when the org has it,
 // otherwise the step journal re-finds records by match keys and the Task by its marker.
 // Files: hosts (login and instance host allowlist), templates (default mappings, limits), format
 // (SOQL, field types, errors), connector (CrmConnector), oauth, definition (registry entry).

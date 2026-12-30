@@ -1,8 +1,9 @@
-// Setup checklist items beyond the wizard steps (US-117/AC3, US-116) and the notice e-mail:
+// @relation(US-117-AC3, US-116, scope=file)
+// Setup checklist items beyond the wizard steps and the notice e-mail:
 //   consent_text  every language of the event needs a published consent text AND a published notice
 //                 text (consent_text_current). Blocking once the event starts in <= 72 h (in the
 //                 event's time zone) and until it ends; the event managers get ONE e-mail (setup_notice).
-//   badges        a badge source was chosen after a test (US-116); a to-do, never blocking.
+//   badges        a badge source was chosen after a test; a to-do, never blocking.
 import type { Db, Queryable, Tx } from "@leadfair/db";
 import type { JobRunner } from "@leadfair/jobs";
 import type { MailProvider } from "../mail/provider.ts";

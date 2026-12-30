@@ -1,9 +1,9 @@
+# @relation(US-415-AC1, scope=file)
 # Integration: switching the active event (the booth key sees two events: the seed's
 # "Demo Expo 2027" and "Second Messe 2027", created by the runner before the flow).
 appId: app.leadfair.capture
-name: "US-415/AC1 after switching the event, the camera header shows it and a new capture carries it"
+name: "after switching the event, the camera header shows it and a new capture carries it"
 tags:
-  - US-415/AC1
 env:
   NAME: Switch${RUN}
 ---

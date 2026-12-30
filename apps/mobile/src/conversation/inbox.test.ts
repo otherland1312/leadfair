@@ -19,7 +19,8 @@ const row = (o: Partial<HandedRow> & { id: string }): HandedRow => ({
 });
 const fresh = () => parseState(null, T0);
 
-test("D30 US-241/AC2 a hand-over to me by a colleague is notified once; my own hand-overs and other owners never", () => {
+// @relation(US-241-AC2, scope=range_start)
+test("D30 a hand-over to me by a colleague is notified once; my own hand-overs and other owners never", () => {
   const rows = [
     row({ id: "a" }),
     row({ id: "b", owner_user_id: "u-jonas" }),
@@ -33,8 +34,10 @@ test("D30 US-241/AC2 a hand-over to me by a colleague is notified once; my own h
   );
   assert.deepEqual(noticesOf(rows, { userId: null }, fresh()), [], "unknown login: nothing");
 });
+// @relation(US-241-AC2, scope=range_end)
 
-test("D30 US-241/AC2 no duplicates on re-sync: a remembered hand-over is not notified again; a new hand-over of the same conversation is", () => {
+// @relation(US-241-AC2, scope=range_start)
+test("D30 no duplicates on re-sync: a remembered hand-over is not notified again; a new hand-over of the same conversation is", () => {
   const s1 = remember(fresh(), { notified: noticesOf([row({ id: "a" })], me, fresh()).flatMap((x) => x.keys) }, T0);
   assert.deepEqual(noticesOf([row({ id: "a" })], me, s1), [], "same rows again (re-sync, re-render, app restart)");
   assert.deepEqual(
@@ -46,6 +49,7 @@ test("D30 US-241/AC2 no duplicates on re-sync: a remembered hand-over is not not
   // the state survives a round trip through local_kv
   assert.deepEqual(parseState(JSON.stringify(s1), T0 + 999), s1);
 });
+// @relation(US-241-AC2, scope=range_end)
 
 test("D30 a fresh install does not replay older hand-overs (baseline), but the in-app entry looks back 12 h", () => {
   const s = parseState(null, T0 + 3_600_000);
@@ -58,7 +62,8 @@ test("D30 a fresh install does not replay older hand-overs (baseline), but the i
   assert.deepEqual(inboxOf([row({ id: "older", handed_at: iso(T0 - 13 * 3_600_000) })], me, s), []);
 });
 
-test("D30 US-417/AC2 a bulk hand-over (one person, one hand-over time) is ONE summary notification, not one per conversation", () => {
+// @relation(US-417-AC2, scope=range_start)
+test("D30 a bulk hand-over (one person, one hand-over time) is ONE summary notification, not one per conversation", () => {
   const rows = Array.from({ length: 200 }, (_, i) =>
     row({ id: `bulk${i}`, handed_by_user_id: "u-mgr", handed_by_label: "Lena Manager" }),
   );
@@ -77,8 +82,10 @@ test("D30 US-417/AC2 a bulk hand-over (one person, one hand-over time) is ONE su
     "companies on the lock screen, never visitor names",
   );
 });
+// @relation(US-417-AC2, scope=range_end)
 
-test("D30 US-241/AC2 text: title 'X handed you a conversation', body name · company · note; tap opens the conversation", () => {
+// @relation(US-241-AC2, scope=range_start)
+test("D30 text: title 'X handed you a conversation', body name · company · note; tap opens the conversation", () => {
   const n = noticesOf([row({ id: "a", handover_note_id: "n1" })], me, fresh())[0]!;
   const t = noticeText(n, {
     note: (id) => (id === "n1" ? "Hydraulics, booth 4" : null),
@@ -90,6 +97,7 @@ test("D30 US-241/AC2 text: title 'X handed you a conversation', body name · com
     url: "/conversation/a",
   });
 });
+// @relation(US-241-AC2, scope=range_end)
 
 test("D30 'Handed to you' stays until opened; old keys are pruned after 14 days", () => {
   const rows = [row({ id: "a" }), row({ id: "b", handed_at: iso(T0 + 90_000) })];

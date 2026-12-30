@@ -1,4 +1,5 @@
-// Outbound webhooks (SPEC-18, REQ-F-081, TST-041): subscriptions, the six event types from every
+// @relation(REQ-F-081, TST-041, scope=file)
+// Outbound webhooks (SPEC-18): subscriptions, the six event types from every
 // write path (REST /v1, web PUT /api, device sync upload, CRM push, review hold, exports), Standard
 // Webhooks signatures with secret rotation, the delivery log, manual redelivery, ordering, 410
 // handling, and the SSRF rules at subscription time and at delivery time.
@@ -33,7 +34,8 @@ const eventsFor = (r: Receiver, pred: (j: any) => boolean) =>
 const deliveriesOf = async (ws: Ws, sub: string, q = "") =>
   (await h.call("GET", `/v1/webhooks/${sub}/deliveries?limit=200${q}`, { token: ws.ownerToken })).json.data as any[];
 
-describe("TST-041 REQ-F-081 subscriptions", () => {
+// @relation(TST-041, REQ-F-081, scope=range_start)
+describe("subscriptions", () => {
   test("create shows the secret once; list/get never do; update, delete; validation", async () => {
     const ws = await h.workspace("WhCrud");
     const s = await subscribe(ws, { url: rx.url, eventTypes: ["lead.created"], description: "crm bridge" });
@@ -130,8 +132,10 @@ describe("TST-041 REQ-F-081 subscriptions", () => {
     assert.equal((await h.call("GET", `/v1/webhooks/${ownerSub.id}`, { token: k.json.key })).status, 404);
   });
 });
+// @relation(TST-041, REQ-F-081, scope=range_end)
 
-describe("TST-041 REQ-F-081 events from every write path, signed, at least once", () => {
+// @relation(TST-041, REQ-F-081, scope=range_start)
+describe("events from every write path, signed, at least once", () => {
   test("lead.created + lead.completed (REST, web PUT, device sync), lead.synced, export.ready; signatures verify", async () => {
     const ws = await h.workspace("WhEvents");
     const s = await subscribe(ws, {
@@ -300,8 +304,10 @@ describe("TST-041 REQ-F-081 events from every write path, signed, at least once"
     }
   });
 });
+// @relation(TST-041, REQ-F-081, scope=range_end)
 
-describe("TST-041 REQ-F-081 signatures, rotation, retries, redelivery, ordering, 410", () => {
+// @relation(TST-041, REQ-F-081, scope=range_start)
+describe("signatures, rotation, retries, redelivery, ordering, 410", () => {
   test("rotation: both secrets sign during the overlap; overlap 0 drops the old one at once", async () => {
     const ws = await h.workspace("WhRotate");
     const s = await subscribe(ws, { url: rx.url, eventTypes: ["lead.created"] });
@@ -333,7 +339,8 @@ describe("TST-041 REQ-F-081 signatures, rotation, retries, redelivery, ordering,
     assert.ok(!rx.verified(rot2.json.secret, { ...d2, body: d2.body.replace("lead.created", "lead.synced") }));
   });
 
-  test("US-421/AC1 5xx then recovery: retried with backoff, delivered once it answers; the attempt log shows each try", async () => {
+  // @relation(US-421-AC1, scope=range_start)
+  test("5xx then recovery: retried with backoff, delivered once it answers; the attempt log shows each try", async () => {
     const ws = await h.workspace("WhRetry");
     const r3 = await new Receiver().start();
     try {
@@ -363,6 +370,7 @@ describe("TST-041 REQ-F-081 signatures, rotation, retries, redelivery, ordering,
       await r3.stop();
     }
   });
+  // @relation(US-421-AC1, scope=range_end)
 
   test("timeouts, redirects (not followed) and connection refused count as failures; manual redelivery repeats the event id", async () => {
     await h.workspace("WhRedeliver");
@@ -481,8 +489,10 @@ describe("TST-041 REQ-F-081 signatures, rotation, retries, redelivery, ordering,
     }
   });
 });
+// @relation(TST-041, REQ-F-081, scope=range_end)
 
-describe("TST-041 REQ-F-081 SSRF (SPEC-18): production egress rules", () => {
+// @relation(TST-041, REQ-F-081, scope=range_start)
+describe("SSRF (SPEC-18): production egress rules", () => {
   test("subscription URLs: https only, public addresses only, no credentials, no internal names", async () => {
     const prod = await harness({ app: { v1: { egress: { timeoutMs: 2_000 } } } });
     try {
@@ -577,3 +587,4 @@ describe("TST-041 REQ-F-081 SSRF (SPEC-18): production egress rules", () => {
     }
   });
 });
+// @relation(TST-041, REQ-F-081, scope=range_end)

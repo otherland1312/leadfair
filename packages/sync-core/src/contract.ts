@@ -6,6 +6,7 @@
 // The same lists are checked against (a) the sync rules, (b) the projection tables in Postgres,
 // (c) the mobile PowerSync schema (apps/mobile/src/powersync/schema.ts uses deviceTables()).
 
+// @relation(US-124, US-246, US-247, scope=range_start)
 // 1.1: the consent payload gains `method` and `textVersionId`
 // (the one allowed amendment of the frozen 1.0; no table, column or bucket changed).
 // 1.2: per-purpose consent evidence and the spoken question in the
@@ -13,12 +14,13 @@
 // `privacy_url` on `consent_texts`, `camera_default` on `events` (migration 0790).
 // 1.3: crm_status `csv_only`. 1.4 (migration 0797): `rating` on `events` (the event's
 // rating setting); `leads.rating` carries a level key of that scale (A / B / C stay valid, legacy by position).
-// 1.5 (US-124, migration 0805): `branding` on `events` (the event's effective customer logo + accent).
+// 1.5 (migration 0805): `branding` on `events` (the event's effective customer logo + accent).
 // 1.6 (migration 0806):
 // `team_conversations` gains the last hand-over (handed_by_user_id, handed_by_label, handed_at, handover_note_id);
-// upload entity `handover` (§4). Migration 0807: `note_entries.mentions` (US-246), table `help_requests`
-// (bucket team_help) + upload entities `help_request`, `help_answer` (US-247).
+// upload entity `handover` (§4). Migration 0807: `note_entries.mentions`, table `help_requests`
+// (bucket team_help) + upload entities `help_request`, `help_answer`.
 export const SYNC_CONTRACT_VERSION = "1.6 (hand-over and team help, 2026-11-30)";
+// @relation(US-124, US-246, US-247, scope=range_end)
 
 export type DeviceColumnType = "text" | "integer";
 export interface DeviceColumn {
@@ -143,7 +145,8 @@ export const TEAM_CONVERSATIONS_TABLE: DeviceTable = {
 export const NOTE_ENTRIES_TABLE: DeviceTable = {
   name: "note_entries",
   source: "sync.note_entry_v",
-  // 1.6 (US-246): mentions = JSON array of the mentioned user ids
+  // @relation(US-246, scope=range_start)
+  // 1.6: mentions = JSON array of the mentioned user ids
   columns: [
     t("tenant_id"),
     t("lead_id"),
@@ -157,12 +160,14 @@ export const NOTE_ENTRIES_TABLE: DeviceTable = {
     t("updated_at"),
     t("mentions"),
   ],
+  // @relation(US-246, scope=range_end)
   hidden: ["conversation_principal", "audience"],
   buckets: ["team_notes", "own_notes", "event_notes"],
   uploads: true,
 };
 
-/** US-117: the published consent / notice texts; the phone shows exactly these (currentConsentText). */
+// @relation(US-117, scope=range_start)
+/** The published consent / notice texts; the phone shows exactly these (currentConsentText). */
 export const CONSENT_TEXTS_TABLE: DeviceTable = {
   name: "consent_texts",
   source: "sync.consent_text_v",
@@ -170,9 +175,11 @@ export const CONSENT_TEXTS_TABLE: DeviceTable = {
   hidden: [],
   buckets: ["consent_texts"],
 };
+// @relation(US-117, scope=range_end)
 
+// @relation(US-247, scope=range_start)
 /**
- * 1.6 (US-247): "Need help at the booth" requests of the event team (targets = JSON array of user ids, null =
+ * 1.6: "Need help at the booth" requests of the event team (targets = JSON array of user ids, null =
  * everyone on duty); the first "On my way" sets answered_*. The phone shows open ones (not answered, not expired).
  */
 export const HELP_REQUESTS_TABLE: DeviceTable = {
@@ -196,6 +203,7 @@ export const HELP_REQUESTS_TABLE: DeviceTable = {
   buckets: ["team_help"],
   uploads: true,
 };
+// @relation(US-247, scope=range_end)
 
 export const DEVICE_TABLES: readonly DeviceTable[] = [
   LEADS_TABLE,
@@ -206,7 +214,8 @@ export const DEVICE_TABLES: readonly DeviceTable[] = [
   HELP_REQUESTS_TABLE,
 ];
 
-/** Columns the team view must never carry (US-216/AC1, US-414; the security tests check this list). */
+// @relation(US-216-AC1, US-414, scope=range_start)
+/** Columns the team view must never carry (the security tests check this list). */
 export const TEAM_VIEW_FORBIDDEN = [
   "score",
   "score_version",
@@ -227,6 +236,7 @@ export const TEAM_VIEW_FORBIDDEN = [
   "ocr_text",
   "captured_by_principal",
 ] as const;
+// @relation(US-216-AC1, US-414, scope=range_end)
 
 /** lead.crm_status values a device can see (DeviceCrmStatus in @leadfair/domain); null = not yet queued. */
 export const CRM_STATUS_VALUES = ["pending", "review", "error", "synced", "paused", "csv_only"] as const;

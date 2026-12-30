@@ -149,10 +149,15 @@ async function main() {
   })();
   const pkg = JSON.parse(readFileSync(join(root, "eval/package.json"), "utf8"));
   const datasheet = {
-    // REQ-NF-066: source, legal basis, count, licence, date (+ how it was made)
+    // @relation(REQ-NF-066, scope=range_start)
+    // source, legal basis, count, licence, date (+ how it was made)
     name: set === "plus" ? "cards-synth-v1-plus" : "cards-synth-v1",
+    // @relation(REQ-NF-066, scope=range_end)
     split: "dev (tuning allowed; never report as the headline)",
+    // the text names the requirement for its readers
+    // @relation(skip, scope=range_start)
     source: "synthetic: rendered from generated identities (REQ-NF-066 source b)",
+    // @relation(skip, scope=range_end)
     legal_basis: LEGAL_BASIS,
     count: plans.length,
     licence: LICENCE,
@@ -188,12 +193,18 @@ async function main() {
     },
     known_gaps: [
       "no handwriting, no Cyrillic, no real camera noise; CSS blur/glare/perspective approximate real photos",
+      // the text names the requirement for its readers
+      // @relation(skip, scope=range_start)
       "benchmark target is 500 cards from 15+ countries (REQ-NF-005, ADR-007); this set has " +
         plans.length +
         " cards from 10 countries",
+      // @relation(skip, scope=range_end)
+      // the text names the requirement for its readers
+      // @relation(skip, scope=range_start)
       "injection set here has " +
         plans.filter((p) => p.gt.expect.injection).length +
         " card images; REQ-NF-067 asks for >= 100 cases (the text-level injection cases are unit tests in packages/extraction)",
+      // @relation(skip, scope=range_end)
     ],
   };
   writeFileSync(join(out, "datasheet.yaml"), stringify(datasheet));

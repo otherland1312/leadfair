@@ -1,10 +1,9 @@
-# US-206 a visitor who does not want to be scanned: "No scan" opens a short form (company, interest, optional
+# @relation(US-206, US-206-AC1, US-206-AC3, scope=file)
+# A visitor who does not want to be scanned: "No scan" opens a short form (company, interest, optional
 # name/e-mail); the visitor types their own details on a screen that shows no other lead; no image is stored.
 appId: app.leadfair.capture
-name: "US-206/AC1 US-206/AC3 no scan: short form, visitor types own details, no other lead shown, no image"
+name: "no scan: short form, visitor types own details, no other lead shown, no image"
 tags:
-  - US-206/AC1
-  - US-206/AC3
   - e2e-device
 ---
 - runFlow: _list.yaml
@@ -44,7 +43,7 @@ tags:
     id: "visitor-giveback"
 - tapOn:
     id: "noscan-save"
-# a person now: the privacy notice + consent step follows and completes the conversation
+# A person now: the privacy notice + consent step follows and completes the conversation
 - extendedWaitUntil:
     visible:
       id: "noscan-consent"

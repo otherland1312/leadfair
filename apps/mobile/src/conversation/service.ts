@@ -89,14 +89,18 @@ export async function shareNote(device: Device, id: string): Promise<void> {
   });
 }
 
-// ---------------------------------------------------------------- D28 / US-216/AC5 member strip
+// ---------------------------------------------------------------- D28 / member strip
 
+// @relation(US-216-AC5, scope=range_start)
 export interface TeamMembers {
   members: TeamMember[];
   perPerson: boolean;
-  /** US-248: the workspace's contact buttons (default phone + teams) */
+  // @relation(US-248, scope=range_start)
+  /** The workspace's contact buttons (default phone + teams) */
   contactButtons?: ("phone" | "teams" | "whatsapp")[];
+  // @relation(US-248, scope=range_end)
 }
+// @relation(US-216-AC5, scope=range_end)
 const membersKey = (eventId: string) => `team.members:${eventId}`;
 
 /** The event team's members as last seen (offline: the cache; nothing cached: empty). */
@@ -135,8 +139,10 @@ export async function refreshTeamMembers(db: LocalTx, base: string, eventId: str
       ...(Array.isArray(j.contactButtons) ? { contactButtons: j.contactButtons } : {}),
     };
     await kvSet(db, membersKey(eventId), JSON.stringify(v));
-    // US-125: index the photos, download each new one once (offline later), delete replaced or removed ones
+    // @relation(US-125, scope=range_start)
+    // Index the photos, download each new one once (offline later), delete replaced or removed ones
     setTeamPhotos(v.members, { apiBase: base, fresh: true });
+    // @relation(US-125, scope=range_end)
     return v;
   } catch {
     return cachedTeamMembers(db, eventId);

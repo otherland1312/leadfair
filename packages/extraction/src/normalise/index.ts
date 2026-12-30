@@ -133,7 +133,9 @@ export function normaliseModelCard(card: ModelCard, ctx: NormaliseContext): Norm
     if (!m || !m.value) return;
     const val = (value ?? m.value).trim();
     if (!val) return;
-    if (fromInjection(m)) return; // REQ-NF-067: never take a value from an instruction-like line
+    // @relation(REQ-NF-067, scope=range_start)
+    if (fromInjection(m)) return; // never take a value from an instruction-like line
+    // @relation(REQ-NF-067, scope=range_end)
     values[k] = verify(m, val, derived);
   };
 

@@ -1,4 +1,5 @@
-// PNG handling for customer logos (US-124): decode (no dependency; non-interlaced, all colour types and bit
+// @relation(US-124, scope=file)
+// PNG handling for customer logos: decode (no dependency; non-interlaced, all colour types and bit
 // depths), trim to the bounding box of the visible pixels, re-encode (8-bit RGBA, metadata dropped), and measure how
 // legible the logo is on a background colour. Bounded on purpose: dimension and pixel caps before inflating, and
 // the inflate output capped at the exact expected size (no decompression bomb).

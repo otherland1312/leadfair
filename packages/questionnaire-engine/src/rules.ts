@@ -1,10 +1,11 @@
-// "Show if" rules and the topic flag as the console builder edits them (US-112).
+// @relation(US-112, REQ-F-011, scope=file)
+// "Show if" rules and the topic flag as the console builder edits them.
 // Pure and dependency-free (types only), so the console, the server and the phone share one rule
 // model: the builder writes `showIf` conditions, the engine (index.ts) evaluates them on every device.
 //
 // One condition = "Show <this question> if <other question> is <value>". Several conditions on one
 // question all have to hold (AND). Chains nest to any depth: a question shown by a question that is
-// itself conditional is only visible while its whole chain is (REQ-F-011, depth >= 3 tested).
+// itself conditional is only visible while its whole chain is (depth >= 3 tested).
 import type { Condition, Question, Questionnaire } from "@leadfair/domain";
 
 /** How a condition on a question of this type is written (the editor offers dropdowns only). */

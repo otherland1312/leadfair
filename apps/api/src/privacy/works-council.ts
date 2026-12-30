@@ -1,4 +1,5 @@
-// Works-council-safe statistics (US-356, §87 (1) Nr. 6 BetrVG): analytics show team-level
+// @relation(US-356, scope=file)
+// Works-council-safe statistics (§87 (1) Nr. 6 BetrVG): analytics show team-level
 // numbers only, unless an owner of the workspace switches per-person counts on; the switch is audited
 // and the console links a one-page description for the works council and the DPO (/info/works-council).
 import { z } from "zod";

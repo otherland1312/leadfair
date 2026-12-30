@@ -7,7 +7,8 @@ export interface CountRow {
   count: number;
 }
 
-/** GET /api/dashboard/analytics: live counters and the daily debrief (REQ-F-072, US-351). */
+// @relation(REQ-F-072, US-351, scope=range_start)
+/** GET /api/dashboard/analytics: live counters and the daily debrief. */
 export interface Analytics {
   at: string;
   total: number;
@@ -15,8 +16,10 @@ export interface Analytics {
   today: number;
   hot: number;
   sync: Record<"synced" | "pending" | "review" | "error", number>;
-  /** per-person rows only when the workspace switched them on (US-356); otherwise byUser is null */
+  // @relation(US-356, scope=range_start)
+  /** per-person rows only when the workspace switched them on; otherwise byUser is null */
   perPerson: boolean;
+  // @relation(US-356, scope=range_end)
   byUser: CountRow[] | null;
   aLeads: number;
   promisesOpen: number;
@@ -29,6 +32,7 @@ export interface Analytics {
   byEvent: (CountRow & { eventId: string })[];
   byHour: CountRow[];
 }
+// @relation(REQ-F-072, US-351, scope=range_end)
 
 /** GET /api/integrations: one connected CRM (the fields the console reads). */
 export interface Integration {

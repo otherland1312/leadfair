@@ -53,7 +53,7 @@ export function e2eEnv(): Record<string, string> {
     LLM_MODE: "mock",
     MAIL_PROVIDER: "memory",
     NODE_ENV: "test",
-    // the console suite covers billing, passes and seats too
+    // The console suite covers billing, passes and seats too
     EDITION: base.EDITION || "hosted",
     // a fixed test-only master key when the environment has none: the server and the test helpers derive
     // the same hash keys from it (mail-helpers.ts)
@@ -67,10 +67,12 @@ export function e2eEnv(): Record<string, string> {
     JOB_NAMESPACE: "e2e",
     DNS_MODE: "stub",
     DNS_STUB_FILE,
-    // the webhook replay test delivers to a local receiver (refused in production by the server)
+    // The webhook replay test delivers to a local receiver (refused in production by the server)
     WEBHOOK_EGRESS_ALLOW_HTTP: "true",
     WEBHOOK_EGRESS_ALLOW_PRIVATE: "true",
-    // US-125/AC5: the demo photo directory, so the console shows "Import photo from Demo directory"
+    // @relation(US-125-AC5, scope=range_start)
+    // The demo photo directory, so the console shows "Import photo from Demo directory"
     PHOTO_SOURCE: "fake",
+    // @relation(US-125-AC5, scope=range_end)
   };
 }

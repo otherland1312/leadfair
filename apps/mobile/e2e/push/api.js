@@ -1,8 +1,10 @@
+// @relation(US-249-AC6, scope=range_start)
 // Maestro runScript for the push and key-account flows. ACTION = handover | mention | help | pi | wait | check-prefs | check-coming.
 //   handover / mention / help: Jonas (a second phone, through POST /api/sync/mutations) acts on JCONV; the ids go to
-//   output.note / output.help. pi: the harness link that injects a push into the app (US-249/AC6; dev builds only):
+//   output.note / output.help. pi: the harness link that injects a push into the app (dev builds only):
 //   KIND, LEAD, SOURCE, TITLE, BODY, DELAY -> output.link. check-prefs: the phone's switch reached the server.
 const H = { authorization: `Bearer ${JONAS_TOKEN}`, "content-type": "application/json" };
+// @relation(US-249-AC6, scope=range_end)
 const pad = (n, w) => String(n).padStart(w, "0");
 let seq = 0;
 const hlc = () => `${pad(Date.now(), 15)}.${pad(++seq, 6)}.maestroa1jonas`;

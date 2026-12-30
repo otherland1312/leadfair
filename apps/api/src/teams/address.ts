@@ -1,4 +1,5 @@
-// US-248 AC4/AC5: a member's Teams address. Stored per membership: teams_address (set by the member or an
+// @relation(US-248-AC4, US-248-AC5, scope=file)
+// A member's Teams address. Stored per membership: teams_address (set by the member or an
 // admin) or null = the sign-in e-mail (default); teams_address_off = no Teams address at all. One SQL expression,
 // used by GET /api/sync/team-members (the phones' Teams links), the console and the key-account @mention.
 import { z } from "zod";

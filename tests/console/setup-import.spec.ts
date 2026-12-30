@@ -1,5 +1,6 @@
-// Console setup: questionnaire rules + topic (US-112), badge source (US-116),
-// connect later / CSV (US-113, US-118), consent-text checklist (US-117/AC3), organiser import (US-316).
+// @relation(US-112, US-116, US-113, US-118, US-117-AC3, US-316, scope=file)
+// Console setup: questionnaire rules + topic, badge source,
+// connect later / CSV, consent-text checklist, organiser import.
 import { expect, test, type Page } from "@playwright/test";
 import { visibleQuestions } from "../../packages/questionnaire-engine/src/index.ts";
 import { axe, call, shot, signIn, until, watchConsole, workspace } from "./helpers.ts";
@@ -25,7 +26,8 @@ async function addQuestion(page: Page, n: number, label: string, type: string, o
   return q;
 }
 
-test("US-112/AC1 US-112/AC3 rules as sentences (depth 3) save and the engine evaluates them; exactly one intention (topic) question", async ({
+// @relation(US-112-AC1, US-112-AC3, scope=range_start)
+test("rules as sentences (depth 3) save and the engine evaluates them; exactly one intention (topic) question", async ({
   page,
   request,
 }) => {
@@ -92,8 +94,10 @@ test("US-112/AC1 US-112/AC3 rules as sentences (depth 3) save and the engine eva
   expect(vis({})).not.toContain("How many users?");
   expect(problems).toEqual([]);
 });
+// @relation(US-112-AC1, US-112-AC3, scope=range_end)
 
-test("US-116/AC2 US-116/AC4 an ID-only badge switches the camera default to card and links the organiser import; DPO sentence per source", async ({
+// @relation(US-116-AC2, US-116-AC4, scope=range_start)
+test("an ID-only badge switches the camera default to card and links the organiser import; DPO sentence per source", async ({
   page,
   request,
 }) => {
@@ -134,8 +138,10 @@ test("US-116/AC2 US-116/AC4 an ID-only badge switches the camera default to card
   await expect(page.getByRole("heading", { name: "Connect your CRM" })).toBeVisible();
   expect(problems).toEqual([]);
 });
+// @relation(US-116-AC2, US-116-AC4, scope=range_end)
 
-test("US-113/AC2 US-118/AC2 skip the CRM: the wizard continues, the output is CSV, the test lead waits for the CSV export", async ({
+// @relation(US-113-AC2, US-118-AC2, scope=range_start)
+test("skip the CRM: the wizard continues, the output is CSV, the test lead waits for the CSV export", async ({
   page,
   request,
 }) => {
@@ -156,8 +162,10 @@ test("US-113/AC2 US-118/AC2 skip the CRM: the wizard continues, the output is CS
   expect(csv.text).toContain("Test lead");
   expect(problems).toEqual([]);
 });
+// @relation(US-113-AC2, US-118-AC2, scope=range_end)
 
-test("US-117/AC3 consent text missing <= 72 h: a blocking checklist item and one e-mail", async ({ page, request }) => {
+// @relation(US-117-AC3, scope=range_start)
+test("consent text missing <= 72 h: a blocking checklist item and one e-mail", async ({ page, request }) => {
   const problems = watchConsole(page);
   const ws = await workspace(request);
   await call(request, "PATCH", `/api/events/${ws.eventId}`, {
@@ -189,8 +197,10 @@ test("US-117/AC3 consent text missing <= 72 h: a blocking checklist item and one
   await expect(page).toHaveURL(/\/console\/privacy/);
   expect(problems).toEqual([]);
 });
+// @relation(US-117-AC3, scope=range_end)
 
-test("US-316/AC3 organiser import: column mapping remembered per organiser; dry-run summary, per-row result, undo", async ({
+// @relation(US-316-AC3, scope=range_start)
+test("organiser import: column mapping remembered per organiser; dry-run summary, per-row result, undo", async ({
   page,
   request,
 }) => {
@@ -268,11 +278,10 @@ test("US-316/AC3 organiser import: column mapping remembered per organiser; dry-
   await expect(page.getByTestId("column-mapping").getByLabel("Badge ID", { exact: true })).toHaveValue("Kartennummer");
   expect(problems).toEqual([]);
 });
+// @relation(US-316-AC3, scope=range_end)
 
-test("US-112/AC3 the template marks the main-interest question as the topic, not the next step", async ({
-  page,
-  request,
-}) => {
+// @relation(US-112-AC3, scope=range_start)
+test("the template marks the main-interest question as the topic, not the next step", async ({ page, request }) => {
   const ws = await workspace(request);
   await enter(page, ws.ownerEmail, "/console/setup?step=2");
   await page.getByRole("button", { name: /B2B qualification template/ }).click();
@@ -280,3 +289,4 @@ test("US-112/AC3 the template marks the main-interest question as the topic, not
   await expect(question(page, 5).getByLabel("Question", { exact: true })).toHaveValue("Next step");
   await expect(question(page, 5).getByLabel("This question is the conversation's topic")).not.toBeChecked();
 });
+// @relation(US-112-AC3, scope=range_end)

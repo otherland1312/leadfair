@@ -1,4 +1,5 @@
-// US-346/AC2 grounding check and US-346/AC3 UWG guard on a model draft. Pure functions, no I/O.
+// @relation(US-346-AC2, US-346-AC3, scope=file)
+// Grounding check and UWG guard on a model draft. Pure functions, no I/O.
 //
 // Sources: the facts a mail may state come ONLY from staff-authored structured fields: team
 // notes, confirmed tasks (promises), answers chosen from the workspace's options, the intention, staff names. Text

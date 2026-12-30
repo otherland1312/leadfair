@@ -1,4 +1,5 @@
-// US-248: call, WhatsApp or Teams a colleague, and note the call.
+// @relation(US-248, US-248-AC4, scope=file)
+// call, WhatsApp or Teams a colleague, and note the call.
 //   PUT  /api/me/profile {phone}                   the member's OWN phone number (E.164) for this workspace; nobody else
 //                                                  sets it (privacy: numbers only from the member's own profile)
 //   GET  /api/workspace/contact-buttons            which buttons the phones show (phone | teams | whatsapp; default phone + teams)
@@ -7,7 +8,7 @@
 //                                                  rule-based proposer in mock mode); nothing is created here
 //   POST /api/leads/:id/tasks {text, dueOn, noteId} the user confirmed one proposal: a task for the conversation's owner
 //   GET  /api/leads/:id/tasks
-//   GET  /api/teams/addresses                      US-248 AC4: every member's Teams address (member.read): mode default
+//   GET  /api/teams/addresses: every member's Teams address (member.read): mode default
 //                                                  (the sign-in e-mail) | custom | off, and the effective address
 //   PUT  /api/teams/addresses/:userId {teamsAddress} a workspace admin sets / corrects a colleague's (member.teams_address)
 //   GET|PUT /api/teams/address/me {teamsAddress}   the member's own (profile); string = set, null = sign-in e-mail, false = none;
@@ -224,13 +225,15 @@ export function registerTeamCommsRoutes(app: App, d: { db: Db; promises: Promise
     return c.json({ phone: r?.phone ?? null });
   });
 
-  // ---------- US-248 AC4: Teams addresses ----------
+  // @relation(US-248-AC4, scope=range_start)
+  // ----------: Teams addresses ----------
   const addressRows = (q: Queryable, tenantId: string, userId: string | null) =>
     q.query(
       `select m.user_id, u.display_name, u.email, m.teams_address, m.teams_address_off, ${TEAMS_ADDRESS_SQL} as effective
        from membership m join app_user u on u.id = m.user_id where m.tenant_id = $1 and ($2::uuid is null or m.user_id = $2) order by coalesce(u.display_name, u.email)`,
       [tenantId, userId],
     );
+  // @relation(US-248-AC4, scope=range_end)
   const addressOut = (r: any) => ({
     userId: r.user_id,
     mode: addressMode(r),

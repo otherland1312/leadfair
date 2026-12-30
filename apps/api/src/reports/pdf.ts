@@ -1,4 +1,5 @@
-// A small PDF 1.7 writer for the one-page management report (US-352): no headless browser and no
+// @relation(US-352, scope=file)
+// A small PDF 1.7 writer for the one-page management report: no headless browser and no
 // third-party dependency in the API image. It knows exactly what the report needs: text in the standard fonts
 // Helvetica / Helvetica-Bold (WinAnsi, so German umlauts, € and dashes work; nothing is embedded; runs outside WinAnsi
 // use the embedded Latin subset font of unifont.ts), filled and

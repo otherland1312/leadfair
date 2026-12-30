@@ -1,4 +1,5 @@
-// TST-070 (REQ-NF-043): cross-tenant isolation suite (SPEC-27). Two populated tenants A and B.
+// @relation(TST-070, REQ-NF-043, scope=file)
+// cross-tenant isolation suite (SPEC-27). Two populated tenants A and B.
 //   1. Database: every table in `public` has RLS enabled + forced; the runtime role owns nothing and
 //      cannot bypass RLS; tenant A's context sees, changes and creates 0 rows of tenant B.
 //   2. API: EVERY registered route is probed with A's credentials against B's data. The test fails
@@ -167,7 +168,7 @@ async function coreFixture(ws: Ws, followUpLead: string, who: string): Promise<C
   });
   assert.equal(fu.status, 202, fu.text);
   assert.equal((await h.call("GET", `/api/events/${ws.eventId}/setup`, { token: t })).status, 200);
-  // a lead pushed to HubSpot, then erased: dsar_request, suppression, crm_erasure
+  // A lead pushed to HubSpot, then erased: dsar_request, suppression, crm_erasure
   const gone = h.lead(ws.eventId, {
     contact: {
       firstName: "Gone",
@@ -368,7 +369,7 @@ before(async () => {
   // A also gets data in every table, so "A sees only A" is not vacuous either.
   const a1 = h.lead(A.eventId, { consent: signedConsent });
   await h.call("PUT", `/api/leads/${a1.id}`, { token: A.deviceKey, body: a1 });
-  // a help request and a confirmed task in both tenants
+  // A help request and a confirmed task in both tenants
   for (const [t, ev, leadId] of [
     [b.tenantId, b.eventId, synced.id],
     [A.tenantId, A.eventId, a1.id],
@@ -498,14 +499,20 @@ before(async () => {
   // setup and import tables (badge source, setup notice, organiser import) for both tenants
   WImp = { wa: await setupImportFixture(h, A, "Alpha"), wb: await setupImportFixture(h, B, "Beta") };
   B.markers.push(WImp.wb.marker, WImp.wb.importId, WImp.wb.partialId);
-  // US-124 branding tables for both tenants
+  // @relation(US-124, scope=range_start)
+  // Branding tables for both tenants
   WB = { A: await brandingFixture(h, A, "Alpha"), B: await brandingFixture(h, B, "Beta") };
+  // @relation(US-124, scope=range_end)
   B.markers.push(WB.B.sha);
-  // US-125 member photos for both tenants
+  // @relation(US-125, scope=range_start)
+  // Member photos for both tenants
   WP = { A: await photoFixture(h, A, "Alpha"), B: await photoFixture(h, B, "Beta") };
+  // @relation(US-125, scope=range_end)
   B.markers.push(WP.B.sha);
-  // US-261, US-248: Teams channels, queued cards, Teams addresses for both tenants
+  // @relation(US-261, US-248, scope=range_start)
+  // Teams channels, queued cards, Teams addresses for both tenants
   WT = { A: await teamsFixture(h, A, "Alpha"), B: await teamsFixture(h, B, "Beta") };
+  // @relation(US-261, US-248, scope=range_end)
   B.markers.push(...WT.B.markers);
   // push and accounts (0811, 0812): push tokens, switches, sends, opens, account rows, owner cache, key-account rule
   WPA = {
@@ -527,8 +534,9 @@ const noMarkers = (label: string, text: string) => {
   for (const m of B.markers) assert.ok(!text.includes(m), `${label} leaked tenant B data (${m})`);
 };
 
+// @relation(TST-070, REQ-NF-043, scope=range_start)
 // ---------------------------------------------------------------- 1. database
-describe("TST-070 REQ-NF-043 database: RLS on every table, runtime role cannot bypass it", () => {
+describe("database: RLS on every table, runtime role cannot bypass it", () => {
   test("every table in schema public has RLS enabled and forced, and leadfair_app owns none", async () => {
     const r = await h.owner.query(`
       select c.relname, c.relrowsecurity, c.relforcerowsecurity, pg_get_userbyid(c.relowner) as owner,
@@ -753,6 +761,7 @@ describe("TST-070 REQ-NF-043 database: RLS on every table, runtime role cannot b
     await assert.rejects(h.db.unscoped("select * from lead", []), /limited to the auth_\* lookup functions/);
   });
 });
+// @relation(TST-070, REQ-NF-043, scope=range_end)
 
 // ---------------------------------------------------------------- 2. API, every route
 type Probe = (ctx: { route: string }) => Promise<void>;
@@ -1673,7 +1682,8 @@ const PROBES: Record<string, Probe> = {
     assert.equal((await h.call("DELETE", `/api/members/${B.core.ownerUserId}`, { token: A.ownerToken })).status, 404);
     assert.equal((await h.call("GET", "/api/tenant", { token: B.ownerToken })).status, 200, "B's owner keeps access");
   },
-  // US-417: a member's hand-over across workspaces sees and moves nothing
+  // @relation(US-417, scope=range_start)
+  // A member's hand-over across workspaces sees and moves nothing
   "GET /api/members/:userId/handover-preview": async () => {
     const r = await h.call("GET", `/api/members/${B.core.ownerUserId}/handover-preview?event=${B.eventId}`, {
       token: A.ownerToken,
@@ -1681,9 +1691,12 @@ const PROBES: Record<string, Probe> = {
     assert.notEqual(r.status, 500);
     if (r.status === 200) assert.equal(r.json.total, 0);
   },
-  // US-352: another workspace's report, PDF and fair cost: 404, nothing read, nothing changed
+  // @relation(US-417, scope=range_end)
+  // @relation(US-352, scope=range_start)
+  // Another workspace's report, PDF and fair cost: 404, nothing read, nothing changed
   "GET /api/events/:id/report": async () =>
     assert.equal((await h.call("GET", `/api/events/${B.eventId}/report`, { token: A.ownerToken })).status, 404),
+  // @relation(US-352, scope=range_end)
   "GET /api/events/:id/report.pdf": async () =>
     assert.equal((await h.call("GET", `/api/events/${B.eventId}/report.pdf`, { token: A.ownerToken })).status, 404),
   "PUT /api/events/:id/report/cost": async () => {
@@ -1723,7 +1736,8 @@ const PROBES: Record<string, Probe> = {
   },
   "GET /api/handover/former-owners": async () =>
     noMarkers("former owners", (await h.call("GET", "/api/handover/former-owners", { token: A.ownerToken })).text),
-  // US-248: own profile, contact buttons, call-note promises and tasks
+  // @relation(US-248, scope=range_start)
+  // Own profile, contact buttons, call-note promises and tasks
   "PUT /api/me/profile": async () => {
     assert.equal(
       (await h.call("PUT", "/api/me/profile", { token: A.ownerToken, body: { phone: "+4915100000001" } })).status,
@@ -1735,6 +1749,7 @@ const PROBES: Record<string, Probe> = {
       ),
     );
   },
+  // @relation(US-248, scope=range_end)
   "GET /api/me/profile": async () =>
     noMarkers("profile", (await h.call("GET", "/api/me/profile", { token: A.ownerToken })).text),
   "GET /api/workspace/contact-buttons": async () =>
@@ -1779,9 +1794,11 @@ const PROBES: Record<string, Probe> = {
   },
   "GET /api/leads/:id/tasks": async () =>
     assert.equal((await h.call("GET", `/api/leads/${B.leadSynced}/tasks`, { token: A.ownerToken })).status, 404),
-  // US-346: AI follow-up drafts
+  // @relation(US-346, scope=range_start)
+  // AI follow-up drafts
   "GET /api/leads/:id/drafts": async () =>
     assert.equal((await h.call("GET", `/api/leads/${B.leadSynced}/drafts`, { token: A.ownerToken })).status, 404),
+  // @relation(US-346, scope=range_end)
   "POST /api/leads/:id/drafts": async () => {
     assert.equal(
       (await h.call("POST", `/api/leads/${B.leadSynced}/drafts`, { token: A.ownerToken, body: {} })).status,
@@ -1932,7 +1949,8 @@ for (const b of consoleBridges()) {
   };
 }
 
-describe("TST-070 REQ-NF-043 API: every route x foreign tenant", () => {
+// @relation(TST-070, REQ-NF-043, scope=range_start)
+describe("API: every route x foreign tenant", () => {
   test("route inventory: every registered route has an isolation probe", () => {
     const routes = [
       ...new Set(h.app.routes.filter((r) => r.method !== "ALL").map((r) => `${r.method} ${r.path}`)),
@@ -1945,11 +1963,15 @@ describe("TST-070 REQ-NF-043 API: every route x foreign tenant", () => {
       "probes for routes that no longer exist",
     );
   });
-  for (const route of Object.keys(PROBES)) test(`TST-070 ${route}`, () => PROBES[route]!({ route }));
+  // @relation(TST-070, scope=range_start)
+  for (const route of Object.keys(PROBES)) test(`${route}`, () => PROBES[route]!({ route }));
+  // @relation(TST-070, scope=range_end)
 });
+// @relation(TST-070, REQ-NF-043, scope=range_end)
 
+// @relation(TST-070, REQ-NF-043, scope=range_start)
 // ---------------------------------------------------------------- 3. jobs
-test("TST-070 REQ-NF-043 a job with tenant A's id cannot act on tenant B's lead", async () => {
+test("a job with tenant A's id cannot act on tenant B's lead", async () => {
   const beforeB = h.fakeCrm(B.tenantId).contacts.size;
   const beforeA = h.fakeCrm(A.tenantId).contacts.size;
   await h.db.command({ tenantId: A.tenantId, actor: { type: "system", id: "test" } }, (tx) =>
@@ -1969,3 +1991,4 @@ test("TST-070 REQ-NF-043 a job with tenant A's id cannot act on tenant B's lead"
     /no PII/,
   );
 });
+// @relation(TST-070, REQ-NF-043, scope=range_end)

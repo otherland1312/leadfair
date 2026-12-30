@@ -1,4 +1,5 @@
-// Per-model list prices (USD per million tokens) for cost accounting (SPEC-26, REQ-NF-031).
+// @relation(REQ-NF-031, scope=file)
+// Per-model list prices (USD per million tokens) for cost accounting (SPEC-26).
 // Source: claude-api skill model notes (first-party list prices, 2026-11). Bedrock EU prices are
 // assumed equal [A: verify against the AWS price list for eu-central-1 profiles].
 // Cache writes use the 5-minute TTL (1.25x input); cache reads: Haiku 0.1x, Sonnet 5.5 $0.10.

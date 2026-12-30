@@ -1,10 +1,10 @@
-# US-124 on the phone: the workspace's logo (put there by logo.mjs before the run) replaces the leadfair lockup
+# @relation(US-124, US-124-AC2, scope=file)
+# On the phone: the workspace's logo (put there by logo.mjs before the run) replaces the leadfair lockup
 # in the lead list header and opens the visitor screen; the file is downloaded once and served from the phone, so it
 # is still there after a restart in airplane mode. Params: EVENT (seed.mjs), LOGO (wide | tall, for the screenshots).
 appId: app.leadfair.capture
-name: "US-124/AC2 customer logo in the lead list header and on the visitor screen, cached for offline use"
+name: "customer logo in the lead list header and on the visitor screen, cached for offline use"
 tags:
-  - US-124/AC2
   - e2e-device
 ---
 - launchApp:

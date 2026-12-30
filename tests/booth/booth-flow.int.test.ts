@@ -1,8 +1,9 @@
+// @relation(US-211-AC2, US-219-AC4, US-218-AC2, US-205-AC3, US-218, scope=file)
 // Booth flow against the real API + Postgres (RLS forced) + the sync-rule download, with the real
-// capture-core on node:sqlite (tests/helpers/device.ts): the minimum lead (US-211 AC2), the one-tap rating
-// changed after the fact (US-219/AC4, phone side), a non-sales contact type that skips the questionnaire
-// (US-218 AC2, phone side), and delete = server tombstone excluded from reports (US-205 AC3). The console
-// grid/filter/export halves of US-218/219, the KPI exclusion and the CRM mapping are tested elsewhere.
+// capture-core on node:sqlite (tests/helpers/device.ts): the minimum lead, the one-tap rating
+// changed after the fact (phone side), a non-sales contact type that skips the questionnaire
+// (phone side), and delete = server tombstone excluded from reports. The console
+// grid/filter/export halves of /219, the KPI exclusion and the CRM mapping are tested elsewhere.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -34,7 +35,8 @@ const raw = async (id: string) =>
   ).rows[0];
 
 describe("booth flow (int)", () => {
-  test("US-211/AC2 a minimum lead (identity + rating) is valid and syncs; required questions block complete, never saving", async () => {
+  // @relation(US-211-AC2, scope=range_start)
+  test("a minimum lead (identity + rating) is valid and syncs; required questions block complete, never saving", async () => {
     const app = await simApp(h, W.deviceKey, syncDb);
     const id = await app.repo.create({
       eventId: W.eventId,
@@ -57,8 +59,10 @@ describe("booth flow (int)", () => {
     assert.ok(await server(id), "visible to the capturer");
     app.close();
   });
+  // @relation(US-211-AC2, scope=range_end)
 
-  test("US-219/AC4 the rating set with one tap can be changed; the last tap wins on the server and comes back to the phone", async () => {
+  // @relation(US-219-AC4, scope=range_start)
+  test("the rating set with one tap can be changed; the last tap wins on the server and comes back to the phone", async () => {
     const app = await simApp(h, W.deviceKey, syncDb);
     const id = await app.repo.create({
       eventId: W.eventId,
@@ -77,8 +81,10 @@ describe("booth flow (int)", () => {
     assert.equal((await app.repo.get(id))?.rating, "B", "the device holds the same rating after the download");
     app.close();
   });
+  // @relation(US-219-AC4, scope=range_end)
 
-  test("US-218/AC2 a non-sales type completes without the questionnaire and syncs with its type", async () => {
+  // @relation(US-218-AC2, scope=range_start)
+  test("a non-sales type completes without the questionnaire and syncs with its type", async () => {
     const app = await simApp(h, W.deviceKey, syncDb);
     const id = await app.repo.create({
       eventId: W.eventId,
@@ -101,8 +107,10 @@ describe("booth flow (int)", () => {
     assert.deepEqual(s.answers, {});
     app.close();
   });
+  // @relation(US-218-AC2, scope=range_end)
 
-  test("US-205 Undo after the tombstone reached the server brings the lead back on the server", async () => {
+  // @relation(US-205, scope=range_start)
+  test("Undo after the tombstone reached the server brings the lead back on the server", async () => {
     const app = await simApp(h, W.deviceKey, syncDb);
     const id = await app.repo.create({
       eventId: W.eventId,
@@ -119,8 +127,10 @@ describe("booth flow (int)", () => {
     assert.equal((await raw(id)).deleted_at, null, "restored on the server");
     app.close();
   });
+  // @relation(US-205, scope=range_end)
 
-  test("US-205 a delete and its Undo queued together upload as 'not deleted'", async () => {
+  // @relation(US-205, scope=range_start)
+  test("a delete and its Undo queued together upload as 'not deleted'", async () => {
     const app = await simApp(h, W.deviceKey, syncDb);
     const id = await app.repo.create({
       eventId: W.eventId,
@@ -135,10 +145,12 @@ describe("booth flow (int)", () => {
     assert.equal((await raw(id)).deleted_at, null);
     app.close();
   });
+  // @relation(US-205, scope=range_end)
 
+  // @relation(US-218-AC2, scope=range_start)
   // the CRM outcome of a completed non-sales conversation: the CRM push exempts minimum leads from the
   // required-answers check.
-  test("US-218/AC2 a completed non-sales conversation is not refused by the CRM push", async () => {
+  test("a completed non-sales conversation is not refused by the CRM push", async () => {
     const app = await simApp(h, W.deviceKey, syncDb);
     const id = await app.repo.create({
       eventId: W.eventId,
@@ -163,8 +175,10 @@ describe("booth flow (int)", () => {
     assert.notEqual(st?.status, "error", `CRM push: ${st?.reason}`);
     app.close();
   });
+  // @relation(US-218-AC2, scope=range_end)
 
-  test("US-205/AC3 a deleted lead is tombstoned on the server and excluded from reports", async () => {
+  // @relation(US-205-AC3, scope=range_start)
+  test("a deleted lead is tombstoned on the server and excluded from reports", async () => {
     const app = await simApp(h, W.deviceKey, syncDb);
     const id = await app.repo.create({
       eventId: W.eventId,
@@ -184,4 +198,5 @@ describe("booth flow (int)", () => {
     assert.equal(afterA.total, before.total - 1, "excluded from the report counts");
     app.close();
   });
+  // @relation(US-205-AC3, scope=range_end)
 });

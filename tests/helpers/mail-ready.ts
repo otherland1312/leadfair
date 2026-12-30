@@ -1,5 +1,6 @@
+// @relation(US-343, scope=file)
 // Mail test helpers: a DNS stub for sending-domain verification and a workspace that may send mail
-// (US-343: paid licence, older than the new-workspace period, verified sending domain).
+// (paid licence, older than the new-workspace period, verified sending domain).
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { StubDns, setDnsResolver } from "../../apps/api/src/mail/dns.ts";
@@ -18,7 +19,8 @@ export const grantPass = (h: Harness, ws: Ws) =>
     ),
   );
 
-/** US-343: the workspace is older than the new-workspace period */
+// @relation(US-343, scope=range_start)
+/** The workspace is older than the new-workspace period */
 export async function ageWorkspace(h: Harness, ws: Ws, days = 10) {
   const c = await h.owner.connect();
   try {
@@ -34,6 +36,7 @@ export async function ageWorkspace(h: Harness, ws: Ws, days = 10) {
     c.release();
   }
 }
+// @relation(US-343, scope=range_end)
 
 /** Publishes the shown records in the DNS stub (all, or all but `skip`) */
 export function publish(records: { key: string; type: string; name: string; value: string }[], skip: string[] = []) {

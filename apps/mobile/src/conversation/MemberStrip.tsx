@@ -1,5 +1,6 @@
-// The event team's member strip (D28, US-216/AC5): a horizontal row of chips (photo or initials, name, role, optional count).
-// Used by the Team tab (tap filters to that colleague) and by "Hand to…" (US-241, D30: tap picks the colleague who
+// @relation(US-216-AC5, US-241, scope=file)
+// The event team's member strip (D28): a horizontal row of chips (photo or initials, name, role, optional count).
+// Used by the Team tab (tap filters to that colleague) and by "Hand to…" (D30: tap picks the colleague who
 // takes the conversation; a member who cannot take it is shown dimmed with the reason).
 import { ScrollView, Text, View } from "react-native";
 import { PressableBase } from "../components/PressableBase";

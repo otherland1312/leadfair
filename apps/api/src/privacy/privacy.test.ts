@@ -1,4 +1,5 @@
-// SPEC-24 unit tests: retention defaults per REQ-F-103 and the policy schema; subject hashing is
+// @relation(REQ-F-103, scope=file)
+// SPEC-24 unit tests: retention defaults and the policy schema; subject hashing is
 // keyed and normalised; the PII inventory merges the CRM plan without losing a table.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +9,8 @@ import { PII_PLAN } from "./pii.ts";
 import { CRM_PII_TABLES } from "../crm/erasure.ts";
 import { maskSubject } from "./mask.ts";
 
-test("TST-048 REQ-F-103 retention defaults: card images 90 d, unqualified leads 12 months; the schema refuses nonsense", () => {
+// @relation(TST-048, REQ-F-103, scope=range_start)
+test("retention defaults: card images 90 d, unqualified leads 12 months; the schema refuses nonsense", () => {
   assert.equal(DEFAULT_RETENTION.cardImagesDays, 90);
   assert.equal(DEFAULT_RETENTION.unqualifiedLeadsDays, 365);
   assert.equal(RetentionRules.safeParse(DEFAULT_RETENTION).success, true);
@@ -24,6 +26,7 @@ test("TST-048 REQ-F-103 retention defaults: card images 90 d, unqualified leads 
     "the audit log is not a retention knob (>= 365 d by design)",
   );
 });
+// @relation(TST-048, REQ-F-103, scope=range_end)
 
 test("SPEC-24 subject hashes: keyed per tenant, normalised (case, spaces, 00 prefix)", () => {
   assert.equal(subjectHash("k1", "email", " Max@Muster.DE "), subjectHash("k1", "email", "max@muster.de"));

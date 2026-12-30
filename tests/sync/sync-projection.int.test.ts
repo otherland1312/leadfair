@@ -1,4 +1,5 @@
-// REQ-NF-046: the sync projections sync.lead_v / sync.event_v that PowerSync
+// @relation(REQ-NF-046, scope=file)
+// The sync projections sync.lead_v / sync.event_v that PowerSync
 // reads instead of lead / event (migration 0600). The triggers keep them equal to the mapping of
 // the base rows (sync.lead_v_of / sync.event_v_of) through every write path: sync uploads, web
 // PUT, server pipeline (CRM status, score), tombstones, hard deletes, event and tenant moves.
@@ -59,7 +60,8 @@ after(async () => {
   await h?.stop();
 });
 
-describe("REQ-NF-046 sync projection follows the base tables", () => {
+// @relation(REQ-NF-046, scope=range_start)
+describe("sync projection follows the base tables", () => {
   test("events: created, renamed and soft-deleted events are mirrored with the questionnaire", async () => {
     const e = (await admin.query("select * from sync.event_v where id = $1", [T1.e2])).rows[0];
     assert.equal(e.name, "Hall B");
@@ -127,7 +129,8 @@ describe("REQ-NF-046 sync projection follows the base tables", () => {
     assert.equal((await projected(raw)).length, 0, "hard-deleted");
   });
 
-  test("event move and tenant move change the buckets the sync rules compute (TST-073 on the projection)", async () => {
+  // @relation(TST-073, scope=range_start)
+  test("event move and tenant move change the buckets the sync rules compute (on the projection)", async () => {
     const email = `proj-staff-${randomUUID().slice(0, 6)}@proj.test`;
     await h.call("POST", "/api/members", {
       token: T1.ownerToken,
@@ -158,6 +161,7 @@ describe("REQ-NF-046 sync projection follows the base tables", () => {
     assert.ok((await rows(T2.ownerToken)).has(moved), "in the tenant-2 manager bucket");
     assert.deepEqual(await drift(), { lead: 0, event: 0 });
   });
+  // @relation(TST-073, scope=range_end)
 
   test("an unchanged write does not rewrite the projection row (no WAL churn for internal columns)", async () => {
     const raw = await rawLead(T1.tenantId, T1.eventId, "apikey:y", "Quiet");
@@ -191,3 +195,4 @@ describe("REQ-NF-046 sync projection follows the base tables", () => {
     await assert.rejects(h.db.pool.query("select sync.rebuild()"), /permission denied/);
   });
 });
+// @relation(REQ-NF-046, scope=range_end)

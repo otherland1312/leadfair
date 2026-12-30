@@ -1,4 +1,5 @@
-// The person is deduplicated, the conversation is not. Server-side ACs of US-208 / US-209:
+// @relation(US-208, US-209, scope=file)
+// The person is deduplicated, the conversation is not. Server-side ACs:
 // the online person lookup for the duplicate hint, the same-capture rule (<= 2 min, same phone and
 // login, another source), 0 duplicate persons over a 20-rescan script, persons that merge when a
 // conversation bridges them, and the derived conversation columns (intention, owner, rating, type).
@@ -23,7 +24,8 @@ const lookup = (token: string, eventId: string, keys: string[]) =>
 before(async () => {
   h = await harness();
   const w = await h.workspace("Persons");
-  // a questionnaire with the intention flag (US-112) on a single-choice question
+  // @relation(US-112, scope=range_start)
+  // a questionnaire with the intention flag on a single-choice question
   const e2 = await h.call("POST", "/api/events", {
     token: w.ownerToken,
     body: {
@@ -39,6 +41,7 @@ before(async () => {
       },
     },
   });
+  // @relation(US-112, scope=range_end)
   assert.equal(e2.status, 201, e2.text);
   ws = { ...w, e2: e2.json.id };
   jonas = await member(h, ws.ownerToken, "booth_staff", [ws.eventId, ws.e2], "jonas");
@@ -48,7 +51,8 @@ before(async () => {
 after(async () => h?.stop());
 
 describe("person vs conversation", () => {
-  test("US-208/AC1 colleague A captured V and synced; my online lookup answers within 1.5 s with A's name, time and intention", async () => {
+  // @relation(US-208-AC1, scope=range_start)
+  test("colleague A captured V and synced; my online lookup answers within 1.5 s with A's name, time and intention", async () => {
     const dA = new NoteDevice();
     const c = dA.create(ws.e2, {
       contact: { firstName: "Vera", lastName: "Lookup", email: "Vera.Lookup@Visit.test " },
@@ -102,8 +106,10 @@ describe("person vs conversation", () => {
       "no GET: keys never travel in a URL",
     );
   });
+  // @relation(US-208-AC1, scope=range_end)
 
-  test("US-208/AC1 the lookup checks the fresh capture's name against the person: a colleague's conversation the phone has not synced yet can still be labelled", async () => {
+  // @relation(US-208-AC1, scope=range_start)
+  test("the lookup checks the fresh capture's name against the person: a colleague's conversation the phone has not synced yet can still be labelled", async () => {
     const dA = new NoteDevice();
     const c = dA.create(ws.e2, {
       contact: { firstName: "Noah", lastName: "Lang", email: "noah.lang@visit.test" },
@@ -131,8 +137,10 @@ describe("person vs conversation", () => {
       "no name on the card yet: not checked",
     );
   });
+  // @relation(US-208-AC1, scope=range_end)
 
-  test("US-208/AC6 intention = the answer to the flagged question, else no topic (server column)", async () => {
+  // @relation(US-208-AC6, scope=range_start)
+  test("intention = the answer to the flagged question, else no topic (server column)", async () => {
     const d = new NoteDevice();
     const a = d.create(ws.e2, { contact: { lastName: "Topic" }, answers: { topic: "Sensors" } });
     const b = d.create(ws.e2, { contact: { lastName: "NoTopic" }, answers: { note: "x" } });
@@ -148,6 +156,7 @@ describe("person vs conversation", () => {
       "follows the answer",
     );
   });
+  // @relation(US-208-AC6, scope=range_end)
 
   test("two colleagues, same visitor, different intentions: two conversations, one person; the server never merges them", async () => {
     const dA = new NoteDevice();
@@ -181,7 +190,8 @@ describe("person vs conversation", () => {
     ]);
   });
 
-  test("US-209/AC4 a 20-rescan script creates 0 duplicate persons (badge, QR, card, type-in; two phones; two people)", async () => {
+  // @relation(US-209-AC4, scope=range_start)
+  test("a 20-rescan script creates 0 duplicate persons (badge, QR, card, type-in; two phones; two people)", async () => {
     const badge = "LC-RESCAN-0042";
     const email = "rescan@visit.test";
     const devices = [new NoteDevice(), new NoteDevice()];
@@ -230,6 +240,7 @@ describe("person vs conversation", () => {
       1,
     );
   });
+  // @relation(US-209-AC4, scope=range_end)
 
   test("a conversation that bridges two persons merges them (keys and conversations move to the older one)", async () => {
     const d = new NoteDevice();
@@ -268,7 +279,8 @@ describe("person vs conversation", () => {
     );
   });
 
-  test("US-208/AC7 the same person scanned twice by me within 2 min (badge then card) attaches silently to the same conversation", async () => {
+  // @relation(US-208-AC7, scope=range_start)
+  test("the same person scanned twice by me within 2 min (badge then card) attaches silently to the same conversation", async () => {
     const d = new NoteDevice();
     const badge = d.create(ws.eventId, {
       source: "badge",
@@ -311,8 +323,10 @@ describe("person vs conversation", () => {
     await d.send(h, jonas.token, [d.edit(card.id, { "contact.jobTitle": "CTO" })]);
     assert.equal((await q("select contact from lead where id = $1", [badge.id]))[0].contact.jobTitle, undefined);
   });
+  // @relation(US-208-AC7, scope=range_end)
 
-  test("US-208/AC7 counter-cases: > 2 min, another colleague, another phone or the same source stay separate conversations", async () => {
+  // @relation(US-208-AC7, scope=range_start)
+  test("counter-cases: > 2 min, another colleague, another phone or the same source stay separate conversations", async () => {
     const d = new NoteDevice();
     const first = d.create(ws.eventId, {
       source: "badge",
@@ -339,8 +353,10 @@ describe("person vs conversation", () => {
     ]);
     assert.equal(live[0].n, 4);
   });
+  // @relation(US-208-AC7, scope=range_end)
 
-  test("US-218 US-219 rating, contact type and visitor language are stored per conversation and reach the own device", async () => {
+  // @relation(US-218, US-219, scope=range_start)
+  test("rating, contact type and visitor language are stored per conversation and reach the own device", async () => {
     const d = new NoteDevice();
     const c = d.create(ws.eventId, { contact: { lastName: "Rated" } });
     c.patches.push(
@@ -364,8 +380,10 @@ describe("person vs conversation", () => {
       ["invalid_value"],
     );
   });
+  // @relation(US-218, US-219, scope=range_end)
 
-  test("US-208/AC7 colleagues with one role address (sales@) on their cards: no attach, no shared person, no consent copied", async () => {
+  // @relation(US-208-AC7, scope=range_start)
+  test("colleagues with one role address (sales@) on their cards: no attach, no shared person, no consent copied", async () => {
     const d = new NoteDevice();
     const erika = d.create(ws.eventId, {
       source: "badge",
@@ -399,6 +417,7 @@ describe("person vs conversation", () => {
     assert.equal(rows[frank.id].consent, null, "Erika's consent is not Frank's");
     assert.equal(personKey("email", "sales@corp.test"), null, "the phone computes no key for it either");
   });
+  // @relation(US-208-AC7, scope=range_end)
 
   test("same personal e-mail but incompatible names within 2 min: two conversations and a hint, never an attach", async () => {
     const d = new NoteDevice();

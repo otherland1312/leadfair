@@ -1,6 +1,7 @@
-// Team (US-121, US-413, REQ-F-097): invite by e-mail (language per person), the join QR for the briefing, and the
+// @relation(US-121, US-413, REQ-F-097, US-411, scope=file)
+// Team: invite by e-mail (language per person), the join QR for the briefing, and the
 // readiness table "who is ready?": invited / signed in / last sync / unsent per person. Operational only: no lead
-// counts (XG-TR-6). Remove states what happens to the phone. Owners and admins also see the devices (US-411).
+// counts (XG-TR-6). Remove states what happens to the phone. Owners and admins also see the devices.
 import { Fragment, useEffect, useState, type FormEvent } from "react";
 import { MEMBER_ROLES } from "@leadfair/policy";
 import { api } from "../api.ts";
@@ -46,7 +47,8 @@ interface Ready {
   photo: { url: string; sha: string } | null;
 }
 
-/** "anna@x.de de" -> { email, language } (per-person language, US-121/AC1) */
+// @relation(US-121-AC1, scope=range_start)
+/** "anna@x.de de" -> { email, language } (per-person language) */
 export function parseInvitees(text: string): { email: string; language?: "de" | "en" }[] {
   const out: { email: string; language?: "de" | "en" }[] = [];
   for (const raw of text.split(/[\n,;]+/)) {
@@ -55,6 +57,7 @@ export function parseInvitees(text: string): { email: string; language?: "de" | 
   }
   return out;
 }
+// @relation(US-121-AC1, scope=range_end)
 
 export function Team() {
   const { t, dateTime, date } = useI18n();
@@ -65,8 +68,10 @@ export function Team() {
   const [err, setErr] = useState<unknown>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<Ready | null>(null);
-  // US-417: hand over all of a member's conversations (also of people who already left)
+  // @relation(US-417, scope=range_start)
+  // Hand over all of a member's conversations (also of people who already left)
   const [handFrom, setHandFrom] = useState<HandoverFrom | null>(null);
+  // @relation(US-417, scope=range_end)
   const handOverHere = ev ? can("event.update", ev) : can("event.update");
   const former = useLoad<{ userId: string; label: string | null; count: number }[]>(
     () => (handOverHere ? api("GET", `/api/handover/former-owners${ev ? `?event=${ev}` : ""}`) : Promise.resolve([])),
@@ -79,8 +84,10 @@ export function Team() {
     if (menuOf)
       document.getElementById(`member-menu-${menuOf}`)?.querySelector("button")?.focus({ preventScroll: true });
   }, [menuOf]);
-  // US-248 AC4: each member's Teams address (default the sign-in e-mail); admins set or correct it
+  // @relation(US-248-AC4, scope=range_start)
+  // Each member's Teams address (default the sign-in e-mail); admins set or correct it
   const addresses = useLoad<TeamsAddress[]>(() => api("GET", "/api/teams/addresses"), []);
+  // @relation(US-248-AC4, scope=range_end)
   const [teamsOf, setTeamsOf] = useState<string | null>(null);
   const manage = can("member.manage");
   const inviteHere = manage || (!!ev && can("event.update", ev));
@@ -132,6 +139,7 @@ export function Team() {
     }
   };
 
+  // @relation(US-248-AC4, scope=range_start)
   return (
     <>
       {live}
@@ -178,7 +186,7 @@ export function Team() {
                               {m.joinedByQr ? ` · ${t("team.viaQr")}` : ""}
                               {m.accessUntil ? ` · ${t("team.until", { date: date(m.accessUntil) })}` : ""}
                             </div>
-                            {/* US-248 AC4: the Teams address as a sub-line (cut with an ellipsis), not a column */}
+                            {/* the Teams address as a sub-line (cut with an ellipsis), not a column */}
                             <div
                               className="sub sub-clip"
                               data-testid={`member-teams-${m.userId}`}
@@ -451,6 +459,7 @@ export function Team() {
       {manage && <Devices />}
     </>
   );
+  // @relation(US-248-AC4, scope=range_end)
 }
 
 function Invite({ eventId, manage, onDone }: { eventId: string | null; manage: boolean; onDone: () => void }) {
@@ -622,7 +631,8 @@ function JoinQr({ eventId }: { eventId: string | null }) {
   );
 }
 
-/** US-248: which contact buttons the phones show next to a colleague (default phone + Teams). */
+// @relation(US-248, scope=range_start)
+/** Which contact buttons the phones show next to a colleague (default phone + Teams). */
 function ContactButtonsCard() {
   const { t } = useI18n();
   const cur = useLoad<{ buttons: string[] }>(() => api("GET", "/api/workspace/contact-buttons"), []);
@@ -658,3 +668,4 @@ function ContactButtonsCard() {
     </Card>
   );
 }
+// @relation(US-248, scope=range_end)

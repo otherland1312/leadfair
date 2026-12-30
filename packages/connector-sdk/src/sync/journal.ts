@@ -25,12 +25,14 @@ export interface StepJournal {
   abort(key: string): Promise<void>;
   /** extend the leases of this owner's begun steps (heartbeat) */
   renew?(): Promise<void>;
+  // @relation(REQ-F-062, scope=range_start)
   /**
    * this owner stopped writing (its push returned or threw): its begun steps may be taken over
-   * at once. A begun step stays begun (the next owner searches before it writes, REQ-F-062); only the
+   * at once. A begun step stays begun (the next owner searches before it writes); only the
    * wait for the lease ends, so a retry after a lost response does not stall for a whole lease.
    */
   release?(): Promise<void>;
+  // @relation(REQ-F-062, scope=range_end)
 }
 
 export const stepHeld = (ms: number) =>

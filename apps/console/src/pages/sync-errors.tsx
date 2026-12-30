@@ -1,4 +1,5 @@
-// CRM error queue (REQ-F-064, US-332): counters, errors grouped by cause with the closest valid value
+// @relation(REQ-F-064, US-332, scope=file)
+// CRM error queue: counters, errors grouped by cause with the closest valid value
 // ("Use and send", "Apply to the N others"), plain reasons, the error code only under "Details",
 // fix-and-send for missing identity fields, retry all. Retries reuse the same external id, so nothing is
 // written twice.
@@ -103,8 +104,10 @@ export function SyncErrors() {
   };
   const s = an.data?.sync;
   const rows = errs.data ?? [];
-  // US-332: one group per cause (picklist field + rejected value); the rest stays one list
+  // @relation(US-332, scope=range_start)
+  // One group per cause (picklist field + rejected value); the rest stays one list
   const groups = new Map<string, ErrRow[]>();
+  // @relation(US-332, scope=range_end)
   for (const r of rows)
     if (r.suggestion)
       groups.set(`${r.code}|${r.suggestion.field}|${r.suggestion.sent}`, [

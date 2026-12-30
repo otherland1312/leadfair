@@ -1,4 +1,5 @@
-// Identity mails and link landing pages (US-110, US-121, US-122), DE + EN. Plain text first, HTML alternative
+// @relation(US-110, US-121, US-122, scope=file)
+// Identity mails and link landing pages, DE + EN. Plain text first, HTML alternative
 // with one button. No tracking. One remote image: the leadfair logo, the same static URL for every recipient
 // (brand.ts, BRAND_ASSET_URL). Links carry an opaque token only.
 import { mailLogoImg, pageLogo, pageLogoCss } from "../branding/assets.ts";

@@ -1,8 +1,9 @@
+// @relation(REQ-NF-022, scope=file)
 // Build: tokens.json -> dist/tokens.css, dist/tokens.ts, dist/tailwind-preset.cjs, dist/nativewind.css,
 // and refresh the inlined tokens in docs/design/preview.html.
 // Usage: node --experimental-strip-types src/build.ts [--check]
 //   --check: write nothing; exit 1 if any output is stale (used by the test).
-// The build refuses to emit when a contrast pair fails (REQ-NF-022) or the themes differ in roles.
+// The build refuses to emit when a contrast pair fails or the themes differ in roles.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -30,10 +31,12 @@ if (parity.length) fail(`theme roles differ: ${parity.join(", ")}`);
 const results = checkContrast(tokens);
 const failed = results.filter((r) => !r.pass);
 if (failed.length) {
+  // @relation(REQ-NF-022, scope=range_start)
   fail(
-    "contrast check failed (REQ-NF-022):\n" +
+    "contrast check failed:\n" +
       failed.map((r) => `  [${r.theme}] ${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)} < ${r.min} (${r.usedBy})`).join("\n"),
   );
+  // @relation(REQ-NF-022, scope=range_end)
 }
 
 // skins (shape and type per theme): only existing base paths, only known themes, only bundled faces

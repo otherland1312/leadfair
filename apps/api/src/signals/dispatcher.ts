@@ -33,7 +33,8 @@ export interface SignalRetryPolicy extends Pick<RetryPolicy, "baseMs" | "factor"
   /** a signal older than this is not delivered any more (dead, "too_old") */
   maxAgeMs: number;
 }
-/** Short: booth signals are only useful within minutes (help: 5 s target, US-249/AC2). */
+// @relation(US-249-AC2, scope=range_start)
+/** Short: booth signals are only useful within minutes (help: 5 s target). */
 export const DEFAULT_SIGNAL_RETRY: SignalRetryPolicy = {
   baseMs: 2_000,
   factor: 3,
@@ -43,6 +44,7 @@ export const DEFAULT_SIGNAL_RETRY: SignalRetryPolicy = {
   maxAttempts: 8,
   maxAgeMs: 6 * 3_600_000,
 };
+// @relation(US-249-AC2, scope=range_end)
 
 export interface SignalDeps {
   db: Db;

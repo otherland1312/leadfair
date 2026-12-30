@@ -1,9 +1,9 @@
-# US-413/AC1: a removed member's phone sends what it holds, then leaves the camera for the sign-in screen
+# @relation(US-413-AC1, scope=file)
+# A removed member's phone sends what it holds, then leaves the camera for the sign-in screen
 # with a notice that survives a restart.
 appId: app.leadfair.capture
-name: "US-413/AC1 removed member: signed out with a notice"
+name: "removed member: signed out with a notice"
 tags:
-  - US-413/AC1
   - e2e-device
 ---
 - launchApp:

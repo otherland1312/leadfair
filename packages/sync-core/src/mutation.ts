@@ -14,14 +14,16 @@ export const FieldPatchWire = z.object({
   base: z.string().refine(isHlc, "malformed hlc").nullable().optional(),
 });
 
+// @relation(US-247, scope=range_start)
 /**
  * "note_entry" = one entry of a conversation's note log (notes.ts).
  * 1.6: "handover" = hand a conversation to a colleague; `id` = the conversation (lead) id, paths
  * `toUserId` (required), `note` (optional text), `noteId` (the client id of the note entry written with it).
- * US-247: "help_request" = ask the event team for help (`id` = the request, paths `eventId`, `leadId`, `topic`,
+ * "help_request" = ask the event team for help (`id` = the request, paths `eventId`, `leadId`, `topic`,
  * `targets`); "help_answer" = "On my way" (`id` = the request, path `onMyWay: true`); the first answer wins.
  */
 export const SYNC_ENTITIES = ["lead", "note_entry", "handover", "help_request", "help_answer"] as const;
+// @relation(US-247, scope=range_end)
 export type SyncEntity = (typeof SYNC_ENTITIES)[number];
 
 export const Mutation = z.object({
@@ -82,8 +84,10 @@ export interface Applied {
   /** patches the server refused individually (server_only, illegal transition, ...) */
   dropped: { path: string; code: string; reason: string }[];
   replayed: boolean;
-  /** US-208 same capture: this conversation was attached to that one (it is tombstoned, the device drops it) */
+  // @relation(US-208, scope=range_start)
+  /** Same capture: this conversation was attached to that one (it is tombstoned, the device drops it) */
   attached_to?: string;
+  // @relation(US-208, scope=range_end)
   /** The same person was captured on this phone shortly before, but not clearly the same capture: two conversations, a hint for the app */
   possible_same_capture?: string;
 }
@@ -141,7 +145,8 @@ export function handoverMutation(
   return { mutation_id: o.mutationId ?? uuidv7(), entity: "handover", id: o.leadId, patches };
 }
 
-/** US-247: "Need help at the booth" (targets: null = everyone on duty). */
+// @relation(US-247, scope=range_start)
+/** "Need help at the booth" (targets: null = everyone on duty). */
 export function helpRequestMutation(
   hlc: { now(): string },
   o: {
@@ -160,8 +165,10 @@ export function helpRequestMutation(
   if (o.targets?.length) patches.push({ path: "targets", value: o.targets, hlc: hlc.now(), base: null });
   return { mutation_id: o.mutationId ?? uuidv7(), entity: "help_request", id: o.id, patches };
 }
+// @relation(US-247, scope=range_end)
 
-/** US-247: "On my way" to a help request. */
+// @relation(US-247, scope=range_start)
+/** "On my way" to a help request. */
 export function helpAnswerMutation(hlc: { now(): string }, o: { requestId: string; mutationId?: string }): Mutation {
   return {
     mutation_id: o.mutationId ?? uuidv7(),
@@ -170,3 +177,4 @@ export function helpAnswerMutation(hlc: { now(): string }, o: { requestId: strin
     patches: [{ path: "onMyWay", value: true, hlc: hlc.now(), base: null }],
   };
 }
+// @relation(US-247, scope=range_end)

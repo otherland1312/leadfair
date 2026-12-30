@@ -48,7 +48,7 @@ import {
   type CodeRef,
 } from "./arch-model.ts";
 import { parseSdoc } from "./sdoc.ts";
-import { citedIds } from "./trace.ts";
+import { linkedFiles, markedUids } from "./trace.ts";
 
 export { ARCH_ID } from "./arch-model.ts";
 export const UNALLOCATED_SECTION = "Requirements without a unit";
@@ -83,7 +83,7 @@ export interface ArchInput {
   /** TST id -> the requirements it proves */
   tests: Record<string, { reqs: string[] }>;
   decisions: Set<string>;
-  /** ids cited in code and test files */
+  /** UIDs that the markers in code and test files name */
   cited: Set<string>;
 }
 
@@ -319,7 +319,7 @@ if (import.meta.main) {
     requirements: readRequirements(readFileSync(join(root, "docs/requirements/requirements.sdoc"), "utf8")),
     tests: reg.tests,
     decisions: new Set([...reg.specs, ...reg.adrs]),
-    cited: citedIds(root),
+    cited: markedUids(linkedFiles(root)),
   });
   const c = r.counts;
   console.log(

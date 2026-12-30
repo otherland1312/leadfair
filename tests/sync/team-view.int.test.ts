@@ -1,11 +1,12 @@
-// REQ-NF-046, TST-073 extended: the team view and the note log on the phone are a subset of
+// @relation(REQ-NF-046, TST-073, US-117-AC1, scope=file)
+// extended: the team view and the note log on the phone are a subset of
 // RLS + policy, column by column. For a role x event x own/team matrix, the rows a device receives
 // (the sync rules evaluated for its API-issued token, as the PowerSync source role on <db>_sync) are
 // compared with what the same login may read through the API:
 //   leads              own conversations in full (managers: every conversation of their events)
 //   team_conversations exactly GET /api/sync/team of the token's team events, only the team-view columns
 //   note_entries       entries of those events (team) and of the own conversations, nothing else
-//   consent_texts      exactly the published texts (US-117/AC1)
+//   consent_texts      exactly the published texts
 // and the team view never carries score, rating, contact type, consent, signature, card image, e-mail.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -142,7 +143,8 @@ before(async () => {
     noteByB: nB.id,
     t2Conv: tc.id,
   });
-  // US-117: published texts v2 (DE, EN)
+  // @relation(US-117, scope=range_start)
+  // Published texts v2 (DE, EN)
   for (const language of ["de", "en"]) {
     const r = await h.call("POST", "/api/consent-notices", {
       token: T1.ownerToken,
@@ -155,6 +157,7 @@ before(async () => {
     });
     assert.equal(r.status, 201, r.text);
   }
+  // @relation(US-117, scope=range_end)
   src = await openContractSource();
 });
 after(async () => {
@@ -165,8 +168,10 @@ after(async () => {
 const cols = (t: { columns: { name: string }[] }) => ["id", ...t.columns.map((c) => c.name)].sort();
 const norm = (v: unknown) => (v instanceof Date ? v.toISOString() : v === undefined ? null : v);
 
-describe("TST-073 REQ-NF-046 US-414 US-216 team view and note log are a subset of RLS + policy", () => {
-  test("US-414/AC1 US-216/AC1 role x event x own/team matrix: every synced row is API-visible; team rows are exactly the team view, with exactly its columns", async () => {
+// @relation(TST-073, REQ-NF-046, US-414, US-216, scope=range_start)
+describe("team view and note log are a subset of RLS + policy", () => {
+  // @relation(US-414-AC1, US-216-AC1, scope=range_start)
+  test("role x event x own/team matrix: every synced row is API-visible; team rows are exactly the team view, with exactly its columns", async () => {
     for (const l of logins) {
       const tok = await syncTokenFor(h, l.token);
       assert.equal(tok.status, 200, `${l.name}: ${tok.text}`);
@@ -239,8 +244,10 @@ describe("TST-073 REQ-NF-046 US-414 US-216 team view and note log are a subset o
         assert.deepEqual(Object.keys(row).sort(), cols(CONSENT_TEXTS_TABLE));
     }
   });
+  // @relation(US-414-AC1, US-216-AC1, scope=range_end)
 
-  test("US-216/AC1 colleague B receives A's conversation with exactly the team-view values: name, company, owner, intention; no score, rating, consent, signature or card image", async () => {
+  // @relation(US-216-AC1, scope=range_start)
+  test("colleague B receives A's conversation with exactly the team-view values: name, company, owner, intention; no score, rating, consent, signature or card image", async () => {
     const B = logins.find((l) => l.name === "booth_staff B [E1]")!;
     const claims = decodeClaims((await syncTokenFor(h, B.token)).json.token);
     const rows = await syncedRows(src, claims);
@@ -266,8 +273,10 @@ describe("TST-073 REQ-NF-046 US-414 US-216 team view and note log are a subset o
       [ids.noteByA, ids.noteByB],
     );
   });
+  // @relation(US-216-AC1, scope=range_end)
 
-  test("US-216/AC2 a user of another event receives 0 rows of this event; the other tenant none of this tenant", async () => {
+  // @relation(US-216-AC2, US-216-AC3, scope=range_start)
+  test("a user of another event receives 0 rows of this event; the other tenant none of this tenant", async () => {
     const s2 = logins.find((l) => l.name === "booth_staff [E2]")!;
     const rows = await syncedRows(src, decodeClaims((await syncTokenFor(h, s2.token)).json.token));
     for (const t of ["team_conversations", "note_entries", "leads"])
@@ -276,8 +285,10 @@ describe("TST-073 REQ-NF-046 US-414 US-216 team view and note log are a subset o
     const other = await syncedRows(src, decodeClaims((await syncTokenFor(h, T2.ownerToken)).json.token));
     for (const t of other.values()) for (const r of t.values()) assert.equal(r.tenant_id, T2.tenantId);
   });
+  // @relation(US-216-AC2, US-216-AC3, scope=range_end)
 
-  test("US-414 a booth device key: own conversations and own notes only, no team view", async () => {
+  // @relation(US-414, scope=range_start)
+  test("a booth device key: own conversations and own notes only, no team view", async () => {
     const rows = await syncedRows(src, decodeClaims((await syncTokenFor(h, T1.deviceKey)).json.token));
     assert.equal(rows.get("team_conversations")?.size ?? 0, 0);
     assert.deepEqual(
@@ -286,8 +297,10 @@ describe("TST-073 REQ-NF-046 US-414 US-216 team view and note log are a subset o
     );
     assert.deepEqual([...(rows.get("leads") ?? new Map()).keys()], [ids.keyConv]);
   });
+  // @relation(US-414, scope=range_end)
 
-  test("US-117/AC1 published v2 (DE, EN) reaches the phone word for word, and is the text the phone shows", async () => {
+  // @relation(US-117-AC1, scope=range_start)
+  test("published v2 (DE, EN) reaches the phone word for word, and is the text the phone shows", async () => {
     const A = logins[0]!;
     const rows = [
       ...(
@@ -307,6 +320,7 @@ describe("TST-073 REQ-NF-046 US-414 US-216 team view and note log are a subset o
     );
     assert.equal(other?.size ?? 0, 0, "texts are per workspace");
   });
+  // @relation(US-117-AC1, scope=range_end)
 
   test("independent oracle: team rows = live conversations of a hand-written role -> events table, read as the app role under RLS; the sync database's team table has no forbidden column", async () => {
     // written by hand from the members created above, not from teamViewEvents()
@@ -377,3 +391,4 @@ describe("TST-073 REQ-NF-046 US-414 US-216 team view and note log are a subset o
     assert.ok((await notesOf(B.token)).has(legacyId), "shared by its author: now the team sees it");
   });
 });
+// @relation(TST-073, REQ-NF-046, US-414, US-216, scope=range_end)

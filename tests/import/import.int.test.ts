@@ -1,4 +1,5 @@
-// US-316: import of the organiser's lead export. Rows that match a captured
+// @relation(US-316, scope=file)
+// Import of the organiser's lead export. Rows that match a captured
 // conversation (badge ID, else e-mail) fill its empty fields; other rows create conversations whose
 // persons come from the person dedupe; per-row result; mapping remembered per organiser; undo.
 import { after, before, describe, test } from "node:test";
@@ -49,7 +50,8 @@ const personOf = async (ws: Ws, id: string) =>
     )
   ).rows[0]?.person_id;
 
-describe("US-316 organiser export import", () => {
+// @relation(US-316, scope=range_start)
+describe("organiser export import", () => {
   let ws: Ws;
   let scanned: string; // ID-only badge scan, no names
   let typed: string; // badge scan where staff typed the last name
@@ -99,7 +101,8 @@ describe("US-316 organiser export import", () => {
     await h.until(async () => (await leadsOf(ws)).filter((l) => l.sync.status !== "pending").length === 3);
   });
 
-  test("US-316/AC3 the upload is parsed; headers, 5 preview rows and a guessed mapping come back", async () => {
+  // @relation(US-316-AC3, scope=range_start)
+  test("the upload is parsed; headers, 5 preview rows and a guessed mapping come back", async () => {
     const job = await upload(ws, FILE);
     jobId = job.id;
     assert.equal(job.status, "parsed");
@@ -109,8 +112,10 @@ describe("US-316 organiser export import", () => {
     assert.equal(job.organiser, "LeadSuccess (convey)", "recognised from the file name");
     assert.deepEqual(job.mapping, MAPPING);
   });
+  // @relation(US-316-AC3, scope=range_end)
 
-  test("US-316/AC2 the dry-run reports matched / created / duplicate / error per row and writes nothing", async () => {
+  // @relation(US-316-AC2, scope=range_start)
+  test("the dry-run reports matched / created / duplicate / error per row and writes nothing", async () => {
     const r = await h.call("POST", `/api/imports/${jobId}/dry-run`, {
       token: ws.ownerToken,
       body: { organiser: "LeadSuccess (convey)", mapping: MAPPING, options: { createUnmatched: true } },
@@ -143,8 +148,10 @@ describe("US-316 organiser export import", () => {
     );
     assert.equal((await leadsOf(ws)).length, 3, "a dry-run writes nothing");
   });
+  // @relation(US-316-AC2, scope=range_end)
 
-  test("US-316/AC1 badge-ID rows fill the captured conversation (complement only); others create conversations tagged organiser export", async () => {
+  // @relation(US-316-AC1, scope=range_start)
+  test("badge-ID rows fill the captured conversation (complement only); others create conversations tagged organiser export", async () => {
     const r = await h.call("POST", `/api/imports/${jobId}/import`, {
       token: ws.ownerToken,
       body: {
@@ -205,8 +212,10 @@ describe("US-316 organiser export import", () => {
       [...h.fakeCrm(ws.tenantId).contacts.values()].some((c: any) => JSON.stringify(c).includes("Kessler Antriebe")),
     );
   });
+  // @relation(US-316-AC1, scope=range_end)
 
-  test("US-316/AC2 the per-row result (table and formula-safe CSV)", async () => {
+  // @relation(US-316-AC2, scope=range_start)
+  test("the per-row result (table and formula-safe CSV)", async () => {
     const rows = (await h.call("GET", `/api/imports/${jobId}/rows`, { token: ws.ownerToken })).json;
     assert.deepEqual(
       rows.map((r: any) => [r.n, r.outcome]),
@@ -240,8 +249,10 @@ describe("US-316 organiser export import", () => {
     assert.match(csv.text, /"'=HYPERLINK\(""http:\/\/x""\)"/, "a formula cell is neutralised");
     assert.match(csv.text, /Same badge ID as row 2\./);
   });
+  // @relation(US-316-AC2, scope=range_end)
 
-  test("US-316/AC3 the mapping is remembered per organiser; a re-import creates no duplicates", async () => {
+  // @relation(US-316-AC3, scope=range_start)
+  test("the mapping is remembered per organiser; a re-import creates no duplicates", async () => {
     const job = await upload(ws, FILE, { name: "export-2.csv", organiser: "LeadSuccess (convey)" });
     assert.deepEqual(job.mapping, MAPPING);
     assert.equal(job.summary.remembered, true);
@@ -257,8 +268,10 @@ describe("US-316 organiser export import", () => {
       [["leadsuccess-convey", "LeadSuccess (convey)"]],
     );
   });
+  // @relation(US-316-AC3, scope=range_end)
 
-  test("US-316 undo removes created conversations and restores filled ones", async () => {
+  // @relation(US-316, scope=range_start)
+  test("undo removes created conversations and restores filled ones", async () => {
     const before = (await leadsOf(ws)).length;
     const u = await h.call("POST", `/api/imports/${jobId}/undo`, { token: ws.ownerToken });
     assert.equal(u.status, 200, u.text);
@@ -270,10 +283,14 @@ describe("US-316 organiser export import", () => {
     assert.equal(leads.find((l) => l.id === typed).contact.firstName, undefined, "the filled first name is taken back");
     assert.equal((await h.call("POST", `/api/imports/${jobId}/undo`, { token: ws.ownerToken })).status, 409);
   });
+  // @relation(US-316, scope=range_end)
 });
+// @relation(US-316, scope=range_end)
 
-describe("US-316 undo window, permissions and options", () => {
-  test("US-316/AC1 after the undo window the created conversations go to the CRM; undo is refused", async () => {
+// @relation(US-316, scope=range_start)
+describe("undo window, permissions and options", () => {
+  // @relation(US-316-AC1, scope=range_start)
+  test("after the undo window the created conversations go to the CRM; undo is refused", async () => {
     const ws = await h.workspace("ImportWindow");
     // no required questions: created conversations are complete and go to the CRM after the window
     const ev = await h.call("POST", "/api/events", {
@@ -320,8 +337,10 @@ describe("US-316 undo window, permissions and options", () => {
       importRuntime.undoWindowMs = 15 * 60_000;
     }
   });
+  // @relation(US-316-AC1, scope=range_end)
 
-  test("US-316 by default unscanned visitors are skipped, not created (Art. 25)", async () => {
+  // @relation(US-316, scope=range_start)
+  test("by default unscanned visitors are skipped, not created (Art. 25)", async () => {
     const ws = await h.workspace("ImportSkip");
     const job = await upload(ws, csvOf("LS-77;Ole;Berg;Berg AG;;"));
     const r = await h.call("POST", `/api/imports/${job.id}/dry-run`, {
@@ -331,8 +350,10 @@ describe("US-316 undo window, permissions and options", () => {
     assert.equal(r.json.summary.skipped, 1);
     assert.equal(r.json.summary.created, 0);
   });
+  // @relation(US-316, scope=range_end)
 
-  test("US-316 S: booth logins cannot import; another workspace cannot see the job; a mapping must name file columns", async () => {
+  // @relation(US-316, scope=range_start)
+  test("S: booth logins cannot import; another workspace cannot see the job; a mapping must name file columns", async () => {
     const ws = await h.workspace("ImportAuth");
     const other = await h.workspace("ImportOther");
     const job = await upload(ws, csvOf("LS-1;A;B;C;;"));
@@ -363,8 +384,10 @@ describe("US-316 undo window, permissions and options", () => {
     });
     assert.equal(none.status, 422);
   });
+  // @relation(US-316, scope=range_end)
 
-  test("US-316 S: a broken or oversized file fails with a reason; part sizes are enforced", async () => {
+  // @relation(US-316, scope=range_start)
+  test("S: a broken or oversized file fails with a reason; part sizes are enforced", async () => {
     const ws = await h.workspace("ImportBad");
     const job = await upload(ws, Buffer.from("PK\u0003\u0004garbage-not-a-zip"), { name: "x.xlsx" });
     assert.deepEqual([job.status, job.error], ["failed", "bad_xlsx"]);
@@ -383,4 +406,6 @@ describe("US-316 undo window, permissions and options", () => {
     });
     assert.equal(short.status, 400, "a non-final part must be full size");
   });
+  // @relation(US-316, scope=range_end)
 });
+// @relation(US-316, scope=range_end)

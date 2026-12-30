@@ -1,14 +1,16 @@
-// REQ-NF-020 proxy / REQ-F-006: self-serve setup from zero through the console. A new identity signs
+// @relation(REQ-NF-020, REQ-F-006, scope=file)
+// proxy: self-serve setup from zero through the console. A new identity signs
 // in, creates its workspace and completes all 7 checklist steps (CRM skipped, CSV fallback).
 // Elapsed wall time and the number of user actions are written to test-results/self-serve-setup.json.
-// The real REQ-NF-020 check (5 first-time admins, moderated) is TST-061 and stays manual.
+// The real check (5 first-time admins, moderated) is a test case of its own and stays manual.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { ROOT } from "./env.ts";
 import { axe, shot, uid, watchConsole } from "./helpers.ts";
 
-test("REQ-NF-020 REQ-F-006 self-serve setup from zero: 7 steps in the console", async ({ page }) => {
+// @relation(REQ-NF-020, REQ-F-006, US-116, scope=range_start)
+test("self-serve setup from zero: 7 steps in the console", async ({ page }) => {
   const problems = watchConsole(page);
   let actions = 0;
   const steps: { step: string; ms: number; actions: number }[] = [];
@@ -55,7 +57,7 @@ test("REQ-NF-020 REQ-F-006 self-serve setup from zero: 7 steps in the console", 
   await click(page.getByRole("button", { name: "Save questionnaire", exact: true }));
   mark("2 questionnaire");
 
-  // step 3 (US-116): what a badge scan gives us; this company photographs cards
+  // step 3: what a badge scan gives us; this company photographs cards
   await expect(page.getByRole("heading", { name: "What does a badge scan give us here?" })).toBeVisible();
   await click(page.getByRole("button", { name: "No badge scanning at this event", exact: true }));
   await expect(page.getByTestId("badge-chosen")).toContainText("The phones open the camera in card mode.");
@@ -103,16 +105,20 @@ test("REQ-NF-020 REQ-F-006 self-serve setup from zero: 7 steps in the console", 
 
   const evidence = {
     test: "tests/console/setup.spec.ts",
+    // the evidence record names the requirements it measures
+    // @relation(skip, scope=range_start)
     requirement: "REQ-NF-020 (proxy; the moderated 5-admin study TST-061 is still manual), REQ-F-006",
+    // @relation(skip, scope=range_end)
     date: new Date().toISOString(),
     path: "sign-in -> create workspace -> event -> questionnaire (template) -> badges (none) -> CRM skipped (CSV) -> mapping (skipped) -> invite 2 staff -> test lead",
     userActions: actions,
     elapsedMsAutomated: elapsedMs,
     steps,
-    note: "Automated wall time measures the product's latency along the path, not human reading/typing time. With the flow d targets (3+10+3+4+6+2+1 = 29 min) the human estimate stays below the 60 min of REQ-NF-020.",
+    note: "Automated wall time measures the product's latency along the path, not human reading/typing time. With the flow d targets (3+10+3+4+6+2+1 = 29 min) the human estimate stays below the 60 min that the requirement allows.",
   };
   mkdirSync(join(ROOT, "test-results"), { recursive: true });
   writeFileSync(join(ROOT, "test-results/self-serve-setup.json"), JSON.stringify(evidence, null, 2) + "\n");
   console.log("self-serve setup:", JSON.stringify({ userActions: actions, elapsedMs }));
   expect(problems).toEqual([]);
 });
+// @relation(REQ-NF-020, REQ-F-006, US-116, scope=range_end)

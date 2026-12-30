@@ -1,8 +1,10 @@
-// US-248 contact links and the call note (pure; unit-tested in contact.test.ts). The phone never records or
+// @relation(US-248, scope=range_start)
+// Contact links and the call note (pure; unit-tested in contact.test.ts). The phone never records or
 // reads a call and asks for no call-log permission: it opens the dialer / WhatsApp / Teams, and when the user comes
 // back to the app after a contact started from a conversation it offers a note ("call with X, start, approx.
 // duration" = the time away from the app) with the user's own words.
 export type ContactKind = "phone" | "teams" | "teams_chat" | "whatsapp";
+// @relation(US-248, scope=range_end)
 
 export interface ContactLink {
   kind: ContactKind;
@@ -11,10 +13,11 @@ export interface ContactLink {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// @relation(US-248-AC5, US-248-AC6, scope=range_start)
 /**
  * The buttons for one colleague: the workspace's choice (default phone + teams), only with what the colleague's
  * profile has (own phone number for Call / WhatsApp, the Teams address for Teams), WhatsApp only if installed.
- * D36 / US-248 AC5-6: Teams uses the member's Teams address from the server (`teamsAddress`; null = no Teams button;
+ * D36: Teams uses the member's Teams address from the server (`teamsAddress`; null = no Teams button;
  * a server without the field: the sign-in e-mail) and offers "Teams call" (`/l/call/0/0?users=`) and "Teams chat"
  * (`/l/chat/0/0?users=`). Both are https links: the Teams app opens them when installed, otherwise the browser, so
  * they are shown without the installed check. WhatsApp can only open a chat (wa.me).
@@ -47,6 +50,7 @@ export function contactLinks(
   }
   return out;
 }
+// @relation(US-248-AC5, US-248-AC6, scope=range_end)
 
 /** A contact started from a conversation, remembered until the user is back in the app. */
 export interface PendingContact {
@@ -84,8 +88,9 @@ export const teamsOpensInBrowser = (links: readonly ContactLink[], installed: { 
 /** the Teams address rule of the server (TEAMS_ADDRESS_RE in apps/api/src/teams/address.ts) */
 const TEAMS_ADDRESS = /^[^\s@<>"(),;:\\]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
+// @relation(US-248-AC4, scope=range_start)
 /**
- * US-248 AC4 / A2U-04: the body of PUT /api/teams/address/me from the phone's settings: "default" = the sign-in
+ * / A2U-04: the body of PUT /api/teams/address/me from the phone's settings: "default" = the sign-in
  * e-mail (null), "off" = no Teams address (false), "custom" = the typed address (lower case); null = not an address.
  */
 export function teamsAddressPayload(
@@ -97,3 +102,4 @@ export function teamsAddressPayload(
   const v = value.trim().toLowerCase();
   return TEAMS_ADDRESS.test(v) && v.length <= 254 ? { teamsAddress: v } : null;
 }
+// @relation(US-248-AC4, scope=range_end)

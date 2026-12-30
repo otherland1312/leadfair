@@ -1,4 +1,5 @@
-// Customer branding in the console (US-124): the workspace's own logo in the sidebar and on the sign-in steps
+// @relation(US-124, scope=file)
+// Customer branding in the console: the workspace's own logo in the sidebar and on the sign-in steps
 // after the workspace is known, with a small "via leadfair" mark; the accent colour applied per theme only where it
 // passes the token contrast pairs (@leadfair/design-tokens/accent, the same gate as the API and the phone).
 // The logo follows the theme: the dark variant on dark themes, or the light logo on a white plate when there is none.

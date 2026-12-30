@@ -1,4 +1,5 @@
-// US-352/AC2: the fair cost of an event. The event manager enters the total in EUR, or splits it into lines;
+// @relation(US-352-AC2, scope=file)
+// The fair cost of an event. The event manager enters the total in EUR, or splits it into lines;
 // with lines the total is their sum (the API computes it, the database checks it: migration 0840). Amounts travel
 // as euros with at most two decimals and are stored as integer cents (no float arithmetic on money).
 import { z } from "zod";

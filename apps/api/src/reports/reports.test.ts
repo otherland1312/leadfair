@@ -1,4 +1,5 @@
-// US-352 unit: figures (hand calculation of the fixture event without a database, "—" on zero, score bands,
+// @relation(US-352, scope=file)
+// unit: figures (hand calculation of the fixture event without a database, "—" on zero, score bands,
 // per-person only when on), cost normalisation, the PDF writer (WinAnsi, metrics, xref offsets) and the one-page layout.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -34,7 +35,8 @@ const rowsOf = (fx = FIXTURE): ReportRow[] =>
       },
     }));
 
-test("US-352/AC3 computeFigures equals the hand calculation of the fixture event", () => {
+// @relation(US-352-AC3, scope=range_start)
+test("computeFigures equals the hand calculation of the fixture event", () => {
   const f = computeFigures({
     rows: rowsOf(),
     rating: DEFAULT_RATING_CONFIG,
@@ -60,8 +62,10 @@ test("US-352/AC3 computeFigures equals the hand calculation of the fixture event
   );
   assert.equal(f.perPerson, null, "team totals only");
 });
+// @relation(US-352-AC3, scope=range_end)
 
-test("US-352/AC3 '—' instead of a division error: perUnit and percent on zero", () => {
+// @relation(US-352-AC3, scope=range_start)
+test("'—' instead of a division error: perUnit and percent on zero", () => {
   assert.equal(perUnit(100_000, 0), null);
   assert.equal(perUnit(null, 5), null);
   assert.equal(perUnit(100, 3), 33);
@@ -78,8 +82,10 @@ test("US-352/AC3 '—' instead of a division error: perUnit and percent on zero"
   assert.equal(fmt.eurExact(null, "de"), "—");
   assert.equal(fmt.pct(null, "en"), "—");
 });
+// @relation(US-352-AC3, scope=range_end)
 
-test("US-352/AC4 rating off: score bands with the top band 70-100; per-person rows alphabetical only when on", () => {
+// @relation(US-352-AC4, scope=range_start)
+test("rating off: score bands with the top band 70-100; per-person rows alphabetical only when on", () => {
   const rows = rowsOf().map((r, i) => ({ ...r, score: [85, 70, 69, 40, 39, 0, null][i % 7]! }));
   const f = computeFigures({
     rows,
@@ -109,8 +115,10 @@ test("US-352/AC4 rating off: score bands with the top band 70-100; per-person ro
     f.conversations,
   );
 });
+// @relation(US-352-AC4, scope=range_end)
 
-test("US-352/AC2 cost: lines win and sum, a different total is refused, nothing = remove, cents without float drift", () => {
+// @relation(US-352-AC2, scope=range_start)
+test("cost: lines win and sum, a different total is refused, nothing = remove, cents without float drift", () => {
   assert.deepEqual(normalizeCost({ total: 0.1 + 0.2 }), { ok: true, cost: { totalCents: 30, lines: null } });
   const l = normalizeCost({ lines: { standSpace: 8000, travel: 2750.5, other: 949.5 } });
   assert.ok(l.ok);
@@ -119,8 +127,10 @@ test("US-352/AC2 cost: lines win and sum, a different total is refused, nothing 
   assert.deepEqual(normalizeCost({}), { ok: true, cost: null });
   assert.deepEqual(normalizeCost({ lines: { staff: null } }), { ok: true, cost: null });
 });
+// @relation(US-352-AC2, scope=range_end)
 
-test("US-352 PDF writer: WinAnsi text (umlauts, €, dashes), metrics, truncation, wrapping, valid xref offsets", () => {
+// @relation(US-352, scope=range_start)
+test("PDF writer: WinAnsi text (umlauts, €, dashes), metrics, truncation, wrapping, valid xref offsets", () => {
   assert.deepEqual(
     [...winAnsi("Jäger € – „x“ ß ")],
     [0x4a, 0xe4, 0x67, 0x65, 0x72, 0x20, 0x80, 0x20, 0x96, 0x20, 0x84, 0x78, 0x93, 0x20, 0xdf, 0xa0],
@@ -151,8 +161,10 @@ test("US-352 PDF writer: WinAnsi text (umlauts, €, dashes), metrics, truncatio
     .map((l) => Number(l.slice(0, 10)));
   offsets.forEach((o, i) => assert.equal(s.slice(o, o + `${i + 1} 0 obj`.length), `${i + 1} 0 obj`, `object ${i + 1}`));
 });
+// @relation(US-352, scope=range_end)
 
-test("US-352/AC1 layout: one A4 page even with 60 top conversations and per-person rows; everything inside the page", () => {
+// @relation(US-352-AC1, scope=range_start)
+test("layout: one A4 page even with 60 top conversations and per-person rows; everything inside the page", () => {
   const many = Array.from({ length: 60 }, (_, i) => ({
     ...rowsOf()[0]!,
     name: `Person ${i}`,
@@ -197,6 +209,7 @@ test("US-352/AC1 layout: one A4 page even with 60 top conversations and per-pers
     assert.ok(x >= 40 && x <= 560 && y >= 20 && y <= 842, `text at ${x},${y}`);
   }
 });
+// @relation(US-352-AC1, scope=range_end)
 
 // ---------------- limits, edge cases and layout ----------------
 const META: ReportMeta = {
@@ -218,7 +231,8 @@ const COST = (totalCents: number) => ({
 });
 const member = (key: string, name: string | null) => ({ key, kind: "member" as const, name });
 
-test("US-352 fit() and wrap() are linear: a 100,000-character name is cut in well under 50 ms", () => {
+// @relation(US-352, scope=range_start)
+test("fit() and wrap() are linear: a 100,000-character name is cut in well under 50 ms", () => {
   const long = "A".repeat(100_000);
   let t0 = performance.now();
   const cut = fit(long, 9, 240);
@@ -240,15 +254,19 @@ test("US-352 fit() and wrap() are linear: a 100,000-character name is cut in wel
   );
   assert.ok(performance.now() - t0 < 300, `render took ${performance.now() - t0} ms`);
 });
+// @relation(US-352, scope=range_end)
 
-test("US-352/AC2 cost: a sum above the maximum is refused (not a 500), zero is refused as a cost", () => {
+// @relation(US-352-AC2, scope=range_start)
+test("cost: a sum above the maximum is refused (not a 500), zero is refused as a cost", () => {
   assert.deepEqual(normalizeCost({ lines: { standSpace: 6e7, other: 6e7 } }), { ok: false, error: "cost_too_large" });
   assert.deepEqual(normalizeCost({ total: 0 }), { ok: false, error: "cost_zero" });
   assert.deepEqual(normalizeCost({ lines: { standSpace: 0, staff: 0 } }), { ok: false, error: "cost_zero" });
   assert.ok(normalizeCost({ lines: { standSpace: 0, staff: 10 } }).ok, "a zero line next to others is fine");
 });
+// @relation(US-352-AC2, scope=range_end)
 
-test("US-352/AC4 per-person rows: grouped by member id (same display name = two rows, told apart), typed device / former-member labels, translated", () => {
+// @relation(US-352-AC4, scope=range_start)
+test("per-person rows: grouped by member id (same display name = two rows, told apart), typed device / former-member labels, translated", () => {
   const base = rowsOf();
   const rows = base.map((r, i) => ({
     ...r,
@@ -282,8 +300,10 @@ test("US-352/AC4 per-person rows: grouped by member id (same display name = two 
   const en = pdfTextRuns(renderReportPdf(f, null, true, META, "en"));
   assert.ok(en.includes("Device: iPad 1") && en.includes("Former member"));
 });
+// @relation(US-352-AC4, scope=range_end)
 
-test("US-352/AC5 PDF per-person rows: more than fit are summed in a '+ N more' row (the rows add up to the team totals)", () => {
+// @relation(US-352-AC5, scope=range_start)
+test("PDF per-person rows: more than fit are summed in a '+ N more' row (the rows add up to the team totals)", () => {
   const rows = rowsOf().map((r, i) => ({
     ...r,
     capturer: member(`user:${i}`, `Person ${String.fromCharCode(65 + i)}`),
@@ -306,8 +326,10 @@ test("US-352/AC5 PDF per-person rows: more than fit are summed in a '+ N more' r
   assert.equal(shownPeople + hidden, 14);
   assert.equal(Number(runs[more + 1]), hidden, "one conversation each: the summed count of the hidden rows");
 });
+// @relation(US-352-AC5, scope=range_end)
 
-test("US-352/AC5 Latin Extended-A names print as written (embedded font subset); WinAnsi text keeps the standard font", () => {
+// @relation(US-352-AC5, scope=range_start)
+test("Latin Extended-A names print as written (embedded font subset); WinAnsi text keeps the standard font", () => {
   const rows = rowsOf().map((r, i) =>
     i === 0 ? { ...r, name: "Łukasz Dvořák", company: "Şahin Öğüt Sp. z o.o." } : r,
   );
@@ -349,8 +371,10 @@ test("US-352/AC5 Latin Extended-A names print as written (embedded font subset);
   p.text(10, 20, "Ǆ日 ș");
   assert.deepEqual(pdfTextRuns(buildPdf({ pages: [p], title: "t", lang: "de" })), ["?? ș"]);
 });
+// @relation(US-352-AC5, scope=range_end)
 
-test("US-352 'closed' falls back to the start date; without any date the report says neither provisional nor closed", () => {
+// @relation(US-352, scope=range_start)
+test("'closed' falls back to the start date; without any date the report says neither provisional nor closed", () => {
   assert.equal(eventClosed(null, null, "2026-12-01"), null);
   assert.equal(eventClosed("2026-05-01", null, "2026-12-01"), true);
   assert.equal(eventClosed("2026-12-01", null, "2026-12-01"), false);
@@ -372,19 +396,25 @@ test("US-352 'closed' falls back to the start date; without any date the report 
   );
   assert.ok(!runs.some((r) => r.includes("vorläufig")), runs.join("|"));
 });
+// @relation(US-352, scope=range_end)
 
-test("US-352 the logo downscale bounds the height too (a tall PNG does not stay at full size)", () => {
+// @relation(US-352, scope=range_start)
+test("the logo downscale bounds the height too (a tall PNG does not stay at full size)", () => {
   const img = { width: 600, height: 4096, rgba: new Uint8Array(600 * 4096 * 4) };
   const d = downscale(img);
   assert.ok(d.height <= 120 && d.width <= 600, `${d.width}x${d.height}`);
 });
+// @relation(US-352, scope=range_end)
 
-test("US-352 the event_cost PII line sits in its own map", () => {
+// @relation(US-352, scope=range_start)
+test("the event_cost PII line sits in its own map", () => {
   assert.equal(REPORT_PII_PLAN.event_cost?.class, "staff");
   assert.equal(PII_PLAN.event_cost?.class, "staff");
 });
+// @relation(US-352, scope=range_end)
 
-test("US-352/AC1 rating off: the top-level KPI label is not truncated, and the PDF says what the score is", () => {
+// @relation(US-352-AC1, scope=range_start)
+test("rating off: the top-level KPI label is not truncated, and the PDF says what the score is", () => {
   const rows = rowsOf().map((r, i) => ({ ...r, score: [85, 70, 69, 40][i % 4]! }));
   const f = computeFigures({
     rows,
@@ -409,8 +439,10 @@ test("US-352/AC1 rating off: the top-level KPI label is not truncated, and the P
     );
   }
 });
+// @relation(US-352-AC1, scope=range_end)
 
-test("US-352/AC3 top conversations: customers first, then by score, then by name; the PDF says where the rest are", () => {
+// @relation(US-352-AC3, scope=range_start)
+test("top conversations: customers first, then by score, then by name; the PDF says where the rest are", () => {
   const f = computeFigures({
     rows: rowsOf(),
     rating: DEFAULT_RATING_CONFIG,
@@ -454,8 +486,10 @@ test("US-352/AC3 top conversations: customers first, then by score, then by name
     runs.join("|"),
   );
 });
+// @relation(US-352-AC3, scope=range_end)
 
-test("US-352/AC1 the PDF of an event without conversations says so instead of a page of zeros", () => {
+// @relation(US-352-AC1, scope=range_start)
+test("the PDF of an event without conversations says so instead of a page of zeros", () => {
   const f = computeFigures({
     rows: [],
     rating: DEFAULT_RATING_CONFIG,
@@ -470,14 +504,18 @@ test("US-352/AC1 the PDF of an event without conversations says so instead of a 
   );
   assert.ok(!runs.includes("0 von 0"), runs.join("|"));
 });
+// @relation(US-352-AC1, scope=range_end)
 
-test("US-352 the download name keeps umlauts readable (ae/oe/ue/ss), no broken combining marks", () => {
+// @relation(US-352, scope=range_start)
+test("the download name keeps umlauts readable (ae/oe/ue/ss), no broken combining marks", () => {
   assert.equal(reportFileName("SPS 2026 Nürnberg", "de"), "messebericht-sps-2026-nuernberg.pdf");
   assert.equal(reportFileName("Große Ausstellung – Łódź", "en"), "fair-report-grosse-ausstellung-lodz.pdf");
   assert.equal(reportFileName("日本", "de"), "messebericht-event.pdf");
 });
+// @relation(US-352, scope=range_end)
 
-test("US-352 'was it worth it': the previous closed event's cost per lead and per top lead as a delta under the KPIs", () => {
+// @relation(US-352, scope=range_start)
+test("'was it worth it': the previous closed event's cost per lead and per top lead as a delta under the KPIs", () => {
   const f = computeFigures({
     rows: rowsOf(),
     rating: DEFAULT_RATING_CONFIG,
@@ -513,3 +551,4 @@ test("US-352 'was it worth it': the previous closed event's cost per lead and pe
   const none = pdfTextRuns(renderReportPdf(f, COST(HAND.totalCents), true, { ...META, previous: null }, "de"));
   assert.ok(!none.some((r) => r.includes("ggü.")));
 });
+// @relation(US-352, scope=range_end)

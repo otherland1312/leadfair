@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# @relation(US-121, US-122, US-242, US-411, US-413, scope=file)
 # Session device tests: invite link, join QR, offline sign-in reason, sign-out guard, removed member, remote wipe
-# (US-121, US-122, US-242, US-411, US-413) on an emulator with the fixture build. Each flow gets fresh invite links
+#  on an emulator with the fixture build. Each flow gets fresh invite links
 # of the seeded demo workspace.
 #   run.sh [flow ...]     default: the flows below in order; JUnit -> results/
 # Needs the device backend (e2e/lib/backend.sh) and the fixture build against it (e2e/lib/build-android.sh en1).

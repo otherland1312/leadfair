@@ -1,10 +1,11 @@
+// @relation(US-242, US-242-AC2, scope=file)
 // PowerSync backend connector of the signed-in person (moved out of session.tsx for unit tests).
 // - fetchCredentials: the sync token. A 401 means the server no longer knows this session (signed out elsewhere,
 //   expired, a new backend): the session ends once (`onAuthLost`: "Signed out — sign in again", unsent leads held
-//   for this person, US-242) and no further token is asked for with it. Other failures back off (2 s doubling, at
+//   for this person) and no further token is asked for with it. Other failures back off (2 s doubling, at
 //   most 1 min) instead of PowerSync's fixed 5 s loop; with no network at all there is nothing to back off from;
 //   when the network comes back (`wake`, NetInfo in session.tsx) a running backoff ends at once.
-// - uploadData: the per-person queue (US-242/AC2); a 401 on an upload ends the session the same way.
+// - uploadData: the per-person queue; a 401 on an upload ends the session the same way.
 import { DeviceWiped, HttpError, UploadDeferred, syncClock, type Device } from "@leadfair/capture-core";
 import { Unreachable, abortableSleep, type SessionApi } from "./client.ts";
 
@@ -112,18 +113,22 @@ export class SyncConnector {
     for (;;) {
       if (this.stop.signal.aborted || this.lost) return;
       try {
-        // the router sends a signed-out person's part of the queue as that person (US-242/AC2)
+        // @relation(US-242-AC2, scope=range_start)
+        // The router sends a signed-out person's part of the queue as that person
         if (!(await this.d.router.uploadOnce())) {
           this.d.afterUpload();
           return;
         }
+        // @relation(US-242-AC2, scope=range_end)
       } catch (e) {
-        // REQ-F-039: the server refused this device as wiped
+        // @relation(REQ-F-039, scope=range_start)
+        // The server refused this device as wiped
         if (e instanceof DeviceWiped) {
           this.d.onWipe();
           return;
         }
-        // the session is gone; the queue stays and is held for this person by the sign-out
+        // @relation(REQ-F-039, scope=range_end)
+        // The session is gone; the queue stays and is held for this person by the sign-out
         if (isAuthLoss(e)) {
           this.authLost();
           return;

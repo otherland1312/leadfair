@@ -1,10 +1,11 @@
+// @relation(REQ-F-062, scope=file)
 // HTTP client shared by the connectors: bearer token with central refresh, rate limiting, timeouts
 // and a retry policy that never repeats an ambiguous write.
 //   - 401: refresh the token once, then repeat (the CRM did not process the request)
 //   - 429: pause the limiter; repeat inline when the wait is short, else throw rateLimited
 //   - 5xx / network / timeout: repeat inline only for idempotent requests (GET, PATCH by id,
 //     searches). A POST that may have been processed is surfaced as `ambiguous`; the sync journal
-//     then re-finds the record on the next attempt instead of creating it again (REQ-F-062).
+//     then re-finds the record on the next attempt instead of creating it again.
 import { ConnectorError, redactText, type CrmErrorDetail } from "./errors.ts";
 import { currentMeter, realClock, NoRateLimiter, type Clock, type RateLimiter } from "./ratelimit.ts";
 import type { TokenProvider } from "./types.ts";

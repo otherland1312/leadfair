@@ -1,4 +1,5 @@
-// Recognise an existing customer (US-210): the conversation's company is looked up in the connected CRM's
+// @relation(US-210, scope=file)
+// Recognise an existing customer: the conversation's company is looked up in the connected CRM's
 // accounts (HubSpot companies, Salesforce Account) by organisation domain and by normalised company name, and the
 // candidates are scored with the existing ER scorer (connector-sdk er.ts scoreOrg). Below ACCOUNT_MATCH_THRESHOLD:
 // no label. A free-mail domain (gmail, web.de, gmx …) is never used (orgDomain), so it never matches by domain alone.

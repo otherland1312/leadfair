@@ -1,4 +1,5 @@
-// Minimal QR code encoder (ISO/IEC 18004) for the privacy-notice QR on the staff consent step (US-233
+// @relation(US-233, scope=file)
+// Minimal QR code encoder (ISO/IEC 18004) for the privacy-notice QR on the staff consent step (
 // AC1). Byte mode, error correction level M, versions 1-10 (up to 213 bytes: any privacy URL), all eight
 // masks with the standard penalty rules. Pure TS, no dependency (the app has no QR library).
 // Verified module-by-module against the `qrcode` npm package in

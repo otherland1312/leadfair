@@ -1,9 +1,9 @@
+# @relation(US-201-AC2, scope=file)
 # An ID-only badge the badge service cannot resolve (code-40, HM27-408841: unknown to the
 # dev "fake" provider) says so on the list while the visitor is still there: take the card or type the name.
 appId: app.leadfair.capture
-name: "US-201/AC2 an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'"
+name: "an unresolvable badge ID says 'Badge not found. Scan the card or type the name.'"
 tags:
-  - US-201/AC2
   - e2e-device
 ---
 - runFlow: _camera.yaml

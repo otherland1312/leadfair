@@ -1,11 +1,10 @@
-// TST-063 REQ-NF-022 axe on the remaining key screens (light + dark); TST-064 REQ-NF-023 DE locale.
+// @relation(TST-063, REQ-NF-022, TST-064, REQ-NF-023, scope=file)
+// Axe on the remaining key screens (light + dark); DE locale.
 import { expect, test } from "@playwright/test";
 import { axe, call, lead, putLead, shot, signIn, until, watchConsole, workspace } from "./helpers.ts";
 
-test("TST-063 REQ-NF-022 TST-064 REQ-NF-023 analytics, exports, event settings, team: axe clean; German UI", async ({
-  page,
-  request,
-}) => {
+// @relation(TST-063, REQ-NF-022, TST-064, REQ-NF-023, scope=range_start)
+test("analytics, exports, event settings, team: axe clean; German UI", async ({ page, request }) => {
   const problems = watchConsole(page);
   const ws = await workspace(request);
   for (let i = 0; i < 5; i++)
@@ -60,3 +59,4 @@ test("TST-063 REQ-NF-022 TST-064 REQ-NF-023 analytics, exports, event settings, 
   await shot(page, "19-wizard-de");
   expect(problems).toEqual([]);
 });
+// @relation(TST-063, REQ-NF-022, TST-064, REQ-NF-023, scope=range_end)

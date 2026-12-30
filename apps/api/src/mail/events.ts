@@ -1,4 +1,5 @@
-// Bounce and complaint notifications (anti-abuse, US-343): a permanent bounce or a complaint puts
+// @relation(US-343, scope=file)
+// Bounce and complaint notifications (anti-abuse): a permanent bounce or a complaint puts
 // the address on the tenant's suppression list; a complaint also withdraws the marketing consent.
 //   POST /mail/events/ses/:secret      Amazon SES -> SNS HTTPS subscription (Notification envelope;
 //                                      the message tags lc_tenant / lc_message name tenant and message)

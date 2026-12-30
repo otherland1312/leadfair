@@ -1,8 +1,9 @@
+// @relation(REQ-F-090, scope=file)
 // Plan catalogue (SPEC-22, ADR-017: "pricing experiments are config changes"). Prices are not
 // fixed yet, so every number here is a placeholder and the whole catalogue is configurable:
 //   BILLING_CATALOGUE       JSON (same shape as DEFAULT_CATALOGUE), or
 //   BILLING_CATALOGUE_FILE  path to such a JSON file.
-// REQ-F-090: plans differ only in capacity (staff, devices, seats, dates). Every plan includes every
+// plans differ only in capacity (staff, devices, seats, dates). Every plan includes every
 // shipped feature (capture, scoring, dedupe, CRM connector, API, webhooks, follow-up); there is no
 // feature flag in a plan and no add-on SKU, and the schema below has no field for one.
 import { readFileSync } from "node:fs";
@@ -18,8 +19,10 @@ export const EventPassPlan = z
     amountCents: z.number().int().min(0).max(10_000_000),
     staffLimit: z.number().int().min(1).max(10_000),
     deviceLimit: z.number().int().min(1).max(10_000),
-    /** pass stays valid this many days after the event's end date (REQ-F-091): late uploads of leads captured on the paid days */
+    // @relation(REQ-F-091, scope=range_start)
+    /** pass stays valid this many days after the event's end date: late uploads of leads captured on the paid days */
     graceDays: z.number().int().min(0).max(90),
+    // @relation(REQ-F-091, scope=range_end)
     /** one pass covers at most this many calendar days of one event */
     maxEventDays: z.number().int().min(1).max(31).default(7),
     /** captures this many days before the first event day count too (booth set-up, pre-show meetings) */
@@ -144,7 +147,8 @@ export function publicCatalogue(c: Catalogue) {
   };
 }
 
-/** REQ-F-090: what every plan includes. Listed for the price page; nothing here is sold separately. */
+// @relation(REQ-F-090, scope=range_start)
+/** What every plan includes. Listed for the price page; nothing here is sold separately. */
 export const INCLUDED_FEATURES = [
   "capture",
   "offline",
@@ -158,3 +162,4 @@ export const INCLUDED_FEATURES = [
   "follow_up",
   "analytics",
 ] as const;
+// @relation(REQ-F-090, scope=range_end)

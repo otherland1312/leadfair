@@ -1,3 +1,4 @@
+// @relation(US-417, scope=file)
 // D30 notification trigger logic (pure; unit-tested in inbox.test.ts). The phone learns of a hand-over from the
 // team view (sync contract 1.6: handed_by_*, handed_at on `team_conversations`) and decides here:
 //   - only hand-overs TO me (owner = my user id) BY someone else (never my own change);
@@ -5,7 +6,7 @@
 //     or app starts (the notified keys are kept in local_kv);
 //   - nothing older than the first start of this watcher for this login is notified (a fresh install does not
 //     replay yesterday), the in-app "Handed to you" entry looks back 12 h further;
-//   - several conversations handed in one step by one person (US-417: one hand-over time) give ONE summary
+//   - several conversations handed in one step by one person (one hand-over time) give ONE summary
 //     notification, not one per conversation;
 //   - the "Handed to you" entry stays until the conversation is opened (the opened keys are kept too).
 
@@ -142,10 +143,11 @@ export function noticeText(
   return { title: o.tr("handover.notify.title", { name: by }), body, url: `/conversation/${r.id}` };
 }
 
-// ---------------------------------------------------------------- mentions (US-246) and help requests (US-247)
+// ---------------------------------------------------------------- mentions and help requests
 // Same rules as hand-overs: only mine, never my own action, once per item (keys in the same state), no replay
 // before the baseline. Keys carry the item's time after "@" so they are pruned like hand-over keys.
 
+// @relation(US-246, US-247, scope=range_start)
 export interface MentionRow {
   id: string;
   lead_id: string;
@@ -155,6 +157,7 @@ export interface MentionRow {
   mentions: string | null;
   created_at: string;
 }
+// @relation(US-246, US-247, scope=range_end)
 
 export const mentionKey = (r: Pick<MentionRow, "id" | "created_at">) => `m:${r.id}@${r.created_at}`;
 

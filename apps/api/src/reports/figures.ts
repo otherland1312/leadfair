@@ -1,5 +1,6 @@
-// US-352/AC3-AC4: the figures of the management report, computed from the event's own data (no CRM
-// revenue claims; that is US-357). Pure: the route loads one row per conversation (figures-query in routes.ts) and
+// @relation(US-352-AC3, US-352-AC4, US-356, scope=file)
+// The figures of the management report, computed from the event's own data (no CRM
+// revenue claims; those are a story of their own). Pure: the route loads one row per conversation (figures-query in routes.ts) and
 // this module counts, so the hand calculation of the fixture event (tests/reports/fixture.ts) checks one function.
 //   conversations  completed, not deleted, not discarded conversations of the event
 //   by type        contact type (unset = prospect, like the grid and the export)
@@ -11,7 +12,7 @@
 //                  in the CRM without error (null when no CRM is connected)
 //   promises       open / done over all conversations of the event (lead_task, confirmed promises)
 //   top            the top-level leads by name and company (visitor data; no booth staff)
-//   per person     only when the workspace switched per-person numbers on (US-356); one row per capturing principal,
+//   per person     only when the workspace switched per-person numbers on; one row per capturing principal,
 //                  sorted by name, never ranked
 import { CONTACT_TYPES, type ContactType, type RatingConfig } from "@leadfair/design-tokens/vocab";
 import { ratingIndex } from "../rating.ts";
@@ -188,7 +189,8 @@ export function computeFigures(input: ReportInput): Figures {
         g.sort((a, b) => a.key.localeCompare(b.key)).forEach(
           (e, i) => (e.name = `${e.name} (${e.hint && e.hint !== e.name ? e.hint : i + 1})`),
         );
-    // US-356 / works-council note: no rankings; alphabetical (members who no longer exist last)
+    // @relation(US-356, scope=range_start)
+    // / works-council note: no rankings; alphabetical (members who no longer exist last)
     perPerson = [...m.values()]
       .sort(
         (a, b) =>
@@ -197,6 +199,7 @@ export function computeFigures(input: ReportInput): Figures {
           a.key.localeCompare(b.key),
       )
       .map(({ hint: _h, ...v }) => v);
+    // @relation(US-356, scope=range_end)
   }
 
   return {

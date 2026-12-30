@@ -1,6 +1,7 @@
+// @relation(REQ-F-080, TST-040, REQ-F-081, TST-041, REQ-NF-074, TST-087, REQ-NF-003, scope=file)
 // Public API and webhook hardening: key revocation, scopes, consent, exports, erasure, verification,
 // ETags, change feed order, secret rotation, delivery recovery, token limits, slow receivers.
-//   REQ-F-080 TST-040 (public API), REQ-F-081 TST-041 (webhooks), REQ-NF-074 TST-087, REQ-NF-003
+//   public API, webhooks
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -67,7 +68,8 @@ const newLead = async (ws: Ws, over: Record<string, unknown> = {}) => {
 };
 const WH = ["webhook.read", "webhook.manage"];
 
-describe("REQ-F-081 TST-041 revoked or expired keys stop their subscriptions", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("revoked or expired keys stop their subscriptions", () => {
   test("revoking the key disables its subscriptions (audited); an expired key's subscription gets no events", async () => {
     const ws = await h.workspace("RvKey");
     const k = await key(ws, [...WH, "lead.read"]);
@@ -97,8 +99,10 @@ describe("REQ-F-081 TST-041 revoked or expired keys stop their subscriptions", (
     assert.equal(await deliveryCount(ws, s2.id), 0, "an expired key's subscription gets nothing");
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-F-081 TST-041 an API key manages only its own subscriptions; URL tokens for the creator only", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("an API key manages only its own subscriptions; URL tokens for the creator only", () => {
   test("a webhook.manage key cannot see, redirect, re-key or read deliveries of the owner's subscription", async () => {
     const ws = await h.workspace("WhOwn");
     const owner = await subscribe(ws.ownerToken, {
@@ -129,8 +133,10 @@ describe("REQ-F-081 TST-041 an API key manages only its own subscriptions; URL t
     assert.equal(seenByOwner.json.createdBy, `apikey:${k.id}`);
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-F-081 TST-041 subscriptions need the data scope of their event types", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("subscriptions need the data scope of their event types", () => {
   test("webhook scopes alone get no lead or export events", async () => {
     const ws = await h.workspace("WhScope2");
     const bare = await key(ws, WH);
@@ -154,8 +160,10 @@ describe("REQ-F-081 TST-041 subscriptions need the data scope of their event typ
     );
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-F-100 TST-040 consent cannot be created or overwritten through /v1", () => {
+// @relation(REQ-F-100, TST-040, scope=range_start)
+describe("consent cannot be created or overwritten through /v1", () => {
   test("POST and PATCH refuse consent; the booth's consent record and its audit stay", async () => {
     const ws = await h.workspace("Consent");
     const consent = {
@@ -184,8 +192,10 @@ describe("REQ-F-100 TST-040 consent cannot be created or overwritten through /v1
     assert.deepEqual([c.json.marketingEmail, c.json.noticeVersion, c.json.hasSignature], [false, "v2", false]);
   });
 });
+// @relation(REQ-F-100, TST-040, scope=range_end)
 
-describe("REQ-F-080 TST-040 capture time and attribution", () => {
+// @relation(REQ-F-080, TST-040, scope=range_start)
+describe("capture time and attribution", () => {
   test("capturedAt outside the last 90 days is 422; capturedBy is the caller", async () => {
     const ws = await h.workspace("CapT");
     for (const capturedAt of [
@@ -220,8 +230,10 @@ describe("REQ-F-080 TST-040 capture time and attribution", () => {
     );
   });
 });
+// @relation(REQ-F-080, TST-040, scope=range_end)
 
-describe("REQ-F-066 TST-040 export files expire without any API call", () => {
+// @relation(REQ-F-066, TST-040, scope=range_start)
+describe("export files expire without any API call", () => {
   test("the maintenance job purges an expired file; the cron is registered", async () => {
     const ws = await h.workspace("ExpP");
     await newLead(ws);
@@ -267,6 +279,7 @@ describe("REQ-F-066 TST-040 export files expire without any API call", () => {
     }
   });
 });
+// @relation(REQ-F-066, TST-040, scope=range_end)
 
 describe("SPEC-24 erasure waits for an export that is rendering", () => {
   test("an export that commits a lead after the erasure started is deleted by that erasure", async () => {
@@ -317,7 +330,8 @@ describe("SPEC-24 erasure waits for an export that is rendering", () => {
   });
 });
 
-describe("REQ-F-081 TST-041 endpoint verification, subscription limit", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("endpoint verification, subscription limit", () => {
   test("an endpoint that does not answer the challenge stays unverified and gets nothing; verify activates it", async () => {
     const ws = await h.workspace("WhVerify");
     const r2 = await new Receiver().start();
@@ -402,8 +416,10 @@ describe("REQ-F-081 TST-041 endpoint verification, subscription limit", () => {
     }
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-F-080 TST-040 ETag and version follow every representation change", () => {
+// @relation(REQ-F-080, TST-040, scope=range_start)
+describe("ETag and version follow every representation change", () => {
   test("a CRM sync changes the ETag (no stale 304); webhook data.version increases per lead", async () => {
     const ws = await h.workspace("Etag");
     const r2 = await new Receiver().start();
@@ -443,6 +459,7 @@ describe("REQ-F-080 TST-040 ETag and version follow every representation change"
     }
   });
 });
+// @relation(REQ-F-080, TST-040, scope=range_end)
 
 /** Waits until every transaction that was running (or committed) before this call has ended, on the whole server. */
 async function horizonPassed() {
@@ -456,7 +473,8 @@ async function horizonPassed() {
   );
 }
 
-describe("REQ-F-080 TST-040 change feed in commit order", () => {
+// @relation(REQ-F-080, TST-040, scope=range_start)
+describe("change feed in commit order", () => {
   test("a transaction that commits late is not skipped; the last page has a cursor; CRM changes are in the feed", async () => {
     const ws = await h.workspace("Feed");
     const l1 = await newLead(ws);
@@ -514,8 +532,10 @@ describe("REQ-F-080 TST-040 change feed in commit order", () => {
     );
   });
 });
+// @relation(REQ-F-080, TST-040, scope=range_end)
 
-describe("REQ-F-081 TST-041 rotation keeps every secret in its overlap; Idempotency-Key", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("rotation keeps every secret in its overlap; Idempotency-Key", () => {
   test("a retried rotation (lost response) keeps the first secret signing; a replay with the key is 409", async () => {
     const ws = await h.workspace("Rot2");
     const r2 = await new Receiver().start();
@@ -550,8 +570,10 @@ describe("REQ-F-081 TST-041 rotation keeps every secret in its overlap; Idempote
     }
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-F-081 TST-041 the sweeper recovers deliveries whose job died", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("the sweeper recovers deliveries whose job died", () => {
   test("a pending delivery without a job and a delivering one held by a dead worker are delivered", async () => {
     const ws = await h.workspace("Sweep");
     const r2 = await new Receiver().start();
@@ -599,8 +621,10 @@ describe("REQ-F-081 TST-041 the sweeper recovers deliveries whose job died", () 
     }
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-F-081 TST-041 dead letters from our own backlog do not disable a healthy endpoint", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("dead letters from our own backlog do not disable a healthy endpoint", () => {
   test("a delivery that expired in the queue does not count towards auto-disable", async () => {
     const ws = await h.workspace("LateDead");
     const s = await subscribe(ws.ownerToken, { url: rx.url, eventTypes: ["lead.created"] });
@@ -628,8 +652,10 @@ describe("REQ-F-081 TST-041 dead letters from our own backlog do not disable a h
     assert.equal(sub.status, "active");
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-NF-075 token endpoint limits and OAuth metadata", () => {
+// @relation(REQ-NF-075, scope=range_start)
+describe("token endpoint limits and OAuth metadata", () => {
   test("malformed client ids get no rate-limit bucket; metadata is not cacheable and matches the tokens' issuer", async () => {
     const v1 = (h.app as unknown as { v1: { limiterSizes(): { api: number; token: number } } }).v1;
     const before = v1.limiterSizes();
@@ -666,8 +692,10 @@ describe("REQ-NF-075 token endpoint limits and OAuth metadata", () => {
     assert.equal(await b.verify(t.token), null, "no shared development constant");
   });
 });
+// @relation(REQ-NF-075, scope=range_end)
 
-describe("REQ-F-063 TST-040 a PATCH does not push past a dedupe review", () => {
+// @relation(REQ-F-063, TST-040, scope=range_start)
+describe("a PATCH does not push past a dedupe review", () => {
   test("editing a lead whose CRM state is review leaves it in review", async () => {
     const ws = await h.workspace("PatchRev");
     const c = await h.call("POST", "/v1/leads", {
@@ -697,9 +725,11 @@ describe("REQ-F-063 TST-040 a PATCH does not push past a dedupe review", () => {
     );
   });
 });
+// @relation(REQ-F-063, TST-040, scope=range_end)
 
+// @relation(REQ-NF-003, REQ-NF-074, scope=range_start)
 // separate harness with a 3 s egress deadline: a receiver that hangs
-describe("REQ-NF-003 REQ-NF-074 a hanging receiver does not stall CRM sync or other workspaces", () => {
+describe("a hanging receiver does not stall CRM sync or other workspaces", () => {
   test("20 deliveries to a tarpit; another lead still reaches the CRM at baseline speed, another workspace's webhook arrives", async () => {
     // webhook pool of 2 with at most 1 attempt in flight per workspace (production: 4 and 2)
     const h2 = await harness({
@@ -766,3 +796,4 @@ describe("REQ-NF-003 REQ-NF-074 a hanging receiver does not stall CRM sync or ot
     }
   });
 });
+// @relation(REQ-NF-003, REQ-NF-074, scope=range_end)

@@ -1,4 +1,5 @@
-// US-209/AC2: "Given a card scan, the match runs on the e-mail from on-device OCR (US-203b); before
+// @relation(US-209-AC2, US-203b, scope=file)
+// "Given a card scan, the match runs on the e-mail from on-device OCR; before
 // fields exist, the match is made on sync and shown as a suggestion in the list." Real capture-core on node:sqlite
 // (tests/helpers/device.ts) against the real API: day 1 my conversation with Anna Becker; day 3 a card scan with no
 // fields (offline, the AI reads it on the server); the server's person link gives it Anna's person; the sync
@@ -69,8 +70,10 @@ after(async () => {
   await h?.stop();
 });
 
-describe("US-209/AC2 card scan matched on sync", () => {
-  test("US-209/AC2 a card scan without fields gets my earlier conversation's person on sync; the phone's list suggests 'Same person as Anna Becker?'", async () => {
+// @relation(US-209-AC2, scope=range_start)
+describe("card scan matched on sync", () => {
+  // @relation(US-209-AC2, US-203b, scope=range_start)
+  test("a card scan without fields gets my earlier conversation's person on sync; the phone's list suggests 'Same person as Anna Becker?'", async () => {
     const W = await h.workspace("SamePerson");
     let now = Date.now() - 2 * 86_400_000; // day 1
     const app = await simApp(h, W.deviceKey, syncDb, { clock: { now: () => now } });
@@ -90,7 +93,7 @@ describe("US-209/AC2 card scan matched on sync", () => {
     now = Date.now(); // day 3: the card, offline at the booth, no fields yet
     const card = await app.repo.create({ eventId: W.eventId, source: "card", capturedBy: "jonas", cardImage: PNG });
     await answers(card);
-    // the match on the on-device OCR e-mail (US-203b): the online person lookup with that key answers my conversation
+    // the match on the on-device OCR e-mail: the online person lookup with that key answers my conversation
     const look = await h.call("POST", "/api/sync/person-lookup", {
       token: W.deviceKey,
       body: { event: W.eventId, keys: [personKey("email", EMAIL)] },
@@ -156,4 +159,6 @@ describe("US-209/AC2 card scan matched on sync", () => {
     );
     app.close();
   });
+  // @relation(US-209-AC2, US-203b, scope=range_end)
 });
+// @relation(US-209-AC2, scope=range_end)

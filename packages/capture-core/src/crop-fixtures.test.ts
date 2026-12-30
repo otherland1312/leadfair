@@ -1,4 +1,5 @@
-// US-202/AC3 (unit): the native card detector (pure Java core of apps/mobile/modules/card-capture)
+// @relation(US-202-AC3, scope=file)
+// unit: the native card detector (pure Java core of apps/mobile/modules/card-capture)
 // on the card fixture set: every card's crop has IoU >= 0.9 with its labelled corners, and no
 // "card" is found in the card-free scenes. Plus the capture state machine (hold, blur, re-arm, no
 // edges, overlay hysteresis and smoothing) and the capture replay harness with its metric thresholds. Compiled and run on the host JDK (no Gradle, no Android): the same code ships in the app.
@@ -45,7 +46,8 @@ function compile() {
 
 test.after(() => rmSync(out, { recursive: true, force: true }));
 
-test("US-202/AC3 crop IoU >= 0.9 on every labelled fixture card (cluttered backgrounds, thumb, perspective), no false card in empty scenes", () => {
+// @relation(US-202-AC3, scope=range_start)
+test("crop IoU >= 0.9 on every labelled fixture card (cluttered backgrounds, thumb, perspective), no false card in empty scenes", () => {
   compile();
   let stdout;
   try {
@@ -70,8 +72,10 @@ test("US-202/AC3 crop IoU >= 0.9 on every labelled fixture card (cluttered backg
   assert.ok(summary.minIou >= 0.9, `min IoU ${summary.minIou}`);
   assert.equal(summary.emptyFalse, 0, "no card found in card-free scenes");
 });
+// @relation(US-202-AC3, scope=range_end)
 
-test("US-202/AC3 HELD-OUT set (never tuned on): auto-capture recall >= 90 % over dim, glossy, far, rot90, rot180, two cards, in hand; <= 10 % false captures on phones, tablets, notepads, badge holders", () => {
+// @relation(US-202-AC3, scope=range_start)
+test("HELD-OUT set (never tuned on): auto-capture recall >= 90 % over dim, glossy, far, rot90, rot180, two cards, in hand; <= 10 % false captures on phones, tablets, notepads, badge holders", () => {
   compile();
   const out = execFileSync(
     jdkBin("java"),
@@ -100,8 +104,10 @@ test("US-202/AC3 HELD-OUT set (never tuned on): auto-capture recall >= 90 % over
   assert.ok(hit / n >= 0.9, `auto-capture recall ${hit}/${n}`);
   assert.ok(falseCap / freeN <= 0.1, `false captures ${falseCap}/${freeN}`);
 });
+// @relation(US-202-AC3, scope=range_end)
 
-test("US-202 capture state machine: one capture per card after a still, sharp 400 ms hold; no capture while moving, drifting or blurred; one capture across a 330 ms dropout; 20 cards in a row; no-edges after 3 s; flicker fix (One-Euro, show-after-2 / keep-400 ms hysteresis, IoU track continuity, corner order, fade, gate before lock, unlock hysteresis)", () => {
+// @relation(US-202, scope=range_start)
+test("capture state machine: one capture per card after a still, sharp 400 ms hold; no capture while moving, drifting or blurred; one capture across a 330 ms dropout; 20 cards in a row; no-edges after 3 s; flicker fix (One-Euro, show-after-2 / keep-400 ms hysteresis, IoU track continuity, corner order, fade, gate before lock, unlock hysteresis)", () => {
   compile();
   const r = execFileSync(
     jdkBin("java"),
@@ -110,6 +116,7 @@ test("US-202 capture state machine: one capture per card after a still, sharp 40
   );
   assert.doesNotMatch(r, /FAIL/, r);
 });
+// @relation(US-202, scope=range_end)
 
 // A device test on a Pixel 9a showed the card border flickering for some time before it caught the card. The
 // replay harness runs the live detector + overlay/auto-capture state machine over synthetic hand-held sequences

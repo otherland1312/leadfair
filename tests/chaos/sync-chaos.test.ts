@@ -1,3 +1,4 @@
+// @relation(TST-021, REQ-F-037, TST-049, REQ-NF-001, TST-074, REQ-NF-047, REQ-F-035, scope=file)
 // Sync chaos harness (SPEC-05 test hook; proves that sync converges under chaos). N simulated devices
 // run the real capture-core (repository, upload queue, uploader,
 // HLC) on node:sqlite against the SAME batch function the API runs (`applyBatchCore`, via
@@ -20,7 +21,6 @@
 //     is in the conflict log; every refused or dropped write is in a device's sync_issues with an
 //     expected code (an unexpected refusal, e.g. missing_create_fields, fails the run)
 //   6 devices equal the server after download; every queue is empty
-// TST-021 (REQ-F-037), TST-049 (REQ-NF-001), TST-074 (REQ-NF-047), REQ-F-035.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -454,7 +454,8 @@ async function checkInvariants(s: Sim & { r?: ReturnType<typeof prng> }, label: 
   return { losers, conflicts: server.conflictLog.length, issues: issues.length };
 }
 
-describe("sync chaos harness: random disconnects, reordering, duplicates, clock jumps and faults converge (REQ-F-035 REQ-F-037)", () => {
+// @relation(REQ-F-035, REQ-F-037, scope=range_start)
+describe("sync chaos harness: random disconnects, reordering, duplicates, clock jumps and faults converge", () => {
   for (const seed of [1, 7, 42, 1337, 20261127]) {
     test(`seed ${seed}: 4 devices x 300 steps under faults -> converged, 0 lost, 0 duplicated`, async () => {
       const faults = { partition: 0.08, dropRequest: 0.1, dropResponse: 0.15, duplicate: 0.15, ghost: 0.2 };
@@ -511,8 +512,10 @@ describe("sync chaos harness: random disconnects, reordering, duplicates, clock 
     assert.ok(refused > 0 && poison > 0, "permanent refusals and poison mutations ran");
   });
 });
+// @relation(REQ-F-035, REQ-F-037, scope=range_end)
 
-describe("TST-021 REQ-F-037 offline soak with per-report status", () => {
+// @relation(TST-021, REQ-F-037, scope=range_start)
+describe("offline soak with per-report status", () => {
   test("1,000 reports created offline all reach synced; every status change is visible (local/queued -> synced -> In CRM)", async () => {
     const s = await makeSim(99, 1, { partition: 0, dropRequest: 0, dropResponse: 0, duplicate: 0, ghost: 0 });
     s.devices[0]!.jump.ms = 0;
@@ -548,8 +551,11 @@ describe("TST-021 REQ-F-037 offline soak with per-report status", () => {
     await checkInvariants(s, "soak");
   });
 });
+// @relation(TST-021, REQ-F-037, scope=range_end)
 
-describe("TST-049 REQ-NF-001 120 h offline with 2,000 reports", () => {
+// @relation(TST-049, REQ-NF-001, scope=range_start)
+describe("120 h offline with 2,000 reports", () => {
+  // @relation(TST-049, scope=range_start)
   test("2,000 reports over 5 simulated days in airplane mode, app restarts in between: 0 lost after reconnect", async () => {
     const dir = mkdtempSync(join(tmpdir(), "lc-soak-"));
     try {
@@ -597,7 +603,10 @@ describe("TST-049 REQ-NF-001 120 h offline with 2,000 reports", () => {
       // proxy only: local store reopen + list on this machine, not the 2 s cold start on a phone
       console.log(
         JSON.stringify({
+          // the measurement record names its test case
+          // @relation(skip, scope=range_start)
           tst: "TST-049",
+          // @relation(skip, scope=range_end)
           reports: 2000,
           simulatedHours: 120,
           maxReopenAndListMs: Math.round(Math.max(...reopenMs)),
@@ -608,9 +617,12 @@ describe("TST-049 REQ-NF-001 120 h offline with 2,000 reports", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+  // @relation(TST-049, scope=range_end)
 });
+// @relation(TST-049, REQ-NF-001, scope=range_end)
 
-describe("TST-074 REQ-NF-047 clock skew +5/-5 min", () => {
+// @relation(TST-074, REQ-NF-047, scope=range_start)
+describe("clock skew +5/-5 min", () => {
   async function twoSkewedDevices(learnOffset: boolean) {
     const time = new VirtualTime();
     const server = new MemoryServer({ clock: { now: () => time.now } });
@@ -661,3 +673,4 @@ describe("TST-074 REQ-NF-047 clock skew +5/-5 min", () => {
     assert.equal(server.records.get(id)!.lead.contact.company, "First edit (fast clock)");
   });
 });
+// @relation(TST-074, REQ-NF-047, scope=range_end)

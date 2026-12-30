@@ -1,4 +1,5 @@
-// Visitor signature (flow b, REQ-F-100): drawn with a finger, stored as SVG path data on the
+// @relation(REQ-F-100, scope=file)
+// Visitor signature (flow b): drawn with a finger, stored as SVG path data on the
 // consent record (small, vector, renders anywhere). "Clear" in the corner.
 import { useRef, useState } from "react";
 import { PanResponder, Text, View } from "react-native";

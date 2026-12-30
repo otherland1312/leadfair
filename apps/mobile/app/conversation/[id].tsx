@@ -1,6 +1,7 @@
-// Conversation + chat note log (US-210a, D21). Reached from the capture
-// toast's "Add to Jonas's conversation" (US-208), the return-visit picker's "Continue" (US-209), the Team tab
-// (US-216) and the lead. Header: person, company, topic chip, owner and time; never score, rating, type,
+// @relation(US-210a, US-208, US-209, US-216, scope=file)
+// Conversation + chat note log (D21). Reached from the capture
+// toast's "Add to Jonas's conversation", the return-visit picker's "Continue", the Team tab
+//  and the lead. Header: person, company, topic chip, owner and time; never score, rating, type,
 // consent or card image (team view columns only, D22). Bubbles newest at the bottom; the composer is pinned
 // above the keyboard and focused when `focus=1`. Own entries: tap (or "⋯") -> Edit / Delete; edited entries
 // say "edited". A legacy note (older app versions) is private to its author until shared.
@@ -59,8 +60,10 @@ export default function Conversation() {
   const [failed, setFailed] = useState(false);
   const legacy = privateLegacy(entries, shared);
   const kb = useKeyboardInset();
-  // US-241 (D30): hand to a colleague; the last hand-over to me ("X handed you this conversation")
+  // @relation(US-241, scope=range_start)
+  // D30: hand to a colleague; the last hand-over to me ("X handed you this conversation")
   const me = useMe();
+  // @relation(US-241, scope=range_end)
   const team =
     useQuery<{
       owner_user_id: string | null;
@@ -85,8 +88,10 @@ export default function Conversation() {
   useEffect(() => {
     if (handedToMe && s.local && team) void markHandoverOpened(s.local, me.userId, { id, handed_at: team.handed_at });
   }, [handedToMe, s.local, team, me.userId, id]);
-  // US-246: opening the conversation clears its "Mentioned you" entries
+  // @relation(US-246, scope=range_start)
+  // Opening the conversation clears its "Mentioned you" entries
   const mentionedHere = useMentionedMe().filter((m) => m.lead_id === id);
+  // @relation(US-246, scope=range_end)
   useEffect(() => {
     if (mentionedHere.length && s.local) void markMentionsOpened(s.local, me.userId, mentionedHere);
   }, [mentionedHere.length, s.local, me.userId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -119,6 +124,7 @@ export default function Conversation() {
   };
 
   const meta = [head.ownerLabel, head.capturedAt ? whenLabel(head.capturedAt, lang) : null].filter(Boolean).join(" · ");
+  // @relation(US-210, US-229-AC4, scope=range_start)
   return (
     <Screen
       title={head.personName ?? tr("conversation.visitor")}
@@ -171,7 +177,7 @@ export default function Conversation() {
             </PressableBase>
           ) : null}
         </View>
-        {/* D36 (US-210 / US-229/AC4): "Customer · owner: …" and "Account owner: … · notified" */}
+        {/* D36: "Customer · owner: …" and "Account owner: … · notified" */}
         <AccountLine leadId={id} />
 
         {head.live && head.known ? (
@@ -416,4 +422,5 @@ export default function Conversation() {
       />
     </Screen>
   );
+  // @relation(US-210, US-229-AC4, scope=range_end)
 }

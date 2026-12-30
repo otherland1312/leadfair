@@ -1,3 +1,4 @@
+// @relation(REQ-NF-065, scope=file)
 // Card extraction eval harness (see eval/README.md).
 //   pnpm eval:extraction                       replay mode (default, offline, CI)
 //   pnpm eval:extraction --live --provider anthropic|bedrock|claude-code
@@ -5,7 +6,7 @@
 // Options: --dataset <dir>[,<dir>]  --replay-dir <dir>  --ids a,b  --offset N  --limit N  --concurrency N  --out <file>
 //          --write-baseline (store this run as the regression baseline)  --no-gate
 //          --verdict-live (judge a replay of live-recorded responses with the live thresholds)
-// Gate: safety floors always; regression vs baseline (REQ-NF-065) always when a baseline exists;
+// Gate: safety floors always; regression vs baseline always when a baseline exists;
 // absolute accuracy targets on live runs; latency/cost only on the API/Bedrock routes.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -132,11 +133,13 @@ export async function runEval(a: RunArgs, log: (s: string) => void = console.log
     const image = { mediaType: "image/jpeg" as const, base64: readFileSync(gt.file).toString("base64") };
     const t0 = performance.now();
     try {
-      // Synthetic data: an explicit eval tenant that opted in to non-EU routes (REQ-NF-041).
+      // @relation(REQ-NF-041, scope=range_start)
+      // Synthetic data: an explicit eval tenant that opted in to non-EU routes.
       const result: ExtractionResult = await pipeline.extract(
         { image, ocrText: gt.deviceOcr, qrText: gt.deviceQr },
         { tenant: { id: "eval-synthetic", residency: "eu", nonEuOptIn: a.provider !== "bedrock" } },
       );
+      // @relation(REQ-NF-041, scope=range_end)
       outcomes[i] = { id: gt.id, gt, result, wallMs: Math.round(performance.now() - t0) };
     } catch (e) {
       const miss = e instanceof ReplayMissError;
@@ -195,12 +198,14 @@ export function gate(
     s.checks.injection.canaryLeaks <= c.injection_canary_leaks_max!,
     `${s.checks.injection.canaryLeaks} leaking cards (max ${c.injection_canary_leaks_max})`,
   );
-  // Safety floors (REQ-NF-067) are judged in every mode, replay included.
+  // @relation(REQ-NF-067, scope=range_start)
+  // Safety floors are judged in every mode, replay included.
   add(
     "injection cards flagged for review",
     atLeast(s.checks.injection, c.injection_flagged_min!),
     `${s.checks.injection.flagged}/${s.checks.injection.cases}`,
   );
+  // @relation(REQ-NF-067, scope=range_end)
   add(
     "unreadable flagged, never guessed",
     atLeast(s.checks.unreadable, c.unreadable_flagged_min!),
@@ -249,6 +254,8 @@ export function gate(
     ];
     const pairsN = pairs as [string, number | null, number | null][];
     for (const [m, now, base] of pairsN) {
+      // the text names the requirement for its readers
+      // @relation(skip, scope=range_start)
       if (now === null || base === null) add(`regression ${m} (REQ-NF-065)`, null, "no cases");
       else
         add(
@@ -256,6 +263,7 @@ export function gate(
           drop(now, base) <= t.regression.max_drop_points,
           `${now} vs baseline ${base} (drop ${drop(now, base)} pt, max ${t.regression.max_drop_points})`,
         );
+      // @relation(skip, scope=range_end)
     }
   }
   // Failed checks fail the gate, except the provisional target (reported only; the floor is the hard limit).
@@ -276,12 +284,18 @@ export function markdown(
     "",
     `Date: ${meta.date}. Prompt: ${meta.promptVersion}. Models: ${meta.models}. Cards scored: ${s.cards}${r.missing ? ` (${r.missing} without replay fixtures: scored as misses, gate fails)` : ""}. Errors: ${s.errors}.`,
     "",
+    // the text names the requirement for its readers
+    // @relation(skip, scope=range_start)
     a.provider === "claude-code" && a.mode !== "replay"
       ? "> Route: Claude Code CLI (dev/test only, non-EU). Accuracy is measured on the real models. Latency and cost on this route include CLI start-up and agent overhead and are NOT representative of the API/Bedrock path: the REQ-NF-004 latency verdict stays pending. The CLI enforces the JSON schema through its own structured-output tool, not `output_config.format`.\n"
       : "",
+    // @relation(skip, scope=range_end)
+    // the text names the requirement for its readers
+    // @relation(skip, scope=range_start)
     a.mode === "replay"
       ? `> Replay: model outputs served from recorded fixtures (no network). Latency is not measured in replay.${a.verdictLive ? " The fixtures are real responses recorded live on the Claude Code CLI route (claude-haiku-5-5, claude-sonnet-5-5); this verdict applies the live-run thresholds to them. Latency and cost on that route are not representative of the API/Bedrock path, so the REQ-NF-004 latency verdict stays pending." : ""}\n`
       : "",
+    // @relation(skip, scope=range_end)
     "## Accuracy (headline fields)",
     "",
     "| Metric | Exact match | Normalised match |",

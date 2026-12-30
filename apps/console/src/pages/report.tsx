@@ -1,8 +1,9 @@
-// US-352: the management report of the selected event. Numbers first (a manager reads it in 30
+// @relation(US-352, US-356, scope=file)
+// The management report of the selected event. Numbers first (a manager reads it in 30
 // seconds): leads, top leads, cost per lead and per top lead; then the fair cost (entered here by the event manager,
 // total or lines, audited), contact types, the rating split (score bands when the rating is off), lead quality,
 // promises and the top conversations by name. Team totals only, unless the workspace enabled per-person numbers
-// (US-356). The PDF (German by default, English) shows the same figures with the same formatting rules (fmt).
+// . The PDF (German by default, English) shows the same figures with the same formatting rules (fmt).
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CONTACT_TYPE, type ContactType } from "@leadfair/design-tokens/vocab";
 import { api, ApiError, download, getSession } from "../api.ts";

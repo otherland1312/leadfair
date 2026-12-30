@@ -1,4 +1,5 @@
-// TST-040 REQ-F-080 Schemathesis run against /v1 (SPEC-17 test hook).
+// @relation(TST-040, REQ-F-080, scope=file)
+// Schemathesis run against /v1 (SPEC-17 test hook).
 //   pnpm test:contract        (needs uv: `uvx` fetches schemathesis 4.34.4 once; TEST_DATABASE_NAME)
 // Boots the real app + job worker on 127.0.0.1 against the test database (fresh workspace, an API key
 // with every scope, seeded lead / webhook / export), then runs every Schemathesis phase (examples,

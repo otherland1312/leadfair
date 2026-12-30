@@ -1,4 +1,5 @@
-// US-311: "Same person?" One suggestion per person pair, combined from leadfair's own evidence
+// @relation(US-311, scope=file)
+// "Same person?" One suggestion per person pair, combined from leadfair's own evidence
 // (person_suggestion: same key, other name; dedupe_local: a scored local contact) and the CRM's
 // (dedupe_crm: a scored CRM record). Both records are shown field by field; the reason is built from
 // the field rows (the console words it, EN/DE). Whatever is chosen, every conversation stays and is

@@ -1,5 +1,6 @@
-// Booth-day logic: verdict sentence (US-331, US-337 booth text), unfinished stack + first missing
-// step (US-211), "Needs you" grouping and reminder count (US-303), delete case (US-205), row title
+// @relation(US-331, US-337, US-211, US-303, US-205, scope=file)
+// Booth-day logic: verdict sentence (booth text), unfinished stack + first missing
+// step, "Needs you" grouping and reminder count, delete case, row title
 // (no "Name follows when online" while online; provisional names).
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,8 +11,10 @@ import { deleteCase, firstMissingStep, groupList, remindable, rowTitle, unfinish
 import { translate } from "../i18n/catalogue.ts";
 import { NOW, Q, iso, list, row } from "./fixtures.ts";
 
-describe("US-211 scan now, qualify later: today's unfinished, opening at the first missing step", () => {
-  test("US-211/AC1 newest first; contact → questions → consent; non-sales types skip the questions", () => {
+// @relation(US-211, scope=range_start)
+describe("scan now, qualify later: today's unfinished, opening at the first missing step", () => {
+  // @relation(US-211-AC1, US-218, scope=range_start)
+  test("newest first; contact → questions → consent; non-sales types skip the questions", () => {
     const badgeOnly = row({
       first_name: null,
       last_name: null,
@@ -54,13 +57,17 @@ describe("US-211 scan now, qualify later: today's unfinished, opening at the fir
     assert.deepEqual(
       u.map((r) => r.missing),
       [2, 2, 2, 0, 0, 0],
-      "a competitor has no missing answers (US-218 AC2)",
+      "a competitor has no missing answers",
     );
   });
+  // @relation(US-211-AC1, US-218, scope=range_end)
 });
+// @relation(US-211, scope=range_end)
 
-describe("US-303 quiet slots: 'Needs you' on top, reminder count", () => {
-  test("US-303/AC1 conversations missing answers group on top (any day), newest first; refused changes first", () => {
+// @relation(US-303, scope=range_start)
+describe("quiet slots: 'Needs you' on top, reminder count", () => {
+  // @relation(US-303-AC1, scope=range_start)
+  test("conversations missing answers group on top (any day), newest first; refused changes first", () => {
     const a = row({ completed_at: null, answers: "{}", captured_at: iso(3600_000) });
     const b = row({ completed_at: null, answers: "{}", captured_at: iso(30 * 3600_000) });
     const refused = row({ captured_at: iso(5 * 3600_000) });
@@ -82,8 +89,10 @@ describe("US-303 quiet slots: 'Needs you' on top, reminder count", () => {
     );
     assert.equal(firstMissingStep(g.needs[1]!), 1, "opens at the missing question");
   });
+  // @relation(US-303-AC1, scope=range_end)
 
-  test("US-303/AC2 reminders count only open work (not completed, answers missing, not deleted)", () => {
+  // @relation(US-303-AC2, scope=range_start)
+  test("reminders count only open work (not completed, answers missing, not deleted)", () => {
     assert.equal(
       remindable(
         list([
@@ -97,10 +106,14 @@ describe("US-303 quiet slots: 'Needs you' on top, reminder count", () => {
       "every unfinished conversation (C-B1), not deleted",
     );
   });
+  // @relation(US-303-AC2, scope=range_end)
 });
+// @relation(US-303, scope=range_end)
 
-describe("US-205 delete states its case", () => {
-  test("US-205/AC2 not sent yet / on the server / already in the CRM", () => {
+// @relation(US-205, scope=range_start)
+describe("delete states its case", () => {
+  // @relation(US-205-AC2, scope=range_start)
+  test("not sent yet / on the server / already in the CRM", () => {
     assert.equal(deleteCase({ tenant_id: null, crm_status: null }), "notsent");
     assert.equal(deleteCase({ tenant_id: "t1", crm_status: "pending" }), "sent");
     assert.equal(deleteCase({ tenant_id: "t1", crm_status: "synced" }), "incrm");
@@ -114,7 +127,9 @@ describe("US-205 delete states its case", () => {
       "Schon im CRM: hier und aus der Messe entfernt. Der CRM-Eintrag bleibt (der Admin kann ihn entfernen).",
     );
   });
+  // @relation(US-205-AC2, scope=range_end)
 });
+// @relation(US-205, scope=range_end)
 
 describe("row title: names, provisional names, and the truth about 'name follows'", () => {
   const words = {
@@ -183,8 +198,10 @@ describe("row title: names, provisional names, and the truth about 'name follows
   });
 });
 
-describe("US-222 check only the fields the app was unsure about", () => {
-  test("US-222/AC1 only unsure (low confidence) and conflicting fields are marked; phone reads are offered", async () => {
+// @relation(US-222, scope=range_start)
+describe("check only the fields the app was unsure about", () => {
+  // @relation(US-222-AC1, scope=range_start)
+  test("only unsure (low confidence) and conflicting fields are marked; phone reads are offered", async () => {
     const { fieldHints } = await import("./day.ts");
     const h = fieldHints({
       current: { firstName: "Anna", lastName: "Becker", phone: "+49 511 12345", email: "" },
@@ -206,8 +223,10 @@ describe("US-222 check only the fields the app was unsure about", () => {
     assert.equal(h.firstName, undefined, "a field the user has is not overwritten by a provisional value");
     assert.equal(h.company, undefined);
   });
+  // @relation(US-222-AC1, scope=range_end)
 
-  test("US-206 the no-scan interest chips: the intention question, else the first choice question", async () => {
+  // @relation(US-206, scope=range_start)
+  test("the no-scan interest chips: the intention question, else the first choice question", async () => {
     const { interestQuestion } = await import("./day.ts");
     assert.equal(interestQuestion(Q.questions)?.id, "interest");
     assert.equal(
@@ -218,4 +237,6 @@ describe("US-222 check only the fields the app was unsure about", () => {
       "topic",
     );
   });
+  // @relation(US-206, scope=range_end)
 });
+// @relation(US-222, scope=range_end)

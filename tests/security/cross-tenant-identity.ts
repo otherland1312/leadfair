@@ -1,4 +1,5 @@
-// TST-070 part for identity: fixture rows in the 0730 tenant tables for both tenants (invite, join_code,
+// @relation(TST-070, scope=file)
+// Part for identity: fixture rows in the 0730 tenant tables for both tenants (invite, join_code,
 // member_offboarding; device pending counts) and a cross-tenant probe per identity route. The identity-level tables
 // (auth_session, sign_in_link, user_mfa) carry no tenant and are reachable only through SECURITY DEFINER lookups.
 import assert from "node:assert/strict";

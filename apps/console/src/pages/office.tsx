@@ -1,6 +1,7 @@
+// @relation(US-315, US-311, scope=file)
 // Office helpers shared by the leads grid, the lead page, review, owners and webhooks:
 // the /v1 client (ETag + problem+json), rating / contact-type words, the card image, the delete dialog with
-// its case sentences (US-315) and the "same person" reason sentence (US-311).
+// its case sentences and the "same person" reason sentence.
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_TYPE, ratingShort, type ContactType } from "@leadfair/design-tokens/vocab";
 import { api, ApiError, getSession } from "../api.ts";
@@ -246,12 +247,14 @@ export function DeleteDialog({
   );
 }
 
-/** "Same name, different company" from the API's reason parts (US-311/AC1) */
+// @relation(US-311-AC1, scope=range_start)
+/** "Same name, different company" from the API's reason parts */
 export function reasonSentence(t: ReturnType<typeof useI18n>["t"], r: { same: string[]; different: string[] }): string {
   const parts = [...r.same.map((g) => t(`same.s.${g}` as Key)), ...r.different.map((g) => t(`same.d.${g}` as Key))];
   const s = parts.length ? parts.join(", ") : t("same.unclear");
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+// @relation(US-311-AC1, scope=range_end)
 
 /** confidence in words with the percentage */
 export function confidenceText(t: ReturnType<typeof useI18n>["t"], word: string, c: number | null) {
@@ -269,8 +272,9 @@ interface Incident {
   sentAfter: number;
 }
 
+// @relation(US-337, scope=range_start)
 /**
- * US-337 (console part): one incident banner for the whole console with cause and start time; after recovery it
+ * Console part: one incident banner for the whole console with cause and start time; after recovery it
  * reads "n leads sent after the outage" until closed. Neutral colours (paused is not an error).
  */
 export function IncidentBanner({ path }: { path: string }) {
@@ -322,3 +326,4 @@ export function IncidentBanner({ path }: { path: string }) {
     </div>
   );
 }
+// @relation(US-337, scope=range_end)

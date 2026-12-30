@@ -1,5 +1,6 @@
+// @relation(REQ-F-102, scope=file)
 // Personal-data inventory and Art. 15 export for persons, conversations and note entries
-// (SPEC-24, REQ-F-102). Merged into apps/api/src/privacy/pii.ts (inventory) and exportSubject()
+// (SPEC-24). Merged into apps/api/src/privacy/pii.ts (inventory) and exportSubject()
 // (privacy/erasure.ts) by one hook each. Erasure itself runs in the database, in the erasing
 // transaction (migrations 0700, 0701, 0703): eraseLead() sets lead.erased_at, which
 //   - unlinks the conversation from its person; the person is recomputed from its remaining live

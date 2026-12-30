@@ -1,4 +1,5 @@
-// US-346 reply mode: without confirmed double opt-in the draft is NOT free
+// @relation(US-346, scope=file)
+// Reply mode: without confirmed double opt-in the draft is NOT free
 // model text. It is built from a fixed structure, rendered from staff data:
 //   greeting (visitor name) · thanks for the conversation at <event> · [one personal sentence by the model]
 //   · "You asked about:" the items of staff-recorded visitor requests (note clauses such as "fragt nach dem Datenblatt")

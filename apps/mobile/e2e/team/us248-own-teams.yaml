@@ -1,10 +1,10 @@
-# US-248/AC4 (D36): booth staff set their own Teams address on the phone
+# @relation(US-248-AC4, scope=file)
+# D36: booth staff set their own Teams address on the phone
 # (Settings → "My Teams address"): another address in the workspace's sign-in domain is saved; an address outside it
 # is refused with the app's sentence (an admin sets it in the console); back to the sign-in e-mail.
 appId: app.leadfair.capture
-name: "US-248/AC4 booth staff set their own Teams address in the phone settings; outside the sign-in domains only an admin can"
+name: "booth staff set their own Teams address in the phone settings; outside the sign-in domains only an admin can"
 tags:
-  - US-248/AC4
   - e2e-device
 ---
 - runFlow: _login.yaml

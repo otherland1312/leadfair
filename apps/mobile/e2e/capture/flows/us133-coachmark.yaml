@@ -1,8 +1,8 @@
-# US-133 first launch on an event: one coach mark on the camera for <= 3 s, never again on this install.
+# @relation(US-133, US-133-AC1, scope=file)
+# First launch on an event: one coach mark on the camera for <= 3 s, never again on this install.
 appId: app.leadfair.capture
-name: "US-133/AC1 one coach mark on first launch, never again"
+name: "one coach mark on first launch, never again"
 tags:
-  - US-133/AC1
   - e2e-device
 ---
 - launchApp:

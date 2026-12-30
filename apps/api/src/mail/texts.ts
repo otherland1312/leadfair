@@ -1,6 +1,7 @@
+// @relation(US-235, US-233, US-117, scope=file)
 // Visitor-facing texts of the DOI mail, the reminder, the Art. 14 notice mail and the public pages
-// (US-235, US-233). DRAFTS: the wording goes through the lawyer check before the pilot; the
-// consent text itself and the Art. 14 notice come from the DPO's published versions (US-117).
+// . DRAFTS: the wording goes through the lawyer check before the pilot; the
+// consent text itself and the Art. 14 notice come from the DPO's published versions.
 import { mailLogoImg } from "../branding/assets.ts";
 
 export type Lang = "de" | "en";
@@ -12,7 +13,7 @@ export interface DoiVars {
   eventName: string;
   consentText: string;
   version: string;
-  /** the date the wording was published (shown instead of the bare version id) */
+  /** The date the wording was published (shown instead of the bare version id) */
   versionDate?: Date | null;
   confirmUrl: string;
   declineUrl: string;
@@ -20,13 +21,15 @@ export interface DoiVars {
   notice: string;
   noticeVersion: string;
   privacyUrl: string | null;
-  /** the controller's contact (also the Reply-To) */
+  /** The controller's contact (also the Reply-To) */
   contactEmail?: string | null;
   unsubscribeUrl: string;
-  /** the host the links lead to (explained in the mail) */
+  /** The host the links lead to (explained in the mail) */
   linkHost?: string;
-  /** US-124: the company's logo as an <img> (absolute URL, alt = company name), shown as the mail header */
+  // @relation(US-124, scope=range_start)
+  /** The company's logo as an <img> (absolute URL, alt = company name), shown as the mail header */
   logoHtml?: string | null;
+  // @relation(US-124, scope=range_end)
 }
 
 const date = (d: Date, l: Lang) =>

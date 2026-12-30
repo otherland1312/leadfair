@@ -1,11 +1,8 @@
-# US-208 colleague already met the visitor: a one-line label in the toast, never a dialog, never blocking.
+# @relation(US-208, US-208-AC2, US-208-AC4, US-208-AC5, US-210a-AC1, scope=file)
+# Colleague already met the visitor: a one-line label in the toast, never a dialog, never blocking.
 appId: app.leadfair.capture
-name: "US-208/AC2 US-208/AC4 US-208/AC5 US-210a/AC1 hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation"
+name: "hint label without blocking; Add opens the colleague's note log; ignoring keeps a new conversation"
 tags:
-  - US-208/AC2
-  - US-208/AC4
-  - US-208/AC5
-  - US-210a/AC1
   - e2e-device
 ---
 - runFlow: _login.yaml

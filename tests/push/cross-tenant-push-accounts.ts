@@ -1,4 +1,5 @@
-// TST-070 part for push and accounts: rows in every push / account table for each tenant
+// @relation(TST-070, scope=file)
+// Part for push and accounts: rows in every push / account table for each tenant
 // (so the RLS table sweep of push_token,
 // push_pref, push_send, booth_signal_open_count, lead_account, account_owner and key_account_rule is not vacuous) and a
 // cross-tenant probe per push / account route: A's credentials never read, change, delete or open B's tokens, switches,

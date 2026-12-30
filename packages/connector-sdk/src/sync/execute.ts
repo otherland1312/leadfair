@@ -131,8 +131,9 @@ export async function link(
   return out;
 }
 
+// @relation(US-205b, scope=range_start)
 /**
- * US-205b: a corrected target is overwritten only when THIS conversation wrote the
+ * A corrected target is overwritten only when THIS conversation wrote the
  * current CRM value (same hash, same conversation), or created the record and no hash exists (a
  * legacy push). An empty CRM value is filled as usual; an equal value needs no write. Everything
  * else (a CRM user's edit, another conversation's value, a field we never wrote, no provenance at all)
@@ -161,6 +162,7 @@ export function guardOverwrite(
   }
   return { overwrite: out, conflicts };
 }
+// @relation(US-205b, scope=range_end)
 
 /** CRM duplicate rule fired on create: score the records it named, link or ask a human. */
 export async function onDuplicates(
@@ -354,8 +356,9 @@ export const DELETED = "deleted";
 /** the CRM note was deleted in the CRM (404 on update): never written again */
 export const GONE = "gone";
 
+// @relation(US-210a, scope=range_start)
 /**
- * US-210a: one CRM note per entry, with author and time. Journal step per entry; `patched`
+ * One CRM note per entry, with author and time. Journal step per entry; `patched`
  * holds the written version ("v:<n>") and "deleted". An edit rewrites the note, a delete removes it
  * (or rewrites it as "deleted by author" where the connector cannot delete). An entry deleted before
  * it ever reached the CRM is never written.
@@ -400,8 +403,10 @@ export async function runNotes(
       continue;
     }
     if (j?.state === "begun") {
-      // a lost create: find it by its marker before writing again (REQ-F-062)
+      // @relation(REQ-F-062, scope=range_start)
+      // a lost create: find it by its marker before writing again
       const found = await c.findNote?.(target, n.input.marker);
+      // @relation(REQ-F-062, scope=range_end)
       if (found) {
         await ctx.journal.commit(key, { ref: found, action: "created", patched: [`v:-1`] });
         // the next pass compares versions again
@@ -428,6 +433,7 @@ export async function runNotes(
   }
   return out;
 }
+// @relation(US-210a, scope=range_end)
 
 /** one deal per person and intention; the journal step is shared by the person's conversations. */
 export async function runDeal(ctx: SyncContext, req: SyncRequest, target: ActivityTarget) {

@@ -1,9 +1,9 @@
-# US-303/AC2 part 1: a local reminder fires at the configured time while a conversation is
+# @relation(US-303-AC2, scope=file)
+# Part 1: a local reminder fires at the configured time while a conversation is
 # unfinished. Host side (us303-reminder.sh): the emulator clock is set to 11:57:30 first, so 12:00 lies ahead.
 appId: app.leadfair.capture
-name: "US-303/AC2 a local reminder fires at the configured time while conversations still miss answers"
+name: "a local reminder fires at the configured time while conversations still miss answers"
 tags:
-  - US-303/AC2
   - e2e-device
 ---
 - runFlow: _list.yaml

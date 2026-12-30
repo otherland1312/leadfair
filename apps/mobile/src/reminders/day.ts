@@ -1,13 +1,16 @@
-// Booth-day logic: the end-of-day verdict (US-331), "Unfinished" and the
-// "Needs you" grouping (US-211, US-303), the first missing step of a conversation, the delete case
-// (US-205) and the row title (no "Name follows when online" while online).
+// @relation(US-331, US-211, US-303, US-205, scope=file)
+// Booth-day logic: the end-of-day verdict, "Unfinished" and the
+// "Needs you" grouping, the first missing step of a conversation, the delete case
+//  and the row title (no "Name follows when online" while online).
 // The booth-day helpers live here next to the reminders. Pure: node-tested (day.test.ts), no React Native imports.
 import { displayLine, badgeLabel, parseJson, type LeadListItem, type LeadRow } from "@leadfair/capture-core";
 import { CONTACT_TYPE, type ContactType, type SyncState } from "@leadfair/design-tokens/vocab";
 import type { Question } from "@leadfair/domain";
 
-/** A lead pending longer than this gets its cause named in the verdict (US-331 AC1). */
+// @relation(US-331-AC1, scope=range_start)
+/** A lead pending longer than this gets its cause named in the verdict. */
 export const STALE_MS = 60 * 60 * 1000;
+// @relation(US-331-AC1, scope=range_end)
 
 /** Local calendar day "YYYY-MM-DD" (the booth's day, not UTC). */
 export function dayKey(d: Date | number | string): string {
@@ -18,17 +21,20 @@ export function dayKey(d: Date | number | string): string {
 
 export const isToday = (iso: string, now: number) => dayKey(iso) === dayKey(now);
 
-/** Sales types keep the questionnaire; competitor, applicant, press, other collapse it (US-218 AC2). */
+// @relation(US-218-AC2, scope=range_start)
+/** Sales types keep the questionnaire; competitor, applicant, press, other collapse it. */
 export function isSales(row: Pick<LeadRow, "contact_type">): boolean {
   const t = (row.contact_type ?? "prospect") as ContactType;
   return CONTACT_TYPE[t]?.sales ?? true;
 }
+// @relation(US-218-AC2, scope=range_end)
 
 /** Required answers still missing, counting only for sales types (non-sales types skip the questions). */
 export const missingOf = (i: LeadListItem): number => (isSales(i.row) ? i.missing : 0);
 
 const onPhone = (i: LeadListItem) => i.status === "local" || i.status === "queued" || i.status === "syncing";
 
+// @relation(US-206-AC2, scope=range_start)
 /**
  * Where a conversation stands for the booth: the ONE model the row status and the end-of-day sentence are both
  * derived from.
@@ -39,10 +45,11 @@ const onPhone = (i: LeadListItem) => i.status === "local" || i.status === "queue
  * - crmerror: the CRM refused the data (the office's job; never shown as "paused")
  * - paused: the CRM is paused (CRM outage state)
  * - sent: completed, on the server, CRM pending · crm: in the CRM
- * - csvonly: a conversation without a person and no matching CRM account (US-206/AC2, contract 1.3): done, CSV export only
+ * - csvonly: a conversation without a person and no matching CRM account (contract 1.3): done, CSV export only
  */
 export type BoothState =
   "refused" | "local" | "needs" | "unfinished" | "crmerror" | "paused" | "sent" | "crm" | "csvonly";
+// @relation(US-206-AC2, scope=range_end)
 
 export function boothState(i: LeadListItem): BoothState {
   const r = i.row;
@@ -71,8 +78,9 @@ export function underState(i: LeadListItem): SyncState {
   return onPhone(i) ? "local" : i.status === "crm" ? "crm" : "sent";
 }
 
-// ---------------------------------------------------------------- verdict (US-331, US-337 booth text)
+// ---------------------------------------------------------------- verdict (booth text)
 
+// @relation(US-331, US-337, scope=range_start)
 export type VerdictKind =
   | "empty"
   | "signin"
@@ -89,6 +97,7 @@ export type VerdictKind =
   | "waitcrm"
   | "csvonly"
   | "allcrm";
+// @relation(US-331, US-337, scope=range_end)
 
 export interface Verdict {
   kind: VerdictKind;
@@ -115,14 +124,15 @@ export interface Verdict {
   };
 }
 
+// @relation(US-331, US-331-AC3, scope=range_start)
 /**
- * One sentence (US-331). Open work counts on every day of the event (last night's leads still on the
+ * One sentence. Open work counts on every day of the event (last night's leads still on the
  * phone count in the morning); "sent" and "in the CRM" count today's leads. Priority = what the booth can act
  * on: leads on the phone, refused changes, missing answers, unfinished conversations; then what is the
  * office's (CRM problem) or nobody's (pause, CRM confirmation); finally "All n leads are in the CRM".
  * `online` is the debounced network state (offline only after timing.offline-debounce, like the banner).
  */
-/** `parked`: leads the phone itself holds back (US-331/AC3): their cause is named before anything else on the phone. */
+/** `parked`: leads the phone itself holds back: their cause is named before anything else on the phone. */
 export function verdict(
   items: readonly LeadListItem[],
   o: { now: number; online: boolean; parked?: ReadonlyMap<string, "signin" | "network"> },
@@ -208,11 +218,14 @@ export function verdict(
   if (crm.length) return v("allcrm", crm.length, "list.verdict.allcrm");
   return v("empty", 0, "list.verdict.empty");
 }
+// @relation(US-331, US-331-AC3, scope=range_end)
 
-// ---------------------------------------------------------------- unfinished stack (US-211, US-303)
+// ---------------------------------------------------------------- unfinished stack
 
+// @relation(US-211, US-303, scope=range_start)
 /** Steps of the lead form: 0 contact, 1 questions (non-sales: notes + Done), 2 consent. */
 export type Step = 0 | 1 | 2;
+// @relation(US-211, US-303, scope=range_end)
 
 export function hasIdentity(r: LeadRow): boolean {
   return !!(r.first_name || r.last_name || r.email || r.company || r.raw_qr);
@@ -235,7 +248,8 @@ export interface UnfinishedRow {
   item: LeadListItem;
 }
 
-/** Conversations that are not completed, newest first (US-211 AC1; any day of the event). */
+// @relation(US-211-AC1, scope=range_start)
+/** Conversations that are not completed, newest first (any day of the event). */
 export function unfinishedRows(items: readonly LeadListItem[], _now?: number): UnfinishedRow[] {
   return items
     .filter((i) => !i.row.deleted_at && !i.row.completed_at)
@@ -249,8 +263,10 @@ export function unfinishedRows(items: readonly LeadListItem[], _now?: number): U
       item: i,
     }));
 }
+// @relation(US-211-AC1, scope=range_end)
 
-/** "Needs you" on top: refused changes, then conversations missing answers (any day), each newest first (US-303 AC1). */
+// @relation(US-303-AC1, scope=range_start)
+/** "Needs you" on top: refused changes, then conversations missing answers (any day), each newest first. */
 export function groupList(items: readonly LeadListItem[]): { needs: LeadListItem[]; rest: LeadListItem[] } {
   const needs: LeadListItem[] = [];
   const rest: LeadListItem[] = [];
@@ -260,15 +276,20 @@ export function groupList(items: readonly LeadListItem[]): { needs: LeadListItem
     (a.row.captured_at < b.row.captured_at ? 1 : a.row.captured_at > b.row.captured_at ? -1 : 0);
   return { needs: needs.sort(newest), rest };
 }
+// @relation(US-303-AC1, scope=range_end)
 
-/** Conversations a reminder is about: any day, not completed (US-303 AC2; unfinished too). */
+// @relation(US-303-AC2, scope=range_start)
+/** Conversations a reminder is about: any day, not completed (unfinished too). */
 export function remindable(items: readonly LeadListItem[]): number {
   return items.filter((i) => !i.row.deleted_at && !i.row.completed_at).length;
 }
+// @relation(US-303-AC2, scope=range_end)
 
-// ---------------------------------------------------------------- delete case (US-205 AC2)
+// ---------------------------------------------------------------- delete case
 
+// @relation(US-205-AC2, scope=range_start)
 export type DeleteCase = "notsent" | "sent" | "incrm";
+// @relation(US-205-AC2, scope=range_end)
 
 /**
  * notsent: the server never had it (a row the server sent back carries its tenant) → removed everywhere;
@@ -318,8 +339,9 @@ export function rowTitle(
   return { text: words.newLead, provisional: false, placeholder: "new" };
 }
 
-// ---------------------------------------------------------------- no scan (US-206)
+// ---------------------------------------------------------------- no scan
 
+// @relation(US-206, scope=range_start)
 /** The interest chips of a no-scan conversation: the intention question, else the first choice question. */
 export function interestQuestion(questions: readonly Question[]): Question | null {
   return (
@@ -328,15 +350,20 @@ export function interestQuestion(questions: readonly Question[]): Question | nul
     null
   );
 }
+// @relation(US-206, scope=range_end)
 
-// ---------------------------------------------------------------- check fields (US-222)
+// ---------------------------------------------------------------- check fields
 
+// @relation(US-222, scope=range_start)
 export type CheckField =
   "firstName" | "lastName" | "company" | "email" | "jobTitle" | "phone" | "mobile" | "website" | "city" | "country";
+// @relation(US-222, scope=range_end)
 
 export interface FieldHints {
-  /** server read differs from what the user typed: "Card says: X · Use" (REQ-F-036, user edits win) */
+  // @relation(REQ-F-036, scope=range_start)
+  /** server read differs from what the user typed: "Card says: X · Use" (user edits win) */
   suggestion?: string;
+  // @relation(REQ-F-036, scope=range_end)
   /** on-device OCR value for an empty field, not confirmed yet: "Read on the phone: X? · Use" */
   provisional?: string;
   /** marked "Please check" */

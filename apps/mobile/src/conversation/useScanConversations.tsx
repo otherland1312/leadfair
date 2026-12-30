@@ -1,4 +1,5 @@
-// The capture side of D20 (US-208, US-209) for the camera screen (scan.tsx mounts it):
+// @relation(US-208, US-209, scope=file)
+// The capture side of D20 for the camera screen (scan.tsx mounts it):
 // - every capture is a new conversation at once (nothing waits for the network; a rescan too,
 //   so a second scan while the picker is open can never lose the first visitor);
 // - a match is only the server's "clearly the same visitor": a shared person key (non-role e-mail, badge of this
@@ -190,8 +191,10 @@ export function useScanConversations(d: ScanConversationDeps) {
   const openPicker = useCallback(
     async (fresh: LeadFull, decision: Extract<ReturnType<typeof returnDecision>, { kind: "picker" }>) => {
       asked.current.add(fresh.id);
-      // US-209/AC2: the picker asked at the booth; the list does not ask again after the sync
+      // @relation(US-209-AC2, scope=range_start)
+      // The picker asked at the booth; the list does not ask again after the sync
       void kvSet(db(), samePersonKey(fresh.id), "asked").catch(() => {});
+      // @relation(US-209-AC2, scope=range_end)
       setHint(fresh.id, null);
       if (!live.current) return;
       setPicker({

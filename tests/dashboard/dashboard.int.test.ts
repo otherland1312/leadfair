@@ -1,7 +1,8 @@
+// @relation(TST-036, REQ-F-070, TST-039, REQ-F-072, REQ-F-006, REQ-F-005, scope=file)
 // Dashboard read models + setup (SPEC-04): leads grid with server-side filter/sort/pagination and
-// role scoping (TST-036 API part, REQ-F-070), lead detail, live counters (TST-039, REQ-F-072), the
-// 6-step setup checklist in its fixed order with the skippable CRM step and the test lead (REQ-F-006),
-// questionnaire versions, event clone (REQ-F-005), member removal.
+// role scoping (API part), lead detail, live counters, the
+// 6-step setup checklist in its fixed order with the skippable CRM step and the test lead,
+// questionnaire versions, event clone, member removal.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -22,7 +23,8 @@ const Q = {
   scoreRules: [{ question: "interest", includes: "Drives", points: 60 }],
 };
 
-describe("TST-036 REQ-F-070 leads grid (API): filter, sort, paginate, scoped", () => {
+// @relation(TST-036, REQ-F-070, scope=range_start)
+describe("leads grid (API): filter, sort, paginate, scoped", () => {
   test("server-side filter + sort + pagination; booth staff see only their own; out-of-scope events are empty", async () => {
     const ws = await h.workspace("Grid");
     const tag = randomUUID().slice(0, 4);
@@ -138,9 +140,12 @@ describe("TST-036 REQ-F-070 leads grid (API): filter, sort, paginate, scoped", (
     );
   });
 });
+// @relation(TST-036, REQ-F-070, scope=range_end)
 
-describe("TST-039 REQ-F-072 live counters", () => {
-  test("US-351/AC1 a newly synced report is counted at once, per event, user, source, and synced vs error", async () => {
+// @relation(TST-039, REQ-F-072, scope=range_start)
+describe("live counters", () => {
+  // @relation(US-351-AC1, US-356, scope=range_start)
+  test("a newly synced report is counted at once, per event, user, source, and synced vs error", async () => {
     const ws = await h.workspace("Live");
     const before = (await h.call("GET", `/api/dashboard/analytics?event=${ws.eventId}`, { token: ws.ownerToken })).json;
     assert.equal(before.total, 0);
@@ -154,7 +159,7 @@ describe("TST-039 REQ-F-072 live counters", () => {
     assert.ok(Date.now() - t0 < 60_000, "<= 60 s");
     assert.deepEqual([a.total, a.lastHour, a.today], [1, 1, 1]);
     assert.deepEqual(a.bySource, [{ key: "card", count: 1 }]);
-    // US-356: team level by default, no per-person counts (tests/privacy/statistics-consent-deletion.int.test.ts)
+    // Team level by default, no per-person counts (tests/privacy/statistics-consent-deletion.int.test.ts)
     assert.equal(a.byUser, null);
     assert.equal(a.byEvent[0].eventId, ws.eventId);
     assert.equal(a.byHour.length, 1);
@@ -164,9 +169,12 @@ describe("TST-039 REQ-F-072 live counters", () => {
       "device keys have no analytics",
     );
   });
+  // @relation(US-351-AC1, US-356, scope=range_end)
 });
+// @relation(TST-039, REQ-F-072, scope=range_end)
 
-describe("REQ-F-006 setup checklist: 6 steps in fixed order, CRM skippable, test lead", () => {
+// @relation(REQ-F-006, scope=range_start)
+describe("setup checklist: 6 steps in fixed order, CRM skippable, test lead", () => {
   const steps = async (ws: { ownerToken: string }, eventId: string) =>
     (await h.call("GET", `/api/events/${eventId}/setup`, { token: ws.ownerToken })).json;
 
@@ -270,7 +278,8 @@ describe("REQ-F-006 setup checklist: 6 steps in fixed order, CRM skippable, test
     assert.ok(conn.sim.objects.contacts!.has(crmId), "one record written to HubSpot");
   });
 
-  test("questionnaire validation, clone with options (REQ-F-005), member removal rules", async () => {
+  // @relation(REQ-F-005, scope=range_start)
+  test("questionnaire validation, clone with options, member removal rules", async () => {
     const ws = await h.workspace("Clone");
     const dup = { ...Q, questions: [Q.questions[0], Q.questions[0]] };
     assert.equal(
@@ -378,7 +387,9 @@ describe("REQ-F-006 setup checklist: 6 steps in fixed order, CRM skippable, test
     );
     assert.equal((await h.call("DELETE", `/api/members/${staffId}`, { token: ws.ownerToken })).status, 404);
   });
+  // @relation(REQ-F-005, scope=range_end)
 });
+// @relation(REQ-F-006, scope=range_end)
 
 describe("SPEC-04 workspace picker: /api/me names only the caller's own workspaces", () => {
   test("a user in two workspaces sees both names; a member of one never sees the other's name", async () => {

@@ -30,7 +30,8 @@ const hero = tokens.touch.hero;
 const counter = tokens.touch.booth; // stack tile, 56
 const pad = tokens.space[4];
 
-test("US-201 shutter: the dock centres the scan button on every width, whatever the side controls measure", () => {
+// @relation(US-201, scope=range_start)
+test("shutter: the dock centres the scan button on every width, whatever the side controls measure", () => {
   for (const screen of [320, 360, 393, 412, 480, 600, 800]) {
     for (const done of [96, 140, 170]) {
       const inner = screen - 2 * pad;
@@ -43,8 +44,10 @@ test("US-201 shutter: the dock centres the scan button on every width, whatever 
   assert.equal(dockRow.start.flexGrow, dockRow.end.flexGrow, "equal slots");
   assert.equal(dockRow.centre.flexShrink, 0, "the shutter never shrinks");
 });
+// @relation(US-201, scope=range_end)
 
-test("US-201 shutter: the old space-between row was off centre by half the width difference of the sides (regression guard)", () => {
+// @relation(US-201, scope=range_start)
+test("shutter: the old space-between row was off centre by half the width difference of the sides (regression guard)", () => {
   const screen = 412;
   const done = 172; // "Done ›" with the German "Fertig ›" slightly shorter
   const inner = screen - 2 * pad;
@@ -53,3 +56,4 @@ test("US-201 shutter: the old space-between row was off centre by half the width
   assert.equal(offset, (counter - done) / 2, "space-between shifts by (left - right) / 2");
   assert.ok(Math.abs(offset) > 50, "this is the ~58 px seen on the phone");
 });
+// @relation(US-201, scope=range_end)

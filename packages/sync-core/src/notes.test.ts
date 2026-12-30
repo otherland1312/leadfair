@@ -1,4 +1,5 @@
-// US-210a/AC3: the note log merge, as a pure chaos harness. Several phones append entries
+// @relation(US-210a-AC3, scope=file)
+// The note log merge, as a pure chaos harness. Several phones append entries
 // offline, edit and delete their own; the batches reach the in-memory store shuffled, duplicated and
 // replayed. Property: every created entry exists exactly once, each entry's final text is the
 // highest-HLC write of its author, deletions are final, and every replica orders the log the same.
@@ -72,7 +73,8 @@ function memoryStore(authorOf: (device: string) => string) {
 
 const clockAt = (t: { v: number }): Clock => ({ now: () => t.v });
 
-test("US-210a/AC3 chaos: concurrent offline appends of several phones converge, none lost, same order on every delivery order", async () => {
+// @relation(US-210a-AC3, scope=range_start)
+test("chaos: concurrent offline appends of several phones converge, none lost, same order on every delivery order", async () => {
   await fc.assert(
     fc.asyncProperty(
       fc.integer({ min: 2, max: 4 }),
@@ -149,8 +151,10 @@ test("US-210a/AC3 chaos: concurrent offline appends of several phones converge, 
     { numRuns: Number(process.env.CHAOS_RUNS ?? 200) },
   );
 });
+// @relation(US-210a-AC3, scope=range_end)
 
-test("US-210a/AC4 (merge) another author's edit or delete is refused; a deleted entry drops later edits", async () => {
+// @relation(US-210a-AC4, scope=range_start)
+test("merge another author's edit or delete is refused; a deleted entry drops later edits", async () => {
   const t = { v: 1_800_000_000_000 };
   const a = new HlcSource("devA", clockAt(t));
   const b = new HlcSource("devB", clockAt(t));
@@ -176,6 +180,7 @@ test("US-210a/AC4 (merge) another author's edit or delete is refused; a deleted 
     [["unknown_lead", false]],
   );
 });
+// @relation(US-210a-AC4, scope=range_end)
 
 test("person keys: pure SHA-256 equals node:crypto; e-mail normalised like migration 0700; badge keys are per event", () => {
   for (const s of ["", "abc", "ä€𝄞", "x".repeat(1000)])
@@ -188,7 +193,8 @@ test("person keys: pure SHA-256 equals node:crypto; e-mail normalised like migra
   assert.equal(personKey("badge", "  ", "ev1"), null);
 });
 
-test("US-208/AC6 intention = the answer to the question flagged `intention`, else no topic; one flag per questionnaire, single-choice only", () => {
+// @relation(US-208-AC6, US-112-AC2, scope=range_start)
+test("intention = the answer to the question flagged `intention`, else no topic; one flag per questionnaire, single-choice only", () => {
   const q = Questionnaire.parse({
     id: "q",
     title: "Q",
@@ -200,7 +206,7 @@ test("US-208/AC6 intention = the answer to the question flagged `intention`, els
   assert.equal(intentionOf(q, { topic: "Drives" }), "Drives");
   assert.equal(intentionOf(q, { n: "x" }), null, "no topic yet");
   assert.equal(intentionOf({ questions: [{ id: "a", type: "single" }] }, { a: "x" }), null, "no flagged question");
-  // US-112/AC2 (schema part): at most one flag, and only on a single-choice question
+  // Schema part: at most one flag, and only on a single-choice question
   const two = Questionnaire.safeParse({
     id: "q",
     title: "Q",
@@ -219,6 +225,7 @@ test("US-208/AC6 intention = the answer to the question flagged `intention`, els
     false,
   );
 });
+// @relation(US-208-AC6, US-112-AC2, scope=range_end)
 
 test("frozen contract: device schema = capture-core tables + contract columns; the team view excludes every forbidden column", () => {
   const merged = deviceTables([

@@ -29,9 +29,11 @@ if (lead) {
   var ev = json(http.get(api + "/api/events/" + lead.eventId, { headers: auth }));
   output.eventName = String(ev.name);
   output.answers = JSON.stringify(lead.answers || {});
-  // US-221/AC1: what leaves the system is the export (and the CRM payload, same effectiveAnswers): the CSV
+  // @relation(US-221-AC1, scope=range_start)
+  // What leaves the system is the export (and the CRM payload, same effectiveAnswers): the CSV
   // cell of a hidden question is empty even when the phone kept the earlier answer
   var csv = http.get(api + "/api/leads.csv", { headers: auth }).body;
+  // @relation(US-221-AC1, scope=range_end)
   var rows = [];
   var row = [],
     cell = "",

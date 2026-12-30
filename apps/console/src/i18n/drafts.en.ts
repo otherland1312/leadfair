@@ -1,4 +1,5 @@
-// Namespace "drafts" (US-346, follow-up draft). Key prefix: draft, fu. Add keys here and in drafts.de.ts only.
+// @relation(US-346, scope=range_start)
+// Namespace "drafts" (follow-up draft). Key prefix: draft, fu. Add keys here and in drafts.de.ts only.
 export const draftsEn = {
   "fu.title": "Follow-up",
   "fu.template": "Event template mail (sent by leadfair)",
@@ -108,3 +109,4 @@ export const draftsEn = {
     "The visitor's marketing consent changed after this draft was written. Write it again before you send it.",
   "draft.err.network": "No connection to leadfair. Check the network and try again.",
 } as const;
+// @relation(US-346, scope=range_end)

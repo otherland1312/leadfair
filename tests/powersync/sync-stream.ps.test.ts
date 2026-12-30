@@ -1,11 +1,12 @@
+// @relation(TST-073, REQ-NF-046, REQ-F-037, scope=file)
 // Live check of the self-hosted PowerSync service with the real sync rules, against the dev
 // database (PowerSync holds a replication slot on it, so it cannot be the recreated test database).
 //   pnpm db:setup && pnpm sync:setup && pnpm test:powersync
 // Starts its own PowerSync instance from zero (tests/helpers/powersync.ts); POWERSYNC_FRESH=0 runs
 // against the one at POWERSYNC_URL (docker compose up -d powersync) instead.
 // Reads the PowerSync HTTP sync stream (NDJSON) the way the client SDK does, until the first
-// checkpoint is complete, and checks what each login receives. TST-073 (REQ-NF-046) live;
-// REQ-F-037 (CRM status reaches the device through the read path).
+// checkpoint is complete, and checks what each login receives. live;
+// CRM status reaches the device through the read path.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -71,7 +72,8 @@ after(async () => {
 
 const tokenFor = async (t: string) => (await syncTokenFor(h, t)).json.token as string;
 
-describe("TST-073 REQ-NF-046 live PowerSync service: devices receive only their buckets", () => {
+// @relation(TST-073, REQ-NF-046, scope=range_start)
+describe("live PowerSync service: devices receive only their buckets", () => {
   test("PowerSync is running (a fresh instance, or POWERSYNC_FRESH=0 and docker compose up powersync)", (t) => {
     if (!reachable) t.skip(why ?? "PowerSync not available");
   });
@@ -103,7 +105,8 @@ describe("TST-073 REQ-NF-046 live PowerSync service: devices receive only their 
     for (const table of other.values()) for (const r of table.values()) assert.equal(r.tenant_id, T2.tenantId);
   });
 
-  test("REQ-F-037 the CRM state written by the server pipeline reaches the device (crm_status = synced)", async (t) => {
+  // @relation(REQ-F-037, scope=range_start)
+  test("the CRM state written by the server pipeline reaches the device (crm_status = synced)", async (t) => {
     if (!reachable) return t.skip("PowerSync not running");
     const completed = own[1]!;
     const row = await eventually(async () => {
@@ -113,6 +116,7 @@ describe("TST-073 REQ-NF-046 live PowerSync service: devices receive only their 
     assert.equal(row.status, "synced");
     assert.ok(Number(row.score) > 0, "server score travels with the lead");
   });
+  // @relation(REQ-F-037, scope=range_end)
 
   test("a tombstone removes the lead from the device; a forged token is refused", async (t) => {
     if (!reachable) return t.skip("PowerSync not running");
@@ -123,3 +127,4 @@ describe("TST-073 REQ-NF-046 live PowerSync service: devices receive only their 
     await assert.rejects(stream(forged), (e: { status?: number }) => e.status === 401);
   });
 });
+// @relation(TST-073, REQ-NF-046, scope=range_end)

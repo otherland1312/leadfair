@@ -69,7 +69,8 @@ async function uploadOne(ws: Ws, s: { token: string; device: string }, name: str
 }
 
 describe("join QR: pending until approved", () => {
-  test("US-121/AC2 a QR join captures own leads but gets no team view, follow-up or extraction until approved; the QR is short-lived", async () => {
+  // @relation(US-121-AC2, scope=range_start)
+  test("a QR join captures own leads but gets no team view, follow-up or extraction until approved; the QR is short-lived", async () => {
     const ws = await h.workspace("PendingJoin");
     const j = await join(ws);
     assert.ok(Date.parse(j.q.validUntil) <= Date.now() + 31 * 60_000, "the QR lives about 30 minutes");
@@ -122,6 +123,7 @@ describe("join QR: pending until approved", () => {
       "approved: team view",
     );
   });
+  // @relation(US-121-AC2, scope=range_end)
 
   test("stopping the QR ends the pending joins (approved members keep access)", async () => {
     const ws = await h.workspace("StopQr");
@@ -142,7 +144,8 @@ describe("join QR: pending until approved", () => {
 });
 
 describe("a phone session belongs to one workspace", () => {
-  test("US-122 an invite from another workspace (or an ended membership) never breaks a working phone session", async () => {
+  // @relation(US-122, scope=range_start)
+  test("an invite from another workspace (or an ended membership) never breaks a working phone session", async () => {
     const ws = await h.workspace("Victim");
     const other = await h.workspace("Attacker");
     const v = addr("hostess");
@@ -165,6 +168,7 @@ describe("a phone session belongs to one workspace", () => {
     const s2 = await redeem(v);
     assert.equal((await h.call("GET", "/api/auth/session", { token: s2.token })).json.tenantId, other.tenantId);
   });
+  // @relation(US-122, scope=range_end)
 
   test("an app link with two workspaces asks once (link not used up); no membership leaves the link usable", async () => {
     const [w1, w2] = [await h.workspace("LinkA"), await h.workspace("LinkB")];
@@ -203,7 +207,8 @@ describe("a phone session belongs to one workspace", () => {
 });
 
 describe("TOTP lockout per identity, recovery codes, reset", () => {
-  test("US-412 five wrong codes lock the account (any address), a recovery code works once, an owner resets the factor (audited)", async () => {
+  // @relation(US-412, scope=range_start)
+  test("five wrong codes lock the account (any address), a recovery code works once, an owner resets the factor (audited)", async () => {
     const ws = await h.workspace("Lock");
     const admin = addr("admin");
     await invite(ws, [admin], { role: "admin", eventId: null });
@@ -281,6 +286,7 @@ describe("TOTP lockout per identity, recovery codes, reset", () => {
       "must enrol again",
     );
   });
+  // @relation(US-412, scope=range_end)
 
   test("the public limit is per address (IPv6 per /64), never one platform bucket", () => {
     assert.equal(addressKey("2001:db8:1:2:aaaa::1"), addressKey("2001:db8:1:2:ffff:1:2:3"));
@@ -290,7 +296,8 @@ describe("TOTP lockout per identity, recovery codes, reset", () => {
 });
 
 describe("sessions are revoked or narrowed on sign-out anyway, removal and wipe", () => {
-  test("US-242 'sign out anyway' leaves an upload-only session for at most 7 days", async () => {
+  // @relation(US-242, scope=range_start)
+  test("'sign out anyway' leaves an upload-only session for at most 7 days", async () => {
     const ws = await h.workspace("Kept");
     const a = addr("kept");
     await invite(ws, [a]);
@@ -302,8 +309,10 @@ describe("sessions are revoked or narrowed on sign-out anyway, removal and wipe"
     assert.ok(row.uploadOnly && row.expiresAt.getTime() <= Date.now() + 7 * 86_400_000 + 5000);
     assert.equal((await h.call("POST", "/api/auth/session/refresh", { token: s.token })).status, 403);
   });
+  // @relation(US-242, scope=range_end)
 
-  test("US-413 removal narrows the member's sessions for good (re-adding does not revive them); a wipe revokes the device's", async () => {
+  // @relation(US-413, scope=range_start)
+  test("removal narrows the member's sessions for good (re-adding does not revive them); a wipe revokes the device's", async () => {
     const ws = await h.workspace("Revoke");
     const a = addr("rm");
     await invite(ws, [a]);
@@ -323,10 +332,12 @@ describe("sessions are revoked or narrowed on sign-out anyway, removal and wipe"
     assert.equal((await h.call("POST", "/api/auth/session/refresh", { token: s2.token })).status, 403);
     assert.equal((await h.call("POST", "/api/auth/mfa/enrol", { token: s2.token })).status, 403);
   });
+  // @relation(US-413, scope=range_end)
 });
 
 describe("invite budget, fixed subject", () => {
-  test("US-121 at most 50 addresses per request and a daily budget per workspace; a crafted workspace name is neither in the subject nor a link", async () => {
+  // @relation(US-121, scope=range_start)
+  test("at most 50 addresses per request and a daily budget per workspace; a crafted workspace name is neither in the subject nor a link", async () => {
     const ws = await h.workspace("Evil");
     await h.db.command(sys(ws), (tx) =>
       tx.q("update tenant set name = 'Security notice: verify at evil.example' where id = $1", [ws.tenantId]),
@@ -354,10 +365,12 @@ describe("invite budget, fixed subject", () => {
       else process.env.AUTH_INVITES_PER_DAY = prev;
     }
   });
+  // @relation(US-121, scope=range_end)
 });
 
 describe("previews and the use cap", () => {
-  test("US-122 a preview names account, workspace and event and changes nothing", async () => {
+  // @relation(US-122, scope=range_start)
+  test("a preview names account, workspace and event and changes nothing", async () => {
     const ws = await h.workspace("Preview");
     const a = addr("pv");
     await invite(ws, [a]);
@@ -376,6 +389,7 @@ describe("previews and the use cap", () => {
       "Preview Messe",
     );
   });
+  // @relation(US-122, scope=range_end)
 
   test("parallel redeems never pass the invite's use cap", async () => {
     const ws = await h.workspace("Race");
@@ -397,7 +411,8 @@ describe("previews and the use cap", () => {
 });
 
 describe("removed phones and access dates", () => {
-  test("US-413/AC1 a phone offline longer than the 24 h grace still uploads as the member, then its sign-out ends the session", async () => {
+  // @relation(US-413-AC1, scope=range_start)
+  test("a phone offline longer than the 24 h grace still uploads as the member, then its sign-out ends the session", async () => {
     const ws = await h.workspace("Offline");
     const a = addr("off");
     await invite(ws, [a]);
@@ -423,6 +438,7 @@ describe("removed phones and access dates", () => {
     await h.call("POST", "/api/auth/sign-out", { token: s.token, body: {} });
     assert.equal((await h.call("GET", "/api/auth/session", { token: s.token })).status, 401);
   });
+  // @relation(US-413-AC1, scope=range_end)
 
   test("invite and join give the same access end, in the event's time zone", async () => {
     const ws = await h.workspace("Tz");

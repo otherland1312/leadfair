@@ -1,14 +1,13 @@
-# US-401 / REQ-F-102 on the phone: a card capture reaches the server (the toast carries no
+# @relation(US-401, REQ-F-102, scope=file)
+# On the phone: a card capture reaches the server (the toast carries no
 # rating since D24); a DSAR erasure in the console API removes the lead, and the phone
 # drops it with its encrypted card files (the fixture build's file counter) as soon as the sync delivers the deletion.
 # The counter is read before the capture (earlier flows leave files): it must grow with the capture and fall
 # back to at most its old value after the erasure (other captures of the same subject go too). The erasure runs on the host
 # (erase-subject.js, the API of run.sh); the headless twin is tests/e2e/card-consent-team-erasure.int.test.ts.
 appId: app.leadfair.capture
-name: "US-401 REQ-F-102 erasure removes the conversation and its card file from the phone"
+name: "erasure removes the conversation and its card file from the phone"
 tags:
-  - US-401
-  - REQ-F-102
   - e2e-device
 ---
 - runFlow: _camera.yaml

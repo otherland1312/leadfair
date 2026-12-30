@@ -1,5 +1,6 @@
-// Reminders reachable on every screen (US-303 AC2): mounted once at the root, so the 13:00
-// and the morning reminder show over the camera (where the app opens, US-214), a lead or the list. A reminder
+// @relation(US-303-AC2, US-214, scope=file)
+// Reminders reachable on every screen: mounted once at the root, so the 13:00
+// and the morning reminder show over the camera (where the app opens), a lead or the list. A reminder
 // counts as shown only here, where it is visible. "Open" goes to the Leads list and opens Unfinished.
 // Also drops the in-memory card thumbnails on sign-out / wipe. The OS notification for today's time
 // is kept in step with the open work here too (notifications.ts).

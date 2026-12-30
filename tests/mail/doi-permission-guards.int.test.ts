@@ -117,7 +117,8 @@ function csvCell(csv: string, col: string): string | undefined {
 }
 
 describe("the DOI is bound to the address", () => {
-  test("US-235/AC2 US-341/AC2 confirmed for A, address changed to B: no follow-up to B, a new DOI cycle mails B", async () => {
+  // @relation(US-235-AC2, US-341-AC2, scope=range_start)
+  test("confirmed for A, address changed to B: no follow-up to B, a new DOI cycle mails B", async () => {
     const ws = await h.workspace("BindA");
     await readyToSend(h, ws);
     const l = await capture(ws);
@@ -141,8 +142,10 @@ describe("the DOI is bound to the address", () => {
     assert.equal((await formPost(h, doiLinks(m2.text).confirm!, { lang: "en" })).status, 200);
     assert.equal((await send(ws, l.id)).status, 202, "B confirmed for B");
   });
+  // @relation(US-235-AC2, US-341-AC2, scope=range_end)
 
-  test("US-235/AC1 a typo fix after the DOI mail re-sends the DOI to the corrected address", async () => {
+  // @relation(US-235-AC1, scope=range_start)
+  test("a typo fix after the DOI mail re-sends the DOI to the corrected address", async () => {
     const ws = await h.workspace("BindTypo");
     await readyToSend(h, ws);
     const l = await capture(ws, { contact: { firstName: "Erika", lastName: "Muster", email: "erika@visitr.example" } });
@@ -157,10 +160,12 @@ describe("the DOI is bound to the address", () => {
     await setEmail(ws, l.id, fixed.toUpperCase());
     assert.equal((await rec(ws, l.id)).doi_cycle, 2);
   });
+  // @relation(US-235-AC1, scope=range_end)
 });
 
 describe("one DOI per consent cycle", () => {
-  test("US-235/AC1 untick + re-tick: the new cycle gets its own mail; the old link never confirms it", async () => {
+  // @relation(US-235-AC1, scope=range_start)
+  test("untick + re-tick: the new cycle gets its own mail; the old link never confirms it", async () => {
     const ws = await h.workspace("Cycle");
     await readyToSend(h, ws);
     const l = h.lead(ws.eventId, {
@@ -181,8 +186,10 @@ describe("one DOI per consent cycle", () => {
     assert.equal((await formPost(h, doiLinks(m2.text).confirm!, { lang: "en" })).status, 200);
     assert.equal((await rec(ws, l.id)).doi_status, "confirmed");
   });
+  // @relation(US-235-AC1, scope=range_end)
 
-  test("US-235 'no thanks' is final for its cycle; a re-tick after it is not confirmed by the old link", async () => {
+  // @relation(US-235, scope=range_start)
+  test("'no thanks' is final for its cycle; a re-tick after it is not confirmed by the old link", async () => {
     const ws = await h.workspace("Final");
     await readyToSend(h, ws);
     const l = h.lead(ws.eventId, {
@@ -205,10 +212,12 @@ describe("one DOI per consent cycle", () => {
     // the address said no: suppressed, no new DOI mail
     assert.equal(await runDoi(deps(), ws.tenantId, r.id, "doi"), "block:suppressed");
   });
+  // @relation(US-235, scope=range_end)
 });
 
 describe("one derived marketing permission everywhere", () => {
-  test("US-341/AC2 /v1, CSV, the grid, the lead detail and the CRM note show permission only after the DOI click, and not after an unsubscribe", async () => {
+  // @relation(US-341-AC2, scope=range_start)
+  test("/v1, CSV, the grid, the lead detail and the CRM note show permission only after the DOI click, and not after an unsubscribe", async () => {
     const ws = await h.workspace("Derived");
     await readyToSend(h, ws);
     const l = await capture(ws);
@@ -249,10 +258,12 @@ describe("one derived marketing permission everywhere", () => {
     assert.deepEqual(v2.detail.followUps, [], "the DOI mail is not a follow-up");
     assert.equal(v2.detail.visitorMails[0].kind, "doi");
   });
+  // @relation(US-341-AC2, scope=range_end)
 });
 
 describe("unsubscribe does not depend on the mail copy", () => {
-  test("US-404/AC1 after copy retention the unsubscribe link still suppresses and withdraws; the DOI copy is kept as evidence", async () => {
+  // @relation(US-404-AC1, scope=range_start)
+  test("after copy retention the unsubscribe link still suppresses and withdraws; the DOI copy is kept as evidence", async () => {
     const ws = await h.workspace("Retain");
     await readyToSend(h, ws);
     const l = await capture(ws);
@@ -274,10 +285,12 @@ describe("unsubscribe does not depend on the mail copy", () => {
     assert.ok((await rec(ws, l.id)).withdrawn_at, "withdrawn without the mail copy");
     assert.deepEqual([(await send(ws, l.id)).json.reason], ["consent_withdrawn"]);
   });
+  // @relation(US-404-AC1, scope=range_end)
 });
 
 describe("SES notifications", () => {
-  test("US-343 a recorded SES event-publishing bounce and an identity complaint (X-LC-Ref) are applied; a broken message is a 400", async () => {
+  // @relation(US-343, scope=range_start)
+  test("a recorded SES event-publishing bounce and an identity complaint (X-LC-Ref) are applied; a broken message is a 400", async () => {
     const ws = await h.workspace("Ses");
     await readyToSend(h, ws);
     const a = await capture(ws);
@@ -371,10 +384,12 @@ describe("SES notifications", () => {
       "minor 9: no tenant id in clear in the headers",
     );
   });
+  // @relation(US-343, scope=range_end)
 });
 
 describe("privacy evidence and works council", () => {
-  test("US-401 the Art. 15 export holds the DOI evidence (confirm time, IP, languages, cycle, recorder)", async () => {
+  // @relation(US-401, scope=range_start)
+  test("the Art. 15 export holds the DOI evidence (confirm time, IP, languages, cycle, recorder)", async () => {
     const ws = await h.workspace("Dsar");
     await readyToSend(h, ws);
     const l = await capture(ws);
@@ -400,8 +415,10 @@ describe("privacy evidence and works council", () => {
     assert.ok(out.json.consentHistory.some((x: any) => x.change === "doi_confirmed" && x.ip === "198.51.100.77"));
     assert.ok(out.json.followUps.some((x: any) => x.kind === "doi"));
   });
+  // @relation(US-401, scope=range_end)
 
-  test("US-356/AC1 exports and the grid carry no capturer while per-person numbers are off; on, people are counted by sign-in", async () => {
+  // @relation(US-356-AC1, scope=range_start)
+  test("exports and the grid carry no capturer while per-person numbers are off; on, people are counted by sign-in", async () => {
     const ws = await h.workspace("Pers");
     const l = h.lead(ws.eventId, { capturedBy: "booth-tablet-1" });
     await put(ws, l);
@@ -433,10 +450,12 @@ describe("privacy evidence and works council", () => {
     const info = await (await h.app.request("/info/works-council")).text();
     assert.match(info, /Exporte \(CSV, Excel\) und die Lead-Liste enthalten dann keine Spalte/);
   });
+  // @relation(US-356-AC1, scope=range_end)
 });
 
 describe("visitor-facing mail, pages and settings (server side)", () => {
-  test("US-341 follow-ups default to the company as sender; the event name as sender is refused", async () => {
+  // @relation(US-341, scope=range_start)
+  test("follow-ups default to the company as sender; the event name as sender is refused", async () => {
     const ws = await h.workspace("KesslerAntriebe");
     const t = (await h.call("GET", `/api/events/${ws.eventId}/follow-up-template`, { token: ws.ownerToken })).json;
     assert.equal(t.defaultTemplate.fromName, "KesslerAntriebe");
@@ -446,8 +465,10 @@ describe("visitor-facing mail, pages and settings (server side)", () => {
     });
     assert.deepEqual([bad.status, bad.json.error], [422, "from_name_is_event"]);
   });
+  // @relation(US-341, scope=range_end)
 
-  test("US-235/AC1 US-233/AC2 the DOI mail is text + HTML with a button, short links, a link-host note and the linked notice; without a privacy URL it waits", async () => {
+  // @relation(US-235-AC1, US-233-AC2, scope=range_start)
+  test("the DOI mail is text + HTML with a button, short links, a link-host note and the linked notice; without a privacy URL it waits", async () => {
     const ws = await h.workspace("Html");
     await readyToSend(h, ws);
     await setPolicy(h, ws, { privacyUrl: null });
@@ -470,8 +491,10 @@ describe("visitor-facing mail, pages and settings (server side)", () => {
     assert.equal(m.replyTo, "datenschutz@kessler.example");
     assert.ok(doiLinks(m.text).confirm!.length < 90, "short link");
   });
+  // @relation(US-235-AC1, US-233-AC2, scope=range_end)
 
-  test("US-404/AC2 the unsubscribe page names sender and masked address; a revisit says already unsubscribed", async () => {
+  // @relation(US-404-AC2, scope=range_start)
+  test("the unsubscribe page names sender and masked address; a revisit says already unsubscribed", async () => {
     const ws = await h.workspace("UnsubCo");
     await readyToSend(h, ws);
     const l = await capture(ws, {}, { language: "de" });
@@ -483,8 +506,10 @@ describe("visitor-facing mail, pages and settings (server side)", () => {
     await formPost(h, path, { "List-Unsubscribe": "One-Click" });
     assert.match(await (await h.app.request(path)).text(), /Sie sind bereits abgemeldet \(seit /);
   });
+  // @relation(US-404-AC2, scope=range_end)
 
-  test("US-235 DOI statistics: declined stays declined, confirmed-then-unsubscribed apart, mails counted", async () => {
+  // @relation(US-235, scope=range_start)
+  test("DOI statistics: declined stays declined, confirmed-then-unsubscribed apart, mails counted", async () => {
     const ws = await h.workspace("Stats");
     await readyToSend(h, ws);
     const [a, b, c] = [await capture(ws), await capture(ws), await capture(ws)];
@@ -498,8 +523,10 @@ describe("visitor-facing mail, pages and settings (server side)", () => {
       [1, 1, 1, 0, 3],
     );
   });
+  // @relation(US-235, scope=range_end)
 
-  test("US-235/AC5 visitor error pages give the cause and an action; no token language: Accept-Language", async () => {
+  // @relation(US-235-AC5, scope=range_start)
+  test("visitor error pages give the cause and an action; no token language: Accept-Language", async () => {
     const bad = await h.app.request("/doi/AAAA", { headers: { "accept-language": "de-DE,de;q=0.9" } });
     assert.equal(bad.status, 404);
     const t = await bad.text();
@@ -518,8 +545,10 @@ describe("visitor-facing mail, pages and settings (server side)", () => {
       /Dieser Link ist am .* abgelaufen\. Ihre Einwilligung wurde nicht bestätigt[\s\S]*Schreiben Sie an datenschutz@kessler\.example/,
     );
   });
+  // @relation(US-235-AC5, scope=range_end)
 
-  test("US-119/AC1 Verify names a doubled host and a cut-off DKIM value; an existing DMARC policy is kept", async () => {
+  // @relation(US-119-AC1, scope=range_start)
+  test("Verify names a doubled host and a cut-off DKIM value; an existing DMARC policy is kept", async () => {
     const ws = await h.workspace("DnsTraps");
     const dom = `traps-${randomUUID().slice(0, 6)}.example`;
     const add = await h.call("POST", "/api/mail/domain", {
@@ -543,8 +572,10 @@ describe("visitor-facing mail, pages and settings (server side)", () => {
     const v2 = (await h.call("POST", "/api/mail/domain/verify", { token: ws.ownerToken })).json.checks;
     assert.equal(v2.find((c: any) => c.key === "dkim").reason, "truncated");
   });
+  // @relation(US-119-AC1, scope=range_end)
 
-  test("minor 1 US-235/AC2 the stored IP is the one the trusted proxy saw, not a client-written X-Forwarded-For", async () => {
+  // @relation(US-235-AC2, scope=range_start)
+  test("minor 1 the stored IP is the one the trusted proxy saw, not a client-written X-Forwarded-For", async () => {
     const ws = await h.workspace("Xff");
     await readyToSend(h, ws);
     const l = await capture(ws);
@@ -553,8 +584,10 @@ describe("visitor-facing mail, pages and settings (server side)", () => {
     await formPost(h, doiLinks(m.text).confirm!, { lang: "en" }, "6.6.6.6, 198.51.100.9");
     assert.equal((await rec(ws, l.id)).doi_ip, "198.51.100.9");
   });
+  // @relation(US-235-AC2, scope=range_end)
 
-  test("minor 7 minor 8 US-235/AC3 US-119 no reminder with an expired link; the daily re-check blocks a lapsed domain", async () => {
+  // @relation(US-235-AC3, US-119, scope=range_start)
+  test("minor 7 minor 8 no reminder with an expired link; the daily re-check blocks a lapsed domain", async () => {
     const ws = await h.workspace("Lapse");
     const { records } = await readyToSend(h, ws);
     const l = await capture(ws);
@@ -568,4 +601,5 @@ describe("visitor-facing mail, pages and settings (server side)", () => {
     assert.equal(await reverifyDomain(deps(), ws.tenantId, new Date(Date.now() + 2 * 86_400_000)), "failed");
     assert.deepEqual([(await send(ws, l.id)).json.reason], ["domain_unverified"]);
   });
+  // @relation(US-235-AC3, US-119, scope=range_end)
 });

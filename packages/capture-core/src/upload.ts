@@ -46,8 +46,10 @@ export class HttpError extends Error {
   }
 }
 
-/** The server refused the device as remotely wiped (REQ-F-039): the app clears its local store. */
+// @relation(REQ-F-039, scope=range_start)
+/** The server refused the device as remotely wiped: the app clears its local store. */
 export class DeviceWiped extends Error {}
+// @relation(REQ-F-039, scope=range_end)
 
 interface Issue {
   id: string;
@@ -352,7 +354,8 @@ export class Uploader {
   }
 }
 
-/** Measure the clock offset from any server response (login, token fetch): REQ-NF-047. */
+// @relation(REQ-NF-047, scope=range_start)
+/** Measure the clock offset from any server response (login, token fetch): */
 export async function syncClock(
   device: Device,
   serverTimeMs: number,
@@ -362,3 +365,4 @@ export async function syncClock(
   device.hlc.setOffset(nextOffset(device.hlc.offset, estimateOffset(serverTimeMs, sentAt, receivedAt)));
   await device.persistClock();
 }
+// @relation(REQ-NF-047, scope=range_end)

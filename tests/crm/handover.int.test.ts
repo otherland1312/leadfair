@@ -1,5 +1,6 @@
-// Hand-over: US-241 (phone: queued `handover` mutation, sync contract 1.6) and US-417 (console: every open
-// conversation of a member in one step). Owner rules (US-344: roles that own, event access; plus an active
+// @relation(US-241, US-417, US-344, scope=file)
+// Hand-over: phone: queued `handover` mutation, sync contract 1.6 and console: every open
+// conversation of a member in one step. Owner rules (roles that own, event access; plus an active
 // membership), the note as a team entry, audit, the CRM owner via the guarded owner path (migration 0752), team view
 // carrying the hand-over to the new owner's phone, offline queue order, cross-tenant probes.
 import { after, before, describe, test } from "node:test";
@@ -77,8 +78,10 @@ before(async () => {
 });
 after(async () => h?.stop());
 
-describe("US-241 hand a conversation to a colleague from the phone", () => {
-  test("US-241/AC1 US-241/AC3 the hand-over sets the owner (manual), writes the note as a team entry, is audited once, reaches the team view and the CRM owner", async () => {
+// @relation(US-241, scope=range_start)
+describe("hand a conversation to a colleague from the phone", () => {
+  // @relation(US-241-AC1, US-241-AC3, scope=range_start)
+  test("the hand-over sets the owner (manual), writes the note as a team entry, is audited once, reaches the team view and the CRM owner", async () => {
     const fake = h.fakeCrm(ws.tenantId);
     fake.owners.set(jonas.email, "crm-user-jonas");
     const id = await capture(dA, anna, { completed: true, email: "vera.crm@handover.test" });
@@ -144,8 +147,10 @@ describe("US-241 hand a conversation to a colleague from the phone", () => {
     );
     await quiet(h);
   });
+  // @relation(US-241-AC1, US-241-AC3, scope=range_end)
 
-  test("US-241/AC1 offline queue: capture and hand-over queued together apply in order; a refused create takes its hand-over with it", async () => {
+  // @relation(US-241-AC1, US-344, scope=range_start)
+  test("offline queue: capture and hand-over queued together apply in order; a refused create takes its hand-over with it", async () => {
     const dev = new NoteDevice();
     const c = dev.create(ws.eventId, {
       contact: { firstName: "Otto", lastName: "Offline", email: "otto@handover.test" },
@@ -153,7 +158,7 @@ describe("US-241 hand a conversation to a colleague from the phone", () => {
     const hm = handoverMutation(dev.hlc, { leadId: c.id, toUserId: uid(mia) });
     const r = await dev.send(h, anna.token, [c, hm]);
     assert.equal(r.json.applied.length, 2, r.text);
-    assert.equal((await row(c.id)).owner_user_id, uid(mia), "an expert may own (US-344 owner roles)");
+    assert.equal((await row(c.id)).owner_user_id, uid(mia), "an expert may own (owner roles)");
     // a create outside Anna's scope is refused; the queued hand-over shares the refusal
     const bad = dev.create(e2, { contact: { firstName: "Nope", lastName: "Scope" } });
     const r2 = await dev.send(h, anna.token, [
@@ -162,8 +167,10 @@ describe("US-241 hand a conversation to a colleague from the phone", () => {
     ]);
     assert.equal(r2.json.rejected.length, 2, r2.text);
   });
+  // @relation(US-241-AC1, US-344, scope=range_end)
 
-  test("US-241 owner rules: read-only roles, colleagues without the event, ended access cannot take it (with the reason); only capturer, owner or managers hand over", async () => {
+  // @relation(US-241, scope=range_start)
+  test("owner rules: read-only roles, colleagues without the event, ended access cannot take it (with the reason); only capturer, owner or managers hand over", async () => {
     const id = await capture(dA, anna);
     const send = async (who: Member, to: string, dev = dA) =>
       (await dev.send(h, who.token, [handoverMutation(dev.hlc, { leadId: id, toUserId: to })])).json;
@@ -190,6 +197,7 @@ describe("US-241 hand a conversation to a colleague from the phone", () => {
     r = await send(anna, uid(temp));
     assert.match(r.rejected[0].reason, /access .* has ended/);
   });
+  // @relation(US-241, scope=range_end)
 
   test("TST cross-tenant: another workspace's conversation is unknown, another workspace's member cannot receive", async () => {
     const ws2 = await h.workspace("Handover2");
@@ -219,9 +227,12 @@ describe("US-241 hand a conversation to a colleague from the phone", () => {
     );
   });
 });
+// @relation(US-241, scope=range_end)
 
-describe("US-417 hand over a departed colleague's conversations (console)", () => {
-  test("US-417/AC1 US-417/AC2 preview per event, refused when the receiver cannot take an event, then every open conversation in one step, audited, CRM owners updated", async () => {
+// @relation(US-417, scope=range_start)
+describe("hand over a departed colleague's conversations (console)", () => {
+  // @relation(US-417-AC1, US-417-AC2, scope=range_start)
+  test("preview per event, refused when the receiver cannot take an event, then every open conversation in one step, audited, CRM owners updated", async () => {
     const w = await h.workspace("Bulk");
     const ev2 = (
       await h.call("POST", "/api/events", {
@@ -328,4 +339,6 @@ describe("US-417 hand over a departed colleague's conversations (console)", () =
     );
     await quiet(h);
   });
+  // @relation(US-417-AC1, US-417-AC2, scope=range_end)
 });
+// @relation(US-417, scope=range_end)

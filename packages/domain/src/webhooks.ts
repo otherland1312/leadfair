@@ -1,4 +1,5 @@
-// Outbound webhook contract (SPEC-18, REQ-F-081): event envelope, event data, subscriptions and the
+// @relation(REQ-F-081, scope=file)
+// Outbound webhook contract (SPEC-18): event envelope, event data, subscriptions and the
 // delivery log. Deliveries follow the Standard Webhooks spec: headers `webhook-id` (= event id, the
 // same on every retry and redelivery: use it to deduplicate), `webhook-timestamp` (unix seconds) and
 // `webhook-signature` (`v1,<base64 HMAC-SHA256>` over `<id>.<timestamp>.<body>`; during a secret

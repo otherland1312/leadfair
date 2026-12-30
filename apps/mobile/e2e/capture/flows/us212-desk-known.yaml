@@ -1,13 +1,12 @@
+# @relation(US-209-AC2, US-212-AC2, scope=file)
 # Desk mode: a card of a visitor I talked to before opens NO return-visit picker. The capture gets a "known"
 # badge (desk counter and stack row), and the lead list offers the match ("Same person as Harry Walker? Link", the
-# US-209/AC2 list suggestion) with the badge on the row; Link opens my earlier conversation. Booth mode is unchanged
+# list suggestion) with the badge on the row; Link opens my earlier conversation. Booth mode is unchanged
 # (us209 flows). The earlier conversation is seeded an hour back (outside the 2-min same-capture window) with this
 # phone's booth key.
 appId: app.leadfair.capture
-name: "US-212/AC2 US-209/AC2 desk mode: no picker, known badge, match in the list"
+name: "desk mode: no picker, known badge, match in the list"
 tags:
-  - US-212/AC2
-  - US-209/AC2
   - e2e-device
 ---
 - runFlow: _camera.yaml

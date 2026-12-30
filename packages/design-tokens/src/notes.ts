@@ -1,4 +1,5 @@
-// Note log presentation model (US-210a), shared by the phone and the console so both show the same runs:
+// @relation(US-210a, scope=file)
+// Note log presentation model, shared by the phone and the console so both show the same runs:
 // append-only entries per conversation, shown as chat runs. Pure: node-tested (apps/mobile model tests).
 
 export interface NoteEntry {

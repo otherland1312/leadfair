@@ -1,4 +1,5 @@
-// APNs provider (US-249, iOS): HTTP/2, token-based auth. The provider JWT (ES256, JOSE r||s signature, from the
+// @relation(US-249, scope=file)
+// APNs provider (iOS): HTTP/2, token-based auth. The provider JWT (ES256, JOSE r||s signature, from the
 // .p8 key) is reused for 50 minutes (APNs refuses one refreshed in under 20 minutes and expires it after 60); a 403
 // ExpiredProviderToken / InvalidProviderToken makes a fresh one and retries once. Error mapping (APNs docs):
 //   410 Unregistered, 400 BadDeviceToken / DeviceTokenNotForTopic    -> invalid_token

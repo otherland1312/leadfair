@@ -1,5 +1,5 @@
-// Webhook chaos (SPEC-18 test hook), TST-041 REQ-F-081 and
-// TST-087 REQ-NF-074. The real delivery code (claim / sign / egress-guarded HTTP to a real receiver /
+// @relation(TST-041, REQ-F-081, TST-087, REQ-NF-074, scope=file)
+// Webhook chaos (SPEC-18 test hook). The real delivery code (claim / sign / egress-guarded HTTP to a real receiver /
 // record / reschedule) runs against Postgres under a VIRTUAL clock, so 24 h+ of retries take seconds.
 // Faults: receiver down for the first 2 h, then 5xx, timeouts, lost responses (receiver processed,
 // sender saw a reset -> duplicate delivery), worker crashes between the HTTP call and the outcome
@@ -50,7 +50,8 @@ after(async () => {
   await h?.stop();
 });
 
-test("TST-041 TST-087 REQ-F-081 REQ-NF-074 webhook chaos in virtual time: no loss, valid signatures, order kept, dead-letter after 24 h", async () => {
+// @relation(TST-041, TST-087, REQ-F-081, REQ-NF-074, scope=range_start)
+test("webhook chaos in virtual time: no loss, valid signatures, order kept, dead-letter after 24 h", async () => {
   const rand = prng(SEED);
   const ws = await h.workspace("WhChaos");
   // the dead receiver answers the endpoint verification, then never again: the chaos
@@ -204,7 +205,7 @@ test("TST-041 TST-087 REQ-F-081 REQ-NF-074 webhook chaos in virtual time: no los
     assert.ok(orderedRx.verified(secret, x, Number(x.timestamp)), "every delivery is signed correctly");
     assert.equal(x.json?.id ?? x.id, x.id, "payload id = webhook-id");
   }
-  // REQ-NF-074: first attempt within 10 s of the event; delivered after the 2 h outage
+  // First attempt within 10 s of the event; delivered after the 2 h outage
   const firstLatency = [...events.values()]
     .map((r) => new Date(r.first_attempt_at).getTime() - new Date(r.occurred_at).getTime())
     .sort((a, b) => a - b);
@@ -296,13 +297,15 @@ test("TST-041 TST-087 REQ-F-081 REQ-NF-074 webhook chaos in virtual time: no los
     }),
   );
 });
+// @relation(TST-041, TST-087, REQ-F-081, REQ-NF-074, scope=range_end)
 
+// @relation(TST-041, REQ-F-081, scope=range_start)
 // The same delivery code through the REAL graphile-worker (webhook pool, real clock, short
 // retry policy), with dead job holders: jobs locked by a worker that died (graphile would wait 4 h)
 // and jobs whose attempts are used up (permanently failed). The sweeper (maintenance job, run here
 // every 300 ms instead of every minute) must bring every one of them back. Asserted: every event
 // reaches the receiver, every signature verifies, nothing stays open, order kept on the ordered one.
-test("TST-041 REQ-F-081 webhook chaos through the real graphile-worker: dead workers and failed jobs lose nothing", async () => {
+test("webhook chaos through the real graphile-worker: dead workers and failed jobs lose nothing", async () => {
   const rand = prng(SEED + 1);
   const stats = { http5xx: 0, timeouts: 0, lost: 0, crashes: 0, deadLocks: 0, failedJobs: 0, requeued: 0 };
   const real = egressFetch(TEST_EGRESS);
@@ -435,3 +438,4 @@ test("TST-041 REQ-F-081 webhook chaos through the real graphile-worker: dead wor
     await g.stop();
   }
 });
+// @relation(TST-041, REQ-F-081, scope=range_end)

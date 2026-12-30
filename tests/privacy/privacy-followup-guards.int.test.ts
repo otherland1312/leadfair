@@ -99,9 +99,11 @@ const capture = async (ws: Ws, over: Record<string, unknown> = {}, token = ws.de
 const send = (ws: Ws, id: string) =>
   h.call("POST", `/api/leads/${id}/follow-up`, { token: ws.ownerToken, body: { idempotencyKey: key() } });
 
-describe("CRM erasure of shared records (REQ-F-102, TST-047)", () => {
+// @relation(REQ-F-102, TST-047, scope=range_start)
+describe("CRM erasure of shared records", () => {
   for (const mode of ["together", "one after the other"] as const) {
-    test(`REQ-F-102 a record leadfair created and two reports share is deleted when the last report is erased (${mode})`, async () => {
+    // @relation(REQ-F-102, scope=range_start)
+    test(`a record leadfair created and two reports share is deleted when the last report is erased (${mode})`, async () => {
       const ws = await h.workspace(`B1${mode === "together" ? "T" : "S"}`);
       await paid(ws);
       const crm = await h.connectHubSpot(ws, { externalIdProperty: true });
@@ -143,11 +145,15 @@ describe("CRM erasure of shared records (REQ-F-102, TST-047)", () => {
       const row = rows.find((x) => x.recordId === crmId);
       assert.equal(row.status, "done", JSON.stringify(rows));
     });
+    // @relation(REQ-F-102, scope=range_end)
   }
 });
+// @relation(REQ-F-102, TST-047, scope=range_end)
 
-describe("DSAR (REQ-F-102)", () => {
-  test("REQ-F-102 the access export holds the card image, conflict history, review proposals, sync messages, consent notice texts; every subject table has an export section", async () => {
+// @relation(REQ-F-102, scope=range_start)
+describe("DSAR", () => {
+  // @relation(REQ-F-102, scope=range_start)
+  test("the access export holds the card image, conflict history, review proposals, sync messages, consent notice texts; every subject table has an export section", async () => {
     const ws = await h.workspace("Export");
     const png =
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
@@ -177,8 +183,10 @@ describe("DSAR (REQ-F-102)", () => {
     for (const [t, v] of Object.entries(PII_PLAN))
       if (v.class === "subject") assert.ok(v.export && v.export in x, `${t}: export section ${v.export} missing`);
   });
+  // @relation(REQ-F-102, scope=range_end)
 
-  test("REQ-F-102 a DSAR is bound to one subject, needs a verification record, stores its lead ids and is rate-limited", async () => {
+  // @relation(REQ-F-102, scope=range_start)
+  test("a DSAR is bound to one subject, needs a verification record, stores its lead ids and is rate-limited", async () => {
     const ws = await h.workspace("Bound");
     const p0 = await capture(ws);
     const p1 = await capture(ws);
@@ -235,10 +243,14 @@ describe("DSAR (REQ-F-102)", () => {
         ).status === 429;
     assert.ok(limited, "access exports are rate-limited per workspace");
   });
+  // @relation(REQ-F-102, scope=range_end)
 });
+// @relation(REQ-F-102, scope=range_end)
 
-describe("retention (REQ-F-103)", () => {
-  test("REQ-F-103 leads that only wait (no CRM, no pass) are erased after the period; leads in flight are reported, not erased", async () => {
+// @relation(REQ-F-103, scope=range_start)
+describe("retention", () => {
+  // @relation(REQ-F-103, scope=range_start)
+  test("leads that only wait (no CRM, no pass) are erased after the period; leads in flight are reported, not erased", async () => {
     const ws = await h.workspace("RetCo");
     // trial (2) used up by two fresh leads; the third and the old ones wait for a pass forever
     await capture(ws);
@@ -276,8 +288,10 @@ describe("retention (REQ-F-103)", () => {
     );
     assert.equal(typeof r.json.leadsHeld, "number", "held (in-flight) leads are reported");
   });
+  // @relation(REQ-F-103, scope=range_end)
 
-  test("REQ-F-103 retention floors hold and a shortening waits 7 days (cool-off) before any sweep uses it", async () => {
+  // @relation(REQ-F-103, scope=range_start)
+  test("retention floors hold and a shortening waits 7 days (cool-off) before any sweep uses it", async () => {
     const ws = await h.workspace("FloorCo");
     const base = {
       cardImagesDays: 90,
@@ -315,7 +329,9 @@ describe("retention (REQ-F-103)", () => {
     assert.equal(g.rules.unqualifiedLeadsDays, 365);
     assert.equal(g.pending.rules.unqualifiedLeadsDays, 30);
   });
+  // @relation(REQ-F-103, scope=range_end)
 });
+// @relation(REQ-F-103, scope=range_end)
 
 describe("trial allowance per tenant (ADR-017)", () => {
   test("ADR-017 the free CRM allowance counts per tenant, not per event: new events give no new free pushes", async () => {
@@ -356,14 +372,16 @@ describe("trial allowance per tenant (ADR-017)", () => {
   });
 });
 
-describe("follow-up e-mail (REQ-F-050/052)", () => {
-  test("REQ-F-052 only consent captured in the booth app with a known notice version allows a follow-up, and only under a paid licence (signature optional, DOI click required)", async () => {
+// @relation(REQ-F-050, REQ-F-052, scope=range_start)
+describe("follow-up e-mail", () => {
+  // @relation(REQ-F-052, US-343-AC2, scope=range_start)
+  test("only consent captured in the booth app with a known notice version allows a follow-up, and only under a paid licence (signature optional, DOI click required)", async () => {
     const ws = await h.workspace("ConsentCo");
     assert.equal((await template(ws)).status, 200);
     await ready(ws);
     const good = await capture(ws);
     const noPass = await send(ws, good.id);
-    // US-343 AC2: 403 with the reason
+    // 403 with the reason
     assert.deepEqual([noPass.status, noPass.json.reason], [403, "no_paid_licence"], noPass.text);
     await paid(ws);
     // the DOI job retries via the sweep; here the test sends it at once
@@ -404,8 +422,10 @@ describe("follow-up e-mail (REQ-F-050/052)", () => {
     );
     assert.deepEqual([(await send(ws, later.id)).json.reason], ["consent_not_at_capture"]);
   });
+  // @relation(REQ-F-052, US-343-AC2, scope=range_end)
 
-  test("US-343/AC3 US-343/AC4 REQ-F-052 every mail carries a one-click unsubscribe (RFC 8058); using it suppresses the address and withdraws the consent", async () => {
+  // @relation(US-343-AC3, US-343-AC4, REQ-F-052, scope=range_start)
+  test("every mail carries a one-click unsubscribe (RFC 8058); using it suppresses the address and withdraws the consent", async () => {
     const ws = await h.workspace("UnsubCo");
     await paid(ws);
     await ready(ws);
@@ -442,8 +462,10 @@ describe("follow-up e-mail (REQ-F-050/052)", () => {
       "every lead of that address is suppressed",
     );
   });
+  // @relation(US-343-AC3, US-343-AC4, REQ-F-052, scope=range_end)
 
-  test("US-343/AC1 REQ-F-052 the per-visitor cap (3 per 24 h) is atomic and counts the address, the per-tenant daily cap holds", async () => {
+  // @relation(US-343-AC1, REQ-F-052, scope=range_start)
+  test("the per-visitor cap (3 per 24 h) is atomic and counts the address, the per-tenant daily cap holds", async () => {
     const ws = await h.workspace("CapCo");
     await paid(ws);
     await ready(ws);
@@ -490,6 +512,7 @@ describe("follow-up e-mail (REQ-F-050/052)", () => {
     assert.deepEqual([over?.status, over?.json.error], [429, "tenant_daily_cap"]);
     assert.ok((await all()) <= 6, "never more than the cap");
   });
+  // @relation(US-343-AC1, REQ-F-052, scope=range_end)
 
   test("SPEC-23 the display name is quoted and cannot carry an address or a link; reply-to must be a workspace member", async () => {
     const ws = await h.workspace("FromCo");
@@ -516,7 +539,8 @@ describe("follow-up e-mail (REQ-F-050/052)", () => {
     assert.match(mime, /^List-Unsubscribe-Post: List-Unsubscribe=One-Click\r$/m);
   });
 
-  test("REQ-F-102 a provider rejection that echoes the address leaves no trace of it in the audit log after erasure", async () => {
+  // @relation(REQ-F-102, scope=range_start)
+  test("a provider rejection that echoes the address leaves no trace of it in the audit log after erasure", async () => {
     const ws = await h.workspace("EchoCo");
     await paid(ws);
     await ready(ws);
@@ -563,6 +587,7 @@ describe("follow-up e-mail (REQ-F-050/052)", () => {
     ).rows[0].n;
     assert.equal(jobs, 0);
   });
+  // @relation(REQ-F-102, scope=range_end)
 
   test("SPEC-23 a scoped event manager sees and deletes only the attachments of their own uploads", async () => {
     const ws = await h.workspace("AssetCo");
@@ -584,3 +609,4 @@ describe("follow-up e-mail (REQ-F-050/052)", () => {
     assert.equal((await h.call("DELETE", `/api/email-assets/${mine.json.id}`, { token: M })).status, 404);
   });
 });
+// @relation(REQ-F-050, REQ-F-052, scope=range_end)

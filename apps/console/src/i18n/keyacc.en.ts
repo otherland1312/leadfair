@@ -1,4 +1,5 @@
-// Namespace "keyacc" (US-210, US-229, existing customer and key-account alert). Key prefix: keyacc.
+// @relation(US-210, US-229, scope=range_start)
+// Namespace "keyacc" (existing customer and key-account alert). Key prefix: keyacc.
 // Add keys here and in keyacc.de.ts only.
 export const keyaccEn = {
   "keyacc.nav": "Key accounts",
@@ -71,3 +72,4 @@ export const keyaccEn = {
   "keyacc.dead.error": "Reason",
   "keyacc.dead.device": "Phone {id}",
 } as const;
+// @relation(US-210, US-229, scope=range_end)

@@ -1,10 +1,10 @@
-# US-229 (D36): the account owner who opens the key-account alert sees "Your customer Müller Hydraulik
-# GmbH · Nadine is talking to them" with one tap "Call Nadine Kraft" (her own number, US-248) and "I'm coming", which
+# @relation(US-229, US-248, US-229-AC4, scope=file)
+# D36: the account owner who opens the key-account alert sees "Your customer Müller Hydraulik
+# GmbH · Nadine is talking to them" with one tap "Call Nadine Kraft" (her own number) and "I'm coming", which
 # tells Nadine (her line turns into "… is coming") and adds a note. The push's "I'm coming" action lands on the same card.
 appId: app.leadfair.capture
-name: "US-229/AC4 the owner calls the colleague or answers I am coming with one tap"
+name: "the owner calls the colleague or answers I am coming with one tap"
 tags:
-  - US-229/AC4
   - e2e-device
 ---
 - runFlow: _dev.yaml

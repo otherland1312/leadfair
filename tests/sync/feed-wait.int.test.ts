@@ -1,6 +1,7 @@
+// @relation(US-203-AC2, scope=file)
 // An upload answers only once the sync database (what PowerSync replicates from) holds its rows, so the
 // write checkpoint the phone asks for next contains them. Before, a lagging feed let PowerSync apply a checkpoint
-// without the just-uploaded lead and the phone deleted it (US-203/AC2: the capture lost its OCR text and card
+// without the just-uploaded lead and the phone deleted it (the capture lost its OCR text and card
 // files; reproducible on an emulator with the feed paused). Needs the real feed (setupSyncDb); skipped without it.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -32,8 +33,9 @@ after(async () => {
   await h?.stop();
 });
 
+// @relation(US-203-AC2, scope=range_start)
 test(
-  "US-203/AC2 an upload answers once the sync database holds the new lead (feed paused for 600 ms)",
+  "an upload answers once the sync database holds the new lead (feed paused for 600 ms)",
   { skip: !process.env.LEADFAIR_SYNC_FEED_PASSWORD && "no sync feed" },
   async (t) => {
     if (!mirror) return t.skip("no sync database");
@@ -56,7 +58,9 @@ test(
     }
   },
 );
+// @relation(US-203-AC2, scope=range_end)
 
+// @relation(US-203-AC2, scope=range_start)
 // with asynchronous commit (the self-hosted CI Postgres runs synchronous_commit=off, a production server may set it
 // per role or transaction) pg_current_wal_lsn() — the WAL *write* position — can still be behind the commit record of
 // the transaction that just returned. The wait then compared the feed against a position before the upload, answered at
@@ -64,7 +68,7 @@ test(
 // without its lead (the lead was gone for 5-7 s on a CI emulator). The wait must use the WAL
 // insert position, which is past every committed record.
 test(
-  "US-203/AC2 the feed wait holds an asynchronously committed change until the feed has it (feed paused)",
+  "the feed wait holds an asynchronously committed change until the feed has it (feed paused)",
   { skip: !process.env.LEADFAIR_SYNC_FEED_PASSWORD && "no sync feed" },
   async (t) => {
     if (!mirror) return t.skip("no sync database");
@@ -99,3 +103,4 @@ test(
     }
   },
 );
+// @relation(US-203-AC2, scope=range_end)

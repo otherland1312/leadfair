@@ -1,4 +1,5 @@
-// US-315: remove junk and test conversations in the console. The conversation goes from the grid,
+// @relation(US-315, scope=file)
+// Remove junk and test conversations in the console. The conversation goes from the grid,
 // the phones (tombstone: the sync projection drops it) and the analytics; its personal values are erased
 // (privacy/erasure.ts eraseLead, without suppressing the address). In the CRM, the admin may delete what
 // leadfair wrote for it: the activity, update notes and note entries always; the contact only when no other

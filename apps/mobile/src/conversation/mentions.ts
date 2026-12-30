@@ -1,10 +1,12 @@
-// US-246 @mentions in the composer (pure; unit-tested in mentions.test.ts): typing "@" (then letters) opens
+// @relation(US-246, scope=range_start)
+// @mentions in the composer (pure; unit-tested in mentions.test.ts): typing "@" (then letters) opens
 // the event team picker; a pick writes "@Name " into the text and remembers the colleague's id; the note carries
 // the ids whose "@Name" is still in the text when it is sent (deleting the name drops the mention).
 export interface Mentionable {
   id: string;
   name: string;
 }
+// @relation(US-246, scope=range_end)
 
 /** The partial name after a trailing "@" (null = no picker). */
 export function mentionQuery(text: string): string | null {

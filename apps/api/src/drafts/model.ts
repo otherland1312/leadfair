@@ -1,4 +1,5 @@
-// US-346 the draft writer. Two modes:
+// @relation(US-346, scope=file)
+// The draft writer. Two modes:
 //   reply mode (no confirmed DOI): the draft is the fixed structure rendered from staff data (reply.ts) plus at most
 //     one personal sentence from one followup.reply call, checked strictly (dropped on any finding);
 //   free mode (confirmed DOI): one followup.draft call through the llm-gateway (EU route, tenant budget, llm_call

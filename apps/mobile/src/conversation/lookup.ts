@@ -1,4 +1,5 @@
-// Online person lookup (US-208/AC1-AC3, US-209): POST /api/sync/person-lookup with hashed keys only (no
+// @relation(US-208-AC1, US-208-AC2, US-208-AC3, US-209, scope=file)
+// Online person lookup: POST /api/sync/person-lookup with hashed keys only (no
 // e-mail in URLs or bodies). The phone gives up silently after `timing.lookup-timeout` (1.5 s, B3): a slow,
 // failed or offline lookup is `null` = no label, and the capture is a new conversation as always.
 import { PersonLookup, LOOKUP_BUDGET_MS } from "@leadfair/domain";

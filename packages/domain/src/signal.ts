@@ -29,11 +29,13 @@ export const SignalInput = z
     leadId: Uuid.nullable(),
     /** the row that caused the signal: hand-over id, note entry id (mention), help request id, CRM account ref (key_account), lead id (top_lead) */
     sourceId: Ref,
+    // @relation(US-229, scope=range_start)
     /**
-     * Idempotency of the emit: one signal per (tenant, dedupeKey). Default `<kind>:<sourceId>`. US-229 passes
+     * Idempotency of the emit: one signal per (tenant, dedupeKey). Default `<kind>:<sourceId>`. passes
      * `key_account:<accountRef>:<eventId>:<YYYY-MM-DD>` (one alert per account, event and day).
      */
     dedupeKey: Ref.optional(),
+    // @relation(US-229, scope=range_end)
     /** member user ids that must be notified personally (push, e-mail); empty = audience channels only (Teams) */
     recipients: z.array(Uuid).max(200).default([]),
     /** the colleague who caused it (hand-over giver, mention author, help requester, capturer); null = system */
@@ -77,8 +79,10 @@ export interface SignalDelivery {
   view: SignalView;
   /** 1 on the first attempt */
   attempt: number;
-  /** collapse / thread key shared with the live-sync local notification (US-249: never notify twice) */
+  // @relation(US-249, scope=range_start)
+  /** collapse / thread key shared with the live-sync local notification (never notify twice) */
   collapseKey: string;
+  // @relation(US-249, scope=range_end)
 }
 
 export type SignalChannelResult =

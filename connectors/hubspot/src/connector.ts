@@ -65,8 +65,10 @@ export interface HubSpotOptions {
   limiter?: RateLimiter;
   clock?: Clock;
   timeoutMs?: number;
-  /** HubSpot portal id (deep links, US-334) */
+  // @relation(US-334, scope=range_start)
+  /** HubSpot portal id (deep links) */
   portalId?: string | null;
+  // @relation(US-334, scope=range_end)
   appBase?: string;
 }
 
@@ -331,7 +333,8 @@ export class HubSpotConnector implements CrmConnector {
     return null;
   }
 
-  /** US-206/AC2: a person-less conversation is matched on a company even when the mapping writes contacts only */
+  // @relation(US-206-AC2, scope=range_start)
+  /** A person-less conversation is matched on a company even when the mapping writes contacts only */
   accountLookup() {
     return {
       object: "companies",
@@ -341,6 +344,7 @@ export class HubSpotConnector implements CrmConnector {
       ],
     };
   }
+  // @relation(US-206-AC2, scope=range_end)
 
   async createActivity(on: ActivityTarget, a: ActivityInput, object = "notes"): Promise<RemoteRef> {
     const r = await this.http.request<HsObject>({
@@ -352,9 +356,11 @@ export class HubSpotConnector implements CrmConnector {
   }
 
   async findActivity(on: ActivityTarget, marker: string, object = "notes"): Promise<RemoteRef | null> {
-    // every associated note, page by page, newest last; read in chunks of 100. US-206/AC2: a
+    // @relation(US-206-AC2, scope=range_start)
+    // every associated note, page by page, newest last; read in chunks of 100. a
     // conversation without a person has its notes on the company only
     const anchor = on.person ?? on.organization;
+    // @relation(US-206-AC2, scope=range_end)
     if (!anchor) return null;
     const ids: string[] = [];
     let after: string | undefined;
@@ -444,7 +450,8 @@ export class HubSpotConnector implements CrmConnector {
     return a;
   }
 
-  /** US-210a AC5: one Note engagement per note entry, with author and time */
+  // @relation(US-210a-AC5, scope=range_start)
+  /** One Note engagement per note entry, with author and time */
   async createNote(on: ActivityTarget, n: NoteInput): Promise<RemoteRef> {
     const r = await this.http.request<HsObject>({
       method: "POST",
@@ -453,6 +460,7 @@ export class HubSpotConnector implements CrmConnector {
     });
     return { object: "notes", id: createdId(r.json, "hubspot create notes") };
   }
+  // @relation(US-210a-AC5, scope=range_end)
 
   findNote(on: ActivityTarget, marker: string) {
     return this.findActivity(on, marker, "notes");
@@ -470,7 +478,7 @@ export class HubSpotConnector implements CrmConnector {
     await this.archive("notes", ref.id);
   }
 
-  /** one deal per person and intention; the marker sits in the deal name (findDeal) */
+  /** One deal per person and intention; the marker sits in the deal name (findDeal) */
   async createDeal(on: ActivityTarget, d: DealInput, object = "deals"): Promise<RemoteRef> {
     if (!on.person) throw new ConnectorError("a deal needs a contact", false, 400, { code: "NO_PERSON" });
     const associations: { to: { id: string }; types: { associationCategory: string; associationTypeId: number }[] }[] =
@@ -535,8 +543,9 @@ export class HubSpotConnector implements CrmConnector {
     return id;
   }
 
-  // ---------- US-210: account recognition (read only) ----------
+  // ----------: account recognition (read only) ----------
 
+  // @relation(US-210, scope=range_start)
   private toAccount(x: any, extra: readonly string[]): CrmAccount {
     const pr = (x.properties ?? {}) as Record<string, string | null>;
     return {
@@ -551,6 +560,7 @@ export class HubSpotConnector implements CrmConnector {
       fields: Object.fromEntries(extra.map((k) => [k, pr[k] ?? null])),
     };
   }
+  // @relation(US-210, scope=range_end)
 
   private accountProps(extra: readonly string[]) {
     return [...new Set([...ACCOUNT_PROPS, ...extra])];
@@ -655,8 +665,9 @@ export class HubSpotConnector implements CrmConnector {
     }
   }
 
+  // @relation(REQ-F-102, scope=range_start)
   /**
-   * GDPR erasure of a person record (REQ-F-102, SPEC-24): HubSpot's GDPR delete endpoint for
+   * GDPR erasure of a person record (SPEC-24): HubSpot's GDPR delete endpoint for
    * contacts (permanent, unlike archive). Other objects are archived. An unknown record counts as done.
    */
   async gdprDelete(object: string, id: string) {
@@ -667,6 +678,7 @@ export class HubSpotConnector implements CrmConnector {
       if (!(e instanceof ConnectorError && e.status === 404)) throw e;
     }
   }
+  // @relation(REQ-F-102, scope=range_end)
 
   readonly batch: BatchOps = {
     maxBatch: 100,

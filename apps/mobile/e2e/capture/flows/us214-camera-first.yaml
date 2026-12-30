@@ -1,12 +1,10 @@
-# US-214 (amended by D26): a cold start with an active event opens the camera; returning from the background shows
+# @relation(US-214, US-214-AC1, US-214-AC2, US-214-AC4, scope=file)
+# Amended by D26: a cold start with an active event opens the camera; returning from the background shows
 # the screen that was active (the list stays the list, a half-filled lead keeps its input), the camera one tap away;
 # with the camera permission denied the screen explains why, offers "Open settings" and "Type in", and typing works.
 appId: app.leadfair.capture
-name: "US-214/AC1 US-214/AC2 US-214/AC4 camera on a cold start, the same screen after the pocket (D26), permission denied"
+name: "camera on a cold start, the same screen after the pocket (D26), permission denied"
 tags:
-  - US-214/AC1
-  - US-214/AC2
-  - US-214/AC4
   - e2e-device
 ---
 - runFlow: _camera.yaml

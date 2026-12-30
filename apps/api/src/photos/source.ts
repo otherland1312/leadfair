@@ -1,4 +1,5 @@
-// Connector photo sources (US-125/AC5). A workspace that connects Microsoft 365 / Teams
+// @relation(US-125-AC5, scope=file)
+// Connector photo sources. A workspace that connects Microsoft 365 / Teams
 // (Microsoft Graph: GET /users/{id-or-upn}/photo/$value) or Google Workspace (Directory API users.photos) can let an
 // admin import photos for members who have none, per member, after confirming the person agreed; the member can
 // replace or remove the photo. The connections themselves come with the Teams/Entra integration; until then only the

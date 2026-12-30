@@ -60,7 +60,8 @@ function fakeSpawn(
   }) as never;
 }
 
-test("REQ-NF-041 TST-068 claude-code route is non-EU: refused for EU tenants without the dev override, and in production", async () => {
+// @relation(REQ-NF-041, TST-068, scope=range_start)
+test("claude-code route is non-EU: refused for EU tenants without the dev override, and in production", async () => {
   const p = new ClaudeCodeProvider({ spawnImpl: fakeSpawn(fixture, {}) });
   assert.equal(p.region, "global");
   await assert.rejects(new Gateway([p]).complete(req()), ResidencyError);
@@ -77,8 +78,10 @@ test("REQ-NF-041 TST-068 claude-code route is non-EU: refused for EU tenants wit
     process.env.NODE_ENV = prev;
   }
 });
+// @relation(REQ-NF-041, TST-068, scope=range_end)
 
-test("REQ-NF-067 TST-084 claude-code call: no built-in tools, our system prompt, schema, image as a content block, allowlisted env", async () => {
+// @relation(REQ-NF-067, TST-084, scope=range_start)
+test("claude-code call: no built-in tools, our system prompt, schema, image as a content block, allowlisted env", async () => {
   const seen: Parameters<typeof fakeSpawn>[1] = {};
   process.env.ANTHROPIC_API_KEY = "sk-test-not-real";
   process.env.DATABASE_URL = "postgres://secret@db/x";
@@ -111,6 +114,7 @@ test("REQ-NF-067 TST-084 claude-code call: no built-in tools, our system prompt,
     delete process.env.AWS_SECRET_ACCESS_KEY;
   }
 });
+// @relation(REQ-NF-067, TST-084, scope=range_end)
 
 test("claude-code: extra tools in the session are refused; CLI errors are classified", () => {
   const p = new ClaudeCodeProvider();

@@ -1,9 +1,10 @@
+// @relation(REQ-NF-003, scope=file)
 // Job handlers (ADR-005 amendment): extraction backfill, CRM push, CRM backfill. Idempotent: a re-run
 // after success is a no-op (synced state + the connector-sdk step journal). Retryable failures throw
 // so the runner retries with backoff; terminal failures are recorded and do not throw.
 // The push runs the connector-sdk sync (SPEC-11/12): local entity resolution, scored CRM
 // matching, complement-only writes, review hand-off (SPEC-15), CRM rate limits (rescheduled, and
-// excluded from the REQ-NF-003 latency), and a lease so a lead is never pushed by two workers.
+// excluded from the latency), and a lease so a lead is never pushed by two workers.
 import { decodeHlc, isHlc } from "@leadfair/sync-core";
 import { createHash, randomUUID } from "node:crypto";
 import { canonical, type Db, type Tx } from "@leadfair/db";
@@ -107,17 +108,21 @@ export interface JobDeps {
     eventId: string,
     leadId: string,
   ) => Promise<{ ok: true } | { ok: false; reason: string }>;
-  /** US-337: outage threshold (2 min), probe and quiet-retry intervals */
+  // @relation(US-337, scope=range_start)
+  /** Outage threshold (2 min), probe and quiet-retry intervals */
   incident?: Partial<IncidentConfig>;
-  /** CRM reconnect mail (US-337 AC2) and owner digest (US-344 AC3): the mail provider */
+  // @relation(US-337, scope=range_end)
+  // @relation(US-337-AC2, US-344-AC3, scope=range_start)
+  /** CRM reconnect mail and owner digest: the mail provider */
   mail?: MailProvider;
+  // @relation(US-337-AC2, US-344-AC3, scope=range_end)
   mailFrom?: string;
   consoleUrl?: string;
   /** owner digest cron (default daily 07:00 UTC); false = not scheduled (tests run it directly) */
   digestCron?: string | false;
 }
 
-/** the contact data a human decision was made on */
+/** The contact data a human decision was made on */
 export const contactBasis = (contact: Lead["contact"]) =>
   createHash("sha256").update(canonical(contact)).digest("hex").slice(0, 16);
 
@@ -214,12 +219,14 @@ export function toCanonical(
 
 export const needsExtraction = (l: Lead) => Boolean(l.cardImage && !l.contact.lastName && !l.contact.email);
 
+// @relation(REQ-F-071, REQ-NF-067, scope=range_start)
 /**
- * Card-level reasons that hold a lead from the CRM until a person reviews it (REQ-F-071 minimal,
- * REQ-NF-067 "no CRM write"). Sync path (the user saw the highlighted fields in the app): injection
+ * Card-level reasons that hold a lead from the CRM until a person reviews it (minimal,
+ * "no CRM write"). Sync path (the user saw the highlighted fields in the app): injection
  * and illegible cards. Backfill path (nobody looked yet): any review flag, field or card.
  */
 export const HOLD_ALWAYS = ["injection_suspected", "not_legible", "no_contact_data"];
+// @relation(REQ-F-071, REQ-NF-067, scope=range_end)
 /** a field clock written by a device (a person on the phone), not by the server or the extraction */
 export const confirmedOnDevice = (clock: string | undefined) =>
   Boolean(clock && isHlc(clock) && decodeHlc(clock).node !== "server");
@@ -249,11 +256,13 @@ export async function enqueueSync(
   const tenantId = tx.ctx.tenantId;
   const payload: JobPayload = { tenantId, leadId: lead.id, traceId };
   const key = `lead:${tenantId}:${lead.id}`;
-  // REQ-NF-003 clock: starts when the lead is ready; a review decision restarts it.
+  // @relation(REQ-NF-003, scope=range_start)
+  // clock: starts when the lead is ready; a review decision restarts it.
   await tx.q(
     `insert into sync_latency (tenant_id, lead_id, ready_at) values ($1, $2, now()) on conflict (tenant_id, lead_id) do ${opts.restartClock ? "update set ready_at = now(), synced_at = null" : "nothing"}`,
     [tenantId, lead.id],
   );
+  // @relation(REQ-NF-003, scope=range_end)
   const st = (
     await tx.q("select extraction_attempts, status from lead where tenant_id = $1 and id = $2", [tenantId, lead.id])
   ).rows[0];
@@ -278,13 +287,15 @@ export async function enqueueSync(
     st?.status === "synced" ||
     crmState === "review" ||
     crmState === "synced";
-  // US-222/AC2: a field a person confirmed on the phone (a device write to it after the
+  // @relation(US-222-AC2, scope=range_start)
+  // A field a person confirmed on the phone (a device write to it after the
   // AI filled it) is no longer a reason to hold; card-level reasons stay
   const clocks =
     released || !run
       ? {}
       : (((await tx.q("select field_hlc from lead where tenant_id = $1 and id = $2", [tenantId, lead.id])).rows[0]
           ?.field_hlc ?? {}) as Record<string, string>);
+  // @relation(US-222-AC2, scope=range_end)
   const hold = released
     ? []
     : holdReasons(run).filter((r) => !(r.startsWith("review:") && confirmedOnDevice(clocks[`contact.${r.slice(7)}`])));
@@ -317,7 +328,8 @@ export async function requeueAfterEdit(
 ) {
   const tenantId = tx.ctx.tenantId;
   await setSync(tx, lead.id, { status: "pending" });
-  // US-205b: every corrected field is a guarded overwrite: written only while the CRM still holds
+  // @relation(US-205b, scope=range_start)
+  // Every corrected field is a guarded overwrite: written only while the CRM still holds
   // the value we wrote (crm_written), otherwise a review item; never a blind overwrite
   if (changedContact.length) {
     await tx.q(
@@ -325,6 +337,7 @@ export async function requeueAfterEdit(
       [tenantId, lead.id, [...changedContact]],
     );
   }
+  // @relation(US-205b, scope=range_end)
   await tx.q("delete from crm_link where tenant_id = $1 and idem_key = any($2)", [
     tenantId,
     [`${lead.id}:person`, `${lead.id}:organization`],
@@ -361,7 +374,7 @@ export function mergeExtraction(
   const filled: string[] = [];
   let seq = 0;
   for (const [k, raw] of Object.entries(stripEmpty(r.fields as Record<string, string | undefined>))) {
-    // a read card value is cut to the global contact field limit like every other capture path
+    // A read card value is cut to the global contact field limit like every other capture path
     const v = raw === undefined ? raw : raw.slice(0, INPUT_LIMITS.contactField);
     const path = `contact.${k}`;
     const cur = contact[k];
@@ -528,7 +541,7 @@ async function decisionsFor(
   const out: Record<string, Resolution> = {};
   const basis = contactBasis(lead.contact);
   for (const r of rows) {
-    // a decision about other contact data (the lead was edited since) no longer applies
+    // A decision about other contact data (the lead was edited since) no longer applies
     if (r.basis && r.basis !== basis) continue;
     if ((r.decision === "link" || r.decision === "merge") && r.candidate?.id)
       out[r.role] = {
@@ -541,18 +554,21 @@ async function decisionsFor(
   return out;
 }
 
-/** the CRM external id of a record is our local contact / organization id (shared by all its reports) */
+/** The CRM external id of a record is our local contact / organization id (shared by all its reports) */
 const entityKeys = (l: LocalResolution) => ({
   person: l.contactId,
   ...(l.organizationId ? { organization: l.organizationId } : {}),
 });
 
-/** US-211 minimum lead, US-218 AC2, US-206 AC2: the contact types without a sales questionnaire */
+// @relation(US-211, US-218-AC2, US-206-AC2, scope=range_start)
+/** Minimum lead: the contact types without a sales questionnaire */
 export const NON_SALES_TYPES = ["competitor", "applicant", "press", "other"];
+// @relation(US-211, US-218-AC2, US-206-AC2, scope=range_end)
 
+// @relation(US-206, scope=range_start)
 /**
  * A minimum lead skips the required-answers check (not the identity check): a non-sales contact type, a
- * conversation whose person carries no identity key (no e-mail, no badge: no-scan / type-in, US-206;
+ * conversation whose person carries no identity key (no e-mail, no badge: no-scan / type-in;
  * the "No scan" marker is local on the phone), or one the organiser
  * import created (import_row outcome created; captured_by "Organiser export" until the import has
  * its own table).
@@ -578,9 +594,11 @@ export async function minimumLead(db: Db, tenantId: string, lead: Lead): Promise
   const x = r.rows[0];
   return Boolean(x && (x.non_sales || x.no_person || x.imported || x.import_row));
 }
+// @relation(US-206, scope=range_end)
 
+// @relation(US-206-AC2, scope=range_start)
 /**
- * US-206/AC2: a conversation without a person: typed in (no-scan / type-in / web, not a card,
+ * A conversation without a person: typed in (no-scan / type-in / web, not a card,
  * badge or QR capture) and no name, e-mail or phone at all. Derived from the data, so web capture and `/v1` behave
  * the same; the phone's "No scan" marker stays local.
  */
@@ -591,6 +609,7 @@ export function withoutPerson(lead: Pick<Lead, "contact" | "source">): boolean {
     ![c.email, c.firstName, c.lastName, c.phone, c.mobile].some((v) => typeof v === "string" && v.trim() !== "")
   );
 }
+// @relation(US-206-AC2, scope=range_end)
 
 /** "person" = the usual push; "account" = a conversation without a person (activity on the matching account or CSV-only) */
 function precheck(ev: EventRow, lead: Lead, minimum = false): "person" | "account" {
@@ -611,8 +630,10 @@ function precheck(ev: EventRow, lead: Lead, minimum = false): "person" | "accoun
   return "person";
 }
 
-/** US-206/AC2: the reason a CSV-only conversation carries (console, device crm_reason) */
+// @relation(US-206-AC2, scope=range_start)
+/** The reason a CSV-only conversation carries (console, device crm_reason) */
 export const CSV_ONLY_REASON = (why: string) => `Not in the CRM: ${why}. The conversation is in the CSV export.`;
+// @relation(US-206-AC2, scope=range_end)
 
 async function handOffToReview(
   d: JobDeps,
@@ -708,8 +729,10 @@ async function commitSynced(
         )
       ).rows[0] ?? {};
     await setSync(tx, leadId, { status: "synced", crmId: out.person.ref.id, action: out.person.action });
-    // US-205b: "Correction sent" or "Your admin will decide"; the booth reads crm_reason
+    // @relation(US-205b, scope=range_start)
+    // "Correction sent" or "Your admin will decide"; the booth reads crm_reason
     const corrected = (before.edited_fields ?? []).length > 0;
+    // @relation(US-205b, scope=range_end)
     const reason = out.conflicts?.length ? CONFLICT_REASON : corrected ? CORRECTION_SENT : null;
     await tx.q(
       "update lead_sync set integration_key = $3, crm_object = $4, error_code = null, error_detail = null, edited_fields = (select array_agg(f) from unnest(edited_fields) f where not (f = any($6::text[]))), force_fields = null, field_overrides = null, incident_id = null, outage_attempts = 0, outage_since = null, reason = $5 where tenant_id = $1 and lead_id = $2 and target = 'crm'",
@@ -743,10 +766,12 @@ async function commitSynced(
         before.incident_id,
       ]);
     await onHealthy(tx, d.jobs, crm.key);
+    // @relation(US-301-AC2, scope=range_start)
     // Data minimisation: the OCR text goes once it served its purpose. The card
-    // image stays for the office (US-301/AC2: "the card image" the next morning) until the retention sweep
+    // image stays for the office ("the card image" the next morning) until the retention sweep
     // (privacy/retention.ts, cardImagesDays) or an erasure removes it; from now on sealed with the tenant key.
     await sealCardImage(d.crm.cfg.keyring, tx, leadId);
+    // @relation(US-301-AC2, scope=range_end)
     await tx.q(
       "update lead set status = 'synced', ocr_text = null, updated_at = now() where tenant_id = $1 and id = $2",
       [tenantId, leadId],
@@ -798,8 +823,10 @@ async function commitSynced(
       patchedFields: out.person.patched,
       replayed: out.replayed,
       localContact: local.contactId,
-      // what else this push wrote (counts only; the history sentences read them, US-334)
+      // @relation(US-334, scope=range_start)
+      // what else this push wrote (counts only; the history sentences read them)
       activity: out.activity ? (out.activity.updated ? "updated" : out.activity.replayed ? "kept" : "created") : null,
+      // @relation(US-334, scope=range_end)
       notes: out.notes
         ? {
             created: out.notes.filter((n) => n.action === "created").length,
@@ -812,9 +839,9 @@ async function commitSynced(
       ownerSet: out.person.patched.some((f) => /owner/i.test(f)),
     });
     await tx.outbox("lead.synced", leadId, { leadId, crm: crm.kind });
-    // a note entry changed while this push ran: push once more (journal: only the new note is written)
+    // A note entry changed while this push ran: push once more (journal: only the new note is written)
     const notesLate = built !== undefined && Number(before.notes_rev ?? 0) !== built.notesRev;
-    // a correction (or owner change) that arrived while this push ran is pushed next
+    // A correction (or owner change) that arrived while this push ran is pushed next
     const lateEdits = ((before.edited_fields ?? []) as string[]).filter(
       (f) => !(built?.edited ?? before.edited_fields ?? []).includes(f),
     );
@@ -931,8 +958,10 @@ async function pushOne(d: JobDeps, p: JobPayload, ctx: JobContext, row: LeadRow,
       await reschedule(d, p, ctx, Math.round(e.deferMs + Math.random() * 500), `waiting (${e.code})`);
       return;
     }
-    // US-337: a CRM outage (5xx, network, 401) is never a red row: quiet retry, then one incident
+    // @relation(US-337, scope=range_start)
+    // A CRM outage (5xx, network, 401) is never a red row: quiet retry, then one incident
     const cause = outageCause(e);
+    // @relation(US-337, scope=range_end)
     if (cause) {
       const ce = e as ConnectorError;
       const r = await onOutage(
@@ -963,9 +992,11 @@ async function pushOne(d: JobDeps, p: JobPayload, ctx: JobContext, row: LeadRow,
       return;
     }
     if (e instanceof ConnectorError && e.rateLimited && e.retryAfterMs) {
-      // CRM-side limit: not our failure, not an attempt. Excluded from REQ-NF-003 and logged.
+      // @relation(REQ-NF-003, scope=range_start)
+      // CRM-side limit: not our failure, not an attempt. Excluded from and logged.
       // jitter spreads the waiting reports so they do not come back as one herd; the whole wait is CRM time
       const delay = Math.round(e.retryAfterMs * (1 + Math.random()));
+      // @relation(REQ-NF-003, scope=range_end)
       await d.db.command(system(JOB_CRM_PUSH, tenantId, ctx.jobId), (tx) =>
         tx.q(
           "update sync_latency set rate_limited_ms = coalesce(rate_limited_ms, 0) + $3 where tenant_id = $1 and lead_id = $2",
@@ -979,8 +1010,9 @@ async function pushOne(d: JobDeps, p: JobPayload, ctx: JobContext, row: LeadRow,
   }
 }
 
+// @relation(US-206-AC2, scope=range_start)
 /**
- * US-206/AC2: a conversation without a person. The SDK's account path looks the company up (never creates
+ * A conversation without a person. The SDK's account path looks the company up (never creates
  * it), writes the activity and the shared note entries on the matching account (journal: 0 duplicates on retry), or
  * answers "unmatched": the conversation stays CSV-only (lead_sync 'csv_only', final, not an error). No local contact,
  * no person record, no consent field (there is no person to ask: no consent or notice step), no deal. A
@@ -1132,7 +1164,7 @@ async function pushAccount(
       ]);
     await onHealthy(tx, d.jobs, crm.key);
     const changed = row.version !== undefined && now && now.version !== row.version;
-    // a note entry changed while this push ran: once more (journal: only the new note is written)
+    // A note entry changed while this push ran: once more (journal: only the new note is written)
     if (out.status === "account" && !changed && Number(before.notes_rev ?? 0) !== loaded.notesRev) {
       await tx.q("update lead_sync set status = 'pending' where tenant_id = $1 and lead_id = $2 and target = 'crm'", [
         tenantId,
@@ -1161,6 +1193,7 @@ async function pushAccount(
     }
   });
 }
+// @relation(US-206-AC2, scope=range_end)
 
 /** a shorter outage threshold for device tests (dev only; production keeps the 2-minute default) */
 export function incidentFromEnv(env: Record<string, string | undefined> = process.env): Pick<JobDeps, "incident"> {
@@ -1188,10 +1221,11 @@ const outageDeps = (d: JobDeps): OutageDeps => ({
   ...(d.consoleUrl ? { consoleUrl: d.consoleUrl } : {}),
 });
 
+// @relation(US-205b, scope=range_start)
 /**
  * One conversation as a sync request: canonical lead with rating, type, intention and
  * owner (+ the owner's CRM user id), every note entry, the deal of this person and intention, the
- * human decisions, the entity hints and the US-205b guard of corrected fields.
+ * human decisions, the entity hints and the guard of corrected fields.
  */
 export interface BuiltRequest {
   req: SyncRequest;
@@ -1202,6 +1236,7 @@ export interface BuiltRequest {
   /** the corrected fields this push carried (a correction that arrives meanwhile stays for the next push) */
   edited: string[];
 }
+// @relation(US-205b, scope=range_end)
 
 async function buildRequest(
   d: JobDeps,
@@ -1340,8 +1375,10 @@ export function registerJobs(d: JobDeps) {
     const key = tenantHashKey(d.hashSecret, tenantId);
     try {
       const tenant = (await d.db.read(tenantId, (q) => getTenant(q, tenantId)))!;
-      // Queue latency: server receive -> extraction start (REQ-NF-004 burst: authoritative <= 30 s).
+      // @relation(REQ-NF-004, scope=range_start)
+      // Queue latency: server receive -> extraction start (burst: authoritative <= 30 s).
       const queueMs = row.receivedAt ? Math.max(0, Date.now() - Date.parse(row.receivedAt)) : undefined;
+      // @relation(REQ-NF-004, scope=range_end)
       const r = await d.extractor.extract(
         // Device OCR and locale reach the backfill too: evidence check, detector, phone country.
         { image: dataUrlParts(row.lead.cardImage!), ocrText: row.lead.ocrText, locale: row.lead.locale },
@@ -1419,8 +1456,9 @@ export function registerJobs(d: JobDeps) {
       if (!row) return null;
       return { row, sync: await getSync(q, tenantId, leadId!), event: (await getEvent(q, tenantId, row.eventId))! };
     });
+    // @relation(US-206-AC2, scope=range_start)
     // synced: idempotent no-op. review: waits for a human decision (the decision re-enqueues).
-    // csv_only (US-206/AC2): final; an edit sets it pending again (sync/apply.ts)
+    // csv_only: final; an edit sets it pending again (sync/apply.ts)
     if (
       !loaded ||
       !loaded.row.lead.completedAt ||
@@ -1429,6 +1467,7 @@ export function registerJobs(d: JobDeps) {
       (await syncStatus(d.db, tenantId, leadId!)) === "review"
     )
       return;
+    // @relation(US-206-AC2, scope=range_end)
     // A lead held for review (or discarded) is never pushed by a job queued before the hold.
     if (loaded.row.status === "needs_review" || loaded.row.status === "discarded") return;
     // no active event pass (after the trial allowance): the lead is kept and waits for the pass
@@ -1479,7 +1518,8 @@ export function registerJobs(d: JobDeps) {
     }
   });
 
-  // US-337: while an incident is open, probe the CRM; the first answer closes it and drains
+  // @relation(US-337, scope=range_start)
+  // While an incident is open, probe the CRM; the first answer closes it and drains
   wrap(JOB_CRM_PROBE, async (p, ctx) => {
     const tenantId = p.tenantId;
     const open = (
@@ -1506,6 +1546,7 @@ export function registerJobs(d: JobDeps) {
     }
     await d.db.command(system(JOB_CRM_PROBE, tenantId, ctx.jobId), (tx) => onHealthy(tx, d.jobs, crm.key));
   });
+  // @relation(US-337, scope=range_end)
 
   registerRoutingJobs({
     db: d.db,
@@ -1573,9 +1614,11 @@ export function registerJobs(d: JobDeps) {
             continue;
           }
           try {
-            // US-206/AC2: a conversation without a person takes the per-lead account path
+            // @relation(US-206-AC2, scope=range_start)
+            // A conversation without a person takes the per-lead account path
             if (precheck(got.event, got.row.lead, await minimumLead(d.db, tenantId, got.row.lead)) === "account")
               throw new Error("account-only conversation");
+            // @relation(US-206-AC2, scope=range_end)
             const edited = await editedFields(d.db, tenantId, id);
             const local = await resolveLocal(d.db, tenantId, got.row.lead, crm.key, t, edited);
             if (!(await claimEntities(d.db, tenantId, local, owner, leaseMs))) throw new Error("entity lease taken");

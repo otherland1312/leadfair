@@ -1,4 +1,5 @@
-// US-344: routing rules, the "needs owner" queue and one-click assignment. The rule
+// @relation(US-344, scope=file)
+// Routing rules, the "needs owner" queue and one-click assignment. The rule
 // evaluation itself runs in the database (0751 _lc_route, every write path). Rules are shown as
 // sentences ("PLZ 30000–31999 → m.schulz@kessler.example"). Authorisation:
 //   - event rules and assignments: event.update in the event's scope (event manager, admin, owner)
@@ -200,7 +201,8 @@ export function registerRoutingRoutes(app: App, d: { db: Db; jobs: JobRunner }, 
     return c.json(out);
   });
 
-  /** US-344 AC2: conversations no rule matched */
+  // @relation(US-344-AC2, scope=range_start)
+  /** Conversations no rule matched */
   app.get("/api/routing/needs-owner", async (c) => {
     const eventId = c.req.query("event");
     if (eventId && !repo.isUuid(eventId)) fail(400, "bad event id");
@@ -234,6 +236,7 @@ export function registerRoutingRoutes(app: App, d: { db: Db; jobs: JobRunner }, 
       })),
     );
   });
+  // @relation(US-344-AC2, scope=range_end)
 
   /** one-click assignment: a person's choice, never changed by routing again */
   app.post("/api/leads/:id/owner", async (c) => {
@@ -265,8 +268,10 @@ export function registerRoutingRoutes(app: App, d: { db: Db; jobs: JobRunner }, 
 export const RoutingRulesBody = z.object({
   eventId: z.string().uuid().nullable().default(null),
   rules: z.array(RuleInput).max(500),
-  /** US-344: per event, when no rule matches the capturing member owns the conversation (default off) */
+  // @relation(US-344, scope=range_start)
+  /** Per event, when no rule matches the capturing member owns the conversation (default off) */
   capturerOwnsUnmatched: z.boolean().optional(),
+  // @relation(US-344, scope=range_end)
 });
 /** POST /api/leads/:id/owner */
 export const LeadOwnerBody = z.object({ ownerUserId: z.string().uuid() });

@@ -1,7 +1,10 @@
-// Namespace "teams" (US-261, US-248 AC4-6, Teams channel cards and Teams addresses). Key prefix: teams. Add keys here and in teams.de.ts only.
+// @relation(US-261, US-248-AC4, US-248-AC5, US-248-AC6, scope=range_start)
+// Namespace "teams" (Teams channel cards and Teams addresses). Key prefix: teams. Add keys here and in teams.de.ts only.
 export const teamsEn = {
-  // US-248 AC6 (D36): the two Teams buttons of a colleague (strip and conversation)
+  // @relation(US-248-AC6, scope=range_start)
+  // D36: the two Teams buttons of a colleague (strip and conversation)
   "teams.call": "Teams call",
+  // @relation(US-248-AC6, scope=range_end)
   "teams.chat": "Teams chat",
   // the call-note head after a Teams chat started from a conversation
   "teams.chatHead": "Teams chat with {name} · {time} · approx. {min} min",
@@ -11,8 +14,10 @@ export const teamsEn = {
   // A2U-20: no way to reach a colleague: who can fix it
   "teams.noneHint":
     "{name} can add a phone number and a Teams address in Settings; an admin can set the Teams address in the console (Team).",
-  // US-248 AC4 / A2U-04: the own Teams address in Settings
+  // @relation(US-248-AC4, scope=range_start)
+  // / A2U-04: the own Teams address in Settings
   "teams.own.title": "My Teams address",
+  // @relation(US-248-AC4, scope=range_end)
   "teams.own.sub":
     'Colleagues reach you with "Teams chat" and "Teams call", and key-account cards @mention you with it.',
   "teams.own.default": "Sign-in e-mail ({email})",
@@ -27,3 +32,4 @@ export const teamsEn = {
   "teams.own.taken": "A colleague already uses this Teams address.",
   "teams.own.failed": "Not saved. Try again when you are online.",
 } as const;
+// @relation(US-261, US-248-AC4, US-248-AC5, US-248-AC6, scope=range_end)

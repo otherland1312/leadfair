@@ -1,5 +1,6 @@
-// Web dashboard read models and setup commands (SPEC-04, REQ-F-006/005/070/072):
-//   leads grid (server-side filter, sort, pagination: REQ-NF-010), lead detail, live counters,
+// @relation(REQ-F-006, REQ-F-005, REQ-F-070, REQ-F-072, REQ-NF-010, scope=file)
+// Web dashboard read models and setup commands (SPEC-04):
+//   leads grid (server-side filter, sort, pagination:), lead detail, live counters,
 //   setup checklist (6 steps in a fixed order) with skip-CRM and the test lead, event edit, questionnaire
 //   versions, event clone, member removal. Same policy gate and event scoping as every route.
 import { cleanMaterialName, materialListProblems, MATERIAL_NAME_MAX, MATERIALS_MAX } from "../drafts/materials.ts";
@@ -184,7 +185,8 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
               ])
             ).rows[0]?.reason ?? null)
           : null;
-      // US-235 AC4: the DOI state in words ("waiting for address" for a badge lead without e-mail)
+      // @relation(US-235-AC4, scope=range_start)
+      // The DOI state in words ("waiting for address" for a badge lead without e-mail)
       const consents = (
         await q.query(
           "select purpose, legal_basis, notice_version, text_version_id, language, method, recorded_by, has_signature, given_at, withdrawn_at, doi_status, doi_block, doi_sent_at, doi_confirmed_at, doi_declined_at, exists (select 1 from suppression x where x.tenant_id = consent_record.tenant_id and x.subject_hash = consent_record.doi_recipient_hash) as suppressed from consent_record where tenant_id = $1 and lead_id = $2 order by purpose",
@@ -199,6 +201,7 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
             }
           : r,
       );
+      // @relation(US-235-AC4, scope=range_end)
       // F-09: follow-ups only; the confirmation e-mails are listed apart
       const followUps = (
         await q.query(
@@ -220,9 +223,11 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
       ).rows;
       const log = await repo.attempts(q, p.tenantId, id);
       const extraction = await repo.extractionRuns(q, p.tenantId, id);
-      // US-232/AC1 (contract 1.2): yes / no (refused, withdrawn, declined) / no_answer / not_asked
+      // @relation(US-232-AC1, scope=range_start)
+      // Contract 1.2: yes / no (refused, withdrawn, declined) / no_answer / not_asked
       const emailConsent =
         (await q.query("select lead_email_consent($1, $2) as v", [p.tenantId, id])).rows[0]?.v ?? "not_asked";
+      // @relation(US-232-AC1, scope=range_end)
       return {
         row,
         ev,
@@ -288,9 +293,10 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
     });
   });
 
-  // ---------- live counters (REQ-F-072 MVP: per event, source; synced vs error) ----------
-  // US-351 debrief counters (today by contact type and rating, A-leads, promises open, unassigned, in
-  // the CRM), computed per request (a synced conversation counts at once). US-356: per-person rows only
+  // @relation(REQ-F-072, US-351, US-356, scope=range_start)
+  // ---------- live counters (MVP: per event, source; synced vs error) ----------
+  // debrief counters (today by contact type and rating, A-leads, promises open, unassigned, in
+  // the CRM), computed per request (a synced conversation counts at once). per-person rows only
   // when the workspace switched them on (privacy/works-council.ts); otherwise byUser is null.
   // rating / contact_type / owner_user_id are columns of migration 0700, read through to_jsonb so this works
   // before and after that migration.
@@ -385,8 +391,10 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
       byHour: map(out.byHour),
     });
   });
+  // @relation(REQ-F-072, US-351, US-356, scope=range_end)
 
-  // ---------- setup checklist (REQ-F-006) ----------
+  // @relation(REQ-F-006, scope=range_start)
+  // ---------- setup checklist ----------
   async function managedEvent(c: Ctx, param = "id") {
     const p = need(c, "event.update");
     const id = uuidParam(c, param);
@@ -395,6 +403,7 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
     if (!ev) fail(404, "not found");
     return { p, ev: ev! };
   }
+  // @relation(REQ-F-006, scope=range_end)
 
   app.get("/api/events/:id/setup", async (c) => {
     const { p, ev } = await managedEvent(c);
@@ -538,7 +547,9 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
         email: `test-lead+${randomUUID().slice(0, 8)}@example.org`,
       },
       answers: sampleAnswers(ev.questionnaire),
-      notes: "Test lead from the setup wizard (REQ-F-006 step 6). You can delete it in the CRM.",
+      // @relation(REQ-F-006, scope=range_start)
+      notes: "Test lead from the setup wizard (step 6). You can delete it in the CRM.",
+      // @relation(REQ-F-006, scope=range_end)
       capturedBy: p.label.slice(0, 200),
       capturedAt: now,
       completedAt: now,
@@ -568,7 +579,8 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
     return c.json({ leadId: id }, 201);
   });
 
-  // ---------- event edit, questionnaire versions, clone (REQ-F-005) ----------
+  // @relation(REQ-F-005, scope=range_start)
+  // ---------- event edit, questionnaire versions, clone ----------
   app.patch("/api/events/:id", async (c) => {
     const { p, ev } = await managedEvent(c);
     const b = await body(c, EventPatchBody);
@@ -674,6 +686,7 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
     });
     return c.json(await db.read(p.tenantId, (q) => repo.getEvent(q, p.tenantId, ev.id)));
   });
+  // @relation(REQ-F-005, scope=range_end)
 
   app.put("/api/events/:id/questionnaire", async (c) => {
     const { p, ev } = await managedEvent(c);
@@ -740,22 +753,26 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
           ...(b.endsOn ? { endsOn: b.endsOn } : {}),
           questionnaire: src!.questionnaire,
         });
-        // the clone keeps the rating setting (US-111/AC1: same questionnaire and capture settings)
+        // @relation(US-111-AC1, scope=range_start)
+        // the clone keeps the rating setting (same questionnaire and capture settings)
         await tx.q(
           "update event e set venue = s.venue, booth = s.booth, languages = s.languages, rating = s.rating, materials = s.materials from event s where e.tenant_id = $1 and e.id = $2 and s.tenant_id = $1 and s.id = $3",
           [p.tenantId, ev.id, id],
         );
+        // @relation(US-111-AC1, scope=range_end)
         if (b.copy.badge) {
           await tx.q(
             "insert into badge_provider_config (tenant_id, event_id, config, updated_by) select tenant_id, $2, config, $4 from badge_provider_config where tenant_id = $1 and event_id = $3",
             [p.tenantId, ev.id, id, p.ref],
           );
-          // US-111/AC1: the badge source (kind, camera default) is a badge setting too;
+          // @relation(US-111-AC1, scope=range_start)
+          // The badge source (kind, camera default) is a badge setting too;
           // the decoded sample stays with the source event
           await tx.q(
             "insert into badge_source (tenant_id, event_id, kind, camera_default, decided_by) select tenant_id, $2, kind, camera_default, $4 from badge_source where tenant_id = $1 and event_id = $3",
             [p.tenantId, ev.id, id, p.ref.slice(0, 200)],
           );
+          // @relation(US-111-AC1, scope=range_end)
         }
         if (b.copy.followUp)
           await tx.q(
@@ -800,8 +817,10 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
         if (owners <= 1) fail(409, "the last owner cannot be removed");
       }
       await tx.q("delete from seat_assignment where tenant_id = $1 and user_id = $2", [p.tenantId, userId]);
-      // US-125: the member's profile photo goes with the membership (explicit; the FK cascade is the backstop)
+      // @relation(US-125, scope=range_start)
+      // The member's profile photo goes with the membership (explicit; the FK cascade is the backstop)
       const photo = await tx.q("delete from member_photo where tenant_id = $1 and user_id = $2", [p.tenantId, userId]);
+      // @relation(US-125, scope=range_end)
       await tx.q("delete from membership where tenant_id = $1 and user_id = $2", [p.tenantId, userId]);
       await tx.audit("member.removed", "membership", userId, { role: m.role, photoRemoved: (photo.rowCount ?? 0) > 0 });
       return 1;
@@ -827,9 +846,11 @@ export const EventPatchBody = z
       .min(1)
       .max(2),
     timeZone: z.string().max(64).refine(isTimeZone, "an IANA time zone, e.g. Europe/Berlin"),
-    /** US-219: the manual rating on/off and its scale (preset hot_warm_cold / abc, or 2-5 custom levels
+    // @relation(US-219, scope=range_start)
+    /** The manual rating on/off and its scale (preset hot_warm_cold / abc, or 2-5 custom levels
      *  best -> worst) */
     rating: RatingSetting,
+    // @relation(US-219, scope=range_end)
     /** material names a follow-up mail without double opt-in may name when the visitor asked for them
      *  (replaces the list) */
     materials: z.array(z.string().max(MATERIAL_NAME_MAX)).max(MATERIALS_MAX),

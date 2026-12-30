@@ -19,15 +19,18 @@ const setup = () => {
   };
 };
 
-test("US-344 the app requests the owners scope (required) and the deal scopes (optional)", () => {
+// @relation(US-344, scope=range_start)
+test("the app requests the owners scope (required) and the deal scopes (optional)", () => {
   assert.ok(HUBSPOT_SCOPES.includes("crm.objects.owners.read"));
   assert.ok(
     HUBSPOT_OPTIONAL_SCOPES.includes("crm.objects.deals.read") &&
       HUBSPOT_OPTIONAL_SCOPES.includes("crm.objects.deals.write"),
   );
 });
+// @relation(US-344, scope=range_end)
 
-test("US-344 without the owners scope the owner lookup is refused with 403 (not an empty answer)", async () => {
+// @relation(US-344, scope=range_start)
+test("without the owners scope the owner lookup is refused with 403 (not an empty answer)", async () => {
   const { sim, c } = setup();
   sim.owners.push({ id: "77", email: "m.schulz@kessler.test" });
   assert.equal(await c.findOwner("m.schulz@kessler.test"), "77");
@@ -42,8 +45,10 @@ test("US-344 without the owners scope the owner lookup is refused with 403 (not 
     (e) => e instanceof ConnectorError && e.status === 403 && /MISSING|scope/i.test(e.message),
   );
 });
+// @relation(US-344, scope=range_end)
 
-test("US-208b without the deal scopes a deal create is refused (403, not retryable)", async () => {
+// @relation(US-208b, scope=range_start)
+test("without the deal scopes a deal create is refused (403, not retryable)", async () => {
   const { sim, c } = setup();
   sim.grantedScopes.delete("crm.objects.deals.write");
   const person = await c.create("contacts", { email: "d@deal.test", lastname: "Deal" });
@@ -52,3 +57,4 @@ test("US-208b without the deal scopes a deal create is refused (403, not retryab
     (e) => e instanceof ConnectorError && e.status === 403 && !e.retryable,
   );
 });
+// @relation(US-208b, scope=range_end)

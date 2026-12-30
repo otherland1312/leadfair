@@ -1,5 +1,6 @@
+// @relation(REQ-NF-043, REQ-F-002, REQ-F-061, REQ-F-063, REQ-F-064, REQ-F-066, REQ-F-071, TST-038, scope=file)
 // Security and correctness guards of CRM connections, review, exports and erasure, end to end
-// (API + Postgres + worker). REQ-NF-043 REQ-F-002 REQ-F-061 REQ-F-063 REQ-F-064 REQ-F-066 REQ-F-071 TST-038.
+// (API + Postgres + worker).
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -30,7 +31,8 @@ const tokensOf = (sim: HubSpotSimulator) => [
 const syncOf = async (token: string, id: string) =>
   ((await h.call("GET", "/api/leads", { token })).json as any[]).find((l) => l.id === id)?.sync;
 
-test("REQ-F-002 a failing HubSpot token call never leaks a token into responses, lastError, the error queue, sync log, audit or logs", async () => {
+// @relation(REQ-F-002, US-337, scope=range_start)
+test("a failing HubSpot token call never leaks a token into responses, lastError, the error queue, sync log, audit or logs", async () => {
   const ws = await h.workspace("Leak");
   const sim = new HubSpotSimulator({ clientId: OAUTH.hubspot.clientId, clientSecret: OAUTH.hubspot.clientSecret });
   const orig = sim.fetch;
@@ -69,7 +71,7 @@ test("REQ-F-002 a failing HubSpot token call never leaks a token into responses,
     },
   });
   await h.call("PUT", `/api/leads/${lead.id}`, { token: ws.deviceKey, body: lead });
-  // US-337: a refused token refresh is an outage signal: the lead waits with a reason, no red row
+  // A refused token refresh is an outage signal: the lead waits with a reason, no red row
   await h.until(
     async () =>
       (
@@ -103,8 +105,10 @@ test("REQ-F-002 a failing HubSpot token call never leaks a token into responses,
     `viewers see a generic reason: ${viewerSync.reason}`,
   );
 });
+// @relation(REQ-F-002, US-337, scope=range_end)
 
-test("REQ-F-002 a Salesforce token response pointing to a foreign host is refused; nothing is sent there", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("a Salesforce token response pointing to a foreign host is refused; nothing is sent there", async () => {
   const ws = await h.workspace("Ssrf");
   const sim = new SalesforceSimulator({
     clientId: OAUTH.salesforce.clientId,
@@ -140,8 +144,10 @@ test("REQ-F-002 a Salesforce token response pointing to a foreign host is refuse
     h.sims.fetch = routerFetch;
   }
 });
+// @relation(REQ-F-002, scope=range_end)
 
-test("REQ-F-002 loginUrl accepts only Salesforce login and My Domain hosts", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("loginUrl accepts only Salesforce login and My Domain hosts", async () => {
   const ws = await h.workspace("Login");
   for (const u of [
     "https://attacker-site.force.com",
@@ -172,8 +178,10 @@ test("REQ-F-002 loginUrl accepts only Salesforce login and My Domain hosts", asy
     201,
   );
 });
+// @relation(REQ-F-002, scope=range_end)
 
-test("TST-038 REQ-F-071 REQ-NF-043 a local-dedupe item shows no personal data of events outside the reviewer's scope, and only in-scope reviewers can merge", async () => {
+// @relation(TST-038, REQ-F-071, REQ-NF-043, scope=range_start)
+test("a local-dedupe item shows no personal data of events outside the reviewer's scope, and only in-scope reviewers can merge", async () => {
   const ws = await h.workspace("XEvent");
   const q = (await h.call("GET", `/api/events/${ws.eventId}`, { token: ws.ownerToken })).json.questionnaire;
   const ev2 = (
@@ -232,8 +240,10 @@ test("TST-038 REQ-F-071 REQ-NF-043 a local-dedupe item shows no personal data of
     200,
   );
 });
+// @relation(TST-038, REQ-F-071, REQ-NF-043, scope=range_end)
 
-test("REQ-F-002 a replaced connection is revoked and its sealed tokens are removed", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("a replaced connection is revoked and its sealed tokens are removed", async () => {
   const ws = await h.workspace("Replace");
   const first = await h.connectHubSpot(ws);
   const oldRefresh = [...(first.sim as unknown as { refreshTokens: Set<string> }).refreshTokens];
@@ -247,8 +257,10 @@ test("REQ-F-002 a replaced connection is revoked and its sealed tokens are remov
   assert.equal(row.secret, null);
   for (const t of oldRefresh) assert.equal(first.sim.owns(t), false, "refresh token revoked at HubSpot");
 });
+// @relation(REQ-F-002, scope=range_end)
 
-test("REQ-F-002 another admin cannot burn my OAuth state; expired states are purged", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("another admin cannot burn my OAuth state; expired states are purged", async () => {
   const ws = await h.workspace("Burn");
   const start = await h.call("POST", "/api/integrations", {
     token: ws.ownerToken,
@@ -294,8 +306,10 @@ test("REQ-F-002 another admin cannot burn my OAuth state; expired states are pur
     0,
   );
 });
+// @relation(REQ-F-002, scope=range_end)
 
-test("REQ-F-071 review items of soft-deleted leads are not listed", async () => {
+// @relation(REQ-F-071, scope=range_start)
+test("review items of soft-deleted leads are not listed", async () => {
   const ws = await h.workspace("Deleted");
   const l1 = h.lead(ws.eventId, {
     contact: { firstName: "Del", lastName: "Eted", email: "del@deleted.test", company: "Del AG" },
@@ -319,16 +333,20 @@ test("REQ-F-071 review items of soft-deleted leads are not listed", async () => 
   );
   assert.equal((await h.call("GET", `/api/review-items/${item.id}`, { token: ws.ownerToken })).status, 404);
 });
+// @relation(REQ-F-071, scope=range_end)
 
-test("REQ-F-066 exports drop answers of hidden questionnaire branches, like the CRM push", async () => {
+// @relation(REQ-F-066, scope=range_start)
+test("exports drop answers of hidden questionnaire branches, like the CRM push", async () => {
   const ws = await h.workspace("Hidden");
   const l = h.lead(ws.eventId, { answers: { interest: ["Drives"], followup: "Offer", sw_users: 999 } }); // sw_users only shows for Software
   await h.call("PUT", `/api/leads/${l.id}`, { token: ws.deviceKey, body: l });
   for (const p of ["/api/leads.csv", "/api/leads.vcf"])
     assert.ok(!(await h.call("GET", p, { token: ws.ownerToken })).text.includes("999"), p);
 });
+// @relation(REQ-F-066, scope=range_end)
 
-test("REQ-F-064 REQ-F-063 edit-and-retry: the corrected value reaches the CRM even after the person was written", async () => {
+// @relation(REQ-F-064, REQ-F-063, scope=range_start)
+test("edit-and-retry: the corrected value reaches the CRM even after the person was written", async () => {
   const ws = await h.workspace("Edit");
   const { sim } = await h.connectHubSpot(ws, { externalIdProperty: true });
   let failNote = true;
@@ -370,8 +388,10 @@ test("REQ-F-064 REQ-F-063 edit-and-retry: the corrected value reaches the CRM ev
   ).rows[0].fields;
   assert.equal(local.jobTitle, "Right Title", "and the local contact");
 });
+// @relation(REQ-F-064, REQ-F-063, scope=range_end)
 
-test("REQ-F-061 a human link decision is bound to the contact it was made on; after an edit it no longer applies", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("a human link decision is bound to the contact it was made on; after an edit it no longer applies", async () => {
   const ws = await h.workspace("Basis");
   const { sim } = await h.connectHubSpot(ws, { externalIdProperty: true });
   const t = sim.registerToken(`seed-${randomUUID()}`);
@@ -393,7 +413,7 @@ test("REQ-F-061 a human link decision is bound to the contact it was made on; af
     ),
   );
   const mine = sim.list("contacts").find((c) => c.properties.email === "bas@basis.test")!.id;
-  // a decision made on the old contact data: "this is record X"
+  // A decision made on the old contact data: "this is record X"
   const { contactBasis } = await import("../../apps/api/src/jobs/pipeline.ts");
   await h.db.command({ tenantId: ws.tenantId, actor: { type: "system", id: "t" } }, async (tx) => {
     const i = (await tx.q("select integration_key from lead_sync where lead_id = $1", [lead.id])).rows[0]
@@ -418,8 +438,10 @@ test("REQ-F-061 a human link decision is bound to the contact it was made on; af
     "record X untouched",
   );
 });
+// @relation(REQ-F-061, scope=range_end)
 
-test("REQ-F-004 a mapping that failed its dry-run is never used: leads wait", async () => {
+// @relation(REQ-F-004, scope=range_start)
+test("a mapping that failed its dry-run is never used: leads wait", async () => {
   const ws = await h.workspace("Draft");
   const { sim, integrationId } = await h.connectSalesforce(ws);
   await h.db.command({ tenantId: ws.tenantId, actor: { type: "system", id: "t" } }, (tx) =>
@@ -434,8 +456,10 @@ test("REQ-F-004 a mapping that failed its dry-run is never used: leads wait", as
   );
   assert.equal(sim.list("Lead").length, 0);
 });
+// @relation(REQ-F-004, scope=range_end)
 
-test("REQ-NF-043 erasure hook: a lead's CRM-side personal data copies are removed; every PII table is covered", async () => {
+// @relation(REQ-NF-043, scope=range_start)
+test("erasure hook: a lead's CRM-side personal data copies are removed; every PII table is covered", async () => {
   const ws = await h.workspace("Erase");
   const l1 = h.lead(ws.eventId, {
     contact: { firstName: "Era", lastName: "Sure", email: "era@erase.test", company: "Erase AG" },
@@ -475,3 +499,4 @@ test("REQ-NF-043 erasure hook: a lead's CRM-side personal data copies are remove
       `${t} missing from CRM_PII_PLAN and PII_PLAN`,
     );
 });
+// @relation(REQ-NF-043, scope=range_end)

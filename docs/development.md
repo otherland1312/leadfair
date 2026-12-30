@@ -62,16 +62,48 @@ requirement pages locally with `docs/requirements/render.sh <empty folder>` (nee
 builds the whole GitHub Pages site: the start page from [`docs/site`](site) at the top and the requirement pages in
 `requirements/`. It fails when a file that the start page points to is missing.
 
-Tests carry ids in their names: `REQ-F-002`, `TST-031`, or a story and acceptance criterion `US-208/AC2`. Comments
-may also cite `SPEC-nn`, `ADR-nnn` and experience goals `XG-SM-1`.
+### Links from requirements to code and tests
+
+Code and tests link to the StrictDoc nodes (`REQ-F-002`, `TST-031`, a story `US-208` or a criterion `US-208-AC2`, an
+architecture element `ARCH-SYNC-READ`) only through StrictDoc markers in comments. StrictDoc reads them and shows each
+link as a File relation on the node and on the rendered source page. A test is linked with a range around the test or
+the describe block. The test name is for people and holds no ids:
+
+```ts
+// @relation(REQ-F-097, TST-045, scope=range_start)
+test("a booth staff member cannot read the leads of another event", async () => {
+  // ...
+});
+// @relation(REQ-F-097, TST-045, scope=range_end)
+```
+
+A source file that implements a requirement as a whole has a file marker on its first line (after a shebang), a
+function or block a range:
+
+```ts
+// @relation(REQ-NF-050, scope=file)
+// The audit chain: every write appends a hashed entry.
+export function appendAudit(/* ... */) {}
+```
+
+In YAML, SQL and shell files the marker is the same text after `#` or `--`; a Maestro flow has a file marker. One
+marker names each UID once; a range ends with the same UIDs it starts with. `@relation(skip, scope=range_start)` ...
+`range_end` marks lines that name an id as data (a fixture, a report label); nothing in them is a link. `SPEC-nn`,
+`ADR-nnn`, experience goals `XG-SM-1` and decisions `D25` are no StrictDoc nodes; comments name them as words. Any
+REQ, TST, ARCH or US id outside a marker fails the trace gate. The DB migrations are checksummed and keep the ids in
+their comments.
 
 In `docs/requirements/stories.sdoc` each acceptance criterion is its own `[CRITERION]` node inside its `[[STORY]]`, with
-UID `US-208-AC2`, a LEVEL and a STATEMENT. The tags in the tests are the only place that says which test proves which
-criterion. When the pages are rendered, `tools/trace/criteria-tests.ts` reads these tags and lists the tests under
-each criterion, linked to their source lines.
+UID `US-208-AC2`, a LEVEL and a STATEMENT. The markers are the only place that says which test proves which criterion.
+A JUnit case proves the criteria of the markers around its declaration, found by its file and its name. When the pages
+are rendered, `tools/trace/criteria-tests.ts` lists the tests of each criterion by name, linked to their markers. A test
+case in `tests.sdoc` names the requirements it proves and the criteria it checks as Parent relations; a marker that
+names a TST and a criterion together needs that relation (trace gate rule r).
 
-- **Trace gate** (`pnpm trace:gate`, `tools/trace/trace.ts`): every cited REQ, TST, SPEC, ADR, XG and ARCH id exists, and
-  a test that cites a TST also cites its requirement. With JUnit files it also fails when a gated test case fails.
+- **Trace gate** (`pnpm trace:gate`, `tools/trace/trace.ts`): every UID in a marker is a StrictDoc node, every SPEC,
+  ADR and XG word exists, the markers are well formed, no REQ, TST, ARCH or US id stands outside a marker, and a test
+  marker that names a TST also names (or lies in a range of) its requirement. With JUnit files it also fails when a
+  gated test case fails.
 - **Architecture gate** (`pnpm trace:arch`, `tools/trace/arch.ts`): `docs/requirements/architecture.sdoc` matches the
   repository and the C4 levels (system, container, component, unit). Every element has a parent one level up, every
   SOURCE path and listed test exists and lies inside its container, every container names how it is deployed, every
@@ -79,7 +111,7 @@ each criterion, linked to their source lines.
   technology, every evidence text of a scenario occurs in its file, the generated diagrams are current
   (`node tools/trace/arch-diagrams.ts` writes them), and every built requirement is allocated to a unit.
 - **Story gate** (`pnpm gate:stories`, `tools/trace/stories-gate.ts`): every acceptance criterion of a story in round
-  "now" has a passing test at its level or higher, no tagged test of such a story fails, a story leaves "now" only with
+  "now" has a passing test at its level or higher (linked by a marker), no linked test of such a story fails, a story leaves "now" only with
   a decision, and a ui story has a usability review. Failures that are known today are on an allow-list
   (`requirements/stories-baseline.json`) that may only shrink.
 

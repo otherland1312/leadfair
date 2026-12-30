@@ -1,7 +1,8 @@
+// @relation(TST-073, scope=file)
 // Evaluates infra/powersync/sync-rules.yaml against Postgres the way PowerSync does for one token:
 // parameter queries -> bucket parameters (from the token claims), data queries -> rows per output
 // table. Supports exactly the query forms the rules use and fails loudly on anything else, so a
-// change to the rules cannot silently escape the RLS contract test (TST-073).
+// change to the rules cannot silently escape the RLS contract test.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";

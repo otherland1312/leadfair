@@ -1,3 +1,4 @@
+// @relation(REQ-F-092, scope=file)
 // Entitlements (SPEC-22, ADR-017). Evaluated locally from the tenant's licences and the catalogue.
 // Offline-tolerant and never data-losing:
 //   - capture is never refused for a missing or expired pass; every lead is stored and exportable
@@ -6,7 +7,7 @@
 //     buying the pass runs the CRM backfill
 //   - staff slots and concurrent devices of an event pass are soft limits: overage is shown to the
 //     admin, never enforced against capture
-//   - a seat pool (REQ-F-092): every user login that captures needs a seat for a new capture session
+//   - a seat pool: every user login that captures needs a seat for a new capture session
 //     (sync token); a capture without a seat is stored and flagged as overage, and the pool never
 //     pushes it. Device keys hold no seat.
 //   - a pass covers the event days it was bought for (in the event's time zone,
@@ -270,8 +271,9 @@ export function crmLicenceGate(cat: Catalogue) {
   };
 }
 
+// @relation(REQ-F-092, scope=range_start)
 /**
- * Seat pool check for a capture login (REQ-F-092: every user role that captures). No usable
+ * Seat pool check for a capture login (every user role that captures). No usable
  * seat pool: not required. A user without a seat takes a free one (first come), unless an admin
  * removed this user's seat (seat_block): then only an explicit assignment gives it back.
  */
@@ -317,6 +319,7 @@ export async function claimSeat(
   }
   return { required: true, held: false };
 }
+// @relation(REQ-F-092, scope=range_end)
 
 /** UTC instant of 00:00 local time on `date` (YYYY-MM-DD) in time zone `tz`. */
 export function zonedMidnight(date: string, tz: string): Date {
@@ -361,10 +364,12 @@ const addDays = (date: string, n: number) => {
 export const daysBetween = (from: string, to: string) =>
   Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000) + 1;
 
-/** valid_until of an event pass: end of the event's last day in its time zone + grace days (REQ-F-091). */
+// @relation(REQ-F-091, scope=range_start)
+/** valid_until of an event pass: end of the event's last day in its time zone + grace days. */
 export function passValidUntil(endsOn: string, graceDays: number, tz = "UTC"): string {
   return new Date(zonedMidnight(addDays(endsOn, graceDays + 1), tz).getTime() - 1).toISOString();
 }
+// @relation(REQ-F-091, scope=range_end)
 
 /** true when a valid IANA time zone */
 export function isTimeZone(tz: string): boolean {

@@ -1,4 +1,5 @@
-// Namensraum "branding" (US-124, Kundenlogo). Gleiche Schlüssel wie branding.en.ts.
+// @relation(US-124, scope=file)
+// Namensraum "branding" (Kundenlogo). Gleiche Schlüssel wie branding.en.ts.
 import type { brandingEn } from "./branding.en.ts";
 
 export const brandingDe: Record<keyof typeof brandingEn, string> = {

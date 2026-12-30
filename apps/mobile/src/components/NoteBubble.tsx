@@ -1,4 +1,5 @@
-// Note log (note-log.md, US-210a): chat bubbles, newest at the bottom. Own entries right in `bubble-own`,
+// @relation(US-210a, scope=file)
+// Note log (note-log.md): chat bubbles, newest at the bottom. Own entries right in `bubble-own`,
 // colleagues' left in `bubble-other` with initials + name on the first bubble of a run and the time under
 // the last. Written offline: a small clock until synced, then a check (never a spinner). Own entries: a
 // "⋯" button (twin of long-press) opens Edit / Delete. Edited entries say "edited".

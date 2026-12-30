@@ -1,10 +1,8 @@
-# US-201 badge and QR loop through the fixture build's frames.
+# @relation(US-201, US-201-AC1, US-201-AC4, US-201-AC6, scope=file)
+# Badge and QR loop through the fixture build's frames.
 appId: app.leadfair.capture
-name: "US-201/AC1 US-201/AC4 US-201/AC6 vCard badge, visitor phone vCard, neutral badge shutter, last mode"
+name: "vCard badge, visitor phone vCard, neutral badge shutter, last mode"
 tags:
-  - US-201/AC1
-  - US-201/AC4
-  - US-201/AC6
   - e2e-device
 ---
 - runFlow: _camera.yaml

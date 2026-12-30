@@ -1,4 +1,5 @@
-// Mail provider seam (SPEC-23, P2, US-119). One interface, four implementations:
+// @relation(US-119, scope=file)
+// Mail provider seam (SPEC-23, P2). One interface, four implementations:
 //   SmtpRelayProvider   PRODUCTION: an EU relay over SMTP submission with STARTTLS + AUTH (SES SMTP
 //                       eu-central-1 `email-smtp.eu-central-1.amazonaws.com:587`, or an EU ESP). The
 //                       platform DKIM-signs with the tenant domain key; the relay host is allow-listed.

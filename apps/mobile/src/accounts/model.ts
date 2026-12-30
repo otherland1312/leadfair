@@ -1,9 +1,10 @@
-// Recognise an existing customer on the phone (D36, US-210), pure rules (unit-tested in model.test.ts):
+// @relation(US-210, US-210-AC2, US-210-AC6, US-210-AC4, scope=file)
+// Recognise an existing customer on the phone (D36), pure rules (unit-tested in model.test.ts):
 //   - the label "Customer · owner: M. Schulz" comes from the server when online (GET /api/accounts/match, within the
-//     3 s budget) and from the offline cache of the team's top accounts otherwise (US-210/AC2);
+//     3 s budget) and from the offline cache of the team's top accounts otherwise;
 //   - the cache (name, domain, owner display name only) is downloaded the evening before each event day and on demand,
-//     and deleted at event end, sign-out and remote wipe (US-210/AC6);
-//   - free-mail domains (gmail, web.de, gmx …) never match by domain (US-210/AC4); the name match is exact on the
+//     and deleted at event end, sign-out and remote wipe;
+//   - free-mail domains (gmail, web.de, gmx …) never match by domain; the name match is exact on the
 //     normalised company name (legal form, case and punctuation ignored; umlauts fold like the server: ü -> ue, ß -> ss);
 //   - only a domain is an anchor offline; the name alone is "possible" (a question without the owner), and
 //     several cached accounts with that name give no label at all.

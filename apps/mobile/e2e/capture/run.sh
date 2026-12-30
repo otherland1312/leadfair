@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# @relation(US-133, scope=file)
 # Capture device tests: fixture frames through the real native pipeline (badges, QR codes, cards, desk mode, import,
 # share, undo, wipe) on an emulator with the fixture build installed.
 #   run.sh [flow ...]        default: every flows/us*.yaml; JUnit -> results/
@@ -18,7 +19,7 @@ app_clear
 network_on   # an aborted offline flow may have left airplane mode on
 flows=("$@")
 # order matters: the throughput run stores all 40 codes (later code flows would see duplicates) and
-# US-133 clears the app state, so both run last
+# clears the app state, so both run last
 if [ ${#flows[@]} -eq 0 ]; then
   flows=($(ls "$HERE"/flows/us*.yaml | grep -v -e us133 -e throughput -e us401) "$HERE/flows/us201-throughput.yaml" "$HERE/flows/us133-coachmark.yaml" "$HERE/flows/us401-erasure-card.yaml")
 fi

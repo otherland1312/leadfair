@@ -1,4 +1,5 @@
-// Local reminders (US-303 AC2): "Remind me at 13:00" and the first app open of the next day, only while
+// @relation(US-303-AC2, scope=file)
+// Local reminders: "Remind me at 13:00" and the first app open of the next day, only while
 // conversations still miss answers. Pure decision logic with injected time; `useReminders` (React) runs it
 // on a timer, on app start and on every return to the foreground. Node-tested (schedule.test.ts).
 import { dayKey } from "./day.ts";
@@ -63,8 +64,9 @@ export const fired = (s: ReminderState, now: number): ReminderState => ({
 });
 export const opened = (s: ReminderState, now: number): ReminderState => ({ ...s, lastOpenDay: dayKey(now) });
 
+// @relation(US-303-AC2, scope=range_start)
 /**
- * US-303 AC2: when the OS notification for today's reminder should go
+ * When the OS notification for today's reminder should go
  * off: today's reminder time while it lies ahead and work is open; otherwise none (the morning reminder
  * fires on the next app open, which needs no OS notification).
  */
@@ -80,3 +82,4 @@ export function osReminderAt(
   if (s.lastFired && Date.parse(s.lastFired) >= at) return null;
   return at;
 }
+// @relation(US-303-AC2, scope=range_end)

@@ -61,8 +61,10 @@ export interface OpDef<
   alternatives?: Action[];
   /** "bearer": no policy action, but the operation needs credentials (a signed-in user); the handler checks them */
   security?: "bearer";
-  /** the console route this operation stands for (UI-vs-OpenAPI parity, REQ-F-080) */
+  // @relation(REQ-F-080, scope=range_start)
+  /** the console route this operation stands for (UI-vs-OpenAPI parity) */
   consoleRoute?: string;
+  // @relation(REQ-F-080, scope=range_end)
   /** body cap in bytes (default BODY_LIMIT_V1) */
   maxBody?: number;
   /**

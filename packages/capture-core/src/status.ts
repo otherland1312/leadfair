@@ -1,11 +1,14 @@
-// What the user sees about sync (flow c, REQ-F-037): one status per lead and the offline banner.
+// @relation(REQ-F-037, scope=file)
+// What the user sees about sync (flow c): one status per lead and the offline banner.
 import type { Questionnaire } from "@leadfair/domain";
 import { validate } from "@leadfair/questionnaire-engine";
 import type { LeadRow } from "./schema.ts";
 import { answersOf } from "./repo.ts";
 
-/** REQ-F-037 states: local, queued, synced, CRM-written, error (+ "syncing" while on the wire). */
+// @relation(REQ-F-037, scope=range_start)
+/** states: local, queued, synced, CRM-written, error (+ "syncing" while on the wire). */
 export type LeadStatus = "local" | "queued" | "syncing" | "synced" | "crm" | "error";
+// @relation(REQ-F-037, scope=range_end)
 
 export interface StatusInputs {
   pending: Set<string>;

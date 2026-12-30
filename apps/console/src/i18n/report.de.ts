@@ -1,4 +1,5 @@
-// Namensraum "report" (US-352, Management-Bericht und Kosten pro Lead). Gleiche Schlüssel wie report.en.ts.
+// @relation(US-352, scope=file)
+// Namensraum "report" (Management-Bericht und Kosten pro Lead). Gleiche Schlüssel wie report.en.ts.
 // Wortlaut wie im PDF (apps/api/src/reports/render.ts).
 import type { reportEn } from "./report.en.ts";
 

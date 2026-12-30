@@ -1,4 +1,5 @@
-// D36: the phone's customer label rules and the offline top-account cache (US-210).
+// @relation(US-210, scope=file)
+// D36: the phone's customer label rules and the offline top-account cache.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -29,7 +30,8 @@ const cache: AccountCache = {
   ],
 };
 
-test("US-210/AC2 offline, the cached top accounts are searched by organisation domain, then by normalised company name", () => {
+// @relation(US-210-AC2, scope=range_start)
+test("offline, the cached top accounts are searched by organisation domain, then by normalised company name", () => {
   assert.deepEqual(searchCache(cache, { email: "k@mueller-hydraulik.de" }), {
     accountName: "Müller Hydraulik GmbH",
     ownerName: "Jonas Weber",
@@ -47,15 +49,19 @@ test("US-210/AC2 offline, the cached top accounts are searched by organisation d
   assert.equal(searchCache(cache, { company: "Müller Logistik" }), null);
   assert.equal(searchCache(null, { company: "Müller Hydraulik GmbH" }), null);
 });
+// @relation(US-210-AC2, scope=range_end)
 
-test("US-210/AC4 a free-mail domain never matches by domain alone", () => {
+// @relation(US-210-AC4, scope=range_start)
+test("a free-mail domain never matches by domain alone", () => {
   assert.equal(orgDomain({ email: "visitor@gmail.com" }), "");
   assert.equal(searchCache(cache, { email: "visitor@gmail.com" }), null);
   assert.equal(orgDomain({ email: "a@web.de", website: "https://www.firma.de/x" }), "firma.de");
   assert.equal(normCompany("Müller Hydraulik GmbH & Co. KG"), "mueller hydraulik", "the server's fold (ue, ss)");
 });
+// @relation(US-210-AC4, scope=range_end)
 
-test("US-210/AC4 offline the same umlaut rule as the server: 'Mueller' finds 'Müller', 'Weiss' finds 'Weiß'", () => {
+// @relation(US-210-AC4, scope=range_start)
+test("offline the same umlaut rule as the server: 'Mueller' finds 'Müller', 'Weiss' finds 'Weiß'", () => {
   const c: AccountCache = {
     ...cache,
     accounts: [...cache.accounts, { name: "Weiß Technik GmbH", domain: null, ownerName: "Petra Schulz" }],
@@ -63,8 +69,10 @@ test("US-210/AC4 offline the same umlaut rule as the server: 'Mueller' finds 'M�
   assert.equal(searchCache(c, { company: "Mueller Hydraulik GmbH" })?.accountName, "Müller Hydraulik GmbH");
   assert.equal(searchCache(c, { company: "Weiss Technik" })?.accountName, "Weiß Technik GmbH");
 });
+// @relation(US-210-AC4, scope=range_end)
 
-test("US-210/AC4 several same-named accounts in the cache: no label at all (never an automatic pick)", () => {
+// @relation(US-210-AC4, scope=range_start)
+test("several same-named accounts in the cache: no label at all (never an automatic pick)", () => {
   const c: AccountCache = {
     ...cache,
     accounts: [
@@ -79,15 +87,19 @@ test("US-210/AC4 several same-named accounts in the cache: no label at all (neve
     "the domain decides",
   );
 });
+// @relation(US-210-AC4, scope=range_end)
 
-test("US-210/AC3 an anchored match sets the contact type 'customer' on the phone when nobody chose one; a possible one does not", () => {
+// @relation(US-210-AC3, scope=range_start)
+test("an anchored match sets the contact type 'customer' on the phone when nobody chose one; a possible one does not", () => {
   assert.equal(shouldSetCustomerType({ possible: false }, null), true);
   assert.equal(shouldSetCustomerType({ possible: false }, "competitor"), false);
   assert.equal(shouldSetCustomerType({ possible: true }, null), false);
   assert.equal(shouldSetCustomerType(null, null), false);
 });
+// @relation(US-210-AC3, scope=range_end)
 
-test("US-210/US-229 one customer line: the account, who knows and how; the owner reads it in the first person", () => {
+// @relation(US-210, US-229, scope=range_start)
+test("one customer line: the account, who knows and how; the owner reads it in the first person", () => {
   const tr = (k: string, p?: Record<string, string | number>) => `${k}${p ? JSON.stringify(p) : ""}`;
   assert.equal(
     accountLine(
@@ -176,13 +188,17 @@ test("US-210/US-229 one customer line: the account, who knows and how; the owner
   );
   assert.equal(firstWord("Nadine Kraft"), "Nadine");
 });
+// @relation(US-210, US-229, scope=range_end)
 
-test("US-210/AC6 the cache row says how many customers are on the phone and from when", () => {
+// @relation(US-210-AC6, scope=range_start)
+test("the cache row says how many customers are on the phone and from when", () => {
   assert.deepEqual(cacheSummary(cache), { count: 252, fetchedAt: "2026-12-01T17:00:00Z" });
   assert.equal(cacheSummary(null), null);
 });
+// @relation(US-210-AC6, scope=range_end)
 
-test("US-210/AC6 the cache is refreshed when missing or older than 12 h and is gone after the event ends", () => {
+// @relation(US-210-AC6, scope=range_start)
+test("the cache is refreshed when missing or older than 12 h and is gone after the event ends", () => {
   assert.equal(cacheValid(cache, "e1", now), true);
   assert.equal(cacheValid(cache, "e2", now), false, "another event");
   assert.equal(cacheValid(cache, "e1", Date.parse("2026-12-05T00:00:00Z")), false, "event over");
@@ -195,8 +211,10 @@ test("US-210/AC6 the cache is refreshed when missing or older than 12 h and is g
   assert.equal(shortOwner("Jonas"), "Jonas");
   assert.equal(shortOwner(null), null);
 });
+// @relation(US-210-AC6, scope=range_end)
 
-test("US-210/AC1 the capture toast names the customer quietly in the colleague-label slot", () => {
+// @relation(US-210-AC1, scope=range_start)
+test("the capture toast names the customer quietly in the colleague-label slot", () => {
   const tr = (k: string, p?: Record<string, string | number>) => `${k}${p ? JSON.stringify(p) : ""}`;
   assert.equal(
     toastAccountText(
@@ -215,3 +233,4 @@ test("US-210/AC1 the capture toast names the customer quietly in the colleague-l
   );
   assert.equal(toastAccountText(null, tr), null);
 });
+// @relation(US-210-AC1, scope=range_end)

@@ -44,8 +44,10 @@ const capture = async (ws: Ws, contact: Record<string, string>, over: Record<str
   return l.id as string;
 };
 
-describe("US-316/AC1 the import follows the person-matching rules", () => {
-  test("US-316/AC1 a role address (info@) never matches or dedupes; different badge IDs are never duplicates", async () => {
+// @relation(US-316-AC1, scope=range_start)
+describe("the import follows the person-matching rules", () => {
+  // @relation(US-316-AC1, scope=range_start)
+  test("a role address (info@) never matches or dedupes; different badge IDs are never duplicates", async () => {
     const ws = await h.workspace("RoleAddr");
     const anna = await capture(ws, {
       firstName: "Anna",
@@ -78,8 +80,10 @@ describe("US-316/AC1 the import follows the person-matching rules", () => {
     const a = (await leadsOf(ws)).find((l) => l.id === anna);
     assert.equal(a.contact.jobTitle, undefined, "Anna's conversation never gets Klaus's job title");
   });
+  // @relation(US-316-AC1, scope=range_end)
 
-  test("US-316/AC1 a personal e-mail with a contradicting name is not a match (person name rule)", async () => {
+  // @relation(US-316-AC1, scope=range_start)
+  test("a personal e-mail with a contradicting name is not a match (person name rule)", async () => {
     const ws = await h.workspace("NameRule");
     await capture(ws, { firstName: "Anna", lastName: "Becker", email: "a.becker@kessler.example" });
     const job = await upload(
@@ -94,8 +98,10 @@ describe("US-316/AC1 the import follows the person-matching rules", () => {
     assert.equal(r.json.summary.matchedByEmail, 1);
     assert.equal(r.json.summary.created, 1);
   });
+  // @relation(US-316-AC1, scope=range_end)
 
-  test("US-316/AC1 a scanned badge whose names contradict gets its own conversation and a same-person suggestion", async () => {
+  // @relation(US-316-AC1, scope=range_start)
+  test("a scanned badge whose names contradict gets its own conversation and a same-person suggestion", async () => {
     const ws = await h.workspace("BadgeConflict");
     const d = new TestDevice();
     const m = d.create(ws.eventId, {
@@ -122,10 +128,14 @@ describe("US-316/AC1 the import follows the person-matching rules", () => {
     assert.ok(sug >= 1, "the person-matching trigger filed the duplicate-review suggestion");
     assert.equal((await leadsOf(ws)).find((l) => l.id === m.id).contact.firstName, "Anna");
   });
+  // @relation(US-316-AC1, scope=range_end)
 });
+// @relation(US-316-AC1, scope=range_end)
 
-describe("US-316/AC3 German exports and lossy mappings", () => {
-  test("US-316/AC3 'Vorname;Name' maps Name to the surname; a missing surname is warned and not remembered by default", async () => {
+// @relation(US-316-AC3, scope=range_start)
+describe("German exports and lossy mappings", () => {
+  // @relation(US-316-AC3, scope=range_start)
+  test("'Vorname;Name' maps Name to the surname; a missing surname is warned and not remembered by default", async () => {
     const ws = await h.workspace("Vorname");
     const job = await upload(
       ws,
@@ -158,10 +168,13 @@ describe("US-316/AC3 German exports and lossy mappings", () => {
     assert.deepEqual((await h.call("GET", "/api/import-mappings", { token: ws.ownerToken })).json.remembered, []);
     assert.equal((await leadsOf(ws))[0].contact.lastName, "Bäcker");
   });
+  // @relation(US-316-AC3, scope=range_end)
 });
+// @relation(US-316-AC3, scope=range_end)
 
 describe("re-import and undo", () => {
-  test("US-316/AC1 a re-import of name-only rows creates nothing new", async () => {
+  // @relation(US-316-AC1, scope=range_start)
+  test("a re-import of name-only rows creates nothing new", async () => {
     const ws = await h.workspace("Reimport");
     const file = csv("Vorname;Nachname;Firma", "Ole;Berg;Berg AG", "Pia;Lund;Lund KG");
     const opts = {
@@ -181,8 +194,10 @@ describe("re-import and undo", () => {
     assert.deepEqual([r.json.summary.created, r.json.summary.matched], [0, 2], "same rows in another column order");
     assert.equal((await leadsOf(ws)).length, 2);
   });
+  // @relation(US-316-AC1, scope=range_end)
 
-  test("US-316 undo keeps a conversation staff worked on after the import", async () => {
+  // @relation(US-316, scope=range_start)
+  test("undo keeps a conversation staff worked on after the import", async () => {
     const ws = await h.workspace("UndoKeep");
     const job = await upload(
       ws,
@@ -210,10 +225,12 @@ describe("re-import and undo", () => {
       "Eva stays, Tom is gone",
     );
   });
+  // @relation(US-316, scope=range_end)
 });
 
 describe("Excel numbers and dates", () => {
-  test("US-316/AC1 long IDs keep their digits, zero-padded postcodes and date cells come out as written", async () => {
+  // @relation(US-316-AC1, scope=range_start)
+  test("long IDs keep their digits, zero-padded postcodes and date cells come out as written", async () => {
     const ws = await h.workspace("Excel");
     const d = new TestDevice();
     const m = d.create(ws.eventId, { source: "badge", rawQr: "100234000000000000" });
@@ -235,10 +252,12 @@ describe("Excel numbers and dates", () => {
     const lead = (await leadsOf(ws)).find((l) => l.id === m.id);
     assert.deepEqual([lead.contact.lastName, lead.contact.zip], ["Bäcker", "01067"]);
   });
+  // @relation(US-316-AC1, scope=range_end)
 });
 
 describe("erasure and Art. 15 cover duplicate rows", () => {
-  test("US-316 the subject's duplicate rows (badge only, full-name cell) are exported and erased", async () => {
+  // @relation(US-316, scope=range_start)
+  test("the subject's duplicate rows (badge only, full-name cell) are exported and erased", async () => {
     const ws = await h.workspace("EraseDup");
     const d = new TestDevice();
     const m = d.create(ws.eventId, {
@@ -296,4 +315,5 @@ describe("erasure and Art. 15 cover duplicate rows", () => {
     assert.deepEqual(left, [], "no row of the subject is left");
     void randomUUID;
   });
+  // @relation(US-316, scope=range_end)
 });

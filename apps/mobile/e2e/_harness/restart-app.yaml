@@ -1,4 +1,5 @@
-# Helper: force-stop and relaunch without clearing state (US-207 "survive a force-stop").
+# @relation(US-207, scope=file)
+# Helper: force-stop and relaunch without clearing state ("survive a force-stop").
 appId: app.leadfair.capture
 ---
 - stopApp

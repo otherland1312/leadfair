@@ -1,6 +1,7 @@
+// @relation(US-116, US-316, REQ-F-050, scope=file)
 // Event settings: details (PATCH /api/events/:id), the setup checklist, the questionnaire (rules, topic),
-// badge source (US-116), the organiser import (US-316) and the follow-up template (SPEC-23 MVP,
-// REQ-F-050): variants by language and answer condition, conditional attachments. The template starts
+// badge source, the organiser import and the follow-up template (SPEC-23 MVP,
+// ): variants by language and answer condition, conditional attachments. The template starts
 // from the server's default (sender = company, never the event name).
 import { useEffect, useState } from "react";
 import { api } from "../api.ts";

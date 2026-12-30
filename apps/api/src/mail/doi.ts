@@ -1,4 +1,5 @@
-// Double opt-in (US-235, US-230 AC3, US-233 AC2, US-404): after a booth consent for marketing
+// @relation(US-235, US-230-AC3, US-233-AC2, US-404, scope=file)
+// Double opt-in: after a booth consent for marketing
 // e-mail (spoken or on the visitor screen) the visitor gets ONE confirmation mail in the language the
 // consent text was shown in, citing the wording version, with one confirm and one "no thanks" link
 // (signed, expiring). Marketing follow-ups unlock only after the confirm click (followup/routes.ts
@@ -62,7 +63,8 @@ const asLang = (...c: (string | null | undefined)[]): Lang =>
 const redactLinks = (s: string) => s.replace(/https?:\/\/\S+\/(doi|u)\/\S+/g, "<link>");
 
 export type DoiState = "not_required" | "held" | "pending" | "confirmed" | "declined" | "expired";
-/** what the console shows for a DOI state (US-235 AC4) */
+// @relation(US-235-AC4, scope=range_start)
+/** what the console shows for a DOI state */
 export const DOI_LABEL: Record<DoiState, string> = {
   not_required: "no confirmation needed",
   held: "waiting for address",
@@ -71,6 +73,7 @@ export const DOI_LABEL: Record<DoiState, string> = {
   declined: "declined",
   expired: "not confirmed (expired)",
 };
+// @relation(US-235-AC4, scope=range_end)
 
 async function loadContext(q: Queryable, tenantId: string, consentId: string) {
   const rec = (
@@ -427,7 +430,8 @@ export async function runDoi(
   return "sent";
 }
 
-/** US-233 AC2: one Art. 14 notice mail for a visitor without marketing consent (tenant option). */
+// @relation(US-233-AC2, scope=range_start)
+/** One Art. 14 notice mail for a visitor without marketing consent (tenant option). */
 export async function runNotice(d: MailDeps, tenantId: string, leadId: string): Promise<string> {
   const ctx = await d.db.read(tenantId, async (q) => {
     const row = await repo.getLead(q, tenantId, leadId);
@@ -508,6 +512,7 @@ export async function runNotice(d: MailDeps, tenantId: string, leadId: string): 
     );
   return r.sent ? "sent" : `block:${r.block}`;
 }
+// @relation(US-233-AC2, scope=range_end)
 
 /** Periodic work of one tenant: due sends, reminders, expiry. Exported for tests (with a clock). */
 export async function sweepMail(
@@ -595,7 +600,8 @@ export async function reverifyDomain(
   return ok ? "ok" : "failed";
 }
 
-/** CRM consent field update (US-235 AC2, US-404 AC1): one row + job; the CRM connector does the write. */
+// @relation(US-235-AC2, US-404-AC1, scope=range_start)
+/** CRM consent field update: one row + job; the CRM connector does the write. */
 export async function queueCrmConsent(
   tx: { q: (sql: string, p?: unknown[]) => Promise<{ rows: any[] }>; client: Queryable },
   jobs: JobRunner,
@@ -618,6 +624,7 @@ export async function queueCrmConsent(
   );
   return id;
 }
+// @relation(US-235-AC2, US-404-AC1, scope=range_end)
 
 /**
  * Contract for the CRM module: a connector that can write the CRM consent field implements

@@ -1,4 +1,5 @@
-// US-112/AC1: the console builder checks rules with the very module it bundles
+// @relation(US-112-AC1, scope=file)
+// The console builder checks rules with the very module it bundles
 // (the entry wizard.tsx imports), against the shared conformance questionnaires.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -7,7 +8,8 @@ import { join } from "node:path";
 import { ruleProblems, setIntention } from "@leadfair/questionnaire-engine/rules";
 import { CONFORMANCE_CASES, runConformance, validate, visibleQuestions } from "@leadfair/questionnaire-engine";
 
-test("US-112/AC1 the console's rule module accepts every conformance questionnaire and the engine passes the cases", () => {
+// @relation(US-112-AC1, scope=range_start)
+test("the console's rule module accepts every conformance questionnaire and the engine passes the cases", () => {
   assert.match(
     readFileSync(join(import.meta.dirname, "wizard.tsx"), "utf8"),
     /from "@leadfair\/questionnaire-engine\/rules"/,
@@ -20,3 +22,4 @@ test("US-112/AC1 the console's rule module accepts every conformance questionnai
   assert.equal(ruleProblems(swapped)[0]?.code, "later");
   assert.equal(setIntention(q.questions, "cloud").filter((x) => x.intention).length, 1);
 });
+// @relation(US-112-AC1, scope=range_end)

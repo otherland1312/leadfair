@@ -1,5 +1,6 @@
-// US-344 territory routing light (key account -> postal code -> country, owner as CRM owner,
-// needs-owner queue, daily digest), US-332 error suggestion + apply to N, US-334 / US-336 CRM card.
+// @relation(US-344, US-332, US-334, US-336, scope=file)
+// Territory routing light (key account -> postal code -> country, owner as CRM owner,
+// needs-owner queue, daily digest), error suggestion + apply to N, CRM card.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { harness, type Harness } from "../helpers/harness.ts";
@@ -19,7 +20,8 @@ const ownerOf = async (ws: { tenantId: string }, id: string) =>
     )
   ).rows[0];
 
-test("US-344/AC1 the first matching rule (key account -> postal code -> country) sets the owner on sync and as the CRM owner", async () => {
+// @relation(US-344-AC1, scope=range_start)
+test("the first matching rule (key account -> postal code -> country) sets the owner on sync and as the CRM owner", async () => {
   const ws = await h.workspace("Route");
   const schulz = await member(h, ws, `m.schulz-${Date.now()}@route.test`, "booth_staff", [ws.eventId]);
   const huber = await member(h, ws, `a.huber-${Date.now()}@route.test`);
@@ -162,8 +164,10 @@ test("US-344/AC1 the first matching rule (key account -> postal code -> country)
   assert.equal((await ownerOf(ws, munich.id)).owner_user_id, huber, "a manual owner stays");
   await quiet(h);
 });
+// @relation(US-344-AC1, scope=range_end)
 
-test("US-344 authorisation: booth staff cannot set rules or owners; an owner must be a member with access to the event", async () => {
+// @relation(US-344, scope=range_start)
+test("authorisation: booth staff cannot set rules or owners; an owner must be a member with access to the event", async () => {
   const ws = await h.workspace("Routeauth");
   const staffEmail = `staff-${Date.now()}@routeauth.test`;
   const staff = await member(h, ws, staffEmail, "booth_staff", [ws.eventId]);
@@ -212,8 +216,10 @@ test("US-344 authorisation: booth staff cannot set rules or owners; an owner mus
     "another workspace never sees the lead",
   );
 });
+// @relation(US-344, scope=range_end)
 
-test("US-344/AC3 owners get one digest per day with their new top-rated conversations (the top two levels of the event's scale)", async () => {
+// @relation(US-344-AC3, scope=range_start)
+test("owners get one digest per day with their new top-rated conversations (the top two levels of the event's scale)", async () => {
   const ws = await h.workspace("Digest");
   const email = `owner-a-${Date.now()}@digest.test`;
   const a = await member(h, ws, email);
@@ -275,8 +281,10 @@ test("US-344/AC3 owners get one digest per day with their new top-rated conversa
   assert.deepEqual(await runDigest(deps, ws.tenantId, now), { owners: 0, conversations: 0 }, "once per day");
   assert.equal(h.mail.sent.filter((m) => m.to === email).length, 1);
 });
+// @relation(US-344-AC3, scope=range_end)
 
-test("US-332/AC1 a picklist error suggests the closest valid value; 'use and send' (applied to the others) retries with 0 duplicates", async () => {
+// @relation(US-332-AC1, scope=range_start)
+test("a picklist error suggests the closest valid value; 'use and send' (applied to the others) retries with 0 duplicates", async () => {
   const ws = await h.workspace("Suggest");
   const { sim, integrationId } = await h.connectSalesforce(ws);
   const ls = sim.schema.Lead!.fields.find((f) => f.name === "LeadSource")!;
@@ -328,8 +336,10 @@ test("US-332/AC1 a picklist error suggests the closest valid value; 'use and sen
     "the counter drops",
   );
 });
+// @relation(US-332-AC1, scope=range_end)
 
-test("US-336 US-334 the CRM card: time to CRM per lead, a deep link and the history in sentences", async () => {
+// @relation(US-336, US-334, scope=range_start)
+test("the CRM card: time to CRM per lead, a deep link and the history in sentences", async () => {
   const ws = await h.workspace("Card");
   const { sim } = await h.connectHubSpot(ws, { externalIdProperty: true });
   const l = await conversation(h, ws, {
@@ -356,8 +366,10 @@ test("US-336 US-334 the CRM card: time to CRM per lead, a deep link and the hist
   const ws2 = await h.workspace("Card2");
   assert.equal((await h.call("GET", `/api/leads/${l.id}/crm`, { token: ws2.ownerToken })).status, 404);
 });
+// @relation(US-336, US-334, scope=range_end)
 
-test("US-344/AC1 per-event switch 'Capturer owns unmatched leads': default off (needs owner); on: the capturing member owns what no rule matches; a rule still wins; device keys never own", async () => {
+// @relation(US-344-AC1, scope=range_start)
+test("per-event switch 'Capturer owns unmatched leads': default off (needs owner); on: the capturing member owns what no rule matches; a rule still wins; device keys never own", async () => {
   const ws = await h.workspace("RouteCap");
   const { TestDevice } = await import("../helpers/sync.ts");
   const huber = await member(h, ws, `a.huber-${Date.now()}@cap.test`);
@@ -437,3 +449,4 @@ test("US-344/AC1 per-event switch 'Capturer owns unmatched leads': default off (
   });
   assert.equal((await ownerOf(ws, fresh)).owner_source, "unrouted");
 });
+// @relation(US-344-AC1, scope=range_end)

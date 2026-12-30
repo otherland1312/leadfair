@@ -8,8 +8,10 @@ export interface Identity {
   issuer: string;
   subject: string;
   email?: string;
-  /** a second factor was used in this login (REQ-NF-045) */
+  // @relation(REQ-NF-045, scope=range_start)
+  /** a second factor was used in this login */
   mfa: boolean;
+  // @relation(REQ-NF-045, scope=range_end)
 }
 
 export interface AuthProvider {

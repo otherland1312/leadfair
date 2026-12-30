@@ -1,4 +1,5 @@
-// Salesforce OAuth 2.0 web-server flow with PKCE (REQ-F-002).
+// @relation(REQ-F-002, scope=file)
+// Salesforce OAuth 2.0 web-server flow with PKCE.
 import {
   ConnectorError,
   HttpClient,

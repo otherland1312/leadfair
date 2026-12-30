@@ -5,7 +5,9 @@ export const CRM_SYNC_PII_PLAN: Record<string, { class: "subject" | "pseudonymou
     crm_health: { class: "none", how: "failure streak per CRM integration" },
     crm_written: {
       class: "pseudonymous",
-      how: "hash per CRM record and field of the value we wrote (US-205b guard); deleted with the conversation (erasure trigger)",
+      // @relation(US-205b, scope=range_start)
+      how: "hash per CRM record and field of the value we wrote (guard against overwriting a CRM edit); deleted with the conversation (erasure trigger)",
+      // @relation(US-205b, scope=range_end)
     },
     routing_rule: {
       class: "none",

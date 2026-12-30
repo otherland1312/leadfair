@@ -19,7 +19,8 @@ const put = (lead: Record<string, unknown>, token = ws.deviceKey) =>
 const syncOf = async (id: string) =>
   ((await h.call("GET", "/api/leads", { token: ws.deviceKey })).json as any[]).find((l) => l.id === id)?.sync;
 
-test("REQ-F-026 REQ-F-060 manual lead completes and lands in the CRM with a note", async () => {
+// @relation(REQ-F-026, REQ-F-060, scope=range_start)
+test("manual lead completes and lands in the CRM with a note", async () => {
   const lead = h.lead(ws.eventId);
   const r = await put(lead);
   assert.equal(r.status, 200, r.text);
@@ -30,14 +31,18 @@ test("REQ-F-026 REQ-F-060 manual lead completes and lands in the CRM with a note
   // the CRM sees the derived permission: a booth tick waits for the DOI click
   assert.match(crm.notes[0]!.body, /Marketing email consent: not yet/);
 });
+// @relation(REQ-F-026, REQ-F-060, scope=range_end)
 
-test("REQ-F-012 completion with missing required answers is rejected", async () => {
+// @relation(REQ-F-012, scope=range_start)
+test("completion with missing required answers is rejected", async () => {
   const r = await put({ ...h.lead(ws.eventId), answers: { interest: ["Drives"] } });
   assert.equal(r.status, 422);
   assert.deepEqual(r.json.missing, ["followup"]);
 });
+// @relation(REQ-F-012, scope=range_end)
 
-test("REQ-F-062 re-sending the same lead (client retry) never duplicates", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("re-sending the same lead (client retry) never duplicates", async () => {
   const w = await h.workspace("Idem");
   const lead = h.lead(w.eventId);
   await put(lead, w.deviceKey);
@@ -59,8 +64,10 @@ test("REQ-F-062 re-sending the same lead (client retry) never duplicates", async
     "identical PUTs write no extra audit entries",
   );
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-035 offline card scan: image-only lead is extracted on sync, then pushed", async () => {
+// @relation(REQ-F-035, scope=range_start)
+test("offline card scan: image-only lead is extracted on sync, then pushed", async () => {
   const w = await h.workspace("Card");
   const lead = h.lead(w.eventId, { source: "card", contact: {}, cardImage: PNG });
   assert.equal((await put(lead, w.deviceKey)).status, 200);
@@ -88,9 +95,11 @@ test("REQ-F-035 offline card scan: image-only lead is extracted on sync, then pu
   const log = (await h.call("GET", `/api/leads/${lead.id}/log`, { token: w.deviceKey })).json as any[];
   assert.match(log[0].msg, /backfill extraction via mock/);
 });
+// @relation(REQ-F-035, scope=range_end)
 
-// US-337: a transient 5xx is an outage signal: retried quietly, never a red row
-test("REQ-F-064 US-337 transient CRM errors are retried quietly with backoff, outside the error queue", async () => {
+// @relation(REQ-F-064, US-337, scope=range_start)
+// A transient 5xx is an outage signal: retried quietly, never a red row
+test("transient CRM errors are retried quietly with backoff, outside the error queue", async () => {
   const w = await h.workspace("Retry");
   const crm = h.fakeCrm(w.tenantId);
   crm.failNext = 1;
@@ -108,8 +117,10 @@ test("REQ-F-064 US-337 transient CRM errors are retried quietly with backoff, ou
   assert.ok(!log.some((x) => x.outcome === "error"), "no error row");
   assert.equal(crm.contacts.size, 1);
 });
+// @relation(REQ-F-064, US-337, scope=range_end)
 
-test("REQ-F-064 non-retryable error is terminal; manual retry after fixing works", async () => {
+// @relation(REQ-F-064, scope=range_start)
+test("non-retryable error is terminal; manual retry after fixing works", async () => {
   const w = await h.workspace("Terminal");
   const lead = h.lead(w.eventId, { contact: { firstName: "No", lastName: "Email" } });
   await put(lead, w.deviceKey);
@@ -123,14 +134,18 @@ test("REQ-F-064 non-retryable error is terminal; manual retry after fixing works
   assert.equal(r.status, 200);
   assert.equal(r.json.sync.status, "pending");
 });
+// @relation(REQ-F-064, scope=range_end)
 
-test("REQ-F-066 CSV export contains the lead", async () => {
+// @relation(REQ-F-066, scope=range_start)
+test("CSV export contains the lead", async () => {
   const r = await h.call("GET", "/api/leads.csv", { token: ws.deviceKey });
   assert.equal(r.status, 200);
   assert.match(r.text.split("\n")[1]!, /"Muster"/);
 });
+// @relation(REQ-F-066, scope=range_end)
 
-test("REQ-F-066 CSV export neutralises formula injection", async () => {
+// @relation(REQ-F-066, scope=range_start)
+test("CSV export neutralises formula injection", async () => {
   const w = await h.workspace("Csv");
   await put(
     h.lead(w.eventId, { contact: { firstName: "=HYPERLINK(1)", lastName: "X", email: "x@y.de" } }),
@@ -139,6 +154,7 @@ test("REQ-F-066 CSV export neutralises formula injection", async () => {
   const r = await h.call("GET", "/api/leads.csv", { token: w.deviceKey });
   assert.match(r.text, /"'=HYPERLINK\(1\)"/);
 });
+// @relation(REQ-F-066, scope=range_end)
 
 test("capture app boot: /api/config returns the event and the capture label", async () => {
   const r = await h.call("GET", "/api/config", { token: ws.deviceKey });

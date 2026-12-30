@@ -1,4 +1,5 @@
-// US-114/AC1: every dry-run problem of a CRM mapping gets a fix in words (message keys
+// @relation(US-114-AC1, scope=file)
+// Every dry-run problem of a CRM mapping gets a fix in words (message keys
 // "map.fix.*"), and a one-click fix where one exists (picklist value -> the closest allowed value).
 // Input is the dry-run issue of @leadfair/connector-sdk; this module only words it.
 

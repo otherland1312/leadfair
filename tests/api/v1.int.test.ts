@@ -1,4 +1,5 @@
-// Public REST API /v1 (SPEC-17, REQ-F-080, REQ-NF-043, REQ-NF-075): contract shape, auth
+// @relation(REQ-F-080, REQ-NF-043, REQ-NF-075, scope=file)
+// Public REST API /v1 (SPEC-17): contract shape, auth
 // (API keys, OAuth 2.1 client credentials, user tokens), leads (cursor pagination, filters, ETag /
 // If-Match, Idempotency-Key, complement semantics), consent, CRM sync state, exports, problem+json,
 // rate limits.
@@ -48,7 +49,8 @@ before(async () => {
 });
 after(() => h?.stop());
 
-describe("TST-040 REQ-F-080 OpenAPI 3.1 contract", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("OpenAPI 3.1 contract", () => {
   test("served at /v1/openapi.json, generated from the domain schemas; every /v1 route is an operation and vice versa", async () => {
     const r = await v1("GET", "/v1/openapi.json");
     assert.equal(r.status, 200);
@@ -140,8 +142,10 @@ describe("TST-040 REQ-F-080 OpenAPI 3.1 contract", () => {
     );
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-describe("TST-040 REQ-F-080 leads", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("leads", () => {
   test("create needs an Idempotency-Key; a retry replays, another body with the same key is refused", async () => {
     const body = leadBody(A.eventId);
     const missing = await v1("POST", "/v1/leads", { token: A.deviceKey, body });
@@ -460,8 +464,10 @@ describe("TST-040 REQ-F-080 leads", () => {
     assert.equal((await v1("GET", "/v1/leads?cursor=garbage", { token: ws.deviceKey })).json.code, "invalid_cursor");
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-describe("TST-040 REQ-F-080 events and questionnaires", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("events and questionnaires", () => {
   test("list, get and create events; questionnaires of visible events", async () => {
     const created = await v1("POST", "/v1/events", {
       token: A.ownerToken,
@@ -504,8 +510,10 @@ describe("TST-040 REQ-F-080 events and questionnaires", () => {
     assert.ok(list.json.data.some((x: any) => x.id === created.json.questionnaireId));
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-describe("TST-040 REQ-F-080 exports", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("exports", () => {
   test("asynchronous export: queued, ready, downloadable for its requester; other tenants and principals 404", async () => {
     const c = await v1("POST", "/v1/leads", {
       token: A.deviceKey,
@@ -566,8 +574,10 @@ describe("TST-040 REQ-F-080 exports", () => {
     );
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-describe("TST-040 REQ-F-080 OAuth 2.1 client credentials", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("OAuth 2.1 client credentials", () => {
   const form = (o: Record<string, string>) => new URLSearchParams(o).toString();
   const token = (body: string, headers: Record<string, string> = {}) =>
     h.app.request("/v1/oauth/token", {
@@ -651,8 +661,10 @@ describe("TST-040 REQ-F-080 OAuth 2.1 client credentials", () => {
     assert.deepEqual(meta.json.grant_types_supported, ["client_credentials"]);
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-describe("REQ-NF-075 rate limits per key", () => {
+// @relation(REQ-NF-075, scope=range_start)
+describe("rate limits per key", () => {
   test("token bucket per key: 429 with Retry-After and RateLimit headers; other keys unaffected", async () => {
     let now = 1_000_000;
     const small = await harness({
@@ -694,3 +706,4 @@ describe("REQ-NF-075 rate limits per key", () => {
     }
   });
 });
+// @relation(REQ-NF-075, scope=range_end)

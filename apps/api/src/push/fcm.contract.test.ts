@@ -1,4 +1,5 @@
-// US-249/AC2 + AC4: the FCM HTTP v1 provider against recorded API fixtures (fixtures/fcm/*.json): request shape
+// @relation(US-249, scope=file)
+// The FCM HTTP v1 provider against recorded API fixtures (fixtures/fcm/*.json): request shape
 // (OAuth2 JWT-bearer grant, messages:send body, collapse key / tag, TTL, data keys only) and the result mapping.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -61,38 +62,47 @@ function harness(responses: { status: number; headers: Record<string, string>; b
   return { p, sends, grants };
 }
 
-for (const fx of fixtures) {
-  const tag = fx.expect.status === "sent" ? "US-249/AC2" : "US-249/AC4";
-  test(`${tag} FCM v1 fixture ${fx.name}: request shape and result ${fx.expect.status}`, async () => {
-    const { p, sends, grants } = harness(fx.responses);
-    const res = await p.send(msg);
-    assert.deepEqual(res, fx.expect);
-    assert.equal(sends.length, fx.responses.length);
-    assert.equal(grants.length, fx.tokenRequests);
-    for (const [i, s] of sends.entries()) {
-      assert.equal(new URL(s.url).pathname, fx.request.path);
-      assert.equal(s.init.method, fx.request.method);
-      const h = s.init.headers as Record<string, string>;
-      subset(h, fx.request.headers);
-      assert.equal(h.authorization, `Bearer ya29.test-${i + 1}`, "a 401 drops the cached access token");
-      const body = JSON.parse(String(s.init.body));
-      subset(body, fx.request.body);
-      // a data-only message: the pointer keys plus what expo-notifications builds the notification from
-      assert.deepEqual(
-        body.message.data,
-        { ...msg.data, title: msg.title, message: msg.body, tag: msg.collapseKey, channelId: "signals" },
-        "only the given data keys",
-      );
-      assert.equal(body.message.notification, undefined, "no FCM notification block (no click_action to match)");
-      assert.equal(body.message.android.notification, undefined);
-      assert.equal(body.apns, undefined);
-    }
-    const text = JSON.stringify(res);
-    assert.ok(!text.includes(msg.token), "no token in the result");
-  });
-}
+/** One recorded fixture: the request the provider sends and the result it reads from the answer. */
+const fixtureTest = (fx: (typeof fixtures)[number]) => async () => {
+  const { p, sends, grants } = harness(fx.responses);
+  const res = await p.send(msg);
+  assert.deepEqual(res, fx.expect);
+  assert.equal(sends.length, fx.responses.length);
+  assert.equal(grants.length, fx.tokenRequests);
+  for (const [i, s] of sends.entries()) {
+    assert.equal(new URL(s.url).pathname, fx.request.path);
+    assert.equal(s.init.method, fx.request.method);
+    const h = s.init.headers as Record<string, string>;
+    subset(h, fx.request.headers);
+    assert.equal(h.authorization, `Bearer ya29.test-${i + 1}`, "a 401 drops the cached access token");
+    const body = JSON.parse(String(s.init.body));
+    subset(body, fx.request.body);
+    // a data-only message: the pointer keys plus what expo-notifications builds the notification from
+    assert.deepEqual(
+      body.message.data,
+      { ...msg.data, title: msg.title, message: msg.body, tag: msg.collapseKey, channelId: "signals" },
+      "only the given data keys",
+    );
+    assert.equal(body.message.notification, undefined, "no FCM notification block (no click_action to match)");
+    assert.equal(body.message.android.notification, undefined);
+    assert.equal(body.apns, undefined);
+  }
+  const text = JSON.stringify(res);
+  assert.ok(!text.includes(msg.token), "no token in the result");
+};
 
-test("US-249/AC2 FCM v1 auth: JWT-bearer grant signed RS256 by the service account, scope firebase.messaging; token cached", async () => {
+// @relation(US-249-AC2, scope=range_start)
+for (const fx of fixtures.filter((f) => f.expect.status === "sent"))
+  test(`FCM v1 fixture ${fx.name}: request shape and result sent`, fixtureTest(fx));
+// @relation(US-249-AC2, scope=range_end)
+
+// @relation(US-249-AC4, scope=range_start)
+for (const fx of fixtures.filter((f) => f.expect.status !== "sent"))
+  test(`FCM v1 fixture ${fx.name}: request shape and error result ${fx.expect.status}`, fixtureTest(fx));
+// @relation(US-249-AC4, scope=range_end)
+
+// @relation(US-249-AC2, scope=range_start)
+test("FCM v1 auth: JWT-bearer grant signed RS256 by the service account, scope firebase.messaging; token cached", async () => {
   const ok = { status: 200, headers: {}, body: { name: "projects/leadfair-test/messages/1" } };
   const { p, grants } = harness([ok, ok]);
   await p.send(msg);
@@ -112,8 +122,10 @@ test("US-249/AC2 FCM v1 auth: JWT-bearer grant signed RS256 by the service accou
   });
   assert.ok(createVerify("RSA-SHA256").update(`${h}.${c}`).verify(publicKey, Buffer.from(s!, "base64url")));
 });
+// @relation(US-249-AC2, scope=range_end)
 
-test("US-249/AC4 FCM v1: a network error is a retry; a failing token endpoint retries (5xx) or fails (4xx)", async () => {
+// @relation(US-249-AC4, scope=range_start)
+test("FCM v1: a network error is a retry; a failing token endpoint retries (5xx) or fails (4xx)", async () => {
   const net = new FcmProvider({
     projectId: "x",
     serviceAccount: { client_email: "a@b", private_key: pem },
@@ -136,8 +148,10 @@ test("US-249/AC4 FCM v1: a network error is a retry; a failing token endpoint re
   });
   assert.deepEqual(await auth4.send(msg), { status: "failed", error: "fcm_auth_http_400" });
 });
+// @relation(US-249-AC4, scope=range_end)
 
-test("US-249/AC6 FCM v1: the category and the per-kind channel travel as data for the phone-built notification; a pointer key cannot shadow them", async () => {
+// @relation(US-249-AC6, scope=range_start)
+test("FCM v1: the category and the per-kind channel travel as data for the phone-built notification; a pointer key cannot shadow them", async () => {
   const { p, sends } = harness([{ status: 200, headers: {}, body: { name: "n" } }]);
   await p.send({ ...msg, category: "help", channelId: "help", data: { ...msg.data, title: "spoof", categoryId: "x" } });
   const d = JSON.parse(String(sends[0]!.init.body)).message.data;
@@ -147,8 +161,10 @@ test("US-249/AC6 FCM v1: the category and the per-kind channel travel as data fo
   );
   assert.equal(JSON.parse(String(sends[0]!.init.body)).message.android.priority, "HIGH");
 });
+// @relation(US-249-AC6, scope=range_end)
 
-test("US-249/AC4 FCM v1: a send without an answer within the timeout is a retry", async () => {
+// @relation(US-249-AC4, scope=range_start)
+test("FCM v1: a send without an answer within the timeout is a retry", async () => {
   const hang = new FcmProvider({
     projectId: "x",
     serviceAccount: { client_email: "a@b", private_key: pem },
@@ -162,3 +178,4 @@ test("US-249/AC4 FCM v1: a send without an answer within the timeout is a retry"
   });
   assert.deepEqual(await hang.send(msg), { status: "retry", error: "network" });
 });
+// @relation(US-249-AC4, scope=range_end)

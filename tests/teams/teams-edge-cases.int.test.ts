@@ -132,8 +132,10 @@ const handover = async (ws: Ws, company = "Hand AG") =>
     actorLabel: "Lisa",
   });
 
-describe("US-261 delivery state machine", () => {
-  test("US-261/AC6 the evening summary fires for a summary time at or after 18:00 (the default) and still finds its day after midnight", async () => {
+// @relation(US-261, scope=range_start)
+describe("delivery state machine", () => {
+  // @relation(US-261-AC6, scope=range_start)
+  test("the evening summary fires for a summary time at or after 18:00 (the default) and still finds its day after midnight", async () => {
     const ws = await h.workspace("TmsEve");
     assert.equal(
       (
@@ -185,8 +187,10 @@ describe("US-261 delivery state machine", () => {
     // once per channel, event and day
     assert.equal((await tickAt("2026-12-01T23:25:00Z")).digests, 0);
   });
+  // @relation(US-261-AC6, scope=range_end)
 
-  test("US-261/AC7 a dead letter does not stall the cards queued behind it", async () => {
+  // @relation(US-261-AC7, scope=range_start)
+  test("a dead letter does not stall the cards queued behind it", async () => {
     const ws = await h.workspace("TmsDl");
     const f = await addChannel(ws);
     await pause(ws, f.channelId);
@@ -205,8 +209,10 @@ describe("US-261 delivery state machine", () => {
       ["dead", "sent", "sent"],
     );
   });
+  // @relation(US-261-AC7, scope=range_end)
 
-  test("US-261/AC7 a 429 holds the whole channel for Retry-After (new signals and the test card wait); failed test cards have a cooldown", async () => {
+  // @relation(US-261-AC7, scope=range_start)
+  test("a 429 holds the whole channel for Retry-After (new signals and the test card wait); failed test cards have a cooldown", async () => {
     const ws = await h.workspace("TmsThr");
     const f = await addChannel(ws);
     wf.script(f.id, { status: 429, headers: { "retry-after": "2" } });
@@ -239,8 +245,10 @@ describe("US-261 delivery state machine", () => {
       "after the cooldown",
     );
   });
+  // @relation(US-261-AC7, scope=range_end)
 
-  test("US-261/AC8 a signal on a paused channel reports 'teams_paused', not 'sent'; the card still waits", async () => {
+  // @relation(US-261-AC8, scope=range_start)
+  test("a signal on a paused channel reports 'teams_paused', not 'sent'; the card still waits", async () => {
     const ws = await h.workspace("TmsPsd");
     const f = await addChannel(ws);
     await pause(ws, f.channelId);
@@ -269,8 +277,10 @@ describe("US-261 delivery state machine", () => {
     const r2 = await svc.queueSignal(sig(randomUUID()));
     assert.equal(r2.status, "sent");
   });
+  // @relation(US-261-AC8, scope=range_end)
 
-  test("US-261/AC8 a failed warning mail is retried for the missing recipients only; the mail leads with the channel language and names the flow owner, waiting cards and the expiry", async () => {
+  // @relation(US-261-AC8, scope=range_start)
+  test("a failed warning mail is retried for the missing recipients only; the mail leads with the channel language and names the flow owner, waiting cards and the expiry", async () => {
     const ws = await h.workspace("TmsWm");
     const admin = `admin-${randomUUID().slice(0, 4)}@tmswm.test`;
     await member(ws, admin, "admin");
@@ -315,8 +325,10 @@ describe("US-261 delivery state machine", () => {
     assert.match(text, /6 Stunden/);
     assert.match(sent[0]!.subject, /pausiert/);
   });
+  // @relation(US-261-AC8, scope=range_end)
 
-  test("US-261/AC7 cards waiting on a channel that stays paused expire and are counted; old finished posts are deleted", async () => {
+  // @relation(US-261-AC7, scope=range_start)
+  test("cards waiting on a channel that stays paused expire and are counted; old finished posts are deleted", async () => {
     const ws = await h.workspace("TmsRet");
     const f = await addChannel(ws);
     await pause(ws, f.channelId);
@@ -339,8 +351,10 @@ describe("US-261 delivery state machine", () => {
     );
     assert.equal((await chan(ws, f.channelId)).dropped, 1, "the console says how many were dropped");
   });
+  // @relation(US-261-AC7, scope=range_end)
 
-  test("US-261/AC5 members whose access ended are not named or @mentioned", async () => {
+  // @relation(US-261-AC5, scope=range_start)
+  test("members whose access ended are not named or @mentioned", async () => {
     const ws = await h.workspace("TmsExm");
     const f = await addChannel(ws, { cardTypes: ["key_account", "handover"] });
     const owner = await member(ws, `jw-${randomUUID().slice(0, 4)}@tmsexm.test`, "event_manager", "Jonas Weber");
@@ -374,10 +388,14 @@ describe("US-261 delivery state machine", () => {
       assert.equal(cardOf(p).msteams.entities, undefined);
     }
   });
+  // @relation(US-261-AC5, scope=range_end)
 });
+// @relation(US-261, scope=range_end)
 
-describe("US-261 channel settings and console data", () => {
-  test("US-261/AC3 'Hide who captured' (default off) leaves the capturer out of the cards", async () => {
+// @relation(US-261, scope=range_start)
+describe("channel settings and console data", () => {
+  // @relation(US-261-AC3, scope=range_start)
+  test("'Hide who captured' (default off) leaves the capturer out of the cards", async () => {
     const ws = await h.workspace("TmsHid");
     const f = await addChannel(ws, { cardTypes: ["key_account"] });
     assert.equal(f.json.hideCapturedBy, false, "default off");
@@ -413,8 +431,10 @@ describe("US-261 channel settings and console data", () => {
     ).json;
     assert.ok(audit.some((a: any) => a.action === "teams.channel_updated"));
   });
+  // @relation(US-261-AC3, scope=range_end)
 
-  test("US-261/AC9 the flow owner is recorded and shown; the channel says when that person has left the workspace", async () => {
+  // @relation(US-261-AC9, scope=range_start)
+  test("the flow owner is recorded and shown; the channel says when that person has left the workspace", async () => {
     const ws = await h.workspace("TmsOwn");
     const sara = `sara-${randomUUID().slice(0, 4)}@tmsown.test`;
     const uid = await member(ws, sara, "admin", "Sara Yilmaz");
@@ -433,8 +453,10 @@ describe("US-261 channel settings and console data", () => {
     });
     assert.deepEqual([p.json.flowOwner, p.json.flowOwnerLeft], ["vertrieb-messe@tmsown.test", false]);
   });
+  // @relation(US-261-AC9, scope=range_end)
 
-  test("US-261/AC9 after a test card the admin confirms 'I see it in Teams': 'Delivered to Microsoft' vs 'Confirmed visible'; reset when the URL changes or the channel breaks; 'no highlight' switches mentions off", async () => {
+  // @relation(US-261-AC9, scope=range_start)
+  test("after a test card the admin confirms 'I see it in Teams': 'Delivered to Microsoft' vs 'Confirmed visible'; reset when the URL changes or the channel breaks; 'no highlight' switches mentions off", async () => {
     const ws = await h.workspace("TmsCnf");
     const f = await addChannel(ws, { cardTypes: ["key_account"] });
     assert.equal(f.json.confirmedAt, null);
@@ -482,8 +504,10 @@ describe("US-261 channel settings and console data", () => {
     ).json;
     assert.ok(audit.some((a: any) => a.action === "teams.channel_confirmed"));
   });
+  // @relation(US-261-AC9, scope=range_end)
 
-  test("US-261/AC4 help and key-account cards carry a 'Chat with …' button to the colleague's Teams address and the help time", async () => {
+  // @relation(US-261-AC4, scope=range_start)
+  test("help and key-account cards carry a 'Chat with …' button to the colleague's Teams address and the help time", async () => {
     const ws = await h.workspace("TmsBtn");
     assert.equal(
       (
@@ -544,10 +568,14 @@ describe("US-261 channel settings and console data", () => {
     );
     assert.match(cardText(wf.cards(f.id)[0]!), /oder Mia anrufen\./);
   });
+  // @relation(US-261-AC4, scope=range_end)
 });
+// @relation(US-261, scope=range_end)
 
-describe("US-248 Teams addresses", () => {
-  test("US-248/AC4 a member sets their own address only to their sign-in e-mail or within a sign-in domain of the workspace, unique among members; admins set any; every change audited", async () => {
+// @relation(US-248, scope=range_start)
+describe("Teams addresses", () => {
+  // @relation(US-248-AC4, scope=range_start)
+  test("a member sets their own address only to their sign-in e-mail or within a sign-in domain of the workspace, unique among members; admins set any; every change audited", async () => {
     const ws = await h.workspace("TmsSelf");
     const a = `anna-${randomUUID().slice(0, 4)}@tmsself.test`;
     const b = `ben-${randomUUID().slice(0, 4)}@tmsself.test`;
@@ -574,8 +602,10 @@ describe("US-248 Teams addresses", () => {
     ).json.filter((x: any) => x.action === "member.teams_address_set");
     assert.equal(audit.length, 4, "every change audited (refusals change nothing)");
   });
+  // @relation(US-248-AC4, scope=range_end)
 
-  test("US-248/AC4 'Replace domain for all defaults': members on the sign-in default get the same name in the Teams domain; set addresses stay", async () => {
+  // @relation(US-248-AC4, scope=range_start)
+  test("'Replace domain for all defaults': members on the sign-in default get the same name in the Teams domain; set addresses stay", async () => {
     const ws = await h.workspace("TmsDom");
     const a = `anna-${randomUUID().slice(0, 4)}@tmsdom.test`;
     const b = `ben-${randomUUID().slice(0, 4)}@tmsdom.test`;
@@ -617,4 +647,6 @@ describe("US-248 Teams addresses", () => {
     const audit = (await h.call("GET", `/api/audit?entity=membership&entityId=${ua}`, { token: ws.ownerToken })).json;
     assert.ok(audit.some((x: any) => x.action === "member.teams_address_set"));
   });
+  // @relation(US-248-AC4, scope=range_end)
 });
+// @relation(US-248, scope=range_end)

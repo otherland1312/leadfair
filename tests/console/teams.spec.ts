@@ -1,6 +1,7 @@
-// Console E2E: Teams channel setup with the guide and a test card (US-261/AC1), the channel list with
-// state, reason and fix, last post and card types (US-261/AC9), and Teams addresses on the team page and the profile
-// (US-248/AC4). The flow is the mock Workflows server (tests/teams/mock-workflows.ts) on loopback; no Microsoft call.
+// @relation(US-261-AC1, US-261-AC9, US-248-AC4, scope=file)
+// Console E2E: Teams channel setup with the guide and a test card, the channel list with
+// state, reason and fix, last post and card types, and Teams addresses on the team page and the profile
+// . The flow is the mock Workflows server (tests/teams/mock-workflows.ts) on loopback; no Microsoft call.
 import { expect, test } from "@playwright/test";
 import { axe, call, signIn, uid, workspace, login } from "./helpers.ts";
 import { MockWorkflows } from "../teams/mock-workflows.ts";
@@ -13,7 +14,8 @@ test.afterAll(async () => {
   await wf?.stop();
 });
 
-test("US-261/AC1 US-261/AC9 the event manager sets up a Teams channel with the guide, sends a test card, and the list shows state, reason and fix, last post and card types", async ({
+// @relation(US-261-AC1, US-261-AC9, scope=range_start)
+test("the event manager sets up a Teams channel with the guide, sends a test card, and the list shows state, reason and fix, last post and card types", async ({
   page,
   request,
 }) => {
@@ -126,8 +128,10 @@ test("US-261/AC1 US-261/AC9 the event manager sets up a Teams channel with the g
   await page.getByTestId("teams-delete-confirm").getByRole("button", { name: "Remove channel" }).click();
   await expect(page.getByText("No Teams channel yet")).toBeVisible();
 });
+// @relation(US-261-AC1, US-261-AC9, scope=range_end)
 
-test("US-248/AC4 each member's Teams address: the sign-in e-mail by default; an admin corrects it on the team page, the member sets their own on the profile; validated; audited", async ({
+// @relation(US-248-AC4, scope=range_start)
+test("each member's Teams address: the sign-in e-mail by default; an admin corrects it on the team page, the member sets their own on the profile; validated; audited", async ({
   page,
   request,
 }) => {
@@ -190,3 +194,4 @@ test("US-248/AC4 each member's Teams address: the sign-in e-mail by default; an 
     [a.json.userId, (await call(request, "GET", "/api/teams/address/me", { token: ws.token })).json.userId].sort(),
   );
 });
+// @relation(US-248-AC4, scope=range_end)

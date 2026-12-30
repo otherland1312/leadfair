@@ -1,11 +1,10 @@
-# US-211 scan now, qualify later + US-303 quiet slots: three badge captures in a row (no questions); the list
+# @relation(US-211, US-303, US-211-AC1, US-303-AC1, scope=file)
+# Scan now, qualify later + quiet slots: three badge captures in a row (no questions); the list
 # groups them under "Needs you (n)" with "needs n answers"; "Today, unfinished" lists them newest first and
 # opens each at its first missing step (the questions); the Leads tab carries the count.
 appId: app.leadfair.capture
-name: "US-211/AC1 US-303/AC1 unfinished sheet newest first, opening at the missing question; Needs you on top"
+name: "unfinished sheet newest first, opening at the missing question; Needs you on top"
 tags:
-  - US-211/AC1
-  - US-303/AC1
   - e2e-device
 ---
 - runFlow: _list.yaml

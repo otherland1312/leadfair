@@ -1,4 +1,5 @@
-// What a consent tap stores (US-230 AC2, US-117 AC2, US-231 AC2/AC3). Every patch is built from the text
+// @relation(US-230-AC2, US-117-AC2, US-231-AC2, US-231-AC3, scope=file)
+// What a consent tap stores. Every patch is built from the text
 // object the screen showed at the moment of the tap (never from a language state captured in a closure:
 // an earlier bug stored `en` while DE was shown). The recorder is not a device field: the server
 // takes the authenticated uploader. Platform-free, unit-tested.

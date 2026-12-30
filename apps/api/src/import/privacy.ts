@@ -1,8 +1,10 @@
-// Organiser import personal-data inventory (SPEC-24, REQ-F-102), merged into apps/api/src/privacy/pii.ts by one
+// @relation(REQ-F-102, scope=range_start)
+// Organiser import personal-data inventory (SPEC-24), merged into apps/api/src/privacy/pii.ts by one
 // spread. Erasure runs in the database (migration 0771, trigger lead_wp7a_import_erase): erasing a
 // conversation deletes the import rows that point to it or hold its e-mail / full name, and the parts
 // of uploads of its event still in progress. Everything else is purged with its job after 30 days.
 type Entry = { class: "subject" | "pseudonymous" | "staff" | "none"; how: string };
+// @relation(REQ-F-102, scope=range_end)
 
 export const IMPORT_PII_PLAN: Record<string, Entry> = {
   import_row: {

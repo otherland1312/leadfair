@@ -1,3 +1,4 @@
+// @relation(REQ-F-091, REQ-F-092, scope=file)
 // Stripe contract (ARCHITECTURE §8 billing exit evidence, SPEC-22 test hook "contract test with the Stripe
 // test mode"). Every call the billing module makes, checked against Stripe's API definition:
 //   STRIPE_CONTRACT_MODE=replay (default, no network): requests must equal the recorded ones, the
@@ -6,7 +7,7 @@
 //                         request against Stripe's OpenAPI spec) and rewrite the fixture
 //   STRIPE_CONTRACT_MODE=live: against api.stripe.com with STRIPE_SECRET_KEY=sk_test_... (pending:
 //                         no test-mode key exists yet, so these cases are skipped and reported)
-// REQ-F-091 (checkout -> pass), REQ-F-092 (seat pool subscription).
+// checkout -> pass, seat pool subscription.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";

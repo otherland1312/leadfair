@@ -1,9 +1,9 @@
+# @relation(US-122-AC7, scope=file)
 # An unknown deep link shows "This link is not valid" with a way back, never
 # expo-router's "Unmatched route"; a sign-in link with a broken token lands there too.
 appId: app.leadfair.capture
-name: "US-122/AC7 an unknown deep link shows a friendly 'This link is not valid' with a way back"
+name: "an unknown deep link shows a friendly 'This link is not valid' with a way back"
 tags:
-  - US-122/AC7
   - e2e-device
 ---
 - launchApp:

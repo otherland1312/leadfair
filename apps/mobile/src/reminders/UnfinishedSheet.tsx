@@ -1,4 +1,5 @@
-// "Today, unfinished" (US-211 AC1): today's conversations that are not completed, newest first,
+// @relation(US-211-AC1, scope=file)
+// "Today, unfinished": today's conversations that are not completed, newest first,
 // each opening at its first missing step. Opened from the list's unfinished button, the verdict's "Show",
 // a reminder, and `/(tabs)?unfinished=1` (the camera's stack/Done).
 import { ScrollView, Text, View, useWindowDimensions } from "react-native";

@@ -1,4 +1,5 @@
-// Console setup routes (US-116, US-117/AC3, US-118, US-114/AC1). Registered from
+// @relation(US-116, US-117-AC3, US-118, US-114-AC1, scope=file)
+// Console setup routes. Registered from
 // routes.ts (registerSetupRoutes) with the app's own helpers.
 //   GET  /api/events/:id/badge-setup             chosen source, camera default, provider (no secret), DPO kind
 //   POST /api/events/:id/badge-setup/test        decode a sample badge {payload}: vCard/MeCard values, pretix
@@ -8,7 +9,7 @@
 //                                                the token goes to the encrypted secret store, never back out
 //   GET  /api/events/:id/setup/checklist         blocking items before the fair (+ queues the one notice e-mail)
 //   GET  /api/events/:id/setup/test-lead         the wizard test lead: in the CRM (with a link) / stored / reason
-//   POST /api/integrations/:id/mappings/:version/check   dry-run issues with a fix in words (US-114/AC1)
+//   POST /api/integrations/:id/mappings/:version/check   dry-run issues with a fix in words
 //   POST /api/integrations/:id/mappings/:version/fix     apply a one-click fix -> a new draft version
 import { createHash } from "node:crypto";
 import { z } from "zod";
@@ -213,8 +214,10 @@ export function registerSetupRoutes(
   app.put("/api/events/:id/badge-setup", async (c) => {
     const { p, ev } = await managed(c);
     const b = await body(c, BadgeSetupBody);
-    // ID only: nobody should scan ID-only badges all day; the phones start in card mode (US-116/AC2)
+    // @relation(US-116-AC2, scope=range_start)
+    // ID only: nobody should scan ID-only badges all day; the phones start in card mode
     const camera = b.cameraDefault ?? (b.kind === "id_only" || b.kind === "none" ? "card" : "badge");
+    // @relation(US-116-AC2, scope=range_end)
     const sample = b.sample ? sanitizeFields(b.sample) : null;
     await db.command(ctxOf(c, p), async (tx) => {
       await tx.q(
@@ -272,8 +275,10 @@ export function registerSetupRoutes(
         patterns: cfg.patterns.length,
         via: "badge_setup",
       });
-      // scans that waited for a provider (or failed) are looked up now: no rescan (REQ-F-023)
+      // @relation(REQ-F-023, scope=range_start)
+      // scans that waited for a provider (or failed) are looked up now: no rescan
       return requeueEvent(jobs, tx, ev.id);
+      // @relation(REQ-F-023, scope=range_end)
     });
     return c.json({ eventId: ev.id, provider: "pretix", requeued });
   });
@@ -342,7 +347,8 @@ export function registerSetupRoutes(
     });
   });
 
-  // ---------- US-114/AC1: dry-run problems with a fix in words, one-click picklist fix ----------
+  // @relation(US-114-AC1, scope=range_start)
+  // ----------: dry-run problems with a fix in words, one-click picklist fix ----------
   // The dry-run itself lives in crm/routes.ts; this asks it through the app (same authentication,
   // same policy) and words every issue.
   const internal = async (c: Ctx, method: string, path: string, payload?: unknown) => {
@@ -361,6 +367,7 @@ export function registerSetupRoutes(
       fail(res.status as 400, json?.error ?? "crm request failed", json && typeof json === "object" ? json : {});
     return json;
   };
+  // @relation(US-114-AC1, scope=range_end)
 
   const integrationKind = async (c: Ctx) => {
     const p = need(c, "integration.manage");
@@ -468,7 +475,8 @@ export function registerSetupRoutes(
   });
 }
 
-/** Deep link to the CRM record (US-118/AC1). */
+// @relation(US-118-AC1, scope=range_start)
+/** Deep link to the CRM record. */
 export function recordUrl(
   integ: { kind: string; account_id: string | null; instance_url: string | null },
   object: string | null,
@@ -491,6 +499,7 @@ export function recordUrl(
   }
   return null;
 }
+// @relation(US-118-AC1, scope=range_end)
 
 /** The CRM's reason in plain words: no stack traces, no JSON. */
 export function plainReason(reason: string | null | undefined): string | null {

@@ -1,10 +1,10 @@
-# US-211/AC1 from the camera: after three badge captures, "Done" shows today's
+# @relation(US-211-AC1, scope=file)
+# From the camera: after three badge captures, "Done" shows today's
 # unfinished conversations, newest first, docked above the tab bar (the tab bar stays visible and usable);
 # each row opens at its first missing step.
 appId: app.leadfair.capture
-name: "US-211/AC1 camera Done: today's unfinished conversations newest first above the tab bar, opening at the missing step"
+name: "camera Done: today's unfinished conversations newest first above the tab bar, opening at the missing step"
 tags:
-  - US-211/AC1
   - e2e-device
 ---
 - runFlow: _list.yaml

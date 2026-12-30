@@ -5,7 +5,8 @@ import { demoEvent } from "../helpers/harness.ts";
 
 type Ws = Awaited<ReturnType<Harness["workspace"]>>;
 
-/** an event whose "followup" question is the intention question (US-112) */
+// @relation(US-112, scope=range_start)
+/** an event whose "followup" question is the intention question */
 export async function intentionEvent(h: Harness, ws: Ws, slug = `intent-${randomUUID().slice(0, 6)}`) {
   const questionnaire = {
     ...demoEvent.questionnaire,
@@ -18,6 +19,7 @@ export async function intentionEvent(h: Harness, ws: Ws, slug = `intent-${random
   if (r.status !== 201) throw new Error(`event ${r.status} ${r.text}`);
   return r.json.id as string;
 }
+// @relation(US-112, scope=range_end)
 
 /**
  * A conversation: uploaded as a draft, rated (and typed) like the phone does, note entries added, then
@@ -73,8 +75,9 @@ export async function addNote(h: Harness, ws: Ws, leadId: string, body: string, 
   return id;
 }
 
+// @relation(US-210a-AC5, scope=range_start)
 /** the CRM worker may write the same entry (remote ids) at that moment; a deadlock is retried like the sync route does
- * (seen as "deadlock detected" in US-210a/AC5) */
+ * (seen as "deadlock detected") */
 async function retryDeadlock<T>(fn: () => Promise<T>): Promise<T> {
   for (let i = 0; ; i++) {
     try {
@@ -85,6 +88,7 @@ async function retryDeadlock<T>(fn: () => Promise<T>): Promise<T> {
     }
   }
 }
+// @relation(US-210a-AC5, scope=range_end)
 export const editNote = (h: Harness, ws: Ws, id: string, body: string) =>
   retryDeadlock(() =>
     h.db.command({ tenantId: ws.tenantId, actor: { type: "system", id: "test" } }, (tx) =>

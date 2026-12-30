@@ -49,7 +49,8 @@ export function registerPrivacyRoutes(app: App, d: PrivacyDeps, h: RouteHelpers)
   const hashKey = (tenantId: string) => tenantHashKey(d.hashSecret, tenantId);
   registerWorksCouncilRoutes(app, d, h);
 
-  // ---------- US-117: the texts the phone shows (single source; device sync uses the same view) ----------
+  // @relation(US-117, scope=range_start)
+  // ----------: the texts the phone shows (single source; device sync uses the same view) ----------
   // One entry per purpose x language: the newest published version that is valid now, else the
   // built-in default (textVersionId null). The device stores textVersionId with the consent; the
   // server takes the record's language from that version (migration 0720).
@@ -83,8 +84,10 @@ export function registerPrivacyRoutes(app: App, d: PrivacyDeps, h: RouteHelpers)
     c.header("cache-control", "no-store");
     return c.json({ texts });
   });
+  // @relation(US-117, scope=range_end)
 
-  // ---------- consent notices (REQ-F-100: text version + language) ----------
+  // @relation(REQ-F-100, scope=range_start)
+  // ---------- consent notices (text version + language) ----------
   app.get("/api/consent-notices", async (c) => {
     const p = need(c, "event.read");
     const all = c.req.query("history") === "1";
@@ -135,6 +138,7 @@ export function registerPrivacyRoutes(app: App, d: PrivacyDeps, h: RouteHelpers)
         : {}),
     });
   });
+  // @relation(REQ-F-100, scope=range_end)
 
   app.post("/api/consent-notices", async (c) => {
     const p = need(c, "privacy.manage");
@@ -166,7 +170,8 @@ export function registerPrivacyRoutes(app: App, d: PrivacyDeps, h: RouteHelpers)
     return c.json({ id: r.id, ...b, validFrom: r.valid_from }, 201);
   });
 
-  // ---------- retention (REQ-F-103) ----------
+  // @relation(REQ-F-103, scope=range_start)
+  // ---------- retention ----------
   app.get("/api/privacy/retention", async (c) => {
     const p = need(c, "privacy.manage");
     const pol = await policyOf(db, p.tenantId);
@@ -178,6 +183,7 @@ export function registerPrivacyRoutes(app: App, d: PrivacyDeps, h: RouteHelpers)
       coolOffDays: RETENTION_COOL_OFF_DAYS,
     });
   });
+  // @relation(REQ-F-103, scope=range_end)
 
   // an extension applies at once; a shortening (more or earlier deletion) is scheduled and takes
   // effect after the cool-off (every owner sees it in the console and the audit log meanwhile)
@@ -217,17 +223,19 @@ export function registerPrivacyRoutes(app: App, d: PrivacyDeps, h: RouteHelpers)
     return c.json(r);
   });
 
-  // ---------- data subjects (REQ-F-102) ----------
+  // @relation(REQ-F-102, scope=range_start)
+  // ---------- data subjects ----------
   app.post("/api/privacy/subjects/search", async (c) => {
     const p = need(c, "privacy.manage");
     const l = await body(c, Lookup);
     const found = await db.read(p.tenantId, (q) => findLeads(q, p.tenantId, l));
-    // the search itself is a data-subject action: audited without the lookup value
+    // The search itself is a data-subject action: audited without the lookup value
     await db.command(ctxOf(c, p), (tx) =>
       tx.audit("privacy.subject_searched", "tenant", p.tenantId, { by: Object.keys(l)[0], matches: found.length }),
     );
     return c.json({ matches: found });
   });
+  // @relation(REQ-F-102, scope=range_end)
 
   app.post("/api/privacy/dsar", async (c) => {
     const p = need(c, "privacy.manage");
@@ -444,8 +452,10 @@ export const DsarBody = z
   .object({
     kind: z.enum(["access", "erasure"]),
     leadIds: z.array(z.uuid()).min(1).max(200),
-    // US-401 AC2: the confirmation word follows the UI language
+    // @relation(US-401-AC2, scope=range_start)
+    // The confirmation word follows the UI language
     confirm: z.enum(["ERASE", "LÖSCHEN"]).optional(),
+    // @relation(US-401-AC2, scope=range_end)
     subject: Lookup,
     confirmedUnmatched: z.array(z.uuid()).max(200).optional(),
     verification: z

@@ -1,7 +1,8 @@
+// @relation(REQ-F-035, REQ-F-037, US-210a, US-219, scope=file)
 // The device uploader sends the note log as `entity: "note_entry"`
 // mutations, in the queue order across leads and note entries; rating / contact type are LWW lead paths.
 // The server side merges with the same sync-core code (applyNoteMutation): concurrent offline entries
-// of two phones both survive and order by their creation HLC. REQ-F-035 REQ-F-037 US-210a US-219
+// of two phones both survive and order by their creation HLC.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
@@ -34,7 +35,8 @@ async function queued(db: SqliteLocalDb): Promise<Mutation[]> {
   return (b?.crud ?? []).map(crudToMutation).filter((m): m is Mutation => m !== null);
 }
 
-describe("note log upload (US-210a)", () => {
+// @relation(US-210a, scope=range_start)
+describe("note log upload", () => {
   test("create / edit / delete become note_entry mutations after the lead's create, in queue order", async () => {
     const p = await phone(Date.parse("2026-11-28T09:00:00Z"));
     const lead = await p.repo.create({
@@ -131,3 +133,4 @@ describe("note log upload (US-210a)", () => {
     assert.deepEqual(new Set(order.map((n) => n.id)), new Set([na, nb]));
   });
 });
+// @relation(US-210a, scope=range_end)

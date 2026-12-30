@@ -82,8 +82,9 @@ export class Gateway implements LLMClient {
     const candidates = this.providers.filter((p) => p.supports(req.model));
     if (!candidates.length) throw new Error(`no route for model ${req.model}`);
     const residency = req.tenant?.residency ?? "eu"; // unknown tenant: EU, without opt-in
+    // @relation(REQ-NF-041, scope=range_start)
     // sovereign (ADR-014): only routes tagged sovereign. eu: EU routes; a non-EU route only with the
-    // tenant's stored opt-in AND the dev switch (REQ-NF-041 explicit tenant opt-in).
+    // tenant's stored opt-in AND the dev switch (explicit tenant opt-in).
     const allowed =
       residency === "sovereign"
         ? candidates.filter((p) => p.region === "sovereign")
@@ -92,6 +93,7 @@ export class Gateway implements LLMClient {
               p.region === "eu" ||
               (this.opts.allowNonEu === true && req.tenant?.nonEuOptIn === true && p.region !== "sovereign"),
           );
+    // @relation(REQ-NF-041, scope=range_end)
     if (!allowed.length) throw new ResidencyError(`tenant residency ${residency}: no permitted route for ${req.model}`);
     return allowed[0]!;
   }

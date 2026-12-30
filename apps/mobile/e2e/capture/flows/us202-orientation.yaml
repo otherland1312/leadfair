@@ -1,10 +1,9 @@
+# @relation(US-202-AC1, US-203b-AC1, scope=file)
 # Review M-9: an upside-down card and a sideways card are read (OCR in reading orientation) and stored
 # turned the right way; the on-device name appears in the toast.
 appId: app.leadfair.capture
-name: "US-202/AC1 US-203b/AC1 upside-down and sideways cards"
+name: "upside-down and sideways cards"
 tags:
-  - US-202/AC1
-  - US-203b/AC1
   - e2e-device
 ---
 - runFlow: _camera.yaml

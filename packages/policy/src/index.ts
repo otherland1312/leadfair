@@ -1,9 +1,11 @@
-// Authorization policy (SPEC-20, ADR-013, REQ-F-097). Pure and dependency-free so the API, the
+// @relation(REQ-F-097, scope=file)
+// Authorization policy (SPEC-20, ADR-013). Pure and dependency-free so the API, the
 // future console and tests share one definition. RLS enforces the tenant boundary underneath;
 // this module decides role x action x event scope inside a tenant.
 // ADR-013 names Cedar-style policy-as-code; this module keeps a typed table.
 
-// US-416: `expert` = the product expert called to the booth (captures, team view, notes; no follow-up, no console)
+// @relation(US-416, scope=range_start)
+// `expert` = the product expert called to the booth (captures, team view, notes; no follow-up, no console)
 export const ROLES = [
   "owner",
   "admin",
@@ -14,6 +16,7 @@ export const ROLES = [
   "viewer",
   "integration",
 ] as const;
+// @relation(US-416, scope=range_end)
 export type Role = (typeof ROLES)[number];
 /** Roles a human membership can hold. `integration` is for API keys / service accounts only. */
 export const MEMBER_ROLES = ROLES.filter((r) => r !== "integration") as Exclude<Role, "integration">[];
@@ -35,9 +38,11 @@ export const ACTIONS = [
   "lead.sync_retry",
   "extract.run",
   "crm.inspect",
-  // SPEC-12, SPEC-15, REQ-F-064; integration.manage also covers the badge providers and
+  // @relation(REQ-F-064, scope=range_start)
+  // SPEC-12, SPEC-15; integration.manage also covers the badge providers and
   // tenant secrets (admin + MFA)
   "integration.read",
+  // @relation(REQ-F-064, scope=range_end)
   "integration.manage",
   "review.read",
   "review.decide",
@@ -53,18 +58,22 @@ export const ACTIONS = [
   // SPEC-18: outbound webhook subscriptions and their delivery log (owner, admin, API keys)
   "webhook.read",
   "webhook.manage",
-  // US-416, US-117: the event team's minimal view of colleagues' conversations (and the
+  // @relation(US-416, US-117, scope=range_start)
+  // The event team's minimal view of colleagues' conversations (and the
   // online person lookup), appending to a conversation's note log, opening the web console, reading the
   // published consent / notice texts on the phone
   "team.read",
+  // @relation(US-416, US-117, scope=range_end)
   "note.append",
   "console.access",
   "consent_text.read",
-  // push token registration (US-249; every human member, own devices), CRM account match and
-  // the top-account cache (US-210), key-account rule (US-229), Teams channels (US-261), setting a colleague's Teams
-  // address (US-248/AC4; the member's own address goes through the profile), follow-up drafts (US-346), the
-  // management report and the event cost entry (US-352: costs visible to owners, admins and the event manager only)
+  // @relation(US-249, US-210, US-229, US-261, US-248-AC4, US-346, US-352, scope=range_start)
+  // push token registration (every human member, own devices), CRM account match and
+  // the top-account cache, key-account rule, Teams channels, setting a colleague's Teams
+  // address (the member's own address goes through the profile), follow-up drafts, the
+  // management report and the event cost entry (costs visible to owners, admins and the event manager only)
   "push.register",
+  // @relation(US-249, US-210, US-229, US-261, US-248-AC4, US-346, US-352, scope=range_end)
   "account.read",
   "keyaccount.manage",
   "teams.manage",
@@ -163,7 +172,8 @@ const GRANTS: Record<Role, readonly Action[]> = {
     "push.register",
     "account.read",
   ],
-  // US-210a/AC6: reviewer and read-only read the log, they do not append
+  // @relation(US-210a-AC6, scope=range_start)
+  // Reviewer and read-only read the log, they do not append
   reviewer: [
     "tenant.read",
     "event.read",
@@ -177,7 +187,8 @@ const GRANTS: Record<Role, readonly Action[]> = {
     "consent_text.read",
     "push.register",
   ],
-  // the read-only head of sales reads the management report (team figures; the cost stays with O/A/E)
+  // @relation(US-210a-AC6, scope=range_end)
+  // The read-only head of sales reads the management report (team figures; the cost stays with O/A/E)
   viewer: [
     "tenant.read",
     "event.read",
@@ -203,8 +214,10 @@ const GRANTS: Record<Role, readonly Action[]> = {
   ],
 };
 
-/** Roles whose accounts must have MFA (REQ-NF-045). */
+// @relation(REQ-NF-045, scope=range_start)
+/** Roles whose accounts must have MFA. */
 export const MFA_REQUIRED: ReadonlySet<Role> = new Set(["owner", "admin"]);
+// @relation(REQ-NF-045, scope=range_end)
 /** Roles that always see every event of the tenant. */
 const TENANT_WIDE: ReadonlySet<Role> = new Set(["owner", "admin"]);
 
@@ -244,11 +257,13 @@ export function visibleEvents(s: Pick<Subject, "role" | "eventScopes">): readonl
   return TENANT_WIDE.has(s.role) ? null : s.eventScopes;
 }
 
+// @relation(US-414, scope=range_start)
 /**
- * US-414: booth roles read their OWN conversations in full; colleagues' only through the team
+ * Booth roles read their OWN conversations in full; colleagues' only through the team
  * view. Read paths that filter to own leads should ask this instead of `role === "booth_staff"`.
  */
 export const OWN_LEADS_ONLY: ReadonlySet<Role> = new Set(["booth_staff", "expert"]);
+// @relation(US-414, scope=range_end)
 export const readsOwnLeadsOnly = (s: Pick<Subject, "kind" | "role">) => s.kind === "user" && OWN_LEADS_ONLY.has(s.role);
 
 /** Roles that may change any lead of their events; everyone else only their own. */
@@ -262,14 +277,17 @@ export function ownsOrManages(s: Pick<Subject, "role">, ref: string, capturedByP
   return LEAD_MANAGERS.has(s.role) || capturedByPrincipal === ref;
 }
 
+// @relation(US-344, scope=range_start)
 /**
- * Roles a member must hold to own conversations (US-344 routing owners; read-only roles never own;
+ * Roles a member must hold to own conversations (routing owners; read-only roles never own;
  * the same list as migrations 0752 / 0796). Hand-overs use the same rule.
  */
 export const OWNER_ROLES: ReadonlySet<Role> = new Set(["owner", "admin", "event_manager", "booth_staff", "expert"]);
+// @relation(US-344, scope=range_end)
 
+// @relation(US-241, scope=range_start)
 /**
- * US-241: who may hand a conversation to a colleague: whoever may capture for its event AND either manages
+ * Who may hand a conversation to a colleague: whoever may capture for its event AND either manages
  * the event's conversations, captured it, or owns it now (a conversation handed to me I may hand on).
  */
 export function canHandOver(
@@ -283,6 +301,7 @@ export function canHandOver(
     LEAD_MANAGERS.has(s.role) || lead.capturedByPrincipal === ref || (userId !== null && lead.ownerUserId === userId)
   );
 }
+// @relation(US-241, scope=range_end)
 
 /** Scopes an API key may be created with. */
 export const API_KEY_SCOPES = GRANTS.integration;
@@ -303,14 +322,16 @@ export function teamViewEvents(s: Subject, visibleEventIds: readonly string[]): 
   return visibleEventIds.filter((e) => can(s, "team.read", { eventId: e }).allow);
 }
 
+// @relation(US-210a-AC6, scope=range_start)
 /**
- * May the subject append an entry to this conversation's note log (US-210a/AC6)? Team members with
+ * May the subject append an entry to this conversation's note log? Team members with
  * note.append for the event, or whoever captured the conversation (own notes, also booth device keys).
  */
 export function canAppendNote(s: Subject, ref: string, c: { eventId: string; capturedByPrincipal: string }): boolean {
   if (can(s, "note.append", { eventId: c.eventId }).allow) return true;
   return c.capturedByPrincipal === ref && can(s, "lead.capture", { eventId: c.eventId }).allow;
 }
+// @relation(US-210a-AC6, scope=range_end)
 
 /** An entry is edited or deleted only by its author, whatever the role (no moderation in MVP). */
 export function canEditNote(ref: string, authorPrincipal: string): boolean {

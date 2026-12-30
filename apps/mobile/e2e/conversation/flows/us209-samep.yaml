@@ -1,11 +1,11 @@
-# US-209/AC2: a card scan whose fields came after the scan. seed.mjs with SAMEP=1 adds a card
+# @relation(US-209-AC2, scope=file)
+# A card scan whose fields came after the scan. seed.mjs with SAMEP=1 adds a card
 # capture of Jonas Krause from another phone of mine (today); the server linked it to my conversation of yesterday
 # (same e-mail, compatible names: one person). The list offers "Same person as Jonas Krause? Link"; Link opens
 # my earlier conversation with the note input focused and says the scan stays its own conversation.
 appId: app.leadfair.capture
-name: "US-209/AC2 a card scan linked on sync: the list suggests 'Same person as Jonas Krause? Link', Link opens my earlier conversation"
+name: "a card scan linked on sync: the list suggests 'Same person as Jonas Krause? Link', Link opens my earlier conversation"
 tags:
-  - US-209/AC2
   - e2e-device
 ---
 - runFlow: _login.yaml

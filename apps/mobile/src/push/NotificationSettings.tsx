@@ -1,9 +1,10 @@
-// Settings section "Notifications" (D36, US-249/AC7), the only notification section of Settings (the D30
+// @relation(US-249-AC7, US-210-AC6, scope=file)
+// Settings section "Notifications" (D36), the only notification section of Settings (the D30
 // hand-over block and its second "Allow" button are folded in here): first the OS permission state with its fix
 // ("Allow" asks once; after a denial "Open phone settings"), then one switch per kind (a real switch with
 // the kind as its accessible name and a fixed width; kept on the server so a switched-off kind is never pushed, and
 // on the phone so the live sync stays quiet too). Below, its own row "Customers offline" with the count, the
-// time of the last update and the button (US-210/AC6).
+// time of the last update and the button.
 import { useCallback, useEffect, useState } from "react";
 import { AppState, Linking, Switch, Text, View } from "react-native";
 import { kvSet } from "@leadfair/capture-core";

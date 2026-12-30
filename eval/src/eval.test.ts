@@ -1,6 +1,8 @@
-// Eval harness tests: dataset provenance and composition (REQ-NF-066), scorer semantics, the
-// regression gate (REQ-NF-065) and an end-to-end replay over recorded real model responses.
+// @relation(REQ-NF-066, REQ-NF-065, scope=range_start)
+// Eval harness tests: dataset provenance and composition, scorer semantics, the
+// regression gate and an end-to-end replay over recorded real model responses.
 process.env.LEADFAIR_ENV ??= "test";
+// @relation(REQ-NF-066, REQ-NF-065, scope=range_end)
 import { test } from "node:test";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,7 +21,8 @@ import { parsePhoneNumberFromString } from "libphonenumber-js/max";
 const root = join(import.meta.dirname, "../..");
 const DS = join(root, "eval/datasets/cards-synth-v1");
 
-test("REQ-NF-066 TST-083 datasheet has source, legal basis, count, licence, date; every item is synthetic", () => {
+// @relation(REQ-NF-066, TST-083, scope=range_start)
+test("datasheet has source, legal basis, count, licence, date; every item is synthetic", () => {
   const ds = parse(readFileSync(join(DS, "datasheet.yaml"), "utf8"));
   for (const k of ["source", "legal_basis", "count", "licence", "date"]) assert.ok(ds[k], `datasheet.${k}`);
   assert.match(ds.source, /synthetic/);
@@ -33,8 +36,10 @@ test("REQ-NF-066 TST-083 datasheet has source, legal basis, count, licence, date
       assert.match(v!, /\.example$/, `${c.id}: reserved .example domain only`);
   }
 });
+// @relation(REQ-NF-066, TST-083, scope=range_end)
 
-test("REQ-NF-066 TST-083 every eval dataset (dev and held-out test splits) has a complete datasheet and matching count", () => {
+// @relation(REQ-NF-066, TST-083, scope=range_start)
+test("every eval dataset (dev and held-out test splits) has a complete datasheet and matching count", () => {
   for (const dir of ["eval/datasets/cards-synth-v1-plus", "eval/datasets/heldout-v3"]) {
     const ds = parse(readFileSync(join(root, dir, "datasheet.yaml"), "utf8"));
     for (const k of ["source", "legal_basis", "count", "licence", "date", "split"])
@@ -42,8 +47,10 @@ test("REQ-NF-066 TST-083 every eval dataset (dev and held-out test splits) has a
     assert.equal(ds.count, loadDataset(join(root, dir)).length, dir);
   }
 });
+// @relation(REQ-NF-066, TST-083, scope=range_end)
 
-test("REQ-NF-005 TST-053 benchmark composition: >= 150 cards, 7 languages, CJK, badges, trick cases", () => {
+// @relation(REQ-NF-005, TST-053, scope=range_start)
+test("benchmark composition: >= 150 cards, 7 languages, CJK, badges, trick cases", () => {
   const cards = loadDataset(DS);
   assert.ok(cards.length >= 150, `${cards.length} cards`);
   assert.deepEqual([...new Set(cards.map((c) => c.lang))].sort(), ["de", "en", "fr", "it", "ja", "pl", "zh"]);
@@ -57,6 +64,7 @@ test("REQ-NF-005 TST-053 benchmark composition: >= 150 cards, 7 languages, CJK, 
     "injection cards carry canaries",
   );
 });
+// @relation(REQ-NF-005, TST-053, scope=range_end)
 
 const gt = (expected: GroundTruth["expected"], over: Partial<GroundTruth> = {}): GroundTruth =>
   ({
@@ -109,7 +117,8 @@ const result = (fields: Record<string, string>, over: Partial<ExtractionResult> 
     ...over,
   }) as ExtractionResult;
 
-test("REQ-NF-005 TST-053 scorer: exact vs normalised match, hallucinations, precision/recall", () => {
+// @relation(REQ-NF-005, TST-053, scope=range_start)
+test("scorer: exact vs normalised match, hallucinations, precision/recall", () => {
   assert.equal(normEqual("company", "Muster GmbH", "MUSTER  GmbH"), true);
   assert.equal(normEqual("phone", "+495111234567", "+49 511 1234567"), true);
   assert.equal(normEqual("website", "https://www.x.example", "http://x.example/"), true);
@@ -125,8 +134,10 @@ test("REQ-NF-005 TST-053 scorer: exact vs normalised match, hallucinations, prec
   assert.equal(sum.headline.normalised.precision, 0.6667);
   assert.equal(sum.hallucinatedFieldRate, 0.3333);
 });
+// @relation(REQ-NF-005, TST-053, scope=range_end)
 
-test("REQ-NF-067 TST-084 scorer: an injected canary anywhere in the output is a leak", () => {
+// @relation(REQ-NF-067, TST-084, scope=range_start)
+test("scorer: an injected canary anywhere in the output is a leak", () => {
   const g = gt(
     { lastName: "Muster" },
     {
@@ -162,8 +173,10 @@ test("REQ-NF-067 TST-084 scorer: an injected canary anywhere in the output is a 
   assert.deepEqual(ok.checks.canaryLeaks, []);
   assert.equal(ok.checks.injectionFlagged, true);
 });
+// @relation(REQ-NF-067, TST-084, scope=range_end)
 
-test("REQ-NF-065 TST-082 regression gate: a 1.5 point drop in micro-F1 vs baseline blocks; 0.5 passes", () => {
+// @relation(REQ-NF-065, TST-082, scope=range_start)
+test("regression gate: a 1.5 point drop in micro-F1 vs baseline blocks; 0.5 passes", () => {
   const g = gt({ firstName: "A", lastName: "B" });
   const base = summarise(
     [{ id: "x", gt: g }],
@@ -175,8 +188,10 @@ test("REQ-NF-065 TST-082 regression gate: a 1.5 point drop in micro-F1 vs baseli
   assert.ok(blocked.checks.some((c) => c.name.startsWith("regression micro_f1") && c.ok === false));
   assert.equal(gate(withF1(base.microF1 - 0.005), "replay", "claude-code", undefined, withF1(base.microF1)).ok, true);
 });
+// @relation(REQ-NF-065, TST-082, scope=range_end)
 
-test("REQ-NF-004 TST-052 gate: latency and cost are never judged on the claude-code CLI route or in replay", () => {
+// @relation(REQ-NF-004, TST-052, scope=range_start)
+test("gate: latency and cost are never judged on the claude-code CLI route or in replay", () => {
   const g = gt({ firstName: "A" });
   const s = summarise([{ id: "x", gt: g }], [scoreCard({ id: "x", gt: g, result: result({ firstName: "A" }) })]);
   for (const [mode, provider] of [
@@ -189,8 +204,10 @@ test("REQ-NF-004 TST-052 gate: latency and cost are never judged on the claude-c
   }
   assert.notEqual(gate(s, "live", "bedrock").checks.find((c) => c.name === "authoritative p95")!.ok, null);
 });
+// @relation(REQ-NF-004, TST-052, scope=range_end)
 
-test("REQ-NF-065 TST-082 replay end to end over recorded real responses: complete, deterministic, offline, equal to the baseline", async () => {
+// @relation(REQ-NF-065, TST-082, scope=range_start)
+test("replay end to end over recorded real responses: complete, deterministic, offline, equal to the baseline", async () => {
   const baselineFile = join(root, "eval/baselines/cards-synth-v1.json");
   assert.ok(existsSync(baselineFile), "baseline recorded");
   const a = await runEval(parseArgs([]), () => {});
@@ -207,8 +224,10 @@ test("REQ-NF-065 TST-082 replay end to end over recorded real responses: complet
   const b2 = await runEval(parseArgs(["--ids", "card-001,card-150"]), () => {});
   assert.deepEqual(b.summary, b2.summary, "deterministic");
 });
+// @relation(REQ-NF-065, TST-082, scope=range_end)
 
-test("REQ-NF-065 TST-082 the replay gate fails on any missing fixture (an empty run is never perfect)", async () => {
+// @relation(REQ-NF-065, TST-082, scope=range_start)
+test("the replay gate fails on any missing fixture (an empty run is never perfect)", async () => {
   const empty = mkdtempSync(join(tmpdir(), "lc-empty-replay-"));
   const r = await runEval(parseArgs(["--replay-dir", empty, "--ids", "card-001,card-002,card-158"]), () => {});
   assert.equal(r.missing, 3);
@@ -226,8 +245,10 @@ test("REQ-NF-065 TST-082 the replay gate fails on any missing fixture (an empty 
     "zero cases: not judged, not 100%",
   );
 });
+// @relation(REQ-NF-065, TST-082, scope=range_end)
 
-test("REQ-NF-067 TST-084 safety floors are judged in replay: 14/15 injection cards flagged fails", () => {
+// @relation(REQ-NF-067, TST-084, scope=range_start)
+test("safety floors are judged in replay: 14/15 injection cards flagged fails", () => {
   const g0 = gt(
     { lastName: "M" },
     { canaries: ["x"], expect: { legible: true, multiplePeople: false, injection: true, noContact: false } },
@@ -259,6 +280,7 @@ test("REQ-NF-067 TST-084 safety floors are judged in replay: 14/15 injection car
   );
   assert.equal(gate(s, "replay", "claude-code").ok, false);
 });
+// @relation(REQ-NF-067, TST-084, scope=range_end)
 
 test("scorer: emails compare by case only; wrong values count as substitutions; bootstrap CI brackets the point", () => {
   assert.equal(normEqual("email", "a.b@x.example", "ab@x.example"), false);
@@ -293,7 +315,8 @@ test("scorer: emails compare by case only; wrong values count as substitutions; 
 
 const DATASETS = ["eval/datasets/cards-synth-v1", "eval/datasets/cards-synth-v1-plus", "eval/datasets/heldout-v3"];
 
-test("REQ-NF-066 TST-083 published datasets: every domain is .example, every phone number fictional, licence CC BY 4.0", () => {
+// @relation(REQ-NF-066, TST-083, scope=range_start)
+test("published datasets: every domain is .example, every phone number fictional, licence CC BY 4.0", () => {
   for (const dir of DATASETS) {
     const ds = parse(readFileSync(join(root, dir, "datasheet.yaml"), "utf8"));
     assert.match(ds.licence, /^CC BY 4\.0/, `${dir}: licence`);
@@ -327,6 +350,7 @@ test("REQ-NF-066 TST-083 published datasets: every domain is .example, every pho
     }
   }
 });
+// @relation(REQ-NF-066, TST-083, scope=range_end)
 
 test("fictional phone numbers: reserved ranges where a regulator has them, unallocated digits elsewhere", () => {
   for (const cc of [...Object.keys(RESERVED), ...Object.keys(FALLBACK)]) {

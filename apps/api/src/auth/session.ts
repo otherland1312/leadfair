@@ -1,6 +1,7 @@
+// @relation(US-242-AC3, scope=file)
 // Core-issued sign-in sessions. A session is an opaque `lfs_` token (sha256 stored) for one
 // identity (issuer + subject, the same key memberships use), optionally bound to one device.
-// Lifetime (US-242/AC3): a phone session never ends inside the event window: it runs at least
+// Lifetime: a phone session never ends inside the event window: it runs at least
 // until the latest event end in the member's scope + 2 days (and at least 14 days), capped at 180 days.
 // Console sessions run 12 hours. Revocation is server side (sign-out, admin wipe handled by the device row).
 import type { Db } from "@leadfair/db";
@@ -25,10 +26,11 @@ export function eventEnd(endsOn: string | Date | null | undefined): number | nul
   return d.getTime() + DAY + 3600_000;
 }
 
+// @relation(US-123, scope=range_start)
 /**
  * Expiry of a device session issued at `now`: max(now + 14 d, latest event end + 2 d, access_until), at most
  * now + 180 d. `accessUntil` (temporary staff) never shortens the session below the event window: the
- * membership itself ends access (US-123), the session only carries the identity.
+ * membership itself ends access, the session only carries the identity.
  */
 export function deviceSessionExpiry(
   now: number,
@@ -39,6 +41,7 @@ export function deviceSessionExpiry(
   const want = Math.max(now + DEVICE_MIN_MS, ...ends, accessUntil ?? 0);
   return Math.min(want, now + DEVICE_MAX_MS);
 }
+// @relation(US-123, scope=range_end)
 
 export interface SessionRow {
   id: string;

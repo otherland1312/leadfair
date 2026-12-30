@@ -1,9 +1,9 @@
-# US-242/AC1: with unsent leads, Sign out first says "{n} leads not sent yet" with "Send now" and
+# @relation(US-242-AC1, scope=file)
+# With unsent leads, Sign out first says "{n} leads not sent yet" with "Send now" and
 # "Sign out anyway (they stay on this phone and upload as yours)".
 appId: app.leadfair.capture
-name: "US-242/AC1 sign-out guard with unsent leads"
+name: "sign-out guard with unsent leads"
 tags:
-  - US-242/AC1
   - e2e-device
 ---
 - launchApp

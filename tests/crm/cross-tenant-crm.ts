@@ -1,4 +1,5 @@
-// TST-070 part for the CRM push: fixture rows in the 0750 / 0751 tables for both tenants and a cross-tenant
+// @relation(TST-070, scope=file)
+// Part for the CRM push: fixture rows in the 0750 / 0751 tables for both tenants and a cross-tenant
 // probe per new route (used by tests/security/cross-tenant.int.test.ts).
 import assert from "node:assert/strict";
 import type { Harness } from "../helpers/harness.ts";

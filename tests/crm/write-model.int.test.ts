@@ -1,7 +1,8 @@
+// @relation(US-205b, scope=file)
 // CRM write model against the fake CRM and the HubSpot / Salesforce simulators:
 // one contact per person, one activity per conversation, a deal per intention, one CRM note per note
 // entry (edits and deletes follow), the default mapping with rating / type / intention / owner, and the
-// US-205b correction guard.
+// correction guard.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { harness, type Harness } from "../helpers/harness.ts";
@@ -35,7 +36,8 @@ const contact = (over: Record<string, string> = {}) => ({
 });
 
 describe("one contact per person, one activity per conversation", () => {
-  test("US-208b/AC1 two conversations of one person: 1 contact, 2 activities with their own answers, intention, rating, owner and notes, 1 deal per intention", async () => {
+  // @relation(US-208b-AC1, scope=range_start)
+  test("two conversations of one person: 1 contact, 2 activities with their own answers, intention, rating, owner and notes, 1 deal per intention", async () => {
     const ws = await h.workspace("Wmone");
     const ev = await intentionEvent(h, ws);
     await enableDeals(h, ws);
@@ -95,8 +97,10 @@ describe("one contact per person, one activity per conversation", () => {
     );
     assert.equal(person.jobTitle, "Buyer");
   });
+  // @relation(US-208b-AC1, scope=range_end)
 
-  test("US-208b/AC2 retries after lost responses produce 0 duplicates (contact, activity, notes, deal)", async () => {
+  // @relation(US-208b-AC2, scope=range_start)
+  test("retries after lost responses produce 0 duplicates (contact, activity, notes, deal)", async () => {
     const ws = await h.workspace("Wmretry");
     const ev = await intentionEvent(h, ws);
     await enableDeals(h, ws);
@@ -168,8 +172,10 @@ describe("one contact per person, one activity per conversation", () => {
     );
     assert.ok(fake.calls - before <= 4, `replay: reads only (${fake.calls - before} calls)`);
   });
+  // @relation(US-208b-AC2, scope=range_end)
 
-  test("US-208b/AC3 the server never merges two conversations by itself", async () => {
+  // @relation(US-208b-AC3, scope=range_start)
+  test("the server never merges two conversations by itself", async () => {
     const ws = await h.workspace("Wmnomerge");
     const a = await conversation(h, ws, { contact: contact({ email: "nora@nomerge.test" }), rating: "A" });
     const b = await conversation(h, ws, {
@@ -197,10 +203,12 @@ describe("one contact per person, one activity per conversation", () => {
     assert.equal(fake.contacts.size, 1);
     assert.equal(fake.activities.length, 2, "two activities, never one merged");
   });
+  // @relation(US-208b-AC3, scope=range_end)
 });
 
 describe("note entries as CRM notes", () => {
-  test("US-210a/AC5 fake CRM: one note per entry with author and time; an edit updates that note, a delete removes it", async () => {
+  // @relation(US-210a-AC5, scope=range_start)
+  test("fake CRM: one note per entry with author and time; an edit updates that note, a delete removes it", async () => {
     const ws = await h.workspace("Wmnotes");
     const a = await conversation(h, ws, { contact: contact({ email: "nils@notes.test" }), notes: ["first entry"] });
     await allSynced(h, ws, [a.id]);
@@ -232,8 +240,10 @@ describe("note entries as CRM notes", () => {
     );
     assert.equal(fake.activities.length, 1, "notes never add activities");
   });
+  // @relation(US-210a-AC5, scope=range_end)
 
-  test("US-210a/AC5 HubSpot: one Note engagement per entry with author and time, edit updates it, delete archives it", async () => {
+  // @relation(US-210a-AC5, scope=range_start)
+  test("HubSpot: one Note engagement per entry with author and time, edit updates it, delete archives it", async () => {
     const ws = await h.workspace("Wmhsnotes");
     const { sim } = await h.connectHubSpot(ws, { externalIdProperty: true });
     const a = await conversation(h, ws, {
@@ -258,8 +268,10 @@ describe("note entries as CRM notes", () => {
     await h.until(() => entries().length === 0, 45_000); // CRM rate limits (real time) may reschedule a push
     assert.equal(sim.notesOf(contactId).length, 1);
   });
+  // @relation(US-210a-AC5, scope=range_end)
 
-  test("US-210a/AC5 Salesforce: one Note per entry (title: author, time), edit updates it, delete removes it", async () => {
+  // @relation(US-210a-AC5, scope=range_start)
+  test("Salesforce: one Note per entry (title: author, time), edit updates it, delete removes it", async () => {
     const ws = await h.workspace("Wmsfnotes");
     const { sim } = await h.connectSalesforce(ws);
     const a = await conversation(h, ws, {
@@ -281,10 +293,13 @@ describe("note entries as CRM notes", () => {
     await h.until(() => notes().length === 0, 45_000); // CRM rate limits (real time) may reschedule a push
     assert.equal(sim.list("Task").length, 1);
   });
+  // @relation(US-210a-AC5, scope=range_end)
 });
 
-describe("US-114 default mapping", () => {
-  test("US-114/AC2 rating, contact type, intention and owner are in the default mapping (fake, HubSpot, Salesforce)", async () => {
+// @relation(US-114, scope=range_start)
+describe("default mapping", () => {
+  // @relation(US-114-AC2, scope=range_start)
+  test("rating, contact type, intention and owner are in the default mapping (fake, HubSpot, Salesforce)", async () => {
     const ws = await h.workspace("Wmmap");
     const hs = await h.connectHubSpot(ws, { externalIdProperty: true });
     const doc = (
@@ -348,9 +363,12 @@ describe("US-114 default mapping", () => {
       "the level's CRM value (a legacy B = the second level)",
     );
   });
+  // @relation(US-114-AC2, scope=range_end)
 });
+// @relation(US-114, scope=range_end)
 
-describe("US-205b corrections never overwrite a CRM edit", () => {
+// @relation(US-205b, scope=range_start)
+describe("corrections never overwrite a CRM edit", () => {
   const correct = async (ws: { tenantId: string }, leadId: string, fields: Record<string, string>) => {
     await h.db.command({ tenantId: ws.tenantId, actor: { type: "system", id: "test" } }, async (tx) => {
       const row = (
@@ -365,7 +383,8 @@ describe("US-205b corrections never overwrite a CRM edit", () => {
     });
   };
 
-  test("US-205b/AC1 a field we wrote is corrected in the CRM while the CRM still holds our value", async () => {
+  // @relation(US-205b-AC1, scope=range_start)
+  test("a field we wrote is corrected in the CRM while the CRM still holds our value", async () => {
     const ws = await h.workspace("Wmcorr");
     const a = await conversation(h, ws, { contact: contact({ email: "carl@typo.test", jobTitle: "Byuer" }) });
     await allSynced(h, ws, [a.id]);
@@ -375,8 +394,10 @@ describe("US-205b corrections never overwrite a CRM edit", () => {
     assert.equal(p.jobTitle, "Buyer");
     assert.equal((await syncOf(h, ws, a.id)).crm_reason, "Correction sent", "the booth reads it through crm_reason");
   });
+  // @relation(US-205b-AC1, scope=range_end)
 
-  test("US-205b/AC2 a CRM value changed since we wrote it is kept; a review item lets the CRM admin keep it or use the correction", async () => {
+  // @relation(US-205b-AC2, scope=range_start)
+  test("a CRM value changed since we wrote it is kept; a review item lets the CRM admin keep it or use the correction", async () => {
     const ws = await h.workspace("Wmconf");
     const a = await conversation(h, ws, {
       contact: contact({ email: "dora@conflict.test", jobTitle: "Head of Purchasing", city: "Hanover" }),
@@ -446,8 +467,10 @@ describe("US-205b corrections never overwrite a CRM edit", () => {
       "device keys never decide",
     );
   });
+  // @relation(US-205b-AC2, scope=range_end)
 
-  test("US-205b/AC3 a value overwritten by a concurrent device edit is kept and flagged; the winner reaches the CRM", async () => {
+  // @relation(US-205b-AC3, scope=range_start)
+  test("a value overwritten by a concurrent device edit is kept and flagged; the winner reaches the CRM", async () => {
     const ws = await h.workspace("Wmconc");
     const a = new TestDevice();
     const b = new TestDevice(undefined, { now: () => Date.now() - 2_000 });
@@ -493,4 +516,6 @@ describe("US-205b corrections never overwrite a CRM edit", () => {
       "our own earlier value: no review",
     );
   });
+  // @relation(US-205b-AC3, scope=range_end)
 });
+// @relation(US-205b, scope=range_end)

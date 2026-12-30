@@ -1,4 +1,5 @@
-// TST-064 REQ-NF-023: both UI catalogues have the same keys, no empty strings, the same placeholders.
+// @relation(TST-064, REQ-NF-023, scope=file)
+// Both UI catalogues have the same keys, no empty strings, the same placeholders.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -7,7 +8,8 @@ import { placeholders } from "@leadfair/design-tokens/format";
 import { RETIRED_STATUS_WORDS } from "@leadfair/design-tokens/vocab";
 import { NAMESPACES, de, en } from "./catalogue.ts";
 
-test("TST-064 REQ-NF-023 EN and DE catalogues are complete and consistent", () => {
+// @relation(TST-064, REQ-NF-023, scope=range_start)
+test("EN and DE catalogues are complete and consistent", () => {
   assert.deepEqual(Object.keys(de).sort(), Object.keys(en).sort());
   for (const [k, v] of Object.entries(en)) {
     assert.ok(v.trim(), `en ${k} is empty`);
@@ -16,8 +18,10 @@ test("TST-064 REQ-NF-023 EN and DE catalogues are complete and consistent", () =
     assert.deepEqual(placeholders(d), placeholders(v), `placeholders differ for ${k}`);
   }
 });
+// @relation(TST-064, REQ-NF-023, scope=range_end)
 
-test("TST-064 REQ-NF-023 every t('key') used in the console exists in the catalogue", () => {
+// @relation(TST-064, REQ-NF-023, scope=range_start)
+test("every t('key') used in the console exists in the catalogue", () => {
   const files: string[] = [];
   const walk = (d: string) => {
     for (const n of readdirSync(d)) {
@@ -34,8 +38,10 @@ test("TST-064 REQ-NF-023 every t('key') used in the console exists in the catalo
   const missing = [...used].filter((k) => !(k in en));
   assert.deepEqual(missing, [], "keys used but not in the catalogue");
 });
+// @relation(TST-064, REQ-NF-023, scope=range_end)
 
-test("TST-064 i18n split: no key in two namespaces; each namespace keeps to its own key prefixes", () => {
+// @relation(TST-064, scope=range_start)
+test("i18n split: no key in two namespaces; each namespace keeps to its own key prefixes", () => {
   const owner = new Map<string, string>();
   const prefixOwner = new Map<string, string>();
   for (const [ns, [nsEn, nsDe]] of Object.entries(NAMESPACES)) {
@@ -49,6 +55,7 @@ test("TST-064 i18n split: no key in two namespaces; each namespace keeps to its 
     }
   }
 });
+// @relation(TST-064, scope=range_end)
 
 test("one status vocabulary: no catalogue value is a retired v0.1 status word, no sync.* word keys left", () => {
   for (const [name, cat] of Object.entries({ en, de }))

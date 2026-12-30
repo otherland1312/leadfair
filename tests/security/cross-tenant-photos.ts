@@ -1,4 +1,5 @@
-// TST-070 part for US-125 (member photos): a photo row per tenant (so the RLS table sweep of member_photo is
+// @relation(TST-070, US-125, scope=file)
+// Part for member photos: a photo row per tenant (so the RLS table sweep of member_photo is
 // not vacuous) and a cross-tenant probe per photo route: A's credentials never read, set, remove or import a photo of
 // B's members, and B's signed photo URL never answers under A's tenant id or with A's signature.
 import assert from "node:assert/strict";

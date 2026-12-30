@@ -14,12 +14,14 @@ export interface Principal extends Subject {
   ref: string;
   /** human-readable label for capturedBy defaults */
   label: string;
+  // @relation(US-123, US-413, US-411, scope=range_start)
   /**
-   * (US-123, US-413, US-411): the membership is ending. The principal may only upload what the
+   * : the membership is ending. The principal may only upload what the
    * device still holds (`lead.capture`), then the app signs out: "expired" (access_until passed),
    * "removed" (member removed, 24 h grace), "wiped" (the session's device was wiped: nothing allowed).
    */
   ending?: "expired" | "removed" | "wiped" | "kept";
+  // @relation(US-123, US-413, US-411, scope=range_end)
   /** joined by the event's QR, waiting for approval: captures own leads only, no team view */
   pending?: boolean;
   /** the Core session behind this request (phone or console), if any */
@@ -52,8 +54,10 @@ export interface Membership {
   userId: string;
   role: Role;
   eventScopes: string[] | null;
-  /** temporary access ends (US-123); null = no end */
+  // @relation(US-123, scope=range_start)
+  /** temporary access ends; null = no end */
   accessUntil?: string | null;
+  // @relation(US-123, scope=range_end)
   ending?: "expired" | "removed" | null;
   /** joined by QR, not approved yet */
   pending?: boolean;

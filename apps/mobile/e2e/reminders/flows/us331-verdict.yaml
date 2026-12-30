@@ -1,16 +1,12 @@
-# End of day (US-331, US-207 AC2/AC3): offline, the verdict says how many are still on
+# @relation(US-331, US-207-AC2, US-207-AC3, US-331-AC1, US-331-AC2, US-205-AC2, scope=file)
+# End of day: offline, the verdict says how many are still on
 # the phone and what to do; the banner lays over the verdict slot (the list does not move); Settings shows the
 # same sentence with the technical lines under "Details"; the completion toast tells the truth and sits above
 # the dock; back online the verdict reads "in the CRM"; deleting a lead already in the CRM says so.
 # Precondition (run.sh): the demo tenant starts the day with no leads.
 appId: app.leadfair.capture
-name: "US-331/AC1 US-331/AC2 US-207/AC2 US-207/AC3 US-205/AC2 verdict offline and online, Settings details, truthful toast"
+name: "verdict offline and online, Settings details, truthful toast"
 tags:
-  - US-331/AC1
-  - US-331/AC2
-  - US-207/AC2
-  - US-207/AC3
-  - US-205/AC2
   - e2e-device
 ---
 - runFlow: _list.yaml

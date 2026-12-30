@@ -1,8 +1,8 @@
-# US-122/AC4: with no network the sign-in screen says to sign in on Wi-Fi once (within 10 s, never silent).
+# @relation(US-122-AC4, scope=file)
+# With no network the sign-in screen says to sign in on Wi-Fi once (within 10 s, never silent).
 appId: app.leadfair.capture
-name: "US-122/AC4 offline sign-in names the reason"
+name: "offline sign-in names the reason"
 tags:
-  - US-122/AC4
   - e2e-device
 ---
 - launchApp:

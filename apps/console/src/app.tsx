@@ -50,25 +50,27 @@ interface NavItem {
   /** "needs you" count from GET /api/console/counts (NavCount) */
   count?: NavCountKey;
 }
+// @relation(US-344, US-352, US-421, US-261, US-124, US-229, scope=range_start)
 const NAV: NavItem[] = [
   { to: "/setup", key: "nav.setup", icon: "setup", action: "event.update" },
   { to: "/leads", key: "nav.leads", icon: "list", action: "lead.read" },
   { to: "/review", key: "nav.review", icon: "eye", action: "review.read", count: "review" },
   { to: "/sync-errors", key: "nav.syncErrors", icon: "sync", action: "sync.read", count: "syncErrors" },
-  { to: "/owners", key: "own.nav", icon: "team", action: "event.update", count: "needsOwner" }, // US-344
+  { to: "/owners", key: "own.nav", icon: "team", action: "event.update", count: "needsOwner" },
   { to: "/analytics", key: "nav.analytics", icon: "chart", action: "analytics.read" },
-  { to: "/report", key: "report.nav", icon: "download", action: "report.read" }, // US-352
+  { to: "/report", key: "report.nav", icon: "download", action: "report.read" },
   { to: "/exports", key: "nav.exports", icon: "download", action: "lead.export" },
-  { to: "/webhooks", key: "hook.nav", icon: "arrow", action: "webhook.read" }, // US-421
-  { to: "/teams", key: "teams.nav", icon: "news", action: "teams.manage", count: "teamsBroken" }, // US-261: "Microsoft Teams", own icon, next to Webhooks
+  { to: "/webhooks", key: "hook.nav", icon: "arrow", action: "webhook.read" },
+  { to: "/teams", key: "teams.nav", icon: "news", action: "teams.manage", count: "teamsBroken" }, // "Microsoft Teams", own icon, next to Webhooks
   { to: "/import", key: "imp.nav", icon: "plus", action: "lead.update" },
   { to: "/events", key: "nav.events", icon: "calendar", action: "event.update" },
   { to: "/team", key: "nav.team", icon: "team", action: "member.read" },
   { to: "/billing", key: "nav.billing", icon: "card", action: "billing.read" },
   { to: "/privacy", key: "nav.privacy", icon: "shield", action: "privacy.manage" },
-  { to: "/branding", key: "brand.nav", icon: "flag", action: "event.update" }, // US-124
-  { to: "/key-accounts", key: "keyacc.nav", icon: "team", action: "keyaccount.manage" }, // US-229
+  { to: "/branding", key: "brand.nav", icon: "flag", action: "event.update" },
+  { to: "/key-accounts", key: "keyacc.nav", icon: "team", action: "keyaccount.manage" },
 ];
+// @relation(US-344, US-352, US-421, US-261, US-124, US-229, scope=range_end)
 
 export function App() {
   const { path } = useLocation();
@@ -77,15 +79,17 @@ export function App() {
   if (!ready) return <Loading />;
   if (!token || !me) return <SignIn />;
   if (!me.principal) return <Workspaces />;
-  // US-416/AC2: booth roles capture with the phone app; the console refuses them
+  // @relation(US-416-AC2, scope=range_start)
+  // Booth roles capture with the phone app; the console refuses them
   if (!roleAllows(me.principal.role, "console.access")) return <NoConsole />;
+  // @relation(US-416-AC2, scope=range_end)
   return <Shell />;
 }
 
 function NoConsole() {
   const { t } = useI18n();
   const { me } = useApp();
-  // the workspace is known here: its logo, with "via leadfair"
+  // The workspace is known here: its logo, with "via leadfair"
   const ws = me?.memberships.find((m) => m.tenantId === me.principal?.tenantId);
   return (
     <main className="auth-page" id="main">
@@ -131,7 +135,7 @@ function Shell() {
     return () => window.removeEventListener("lc:counts", on);
   }, []);
   const counts = useNavCounts(eventId, `${path}#${tick}`);
-  // the branding page announces a changed logo or accent; the sidebar follows
+  // The branding page announces a changed logo or accent; the sidebar follows
   const { refresh } = useApp();
   useEffect(() => {
     const on = () => void refresh();
@@ -146,11 +150,15 @@ function Shell() {
   }, [path]);
   const role = me!.principal!.role;
   const email = me!.identity?.email ?? me!.identity?.subject ?? "";
-  // US-124: the workspace's own logo and accent colour (the accent only in themes where it passes)
+  // @relation(US-124, scope=range_start)
+  // The workspace's own logo and accent colour (the accent only in themes where it passes)
   const ws = me!.memberships.find((m) => m.tenantId === me!.principal!.tenantId);
+  // @relation(US-124, scope=range_end)
   useCustomerAccent(ws?.brand?.accent?.color);
-  // US-125: the signed-in person's photo for the sidebar; the profile page announces a change
+  // @relation(US-125, scope=range_start)
+  // The signed-in person's photo for the sidebar; the profile page announces a change
   const [myPhoto, setMyPhoto] = useState<unknown>(null);
+  // @relation(US-125, scope=range_end)
   useEffect(() => {
     let live = true;
     const load = () =>

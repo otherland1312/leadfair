@@ -107,13 +107,15 @@ export const LeadCreate = z
   .strict();
 export type LeadCreate = z.infer<typeof LeadCreate>;
 
+// @relation(REQ-F-063, scope=range_start)
 /**
  * Field policies of a lead update (same names as the CRM mapping policies):
- *   fill_empty (default): complement semantics (REQ-F-063): a value is written only where the lead
+ *   fill_empty (default): complement semantics: a value is written only where the lead
  *     has none; non-empty values are kept and reported in `skipped`
  *   overwrite: provided values replace current ones; null clears a field
  */
 export const UpdatePolicy = z.enum(["fill_empty", "overwrite"]);
+// @relation(REQ-F-063, scope=range_end)
 export const LeadPatch = z
   .object({
     policy: UpdatePolicy.default("fill_empty"),

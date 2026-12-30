@@ -1,4 +1,5 @@
-// Review wp5b C-B2 (US-222, US-213): the lead form never erases a value the server (or a colleague) filled in
+// @relation(US-222, US-213, scope=file)
+// Review wp5b C-B2: the lead form never erases a value the server (or a colleague) filled in
 // while the form was open. Only fields the user changed are written; untouched fields follow the live row.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -7,7 +8,8 @@ import { LeadRepo, contactOf, openDevice, parseJson } from "@leadfair/capture-co
 import { SqliteLocalDb } from "../../../../packages/capture-core/src/testing/sqlite.ts";
 import { MAIN_FIELDS, MORE_FIELDS, fieldsToSave, mergeDraft, questionKeyboard } from "./form.ts";
 
-test("C-B2 US-222 untouched fields follow the live row; dirty fields keep the user's text", () => {
+// @relation(US-222, scope=range_start)
+test("C-B2 untouched fields follow the live row; dirty fields keep the user's text", () => {
   const draft = { firstName: "", lastName: "Wag", email: "" };
   const live = { firstName: "Maximilian", lastName: "Wagner", email: "m@w.de", company: "W GmbH" };
   assert.deepEqual(mergeDraft(draft, live, new Set(["lastName"])), {
@@ -17,8 +19,10 @@ test("C-B2 US-222 untouched fields follow the live row; dirty fields keep the us
     company: "W GmbH",
   });
 });
+// @relation(US-222, scope=range_end)
 
-test("C-B2 US-222 only dirty fields that differ from the row are saved; a tap-and-blur writes nothing", () => {
+// @relation(US-222, scope=range_start)
+test("C-B2 only dirty fields that differ from the row are saved; a tap-and-blur writes nothing", () => {
   const live = { firstName: "Maximilian", lastName: "Wagner" };
   assert.deepEqual(
     fieldsToSave({ firstName: "", lastName: "Wagner" }, live, new Set()),
@@ -34,6 +38,7 @@ test("C-B2 US-222 only dirty fields that differ from the row are saved; a tap-an
     "a field the user cleared on purpose is saved",
   );
 });
+// @relation(US-222, scope=range_end)
 
 test("C-B2 a server value that arrived while the form was open survives leaving the form (no user clock on it)", async () => {
   const db = new SqliteLocalDb();
@@ -55,7 +60,8 @@ test("C-B2 a server value that arrived while the form was open survives leaving 
   assert.deepEqual(parseJson<{ c: Record<string, string> }>(after.edit_meta, { c: {} }), before, "no new edit stamped");
 });
 
-test("US-213/AC2 keyboard types match field types (contact fields and number questions)", () => {
+// @relation(US-213-AC2, scope=range_start)
+test("keyboard types match field types (contact fields and number questions)", () => {
   const kb = Object.fromEntries([...MAIN_FIELDS, ...MORE_FIELDS].map((f) => [f.key, f.keyboard ?? "default"]));
   assert.deepEqual(kb, {
     firstName: "default",
@@ -77,3 +83,4 @@ test("US-213/AC2 keyboard types match field types (contact fields and number que
   assert.equal(questionKeyboard("number"), "numeric");
   for (const t of ["text", "single", "multi", "yesno"]) assert.equal(questionKeyboard(t), undefined, t);
 });
+// @relation(US-213-AC2, scope=range_end)

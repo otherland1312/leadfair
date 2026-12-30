@@ -53,7 +53,8 @@ const req = (over: Partial<LLMRequest> = {}): LLMRequest => ({
   ...over,
 });
 
-test("ADR-009 REQ-NF-041 TST-068 Bedrock contract: eu-central-1 Mantle URL, SigV4 scope, EU profile id, structured output body", async () => {
+// @relation(REQ-NF-041, TST-068, scope=range_start)
+test("ADR-009 Bedrock contract: eu-central-1 Mantle URL, SigV4 scope, EU profile id, structured output body", async () => {
   const f = fx("haiku-structured.json");
   const seen: Parameters<typeof mantle>[1] = {};
   const p = new BedrockEuProvider({ client: mantle(f, seen) });
@@ -85,6 +86,7 @@ test("ADR-009 REQ-NF-041 TST-068 Bedrock contract: eu-central-1 Mantle URL, SigV
   assert.deepEqual(r.usage, { inputTokens: 412, outputTokens: 37, cachedTokens: 1180, cacheWriteTokens: 0 });
   assert.ok(Math.abs(costUsd("claude-haiku-5-5", r.usage) - (412 * 0.1 + 37 * 0.5 + 1180 * 0.01) / 1e6) < 1e-12);
 });
+// @relation(REQ-NF-041, TST-068, scope=range_end)
 
 test("ADR-009 Bedrock contract: Sonnet 5.5 turns thinking off with between_tools (disabled 400s); refusal passes through", async () => {
   const f = fx("sonnet-refusal.json");
@@ -116,7 +118,8 @@ test("Bedrock contract: 429 -> rate_limit, 529 -> overloaded (both retryable = q
   }
 });
 
-test("ADR-009 REQ-NF-041 TST-068 Bedrock EU guard: non-EU region or non-EU inference profile is refused at construction", () => {
+// @relation(REQ-NF-041, TST-068, scope=range_start)
+test("ADR-009 Bedrock EU guard: non-EU region or non-EU inference profile is refused at construction", () => {
   assert.throws(() => new BedrockEuProvider({ awsRegion: "us-east-1" }), ResidencyError);
   assert.throws(
     () => new BedrockEuProvider({ modelIds: { "claude-haiku-5-5": "global.anthropic.claude-haiku-5-5" } }),
@@ -131,6 +134,7 @@ test("ADR-009 REQ-NF-041 TST-068 Bedrock EU guard: non-EU region or non-EU infer
   assert.equal(p.supports("claude-haiku-5-5"), true);
   assert.equal(p.supports("claude-opus-5-5"), false, "Opus is not in the per-lead path");
 });
+// @relation(REQ-NF-041, TST-068, scope=range_end)
 
 test("Bedrock provider construction needs no credentials (lazy client)", () => {
   const prev = { ...process.env };

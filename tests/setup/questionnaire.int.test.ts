@@ -1,4 +1,5 @@
-// US-112: the questionnaire the builder saves: "show if" rules (depth 3), one topic question,
+// @relation(US-112, scope=file)
+// The questionnaire the builder saves: "show if" rules (depth 3), one topic question,
 // required blocks completion while important only warns, the phone/server engine evaluates the rules.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +14,8 @@ after(() => h?.stop());
 
 const Q = CONFORMANCE_CASES[0]!.questionnaire; // depth-3 chain, topic = "interest", required + important
 
-test("US-112/AC1 a depth-3 rule set saves and the server evaluates it like the phone (hidden required never blocks)", async () => {
+// @relation(US-112-AC1, scope=range_start)
+test("a depth-3 rule set saves and the server evaluates it like the phone (hidden required never blocks)", async () => {
   const ws = await h.workspace("Rules");
   const put = await h.call("PUT", `/api/events/${ws.eventId}/questionnaire`, {
     token: ws.ownerToken,
@@ -31,8 +33,10 @@ test("US-112/AC1 a depth-3 rule set saves and the server evaluates it like the p
   const r = await h.call("PUT", `/api/leads/${sw.id}`, { token: ws.deviceKey, body: sw });
   assert.deepEqual([r.status, r.json.missing], [422, ["users"]]);
 });
+// @relation(US-112-AC1, scope=range_end)
 
-test("US-112/AC4 required blocks completion; important only warns", async () => {
+// @relation(US-112-AC4, scope=range_start)
+test("required blocks completion; important only warns", async () => {
   const ws = await h.workspace("Required");
   await h.call("PUT", `/api/events/${ws.eventId}/questionnaire`, { token: ws.ownerToken, body: { questionnaire: Q } });
   const none = h.lead(ws.eventId, { answers: {} });
@@ -45,8 +49,10 @@ test("US-112/AC4 required blocks completion; important only warns", async () => 
   const ok = h.lead(ws.eventId, { answers: { interest: "Software", users: 12, cloud: "Cloud" } });
   assert.equal((await h.call("PUT", `/api/leads/${ok.id}`, { token: ws.deviceKey, body: ok })).status, 200);
 });
+// @relation(US-112-AC4, scope=range_end)
 
-test("US-112/AC3 (int part) exactly one question carries the topic flag; the conversation's topic is its answer", async () => {
+// @relation(US-112-AC3, scope=range_start)
+test("int part exactly one question carries the topic flag; the conversation's topic is its answer", async () => {
   const ws = await h.workspace("Topic");
   const two = { ...Q, questions: Q.questions.map((q) => (q.id === "cloud" ? { ...q, intention: true } : q)) };
   assert.equal(
@@ -92,8 +98,10 @@ test("US-112/AC3 (int part) exactly one question carries the topic flag; the con
   ).rows[0];
   assert.equal(row.intention, "Service");
 });
+// @relation(US-112-AC3, scope=range_end)
 
-test("US-112/AC1 the server refuses what the builder refuses: a rule pointing down, a stale choice", async () => {
+// @relation(US-112-AC1, scope=range_start)
+test("the server refuses what the builder refuses: a rule pointing down, a stale choice", async () => {
   const ws = await h.workspace("RuleCheck");
   const down = { ...Q, questions: [Q.questions[1]!, Q.questions[0]!, ...Q.questions.slice(2)] };
   const r1 = await h.call("PUT", `/api/events/${ws.eventId}/questionnaire`, {
@@ -113,8 +121,10 @@ test("US-112/AC1 the server refuses what the builder refuses: a rule pointing do
   });
   assert.equal(r2.json.problems[0].code, "value_unknown");
 });
+// @relation(US-112-AC1, scope=range_end)
 
-test("US-112/AC1 the server write path evaluates every shared conformance case like the phone", async () => {
+// @relation(US-112-AC1, scope=range_start)
+test("the server write path evaluates every shared conformance case like the phone", async () => {
   const ws = await h.workspace("ConfServer");
   await h.call("PUT", `/api/events/${ws.eventId}/questionnaire`, { token: ws.ownerToken, body: { questionnaire: Q } });
   for (const c of CONFORMANCE_CASES) {
@@ -124,3 +134,4 @@ test("US-112/AC1 the server write path evaluates every shared conformance case l
     else assert.equal(r.status, 200, `${c.name}: ${r.text}`);
   }
 });
+// @relation(US-112-AC1, scope=range_end)

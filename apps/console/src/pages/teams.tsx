@@ -1,8 +1,9 @@
-// Teams channels (US-261): booth cards in the customer's Teams channel through a Workflows flow. Set up in a few
+// @relation(US-261, US-248-AC4, scope=file)
+// Teams channels: booth cards in the customer's Teams channel through a Workflows flow. Set up in a few
 // minutes with the guide (team or service account, never a person's account), "Save and send test card", then the
 // channel list says per channel: working / paused with the reason in words and the fix, last successful post, card
 // types. A broken channel shows a banner with the count. The flow URL is a secret: pasted once, never shown again
-// (only its last 6 characters). Also: TeamsAddressPanel / OwnTeamsAddress for US-248 AC4 (team page, profile).
+// (only its last 6 characters). Also: TeamsAddressPanel / OwnTeamsAddress for team page, profile.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, api } from "../api.ts";
 import { useI18n, type Key } from "../i18n/index.tsx";
@@ -694,7 +695,8 @@ function RotateUrl({ c, onDone }: { c: TeamsChannel; onDone: () => Promise<void>
   );
 }
 
-/** The setup guide (US-261/AC1, UX "setup in <= 5 minutes"): the Workflows steps and the account warning. */
+// @relation(US-261-AC1, scope=range_start)
+/** The setup guide (UX "setup in <= 5 minutes"): the Workflows steps and the account warning. */
 function Guide() {
   const { t } = useI18n();
   return (
@@ -718,14 +720,17 @@ function Guide() {
     </Card>
   );
 }
+// @relation(US-261-AC1, scope=range_end)
 
-// ---------------------------------------------------------------- US-248 AC4: Teams addresses
+// @relation(US-248-AC4, scope=range_start)
+// ----------------------------------------------------------------: Teams addresses
 export interface TeamsAddress {
   userId: string;
   mode: "default" | "custom" | "off";
   teamsAddress: string | null;
   signInEmail: string | null;
 }
+// @relation(US-248-AC4, scope=range_end)
 
 /** The address as one short line: "jonas@x.de (sign-in e-mail)" / "none". */
 export function TeamsAddressText({ a }: { a: TeamsAddress | undefined }) {

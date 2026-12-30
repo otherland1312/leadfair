@@ -1,4 +1,5 @@
-// US-421/AC3 REQ-F-080: the UI-vs-OpenAPI parity diff (CI check). Inventory = the console's write calls
+// @relation(US-421-AC3, REQ-F-080, scope=file)
+// The UI-vs-OpenAPI parity diff (CI check). Inventory = the console's write calls
 // (generated from apps/console/src), API side = the OpenAPI document the server serves (GET /v1/openapi.json,
 // the same document as docs/api/openapi.json). Known gaps are listed in requirements/api-parity.json
 // (shrink only; empty:
@@ -32,7 +33,8 @@ before(async () => {
 });
 after(() => h?.stop());
 
-test("US-421/AC3 REQ-F-080 parity: every console write is an OpenAPI operation with the same permission; the gap list is empty", async () => {
+// @relation(US-421-AC3, REQ-F-080, scope=range_start)
+test("parity: every console write is an OpenAPI operation with the same permission; the gap list is empty", async () => {
   const doc = (await h.call("GET", "/v1/openapi.json")).json;
   assert.ok(doc?.paths, "the served OpenAPI document");
   assert.deepEqual(
@@ -77,8 +79,10 @@ test("US-421/AC3 REQ-F-080 parity: every console write is an OpenAPI operation w
     }
   }
 });
+// @relation(US-421-AC3, REQ-F-080, scope=range_end)
 
-test("US-421/AC3 the dev sign-in the console calls exists only on a development server (devOnly)", async () => {
+// @relation(US-421-AC3, scope=range_start)
+test("the dev sign-in the console calls exists only on a development server (devOnly)", async () => {
   assert.deepEqual(Object.keys(cfg.devOnly ?? {}), ["POST /api/dev/login"]);
   const prod = await harness({ worker: false, app: { devAuth: undefined } });
   try {
@@ -91,8 +95,10 @@ test("US-421/AC3 the dev sign-in the console calls exists only on a development 
     await prod.stop();
   }
 });
+// @relation(US-421-AC3, scope=range_end)
 
-test("US-421 REQ-F-080 the parity check fails on a new unmapped write, a wrong permission and a stale gap (no false pass)", () => {
+// @relation(US-421, REQ-F-080, scope=range_start)
+test("the parity check fails on a new unmapped write, a wrong permission and a stale gap (no false pass)", () => {
   const files = [
     {
       path: "x.tsx",
@@ -168,3 +174,4 @@ test("US-421 REQ-F-080 the parity check fails on a new unmapped write, a wrong p
     "/api/a/:p",
   );
 });
+// @relation(US-421, REQ-F-080, scope=range_end)

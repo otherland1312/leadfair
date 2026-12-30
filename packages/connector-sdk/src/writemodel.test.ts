@@ -1,4 +1,5 @@
-// Write model in the SDK (US-205b): one contact per person, one activity per
+// @relation(US-205b, scope=file)
+// Write model in the SDK: one contact per person, one activity per
 // conversation (a change is appended as an update note), one CRM note per note entry with edits and deletes, one deal
 // per person and intention, the correction guard. Unit level; the int tests in tests/crm/ gate the ACs.
 import { test } from "node:test";
@@ -80,7 +81,8 @@ test("two conversations of one person -> 1 contact, 2 activities, 1 deal per int
   );
 });
 
-test("US-205b the activity is never rewritten: a CRM user's edit survives; a changed conversation is appended once as an update note", async () => {
+// @relation(US-205b, scope=range_start)
+test("the activity is never rewritten: a CRM user's edit survives; a changed conversation is appended once as an update note", async () => {
   const crm = new FakeCrm();
   const ctx = { connector: crm, journal: new MemoryJournal(), mapping: base };
   const l = conv(1, { rating: "B" });
@@ -98,6 +100,7 @@ test("US-205b the activity is never rewritten: a CRM user's edit survives; a cha
   assert.equal(upd.length, 1, "one update note per new content, not repeated");
   assert.match(upd[0]!.body, /Conversation updated[\s\S]*rating A/);
 });
+// @relation(US-205b, scope=range_end)
 
 test("a note deleted in the CRM by a user: the next edit does not fail the push and the note is not written again", async () => {
   const crm = new FakeCrm();
@@ -172,7 +175,8 @@ test("one CRM note per entry with author and time; edit updates, delete removes,
   assert.equal(crm.entryNotes.length, 2);
 });
 
-test("US-205b guard: overwrite only what THIS conversation wrote and the CRM still holds; no provenance = conflict", () => {
+// @relation(US-205b, scope=range_start)
+test("guard: overwrite only what THIS conversation wrote and the CRM still holds; no provenance = conflict", () => {
   const ref = { object: "contact", id: "c1" };
   const m = { fields: { email: "max@muster.example", phone: "+49 511 2", city: "Hannover", title: "Intern" } };
   const cur = { email: "max@muster.example.typo", phone: "+49 511 999", city: "", title: "Head of Engineering" };
@@ -223,8 +227,10 @@ test("US-205b guard: overwrite only what THIS conversation wrote and the CRM sti
   );
   assert.deepEqual([...legacy.overwrite], ["email"], "a record this conversation created before hashes existed");
 });
+// @relation(US-205b, scope=range_end)
 
-test("US-205b without any hint the guard still applies to the record found; a correction against a changed CRM value comes back as a conflict", async () => {
+// @relation(US-205b, scope=range_start)
+test("without any hint the guard still applies to the record found; a correction against a changed CRM value comes back as a conflict", async () => {
   const crm = new FakeCrm();
   const journal = new MemoryJournal();
   const ctx = { connector: crm, journal, mapping: base };
@@ -255,6 +261,7 @@ test("US-205b without any hint the guard still applies to the record found; a co
   assert.equal(crm.contacts.get(id)!.jobTitle, "CTO (edited by sales)", "the sales rep's value stays");
   assert.equal(crm.contacts.get(id)!.city, "Berlin", "our own value is corrected");
 });
+// @relation(US-205b, scope=range_end)
 
 test("a conversation pushed before content hashes (activity without hash) does not get its legacy notes text a second time", async () => {
   const crm = new FakeCrm();
@@ -272,7 +279,8 @@ test("a conversation pushed before content hashes (activity without hash) does n
   );
 });
 
-test("US-114 the dry-run refuses a value map that drops answers and lists them", async () => {
+// @relation(US-114, scope=range_start)
+test("the dry-run refuses a value map that drops answers and lists them", async () => {
   const { dryRun } = await import("./mapping.ts");
   const fc = new FakeCrm();
   const schema = await fc.describe(["contact", "company", "note"]);
@@ -318,3 +326,4 @@ test("US-114 the dry-run refuses a value map that drops answers and lists them",
     !dryRun(withFallback, schema, undefined, { questions }).issues.some((i) => i.code === "values_untranslated"),
   );
 });
+// @relation(US-114, scope=range_end)

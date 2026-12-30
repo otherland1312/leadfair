@@ -1,5 +1,5 @@
-// HubSpot connector unit tests against the simulator (no network): REQ-F-002 REQ-F-003 REQ-F-061
-// REQ-F-062 REQ-F-063; TST-004 (default mapping preset).
+// @relation(REQ-F-002, REQ-F-003, REQ-F-061, REQ-F-062, REQ-F-063, TST-004, scope=file)
+// HubSpot connector unit tests against the simulator (no network): default mapping preset.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CONTACT_FIELD_KEYS, MappingDoc } from "@leadfair/domain";
@@ -31,7 +31,8 @@ function setup(o: { externalIdProperty?: boolean } = { externalIdProperty: true 
 const lead = (n: number, over: Partial<CanonicalLead["contact"]> = {}) =>
   canonicalLead("a1b2c3d4", "2026-11-27T10:00:00.000Z", n, over);
 
-test("TST-004 REQ-F-003 default HubSpot mapping covers every standard contact field and passes the dry-run", async () => {
+// @relation(TST-004, REQ-F-003, scope=range_start)
+test("default HubSpot mapping covers every standard contact field and passes the dry-run", async () => {
   const { connector, mapping } = setup();
   const person = mapping.objects.find((o) => o.role === "person")!;
   const mapped = new Set(person.fields.map((f) => f.source));
@@ -45,6 +46,7 @@ test("TST-004 REQ-F-003 default HubSpot mapping covers every standard contact fi
   assert.ok(compatibleTargets("number", contacts).includes("budget_eur"));
   assert.ok(!compatibleTargets("boolean", contacts).includes("budget_eur"));
 });
+// @relation(TST-004, REQ-F-003, scope=range_end)
 
 test("HubSpot property types map to field types", () => {
   assert.equal(hubspotFieldType({ name: "x", type: "enumeration", fieldType: "checkbox" }), "multipicklist");
@@ -62,7 +64,8 @@ test("note bodies are escaped HTML with line breaks", () => {
   );
 });
 
-test("REQ-F-060 contact, company, association and note; the note holds the summary, consent and marker", async () => {
+// @relation(REQ-F-060, REQ-F-062, scope=range_start)
+test("contact, company, association and note; the note holds the summary, consent and marker", async () => {
   const { sim, connector, mapping } = setup();
   const l = lead(1);
   const r = await syncLead({ connector, journal: new MemoryJournal(), mapping }, { key: l.id, lead: l });
@@ -71,7 +74,7 @@ test("REQ-F-060 contact, company, association and note; the note holds the summa
   assert.equal(sim.list("companies").length, 1);
   const c = sim.list("contacts")[0]!;
   assert.equal(c.properties.lifecyclestage, "lead");
-  assert.equal(c.properties.leadfair_id, l.id, "REQ-F-062 external id");
+  assert.equal(c.properties.leadfair_id, l.id, "external id");
   assert.ok(
     sim.assoc.get(`contacts:${c.id}`)?.has(`companies:${sim.list("companies")[0]!.id}`),
     "contact associated with company",
@@ -82,8 +85,10 @@ test("REQ-F-060 contact, company, association and note; the note holds the summa
   assert.match(notes[0]!.properties.hs_note_body!, /Interest: Drives, Sensors/);
   assert.match(notes[0]!.properties.hs_note_body!, /Ref: lc-[0-9a-f]{12}/);
 });
+// @relation(REQ-F-060, REQ-F-062, scope=range_end)
 
-test("REQ-F-063 lifecyclestage (policy never) is not touched on an existing contact; empty fields are filled", async () => {
+// @relation(REQ-F-063, scope=range_start)
+test("lifecyclestage (policy never) is not touched on an existing contact; empty fields are filled", async () => {
   const { sim, connector, mapping } = setup();
   const l = lead(2);
   await connector.create("contacts", {
@@ -100,8 +105,10 @@ test("REQ-F-063 lifecyclestage (policy never) is not touched on an existing cont
   assert.equal(c.properties.firstname, l.contact.firstName);
   assert.equal(sim.list("contacts").length, 1);
 });
+// @relation(REQ-F-063, scope=range_end)
 
-test("REQ-F-062 search index lag: a retry after a lost create still finds the contact (consistent read by idProperty)", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("search index lag: a retry after a lost create still finds the contact (consistent read by idProperty)", async () => {
   const { sim, connector, mapping } = setup();
   sim.indexLagMs = 60_000;
   let lose = true;
@@ -117,8 +124,10 @@ test("REQ-F-062 search index lag: a retry after a lost create still finds the co
   assert.equal(sim.list("contacts").length, 1);
   assert.equal(sim.list("companies").length, 1);
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-062 without the external-id property, a lost create is recovered through the unique e-mail", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("without the external-id property, a lost create is recovered through the unique e-mail", async () => {
   const { sim, connector } = setup({ externalIdProperty: false });
   const mapping = MappingDoc.parse({
     ...HUBSPOT_TEMPLATE,
@@ -133,6 +142,7 @@ test("REQ-F-062 without the external-id property, a lost create is recovered thr
   await syncLead({ connector, journal, mapping }, { key: l.id, lead: l });
   assert.equal(sim.list("contacts").length, 1);
 });
+// @relation(REQ-F-062, scope=range_end)
 
 test("rate-limit headers: Remaining 0 pauses the limiter for the interval", async () => {
   const sim = new HubSpotSimulator();

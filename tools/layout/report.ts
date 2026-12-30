@@ -1,7 +1,8 @@
 // Layout check results -> JUnit for the story gate and a Markdown report.
-// One case per screen x theme x language: `layout <screen> [<theme>/<lang>] layout invariants <bare story>`.
-// The bare story tag (no AC) never counts as coverage, but a failing case of a now-story fails the gate (G3),
-// so a layout regression on a screen blocks that screen's stories. Level: e2e-device (file = the tour flow).
+// One case per screen x theme x language: `layout <screen> [<theme>/<lang>] layout invariants <story>`. The story
+// in the name is for people. The story gate reads the case's file (the tour flow) and the StrictDoc marker of that
+// flow: the stories of all toured screens, no criterion. So the layout never counts as coverage, but a failing case
+// fails the gate for these stories while they are "now" (G3). Level: e2e-device.
 import type { Violation } from "./invariants.ts";
 
 export interface ScreenResult {

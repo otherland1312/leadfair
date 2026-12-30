@@ -1,4 +1,5 @@
-// Member profile photos (US-125). Optional; initials stay the fallback everywhere.
+// @relation(US-125, scope=file)
+// Member profile photos. Optional; initials stay the fallback everywhere.
 //   - The person sets, replaces or removes their own photo (phone Settings -> profile, console profile).
 //   - A workspace admin (member.manage; an owner's photo only with member.manage_owner) may remove a member's photo,
 //     or set / replace one after confirming the person agreed (KUG §22): stored as source "admin" with the admin and

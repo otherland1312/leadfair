@@ -1,4 +1,5 @@
-// TST-070 part for mail and consent: fixture rows in the 0720 tables for both tenants (sending_domain,
+// @relation(TST-070, scope=file)
+// Part for mail and consent: fixture rows in the 0720 tables for both tenants (sending_domain,
 // mail_policy, mail_event, crm_consent_update, analytics_setting) and a cross-tenant probe per new route.
 import assert from "node:assert/strict";
 import type { Harness } from "../helpers/harness.ts";

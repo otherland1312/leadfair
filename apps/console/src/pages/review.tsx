@@ -1,6 +1,7 @@
-// Review queues (REQ-F-071): Low confidence (US-302: field, value, confidence in words, the card beside it,
-// keyboard J/K/Enter/E/D, the rule in force), Same person? (US-311: two records field by field, the reason in
-// words, one suggestion per pair) and CRM changed (US-205b: keep the CRM value or use the correction). Every
+// @relation(REQ-F-071, US-302, US-311, US-205b, scope=file)
+// Review queues: Low confidence (field, value, confidence in words, the card beside it,
+// keyboard J/K/Enter/E/D, the rule in force), Same person? (two records field by field, the reason in
+// words, one suggestion per pair) and CRM changed (keep the CRM value or use the correction). Every
 // decision is audited server-side; the creator of an item cannot decide it (four-eyes).
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api.ts";

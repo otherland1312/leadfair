@@ -1,4 +1,5 @@
-// Capture logic (US-201, US-202, US-203, US-203b, US-204, US-212, US-214) on a real SQLite
+// @relation(US-201, US-202, US-203, US-203b, US-204, US-212, US-214, scope=file)
+// Capture logic on a real SQLite
 // with PowerSync's upload-queue semantics, plus its edge cases: card files deleted, one failing capture
 // never blocks the others, duplicates, undo races, provisional OCR. Device-side UI ACs run on the
 // emulator (Maestro flows).
@@ -94,8 +95,10 @@ const capture = (flow: CaptureFlow, n = 1) =>
     cropped: true,
   });
 
-describe("US-201 badge and QR loop", () => {
-  test("US-201/AC3 the same code held still is not stored twice within 2.5 s; after 2.5 s it is a duplicate, not a new lead", async () => {
+// @relation(US-201, scope=range_start)
+describe("badge and QR loop", () => {
+  // @relation(US-201-AC3, scope=range_start)
+  test("the same code held still is not stored twice within 2.5 s; after 2.5 s it is a duplicate, not a new lead", async () => {
     const { repo } = await setup();
     const qs = new QuickScan(repo, { eventId: EVENT, capturedBy: "jonas", now: clock.now });
     const code =
@@ -109,8 +112,10 @@ describe("US-201 badge and QR loop", () => {
     assert.equal((await qs.code(code, "badge"))?.kind, "duplicate");
     assert.equal((await repo.list(EVENT)).length, 1, "one lead");
   });
+  // @relation(US-201-AC3, scope=range_end)
 
-  test("US-201 40 distinct codes handed over without waiting (3/s burst) are all stored, none dropped", async () => {
+  // @relation(US-201, scope=range_start)
+  test("40 distinct codes handed over without waiting (3/s burst) are all stored, none dropped", async () => {
     const { repo } = await setup();
     const qs = new QuickScan(repo, { eventId: EVENT, capturedBy: "jonas", now: clock.now });
     const outs = await Promise.all(
@@ -120,17 +125,23 @@ describe("US-201 badge and QR loop", () => {
     );
     assert.equal(outs.filter((o) => o && (o.kind === "captured" || o.kind === "badge_queued")).length, 40);
   });
+  // @relation(US-201, scope=range_end)
 });
+// @relation(US-201, scope=range_end)
 
-describe("US-202 US-203 US-203b card capture flow", () => {
-  test("US-202 the shutter stores a lead at once with an opaque image ref only (no base64, no file path)", async () => {
+// @relation(US-202, US-203, US-203b, scope=range_start)
+describe("card capture flow", () => {
+  // @relation(US-202, scope=range_start)
+  test("the shutter stores a lead at once with an opaque image ref only (no base64, no file path)", async () => {
     const { repo, flow } = await setup({ online: false });
     const id = await capture(flow);
     assert.equal((await repo.get(id))!.card_image, null);
     assert.equal((await flow.meta(id))!.image_uri, "leadfaircard://00000001-0000-4000-8000-000000000000");
   });
+  // @relation(US-202, scope=range_end)
 
-  test("US-203b/AC1 on-device OCR stays provisional on the phone: shown with '?', never written to the synced lead", async () => {
+  // @relation(US-203b-AC1, scope=range_start)
+  test("on-device OCR stays provisional on the phone: shown with '?', never written to the synced lead", async () => {
     const { db, repo, flow } = await setup({ online: false });
     const id = await capture(flow);
     const r = await flow.ocrArrived(id, OCR);
@@ -141,8 +152,10 @@ describe("US-202 US-203 US-203b card capture flow", () => {
     await repo.updateContact(id, { company: "Kessler (typed)" });
     assert.equal((await flow.display(id)).company, "Kessler (typed)", "a typed value shows over the provisional one");
   });
+  // @relation(US-203b-AC1, scope=range_end)
 
-  test("US-203/AC1 online: the OCR text goes to the server BEFORE the image is queued; server fields fill the lead", async () => {
+  // @relation(US-203-AC1, scope=range_start)
+  test("online: the OCR text goes to the server BEFORE the image is queued; server fields fill the lead", async () => {
     const api = new FakeExtract();
     api.answer = {
       status: "done",
@@ -166,6 +179,7 @@ describe("US-202 US-203 US-203b card capture flow", () => {
       "the image file is deleted once attached",
     );
   });
+  // @relation(US-203-AC1, scope=range_end)
 
   test("one capture's 502 does not hold back the next capture's image; both photos are queued", async () => {
     const api = new FakeExtract();
@@ -223,7 +237,8 @@ describe("US-202 US-203 US-203b card capture flow", () => {
     );
   });
 
-  test("US-203b/AC2 REQ-F-036 offline capture, reconnect: server values replace the provisional ones (not typed); a field the user typed becomes a suggestion", async () => {
+  // @relation(US-203b-AC2, REQ-F-036, scope=range_start)
+  test("offline capture, reconnect: server values replace the provisional ones (not typed); a field the user typed becomes a suggestion", async () => {
     const api = new FakeExtract();
     const { repo, flow, net } = await setup({ online: false, api });
     const id = await capture(flow);
@@ -251,6 +266,7 @@ describe("US-202 US-203 US-203b card capture flow", () => {
     await flow.applyServer(id, { lastName: "Becker-Wolf" });
     assert.equal(contactOf((await repo.get(id))!).lastName, "Becker-Wolf");
   });
+  // @relation(US-203b-AC2, REQ-F-036, scope=range_end)
 
   test("undo while the image is being read: nothing is queued after the tombstone, the pass does not crash", async () => {
     let release!: () => void;
@@ -293,7 +309,8 @@ describe("US-202 US-203 US-203b card capture flow", () => {
     assert.ok((await repo.get(b))!.card_image, "B still gets its photo");
   });
 
-  test("US-212 an import or capture without OCR text still gets its image after 5 s", async () => {
+  // @relation(US-212, scope=range_start)
+  test("an import or capture without OCR text still gets its image after 5 s", async () => {
     const { repo, flow } = await setup({ online: false });
     const id = await capture(flow);
     await flow.step();
@@ -305,7 +322,9 @@ describe("US-202 US-203 US-203b card capture flow", () => {
     await flow.step();
     assert.ok((await repo.get(id))!.card_image);
   });
+  // @relation(US-212, scope=range_end)
 });
+// @relation(US-202, US-203, US-203b, scope=range_end)
 
 describe("card files are deleted: attach, undo, erasure/retention, wipe", () => {
   test("undo deletes the image after the 10 s restore window; restore within it brings the lead back", async () => {
@@ -360,7 +379,8 @@ describe("card files are deleted: attach, undo, erasure/retention, wipe", () => 
     assert.ok(files.swept.at(-1)!.includes(uri), "and kept by its capture record afterwards");
   });
 
-  test("US-203/AC2 a fresh capture whose lead is briefly gone from the phone keeps its OCR text and files; the text goes to the server once the lead is back", async () => {
+  // @relation(US-203-AC2, scope=range_start)
+  test("a fresh capture whose lead is briefly gone from the phone keeps its OCR text and files; the text goes to the server once the lead is back", async () => {
     const api = new FakeExtract();
     api.answer = {
       status: "done",
@@ -392,6 +412,7 @@ describe("card files are deleted: attach, undo, erasure/retention, wipe", () => 
     assert.equal(api.calls.length, 1, "the OCR text went to the server");
     assert.equal(contactOf((await repo.get(id))!).lastName, "Becker");
   });
+  // @relation(US-203-AC2, scope=range_end)
 
   test("sign-out / remote wipe deletes every stored card", async () => {
     const { flow, files } = await setup();
@@ -401,7 +422,8 @@ describe("card files are deleted: attach, undo, erasure/retention, wipe", () => 
   });
 });
 
-describe("duplicates, US-204 undo, US-214 camera first, US-201 last mode", () => {
+// @relation(US-204, US-214, US-201, scope=range_start)
+describe("duplicates, undo, camera first, last mode", () => {
   test("the same card captured twice within 10 s (a dropout re-trigger) is undone, the first capture stays", async () => {
     const { repo, flow } = await setup({ online: false });
     const a = await capture(flow, 1);
@@ -425,7 +447,8 @@ describe("duplicates, US-204 undo, US-214 camera first, US-201 last mode", () =>
     assert.equal(sameCardText("Anna Becker Kessler GmbH anna@k.example", "Lea Wolf Wolf GmbH lea@w.example"), false);
   });
 
-  test("US-204 the stack keeps captures undoable for 60 s, newest first, with age and detail", () => {
+  // @relation(US-204, scope=range_start)
+  test("the stack keeps captures undoable for 60 s, newest first, with age and detail", () => {
     let t = 0;
     const s = new UndoStack(() => t);
     s.push("a", "Anna Becker", "Kessler");
@@ -442,16 +465,20 @@ describe("duplicates, US-204 undo, US-214 camera first, US-201 last mode", () =>
     assert.equal(s.canUndo("a"), false);
     assert.equal(badgeLabel("HM27-104567"), "···4567");
   });
+  // @relation(US-204, scope=range_end)
 
-  test("US-214/AC2 returning from the pocket keeps the screen (never the camera); only a pending share goes to import; choosing an event opens the camera", () => {
+  // @relation(US-214-AC2, scope=range_start)
+  test("returning from the pocket keeps the screen (never the camera); only a pending share goes to import; choosing an event opens the camera", () => {
     assert.equal(foregroundRoute(false), null, "the list, a half-filled lead, Settings: unchanged");
     assert.equal(foregroundRoute(true), "/import", "a share in flight goes to the import screen");
     assert.equal(shouldOpenCameraOnEvent(null, "ev1", true), true);
     assert.equal(shouldOpenCameraOnEvent("ev1", "ev1", true), false);
     assert.equal(shouldOpenCameraOnEvent(null, "ev1", false), false, "not during app start");
   });
+  // @relation(US-214-AC2, scope=range_end)
 
-  test("US-214 back on the camera returns to the previous screen; as the first screen (cold start) it goes to the lead list, never out of the app", () => {
+  // @relation(US-214, scope=range_start)
+  test("back on the camera returns to the previous screen; as the first screen (cold start) it goes to the lead list, never out of the app", () => {
     assert.deepEqual(cameraBack(true), { kind: "back" }, "opened from the list, a lead or the tab bar: back to it");
     assert.deepEqual(
       cameraBack(false),
@@ -459,8 +486,10 @@ describe("duplicates, US-204 undo, US-214 camera first, US-201 last mode", () =>
       "camera is the first screen (cold start): the lead list",
     );
   });
+  // @relation(US-214, scope=range_end)
 
-  test("US-201 the camera reopens in the last used mode (Badge/QR merged into Code)", async () => {
+  // @relation(US-201, scope=range_start)
+  test("the camera reopens in the last used mode (Badge/QR merged into Code)", async () => {
     const { db } = await setup();
     assert.equal(await lastMode(db), "code");
     await kvSet(db, "capture.mode", "card");
@@ -468,8 +497,10 @@ describe("duplicates, US-204 undo, US-214 camera first, US-201 last mode", () =>
     await kvSet(db, "capture.mode", "qr");
     assert.equal(await lastMode(db), "code");
   });
+  // @relation(US-201, scope=range_end)
 
-  test("US-116/AC1 the camera opens in the event's camera default until staff pick a mode for that event", async () => {
+  // @relation(US-116-AC1, scope=range_start)
+  test("the camera opens in the event's camera default until staff pick a mode for that event", async () => {
     const { db } = await setup();
     const CARD_EV = "0193a6c0-0000-7000-8000-0000000000e2";
     await db.execute("INSERT INTO events (id, name, camera_default) VALUES (?, 'ID only Messe', 'card')", [CARD_EV]);
@@ -485,10 +516,13 @@ describe("duplicates, US-204 undo, US-214 camera first, US-201 last mode", () =>
     await kvSet(db, `capture.mode.event:${CARD_EV}`, "code");
     assert.equal(await startMode(db, CARD_EV), "code", "the event's own last choice wins");
   });
+  // @relation(US-116-AC1, scope=range_end)
 });
+// @relation(US-204, US-214, US-201, scope=range_end)
 
 describe("on-device OCR parser and crop geometry", () => {
-  test("US-203b parser on the eval set's simulated device OCR: name >= 85 %, company >= 80 %", () => {
+  // @relation(US-203b, scope=range_start)
+  test("parser on the eval set's simulated device OCR: name >= 85 %, company >= 80 %", () => {
     const n = (s?: string) =>
       (s ?? "")
         .normalize("NFD")
@@ -515,6 +549,7 @@ describe("on-device OCR parser and crop geometry", () => {
     assert.ok(name / tot >= 0.85, `name ${name}/${tot}`);
     assert.ok(comp / tot >= 0.8, `company ${comp}/${tot}`);
   });
+  // @relation(US-203b, scope=range_end)
 
   test("parser: bigger type wins for the name, particles stay with the last name, OCR digit confusions in names are fixed", () => {
     assert.deepEqual(

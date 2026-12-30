@@ -56,8 +56,9 @@ export function ratingSegmentModel(cfg: RatingConfig, stored: string | null | un
   }));
 }
 
+// @relation(US-219-AC2, scope=range_start)
 /**
- * D27 / US-219/AC2: the list row's quiet rating badge. Nothing for an unrated conversation (the row's "⋯" sheet
+ * D27: the list row's quiet rating badge. Nothing for an unrated conversation (the row's "⋯" sheet
  * offers "Rate the conversation" instead) and nothing when the event switched the rating off (D29); a rated one shows
  * the level's short label (A, Hot, Kalt; the initial of a longer label), the picker opens on tap.
  */
@@ -77,3 +78,4 @@ export function ratingBadgeModel(
     captionKey: ratingCaptionKey(cfg, i),
   };
 }
+// @relation(US-219-AC2, scope=range_end)

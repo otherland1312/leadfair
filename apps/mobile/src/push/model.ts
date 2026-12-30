@@ -1,4 +1,5 @@
-// Remote push on the phone (D36, US-249), pure rules (unit-tested in model.test.ts):
+// @relation(US-249, scope=file)
+// Remote push on the phone (D36), pure rules (unit-tested in model.test.ts):
 //   - a push's data (kind, signalId, leadId, sourceId, collapseKey, url) is checked before anything routes on it;
 //   - with the app running, the live-sync notification of the same item shows and the remote push is suppressed
 //     (one notification per item): hand-over, mention and help pushes are not presented in the foreground; a

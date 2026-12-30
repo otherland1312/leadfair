@@ -1,4 +1,5 @@
-// US-344 AC3: one digest per owner and day with their new A/B conversations. A daily cron fans
+// @relation(US-344-AC3, scope=file)
+// One digest per owner and day with their new A/B conversations. A daily cron fans
 // out per workspace; each owner gets at most one mail per day (owner_digest primary key), also when
 // the job runs twice. Owners are members (routing rules reference membership); the mail goes to the
 // login e-mail. The conversation list carries name, company, rating and intention only.

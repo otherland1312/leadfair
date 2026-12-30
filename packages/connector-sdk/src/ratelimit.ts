@@ -73,7 +73,8 @@ export class NoRateLimiter implements RateLimiter {
   async pause() {}
 }
 
-// ---------- call meter (REQ-NF-003: rate-limit time is excluded from the latency SLO and logged) ----------
+// @relation(REQ-NF-003, scope=range_start)
+// ---------- call meter (rate-limit time is excluded from the latency SLO and logged) ----------
 export class CallMeter {
   calls = 0;
   crmMs = 0;
@@ -95,6 +96,7 @@ export class CallMeter {
     };
   }
 }
+// @relation(REQ-NF-003, scope=range_end)
 const meterStore = new AsyncLocalStorage<CallMeter>();
 export const withMeter = <T>(m: CallMeter, fn: () => Promise<T>) => meterStore.run(m, fn);
 export const currentMeter = () => meterStore.getStore();

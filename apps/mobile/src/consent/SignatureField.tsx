@@ -1,4 +1,5 @@
-// Optional visitor signature on the visitor screen (US-230 AC4, US-231 AC4). Replaces the
+// @relation(US-230-AC4, US-231-AC4, scope=file)
+// Optional visitor signature on the visitor screen. Replaces the
 // DS SignaturePad here because that pad (a) shows the value of its first render only, so a stored signature
 // looked empty on reopen and the next stroke replaced it, (b) called a stale onChange, (c) lost a stroke the
 // scroll view took over, (d) uploaded the full path on every stroke. This field: shows the stored signature,

@@ -1,4 +1,5 @@
-// i18n (REQ-NF-023): EN + DE catalogues (namespace files in this folder, merged in catalogue.ts),
+// @relation(REQ-NF-023, scope=file)
+// i18n: EN + DE catalogues (namespace files in this folder, merged in catalogue.ts),
 // {placeholder} + ICU plural formatting, Intl dates/money, <html lang>.
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { translate, type Key, type Lang } from "./catalogue.ts";

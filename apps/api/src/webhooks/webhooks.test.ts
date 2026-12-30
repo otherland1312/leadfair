@@ -1,4 +1,5 @@
-// Webhook signatures and retry policy (SPEC-18 unit test hook), REQ-F-081 TST-041, REQ-NF-074 TST-087.
+// @relation(REQ-F-081, TST-041, REQ-NF-074, TST-087, scope=file)
+// Webhook signatures and retry policy (SPEC-18 unit test hook).
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import fc from "fast-check";
@@ -6,7 +7,8 @@ import { EgressRefused, EgressTimeout } from "@leadfair/egress";
 import { classifyError, DEFAULT_RETRY, nextDelayMs, webhookEgressFromEnv } from "./deliver.ts";
 import { newWebhookSecret, sign, signatureHeader, verifyWebhook } from "./signature.ts";
 
-describe("REQ-F-081 TST-041 Standard Webhooks signatures", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("Standard Webhooks signatures", () => {
   test("matches the Standard Webhooks reference vector", () => {
     assert.equal(
       sign(
@@ -56,8 +58,10 @@ describe("REQ-F-081 TST-041 Standard Webhooks signatures", () => {
     assert.ok(!verifyWebhook(s, { id: "i", timestamp: "1e9", signature: "v1,x", body: "" }));
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-NF-074 TST-087 retry policy", () => {
+// @relation(REQ-NF-074, TST-087, scope=range_start)
+describe("retry policy", () => {
   test("exponential (10 s x 3^n), capped at 1 h, jitter within +-25 %; 24 h hold about 30 attempts", () => {
     const mid = (n: number) => nextDelayMs(n, DEFAULT_RETRY, () => 0.5);
     assert.deepEqual(
@@ -113,3 +117,4 @@ describe("REQ-NF-074 TST-087 retry policy", () => {
     });
   });
 });
+// @relation(REQ-NF-074, TST-087, scope=range_end)

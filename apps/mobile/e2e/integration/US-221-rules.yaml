@@ -1,10 +1,9 @@
+# @relation(US-221-AC1, US-221-AC2, scope=file)
 # Integration: the questionnaire rules on the phone, with the demo questionnaire
 # ("Budget confirmed?" shows only for "< 3 months"; interest and follow-up are required, timeline important).
 appId: app.leadfair.capture
-name: "US-221/AC1 US-221/AC2 a rule shows and hides a question in place and its hidden value is not sent; a missing required answer stops Next with 'Pick one to complete', an important one only warns"
+name: "a rule shows and hides a question in place and its hidden value is not sent; a missing required answer stops Next with 'Pick one to complete', an important one only warns"
 tags:
-  - US-221/AC1
-  - US-221/AC2
 env:
   NAME_A: RulesA${RUN}
   NAME_B: RulesB${RUN}

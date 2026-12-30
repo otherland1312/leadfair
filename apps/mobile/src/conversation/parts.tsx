@@ -1,6 +1,7 @@
+// @relation(US-209, US-216, scope=file)
 // Small building blocks of the conversation screens: the topic as a neutral
 // chip (`surface-sunken` / `text`, never coloured by value), the owner as an initials avatar, the
-// return-visit picker (US-209) and a Team row (US-216). Built on DS tokens and components; the brief's
+// return-visit picker and a Team row. Built on DS tokens and components; the brief's
 // `ConversationPicker` / `TeamRow` are not in the DS v0.2 set, so they live here.
 import { ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { layoutIntent } from "../components/layoutIntent";
@@ -72,8 +73,9 @@ export function Avatar({
   );
 }
 
+// @relation(US-209, scope=range_start)
 /**
- * US-209 return visit: the only sheet after a capture (it is my own history). Each row says whose conversation
+ * Return visit: the only sheet after a capture (it is my own history). Each row says whose conversation
  * it is and with whom ("Your conversation · Anna Becker", topic chip, time) and is a button: tap = continue that
  * one. The fresh capture already is a new conversation: "New conversation" (the safe default,
  * primary) and closing keep it; "Continue" says what happens to it (added to the old one, or kept as well).
@@ -217,6 +219,7 @@ export function ConversationPicker({
     </View>
   );
 }
+// @relation(US-209, scope=range_end)
 
 export function TeamRow({
   row,

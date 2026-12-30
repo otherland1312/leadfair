@@ -74,9 +74,13 @@ export function signalChannels(env: SignalChannelEnv = process.env, deps?: Signa
     if (env.NODE_ENV === "production") throw new Error("SIGNAL_TEST_CHANNEL is refused in production");
     out.push(new TestSignalChannel({ log: true }));
   }
-  // remote push (US-249) and the key-account owner e-mail (US-229/AC3)
+  // @relation(US-249, US-229-AC3, scope=range_start)
+  // remote push and the key-account owner e-mail
   if (deps) out.push(new PushChannel({ db: deps.db, provider: deps.push ?? pushProviderFromEnv(env) }));
+  // @relation(US-249, US-229-AC3, scope=range_end)
   if (deps) out.push(new OwnerMailChannel(deps));
-  out.push(teamsSignalChannel); // US-261: Teams cards; bound by registerTeamsJobs() in the same process
+  // @relation(US-261, scope=range_start)
+  out.push(teamsSignalChannel); // Teams cards; bound by registerTeamsJobs() in the same process
+  // @relation(US-261, scope=range_end)
   return out;
 }

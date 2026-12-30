@@ -1,4 +1,5 @@
-// TST-075 (REQ-NF-050): hash chain verifies; every kind of tampering is detected (pure, no DB).
+// @relation(TST-075, REQ-NF-050, scope=file)
+// Hash chain verifies; every kind of tampering is detected (pure, no DB).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GENESIS, hashRow, verifyChain, type AuditRow } from "./audit.ts";
@@ -28,13 +29,16 @@ function chain(n: number): { rows: AuditRow[]; head: { seq: number; hash: string
   return { rows, head: { seq: n, hash: prev } };
 }
 
-test("TST-075 REQ-NF-050 an intact chain verifies", () => {
+// @relation(TST-075, REQ-NF-050, scope=range_start)
+test("an intact chain verifies", () => {
   const { rows, head } = chain(5);
   assert.deepEqual(verifyChain(rows, head), { ok: true, count: 5, head: head.hash });
   assert.deepEqual(verifyChain([], null), { ok: true, count: 0, head: GENESIS });
 });
+// @relation(TST-075, REQ-NF-050, scope=range_end)
 
-test("TST-075 REQ-NF-050 tampering is detected: edited content, deleted entry, removed tail, reordering, re-hashed forgery", () => {
+// @relation(TST-075, REQ-NF-050, scope=range_start)
+test("tampering is detected: edited content, deleted entry, removed tail, reordering, re-hashed forgery", () => {
   const edit = chain(5);
   edit.rows[2] = { ...edit.rows[2]!, diff: { fields: ["owner"] } };
   assert.deepEqual(verifyChain(edit.rows, edit.head), {
@@ -67,6 +71,7 @@ test("TST-075 REQ-NF-050 tampering is detected: edited content, deleted entry, r
     reason: "prev_hash does not link to the previous entry",
   });
 });
+// @relation(TST-075, REQ-NF-050, scope=range_end)
 
 test("canonical JSON is key-order independent (jsonb reorders keys)", () => {
   assert.equal(

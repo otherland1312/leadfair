@@ -1,4 +1,5 @@
-// OAuth return page (REQ-F-002): the CRM redirects here with ?code&state. Strip them from
+// @relation(REQ-F-002, scope=file)
+// OAuth return page: the CRM redirects here with ?code&state. Strip them from
 // the URL at once (HubSpot has no PKCE; the page sends no referrer), then POST them with the session.
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api.ts";

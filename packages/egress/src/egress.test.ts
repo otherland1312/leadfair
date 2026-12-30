@@ -1,4 +1,5 @@
-// SSRF guard (shared by the badge providers and webhooks, SPEC-18 "SSRF security test"), REQ-F-081 TST-041.
+// @relation(REQ-F-081, TST-041, scope=file)
+// SSRF guard (shared by the badge providers and webhooks, SPEC-18 "SSRF security test").
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
@@ -14,7 +15,8 @@ import {
   resolvePublic,
 } from "./index.ts";
 
-describe("REQ-F-081 TST-041 address classification", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("address classification", () => {
   test("blocked: loopback, private, CGNAT, link-local/metadata, reserved, and every IPv6 form that reaches them", () => {
     const blocked = [
       "127.0.0.1",
@@ -106,8 +108,10 @@ describe("REQ-F-081 TST-041 address classification", () => {
     );
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-F-081 TST-041 URL checks", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("URL checks", () => {
   test("scheme, credentials, internal names, literal addresses in every notation", () => {
     for (const u of [
       "http://example.com/",
@@ -164,8 +168,10 @@ describe("REQ-F-081 TST-041 URL checks", () => {
     );
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)
 
-describe("REQ-F-081 TST-041 egressFetch", () => {
+// @relation(REQ-F-081, TST-041, scope=range_start)
+describe("egressFetch", () => {
   const serve = async (handler: http.RequestListener) => {
     const s = http.createServer(handler);
     await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
@@ -247,3 +253,4 @@ describe("REQ-F-081 TST-041 egressFetch", () => {
     }
   });
 });
+// @relation(REQ-F-081, TST-041, scope=range_end)

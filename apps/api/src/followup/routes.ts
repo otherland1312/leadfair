@@ -1,5 +1,6 @@
-// Follow-up API + job (SPEC-23 MVP, REQ-F-050/052). A send is blocked without a valid marketing
-// consent (409, REQ-F-052), before the visitor confirmed the double opt-in (409 `doi_pending`),
+// @relation(REQ-F-050, REQ-F-052, scope=file)
+// Follow-up API + job (SPEC-23 MVP). A send is blocked without a valid marketing
+// consent (409), before the visitor confirmed the double opt-in (409 `doi_pending`),
 // for suppressed (erased / unsubscribed / bounced) addresses, without a paid licence or from a
 // brand-new workspace (403), without a verified sending domain (409 `domain_unverified`), and over
 // the caps (429); everything is re-checked when the job sends. Messages go through the MailProvider
@@ -39,8 +40,10 @@ const MAX_ASSET = 2 * 1024 * 1024;
 export interface FollowUpLimits {
   dailyCapPerTenant: number;
   perRecipientPer24h: number;
-  /** US-343: no mail from a workspace younger than this (default: newWorkspaceDays() of mail/gate.ts) */
+  // @relation(US-343, scope=range_start)
+  /** No mail from a workspace younger than this (default: newWorkspaceDays() of mail/gate.ts) */
   newWorkspaceDays?: number;
+  // @relation(US-343, scope=range_end)
   /** hosted edition: mail only for events with a paid licence (default true) */
   requirePaidLicence?: boolean;
 }
@@ -94,14 +97,15 @@ export type BlockReason =
   | "workspace_too_new"
   | "domain_unverified";
 
+// @relation(REQ-F-052, US-343, US-119, scope=range_start)
 /**
- * REQ-F-052 (+ SPEC-23 "sends only with a valid legal basis": prior consent for marketing e-mail).
+ * (+ SPEC-23 "sends only with a valid legal basis": prior consent for marketing e-mail).
  * Only consent with evidence counts: given in the booth while the lead was being
  * captured (not added by a later edit), on a notice version that exists; and the event has a paid
  * licence (no free tenant sends marketing mail through the platform).
  * The evidence is the booth consent (spoken or on the
  * visitor screen; a signature is optional extra evidence) PLUS the visitor's double opt-in click.
- * US-343 / US-119: no mail from a brand-new workspace or without a verified sending domain.
+ * no mail from a brand-new workspace or without a verified sending domain.
  */
 export async function followUpBlock(
   q: Queryable,
@@ -140,6 +144,7 @@ export async function followUpBlock(
     return "doi_pending";
   return null;
 }
+// @relation(REQ-F-052, US-343, US-119, scope=range_end)
 
 const BLOCK_TEXT: Record<BlockReason, string> = {
   no_email: "the lead has no valid e-mail address",
@@ -341,7 +346,8 @@ export function registerFollowUpRoutes(app: App, d: FollowUpDeps, h: RouteHelper
     return c.json({ id, deleted: true });
   });
 
-  // ---------- one-click unsubscribe (RFC 8058), public, outside /api; US-404 ----------
+  // @relation(US-404, scope=range_start)
+  // ---------- one-click unsubscribe (RFC 8058), public, outside /api; ----------
   // The page speaks the language of the mail (switchable), names the sender and the masked address;
   // one click withdraws the marketing consent, suppresses the address, blocks every further send and
   // queues the CRM consent field update. It works from mail_ref, so retention of the mail copy
@@ -376,6 +382,7 @@ export function registerFollowUpRoutes(app: App, d: FollowUpDeps, h: RouteHelper
       fmt: "en-GB",
     },
   } as const;
+  // @relation(US-404, scope=range_end)
   const uLoad = async (t: { tenantId: string; messageId: string }) =>
     db.read(t.tenantId, async (x) => {
       const ref = (
@@ -519,8 +526,10 @@ export function registerFollowUpRoutes(app: App, d: FollowUpDeps, h: RouteHelper
         ])
       ).rows[0];
       const blocked = await followUpBlock(q, tenantId, row.lead.id, row.lead, hashKey(tenantId), mailLimits(d.limits));
-      // US-341 AC3: without a saved template the event's default template applies (version 0)
+      // @relation(US-341-AC3, scope=range_start)
+      // Without a saved template the event's default template applies (version 0)
       const company = (await q.query("select name from tenant where id = $1", [tenantId])).rows[0]?.name as string;
+      // @relation(US-341-AC3, scope=range_end)
       const tpl = t ? FollowUpTemplate.parse(t.doc) : defaultTemplate(company, ev.name);
       const sel = selectVariant(tpl, ev.questionnaire, row.lead);
       const assets = sel.attachments.length
@@ -829,8 +838,9 @@ export function registerFollowUpJobs(d: FollowUpDeps) {
 
 export const newIdempotencyKey = () => randomUUID().replace(/-/g, "");
 
+// @relation(US-124, scope=range_start)
 /**
- * US-124: the HTML part of a follow-up with a customer logo: the logo as the header (absolute URL, alt = the
+ * The HTML part of a follow-up with a customer logo: the logo as the header (absolute URL, alt = the
  * company name), the template's plain text as paragraphs (escaped; https links clickable), the unsubscribe footer.
  * The mail goes out in the company's name: no leadfair mark (brand.md).
  */
@@ -842,6 +852,7 @@ export function followUpHtml(body: string, footer: string, logo: BrandHeader, la
     .join("");
   return `<!doctype html><html lang="${lang === "de" ? "de" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a;background:#ffffff"><div style="max-width:560px"><div style="margin:0 0 20px">${mailHeaderImg(logo)}</div>${paras}<div style="margin-top:24px;padding-top:12px;border-top:1px solid #dddddd;font-size:13px;color:#555555">${link(footer)}</div></div></body></html>`;
 }
+// @relation(US-124, scope=range_end)
 
 // Request bodies, named so the public API (/v1) validates and documents the same schema
 /** POST /api/email-assets */

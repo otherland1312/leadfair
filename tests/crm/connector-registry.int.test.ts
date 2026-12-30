@@ -23,7 +23,8 @@ before(async () => {
 });
 after(() => h?.stop());
 
-describe("REQ-F-003 connector registry", () => {
+// @relation(REQ-F-003, scope=range_start)
+describe("connector registry", () => {
   test("the console lists the registered connectors and how they connect", async () => {
     const ws = await h.workspace("ListCo");
     const list = (await h.call("GET", "/api/crm/connectors", { token: ws.ownerToken })).json as {
@@ -76,3 +77,4 @@ describe("REQ-F-003 connector registry", () => {
     );
   });
 });
+// @relation(REQ-F-003, scope=range_end)

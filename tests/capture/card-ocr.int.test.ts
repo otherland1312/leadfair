@@ -1,10 +1,11 @@
+// @relation(US-203-AC1, REQ-NF-004, US-203b-AC2, REQ-F-036, scope=file)
 // Card capture against the real API (Postgres + RLS, extraction route, sync upload): the
 // device side is the real capture-core CaptureFlow + Uploader on node:sqlite.
-//   US-203/AC1  OCR text goes ahead of the image; first-usable fields within 3.0 s p95 on the
-//               "good" profile (10 Mbit/s, 100 ms RTT), REQ-NF-004. The time bound is asserted only in
+//   OCR text goes ahead of the image; first-usable fields within 3.0 s p95 on the
+//               "good" profile (10 Mbit/s, 100 ms RTT). The time bound is asserted only in
 //               the perf tier (`pnpm test:perf`, PERF_TIER=1): on a shared CI runner it measures the runner.
-//   US-203b/AC2 offline capture, reconnect: the server result is computed and every changed field is
-//               offered as a suggestion, never applied silently (REQ-F-036), on the phone or server.
+//   offline capture, reconnect: the server result is computed and every changed field is
+//               offered as a suggestion, never applied silently, on the phone or server.
 // Model latency is scripted (no network to a model provider here): lognormal, median 1.1 s, p95
 // ~1.7 s for the Haiku fast path on text (an assumption); the device OCR
 // time (800 ms) is added before the request, as measured on the emulator (ML Kit, 0.5-1.0 s).
@@ -132,7 +133,8 @@ const OCR_LINES = [
   { text: "anna.becker@kessler-antriebe.example", h: 16 },
 ];
 
-test("US-203/AC1 REQ-NF-004 good profile: OCR text goes ahead of the image, first-usable fields timed (3.0 s p95 in the perf tier)", async () => {
+// @relation(US-203-AC1, REQ-NF-004, scope=range_start)
+test("good profile: OCR text goes ahead of the image, first-usable fields timed (3.0 s p95 in the perf tier)", async () => {
   const net = new Network();
   const p = await phone(net);
   const times: number[] = [];
@@ -177,7 +179,10 @@ test("US-203/AC1 REQ-NF-004 good profile: OCR text goes ahead of the image, firs
   const p95 = times[Math.ceil(0.95 * times.length) - 1]!;
   console.log(
     JSON.stringify({
+      // the measurement record names its criterion
+      // @relation(skip, scope=range_start)
       test: "US-203/AC1",
+      // @relation(skip, scope=range_end)
       n: times.length,
       p50: times[Math.floor(times.length / 2)],
       p95,
@@ -186,8 +191,10 @@ test("US-203/AC1 REQ-NF-004 good profile: OCR text goes ahead of the image, firs
   );
   if (process.env.PERF_TIER === "1") assert.ok(p95 <= 3_000, `first-usable p95 ${p95} ms`);
 });
+// @relation(US-203-AC1, REQ-NF-004, scope=range_end)
 
-test("US-203b/AC3 REQ-F-036 reconnect after an offline capture: the server corrects the provisional on-device values (they never synced as typed); a field the user typed is offered as a suggestion; accepted ones sync", async () => {
+// @relation(US-203b-AC3, REQ-F-036, US-203-AC1, scope=range_start)
+test("reconnect after an offline capture: the server corrects the provisional on-device values (they never synced as typed); a field the user typed is offered as a suggestion; accepted ones sync", async () => {
   const net = new Network();
   net.online = false;
   const p = await phone(net);
@@ -223,7 +230,7 @@ test("US-203b/AC3 REQ-F-036 reconnect after an offline capture: the server corre
     const list = await h.call("GET", `/api/leads?event=${ws.eventId}`, { token: ws.ownerToken });
     const rows = (list.json.leads ?? list.json) as { id: string; contact: Record<string, string> }[];
     const row = rows.find((x) => x.id === id);
-    // rare on the CI host (also seen locally when pinned to one CPU after US-203/AC1): the lead
+    // rare on the CI host (also seen locally when pinned to one CPU after): the lead
     // was not on the server after the drain. Say what the phone sent and what it kept, instead of a TypeError
     if (!row)
       assert.fail(
@@ -237,8 +244,10 @@ test("US-203b/AC3 REQ-F-036 reconnect after an offline capture: the server corre
   await p.uploader.drain();
   assert.equal((await server()).contact.jobTitle, "Leiterin Einkauf", "the accepted suggestion syncs like an edit");
 });
+// @relation(US-203b-AC3, REQ-F-036, US-203-AC1, scope=range_end)
 
-test("B-2 REQ-NF-004 the extraction failing on the server (502) or the LLM budget used up (429) never keeps the photo on the phone", async () => {
+// @relation(REQ-NF-004, scope=range_start)
+test("B-2 the extraction failing on the server (502) or the LLM budget used up (429) never keeps the photo on the phone", async () => {
   const net = new Network();
   const p = await phone(net);
   const prev = llm.complete.bind(llm);
@@ -266,3 +275,4 @@ test("B-2 REQ-NF-004 the extraction failing on the server (502) or the LLM budge
     llm.complete = prev;
   }
 });
+// @relation(REQ-NF-004, scope=range_end)

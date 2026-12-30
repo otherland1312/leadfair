@@ -1,12 +1,13 @@
-// Team tab (US-216, D22): today's conversations of the event team grouped by
+// @relation(US-216, US-216-AC5, US-356, scope=file)
+// Team tab (D22): today's conversations of the event team grouped by
 // colleague (initials avatar + name), each row person, company, topic chip, time, note count; search by
 // name or company at the top (covers every day of the event). Read-only except appending notes: a tap opens
 // the conversation's note log with the composer focused. Only the team-view columns exist on the phone
 // (`team_conversations`): no score, rating, type, consent or card image can be shown here (XG-TR-4/TR-5).
 // No badge on the tab (no performance pressure, XG-TR-6).
-// D28 / US-216/AC5: a compact strip of the event team's members (initials, name, role) above the list; a tap shows
+// D28: a compact strip of the event team's members (initials, name, role) above the list; a tap shows
 // that colleague's conversations today (tap again: everyone). Per-person counts only with the workspace's
-// works-council switch (US-356). Members come from GET /api/sync/team-members, cached for offline.
+// works-council switch. Members come from GET /api/sync/team-members, cached for offline.
 import { useState } from "react";
 import { SectionList, Text, View } from "react-native";
 import { router, usePathname } from "expo-router";
@@ -50,6 +51,7 @@ export default function Team() {
       data: g.rows,
     }));
   const q = query.trim();
+  // @relation(US-248, US-247, US-356, scope=range_start)
   return (
     <Screen
       title={tr("team.title")}
@@ -75,7 +77,7 @@ export default function Team() {
         />
       ) : null}
       {s.eventId && pickedMember ? (
-        // US-248: call / WhatsApp / Teams the picked colleague (no call note: not started from a conversation)
+        // Call / WhatsApp / Teams the picked colleague (no call note: not started from a conversation)
         <View
           testID="team-member-actions"
           style={{ paddingHorizontal: t.rhythm.insetScreen, paddingBottom: t.space[2] }}
@@ -88,7 +90,7 @@ export default function Team() {
         </View>
       ) : null}
       {s.eventId ? (
-        // US-247: ask the event team for help from the Team tab
+        // Ask the event team for help from the Team tab
         <View style={{ flexDirection: "row", paddingHorizontal: t.rhythm.insetScreen, paddingBottom: t.space[2] }}>
           <Button
             testID="team-help"
@@ -130,7 +132,7 @@ export default function Team() {
                 label={section.key.startsWith("label:") ? section.key.slice(6) : null}
               />
               <Text style={{ ...typeRole(t, "support", "semibold"), color: c.text, flex: 1 }}>{section.title}</Text>
-              {/* per-person number: only with the US-356 switch, like the member strip (D28) */}
+              {/* per-person number: only with the switch, like the member strip (D28) */}
               {section.count !== null ? (
                 <Text
                   testID={`team-group-count-${section.mine ? "me" : section.key}`}
@@ -173,4 +175,5 @@ export default function Team() {
       <HelpSheet open={helpOpen} onClose={() => setHelpOpen(false)} eventId={s.eventId} />
     </Screen>
   );
+  // @relation(US-248, US-247, US-356, scope=range_end)
 }

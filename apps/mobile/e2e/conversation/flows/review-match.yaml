@@ -1,12 +1,10 @@
+# @relation(US-208, US-209, US-216, scope=file)
 # Matching edge cases: weak matches never open a picker or a hint; a capture kept before "Add to …" is not lost
 # and "Add to …" opens the conversation (no rating/type on the toast, D24/D27); a second scan while the picker is
 # open never loses the first visitor; the Team view is reachable from my own conversation screen.
 appId: app.leadfair.capture
-name: "US-208 US-209 US-216 weak matches, Add to a colleague's conversation opens it, picker replaced, team link"
+name: "weak matches, Add to a colleague's conversation opens it, picker replaced, team link"
 tags:
-  - US-208
-  - US-209
-  - US-216
   - e2e-device
 ---
 - runFlow: _login.yaml

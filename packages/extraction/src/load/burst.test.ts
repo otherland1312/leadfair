@@ -1,4 +1,5 @@
-// REQ-NF-004 TST-052 latency budget and queueing behaviour under the REQ-NF-012 burst profile.
+// @relation(REQ-NF-004, TST-052, REQ-NF-012, scope=file)
+// Latency budget and queueing behaviour under the burst profile.
 // Load-shape model in virtual time (see burst.ts): real pipeline, mocked LLM latency and quota.
 // The latency/quota inputs are assumptions [A], so these tests pin the queueing logic, not the
 // provider's real capacity; the real-provider latency comes from `pnpm eval:extraction --live`.
@@ -8,7 +9,8 @@ import { simulateBurst, type BurstConfig } from "./burst.ts";
 
 const base = { haikuMs: [700, 1500], sonnetMs: [2500, 4500], escalationRate: 0.15 } satisfies Partial<BurstConfig>;
 
-test("REQ-NF-004 TST-052 normal load: first usable p95 <= 3 s, authoritative p95 <= 8 s, nothing queued", async () => {
+// @relation(REQ-NF-004, TST-052, scope=range_start)
+test("normal load: first usable p95 <= 3 s, authoritative p95 <= 8 s, nothing queued", async () => {
   const r = await simulateBurst({
     ...base,
     ratePerSec: 5,
@@ -22,8 +24,10 @@ test("REQ-NF-004 TST-052 normal load: first usable p95 <= 3 s, authoritative p95
   assert.ok(r.firstUsableP95Ms <= 3000, `first usable p95 ${r.firstUsableP95Ms}`);
   assert.ok(r.authoritativeP95Ms <= 8000, `authoritative p95 ${r.authoritativeP95Ms}`);
 });
+// @relation(REQ-NF-004, TST-052, scope=range_end)
 
-test("REQ-NF-004 TST-052 REQ-NF-012 MVP burst profile (100 scans/s for 5 min) with provisioned quota: authoritative p95 <= 30 s, no loss", async () => {
+// @relation(REQ-NF-004, TST-052, REQ-NF-012, scope=range_start)
+test("MVP burst profile (100 scans/s for 5 min) with provisioned quota: authoritative p95 <= 30 s, no loss", async () => {
   const r = await simulateBurst({
     ...base,
     ratePerSec: 100,
@@ -38,8 +42,10 @@ test("REQ-NF-004 TST-052 REQ-NF-012 MVP burst profile (100 scans/s for 5 min) wi
   assert.ok(r.authoritativeP95Ms <= 30_000, `authoritative p95 ${r.authoritativeP95Ms}`);
   assert.ok(r.apiResponseMaxMs <= 7500 + 100, `API never exceeds its total budget (${r.apiResponseMaxMs})`);
 });
+// @relation(REQ-NF-004, TST-052, REQ-NF-012, scope=range_end)
 
-test("REQ-NF-004 TST-052 burst above the provider quota: API stays inside its budget, nothing is lost, and the model shows the 30 s target is missed", async () => {
+// @relation(REQ-NF-004, TST-052, scope=range_start)
+test("burst above the provider quota: API stays inside its budget, nothing is lost, and the model shows the 30 s target is missed", async () => {
   const r = await simulateBurst({
     ...base,
     ratePerSec: 100,
@@ -55,8 +61,10 @@ test("REQ-NF-004 TST-052 burst above the provider quota: API stays inside its bu
   // Sensitivity check: an under-provisioned quota must show up as a violation, not pass silently.
   assert.ok(r.authoritativeP95Ms > 30_000, `expected a visible violation, got p95 ${r.authoritativeP95Ms}`);
 });
+// @relation(REQ-NF-004, TST-052, scope=range_end)
 
-test("REQ-NF-004 TST-052 provider latency spike: the fast path times out at 2.5 s and queues instead of blocking", async () => {
+// @relation(REQ-NF-004, TST-052, scope=range_start)
+test("provider latency spike: the fast path times out at 2.5 s and queues instead of blocking", async () => {
   const r = await simulateBurst({
     ...base,
     haikuMs: [1800, 3500],
@@ -73,8 +81,10 @@ test("REQ-NF-004 TST-052 provider latency spike: the fast path times out at 2.5 
     `sync answers carry fields within the fast deadline (${r.firstUsableP95Ms})`,
   );
 });
+// @relation(REQ-NF-004, TST-052, scope=range_end)
 
-test("REQ-NF-004 TST-052 admission gate: a saturated API process answers 202 at once and the backfill drains the queue", async () => {
+// @relation(REQ-NF-004, TST-052, scope=range_start)
+test("admission gate: a saturated API process answers 202 at once and the backfill drains the queue", async () => {
   const r = await simulateBurst({
     ...base,
     ratePerSec: 100,
@@ -87,6 +97,7 @@ test("REQ-NF-004 TST-052 admission gate: a saturated API process answers 202 at 
   assert.equal(r.completed, r.scans);
   assert.ok(r.maxQueueDepth > 0);
 });
+// @relation(REQ-NF-004, TST-052, scope=range_end)
 
 test("load-shape model is deterministic (same seed, same report)", async () => {
   const cfg = {

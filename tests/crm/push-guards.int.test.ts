@@ -43,7 +43,8 @@ const crmChanged = async (ws: Ws, leadId: string) =>
     (x) => x.leadId === leadId,
   );
 
-test("US-205b a CRM user's edit of the activity survives a later change of the conversation; the change is appended once", async () => {
+// @relation(US-205b, scope=range_start)
+test("a CRM user's edit of the activity survives a later change of the conversation; the change is appended once", async () => {
   const ws = await h.workspace("RvAct");
   const a = await conversation(h, ws, {
     contact: { firstName: "Ada", lastName: "Act", email: "ada@act.test", company: "Act AG" },
@@ -68,8 +69,10 @@ test("US-205b a CRM user's edit of the activity survives a later change of the c
   assert.match(fake.activities[0]!.body, /SALES REP: wants an offer by Friday/, "the rep's edit stays");
   assert.match(fake.entryNotes.find((n) => n.author === "leadfair")!.body, /Conversation updated[\s\S]*Rating: Hot/);
 });
+// @relation(US-205b, scope=range_end)
 
-test("US-210a a note deleted in the CRM does not break later pushes; the user's deletion wins", async () => {
+// @relation(US-210a, scope=range_start)
+test("a note deleted in the CRM does not break later pushes; the user's deletion wins", async () => {
   const ws = await h.workspace("RvGone");
   const a = await conversation(h, ws, {
     contact: { firstName: "Gus", lastName: "Gone", email: "gus@gone.test", company: "Gone AG" },
@@ -87,8 +90,10 @@ test("US-210a a note deleted in the CRM does not break later pushes; the user's 
   assert.equal((await syncOf(h, ws, a.id)).status, "synced", "never the error queue");
   assert.ok(!fake.entryNotes.some((n) => n.body.startsWith("edited after")), "not written again");
 });
+// @relation(US-210a, scope=range_end)
 
-test("US-208b US-205b a correction from conversation B never overwrites what conversation A wrote on the shared contact", async () => {
+// @relation(US-208b, US-205b, scope=range_start)
+test("a correction from conversation B never overwrites what conversation A wrote on the shared contact", async () => {
   const ws = await h.workspace("RvShare");
   const a = await conversation(h, ws, {
     contact: {
@@ -126,8 +131,10 @@ test("US-208b US-205b a correction from conversation B never overwrites what con
   ).rows.map((r) => r.value_hash);
   assert.ok(hashes.length && !hashes.includes(writtenHash("paula@share.test")), "m8 keyed hash");
 });
+// @relation(US-208b, US-205b, scope=range_end)
 
-test("US-205b no entity hint: the guard still applies to the record found; a rep's existing value is never overwritten", async () => {
+// @relation(US-205b, scope=range_start)
+test("no entity hint: the guard still applies to the record found; a rep's existing value is never overwritten", async () => {
   const ws = await h.workspace("RvHint");
   const fake = h.fakeCrm(ws.tenantId);
   // the rep's own contact, in the CRM before leadfair
@@ -151,6 +158,7 @@ test("US-205b no entity hint: the guard still applies to the record found; a rep
     "a value we never wrote is a conflict, never a blind overwrite",
   );
 });
+// @relation(US-205b, scope=range_end)
 
 test("a person split: the conversation leaves the other person's CRM contact", async () => {
   const ws = await h.workspace("RvSplit");
@@ -186,7 +194,8 @@ test("a person split: the conversation leaves the other person's CRM contact", a
   assert.ok(audit.some((x) => x.action === "contact.split"));
 });
 
-test("US-344 a manual assignment after the push updates the CRM owner (guarded: only an owner we wrote)", async () => {
+// @relation(US-344, scope=range_start)
+test("a manual assignment after the push updates the CRM owner (guarded: only an owner we wrote)", async () => {
   const ws = await h.workspace("RvOwner");
   const e1 = `o1-${Date.now()}@owner.test`;
   const e2 = `o2-${Date.now()}@owner.test`;
@@ -218,8 +227,10 @@ test("US-344 a manual assignment after the push updates the CRM owner (guarded: 
   await h.until(() => crmChanged(ws, a.id), 30_000); // like the wait above: the guarded re-push is a queued job (slow under a full serial run)
   assert.equal([...fake.contacts.values()][0]!.ownerId, "crm-rep");
 });
+// @relation(US-344, scope=range_end)
 
-test("US-344 a workspace rule never makes a member owner of an event they cannot see; the digest shows only their events", async () => {
+// @relation(US-344, scope=range_start)
+test("a workspace rule never makes a member owner of an event they cannot see; the digest shows only their events", async () => {
   const ws = await h.workspace("RvScope");
   const other = await intentionEvent(h, ws);
   const email = `scoped-${Date.now()}@scope.test`;
@@ -264,8 +275,10 @@ test("US-344 a workspace rule never makes a member owner of an event they cannot
     "m11: read-only roles own nothing",
   );
 });
+// @relation(US-344, scope=range_end)
 
-test("US-210a a note entry added while the push runs is not lost", async () => {
+// @relation(US-210a, scope=range_start)
+test("a note entry added while the push runs is not lost", async () => {
   const ws = await h.workspace("RvRace");
   const fake = h.fakeCrm(ws.tenantId);
   fake.latency = (op) => (op === "createActivity" ? 600 : 0);
@@ -279,8 +292,10 @@ test("US-210a a note entry added while the push runs is not lost", async () => {
   await h.until(() => fake.entryNotes.some((n) => n.body === "written during the push"), 30_000);
   await allSynced(h, ws, [a.id]);
 });
+// @relation(US-210a, scope=range_end)
 
-test("US-337 one lead the CRM keeps refusing with 5xx while others go through ends in the error queue with a clear reason", async () => {
+// @relation(US-337, scope=range_start)
+test("one lead the CRM keeps refusing with 5xx while others go through ends in the error queue with a clear reason", async () => {
   const ws = await h.workspace("RvPoison");
   const fake = h.fakeCrm(ws.tenantId);
   const create = fake.create.bind(fake);
@@ -324,8 +339,10 @@ test("US-337 one lead the CRM keeps refusing with 5xx while others go through en
     0,
   );
 });
+// @relation(US-337, scope=range_end)
 
-test("US-401 DSAR erasure queues the notes, activity and deal leadfair created and deletes them in the CRM", async () => {
+// @relation(US-401, scope=range_start)
+test("DSAR erasure queues the notes, activity and deal leadfair created and deletes them in the CRM", async () => {
   const ws = await h.workspace("RvErase");
   const ev = await intentionEvent(h, ws);
   await enableDeals(h, ws);
@@ -348,8 +365,10 @@ test("US-401 DSAR erasure queues the notes, activity and deal leadfair created a
     JSON.stringify(rows),
   );
 });
+// @relation(US-401, scope=range_end)
 
-test("US-211 US-218 minimum leads skip the required-answers check: non-sales type, no person, organiser export", async () => {
+// @relation(US-211, US-218, scope=range_start)
+test("minimum leads skip the required-answers check: non-sales type, no person, organiser export", async () => {
   const ws = await h.workspace("RvMin");
   const { TestDevice } = await import("../helpers/sync.ts");
   const d = new TestDevice();
@@ -404,3 +423,4 @@ test("US-211 US-218 minimum leads skip the required-answers check: non-sales typ
   );
   assert.equal((await syncOf(h, ws, sales)).crm_status, "error");
 });
+// @relation(US-211, US-218, scope=range_end)

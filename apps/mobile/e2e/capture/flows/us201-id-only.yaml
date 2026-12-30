@@ -1,9 +1,9 @@
-# US-201/AC2 ID-only badge: "Badge saved · name follows", the provider answer fills the name, no rescan.
+# @relation(US-201-AC2, scope=file)
+# ID-only badge: "Badge saved · name follows", the provider answer fills the name, no rescan.
 # Needs the event's badge provider set to the dev "fake" provider (run.sh does it), which knows LC-1001.
 appId: app.leadfair.capture
-name: "US-201/AC2 ID-only badge: name follows from the provider without a rescan"
+name: "ID-only badge: name follows from the provider without a rescan"
 tags:
-  - US-201/AC2
   - e2e-device
 ---
 - runFlow: _camera.yaml

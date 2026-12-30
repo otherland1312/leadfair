@@ -1,4 +1,5 @@
-// The camera's capture stack (US-204): the last minute's captures with Undo, and the rows undone in the last
+// @relation(US-204, scope=file)
+// The camera's capture stack: the last minute's captures with Undo, and the rows undone in the last
 // 10 s, which keep their place with Restore. Undo goes through the capture flow when there is one (card images),
 // else through the quick-scan path (codes).
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";

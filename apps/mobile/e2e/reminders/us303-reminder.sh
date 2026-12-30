@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# US-303/AC2 on an emulator: both reminder flows with a controlled emulator clock.
+# @relation(US-303-AC2, scope=file)
+# On an emulator: both reminder flows with a controlled emulator clock.
 #   DEVICE_KEY=lfk_… ANDROID_SERIAL=emulator-5556 us303-reminder.sh [out-dir]
 # Needs a rootable emulator image (adb root, an emulator only); restores automatic time at the end.
 set -uo pipefail

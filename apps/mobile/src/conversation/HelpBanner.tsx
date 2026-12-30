@@ -1,4 +1,5 @@
-// US-247 over every screen: a colleague's open request for me ("Anna needs help at the booth · Hydraulics"
+// @relation(US-247, scope=file)
+// Over every screen: a colleague's open request for me ("Anna needs help at the booth · Hydraulics"
 // with "On my way"), and for the sender: "Waiting for help" (with "not sent yet" while queued offline) until the
 // first "On my way" turns it into "Jonas is on the way". Answered or expired requests leave by themselves.
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";

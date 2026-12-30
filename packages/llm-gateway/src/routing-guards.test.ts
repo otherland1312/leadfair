@@ -45,7 +45,8 @@ const req = (tenant?: LLMRequest["tenant"]): LLMRequest => ({
   tenant,
 });
 
-test("REQ-NF-041 TST-068 Bedrock: a base-URL override env var is refused; the client is pinned to the validated EU endpoint", () => {
+// @relation(REQ-NF-041, TST-068, scope=range_start)
+test("Bedrock: a base-URL override env var is refused; the client is pinned to the validated EU endpoint", () => {
   const prev = process.env.ANTHROPIC_BEDROCK_MANTLE_BASE_URL;
   try {
     process.env.ANTHROPIC_BEDROCK_MANTLE_BASE_URL = "https://bedrock-mantle.us-east-1.api.aws/anthropic";
@@ -63,6 +64,7 @@ test("REQ-NF-041 TST-068 Bedrock: a base-URL override env var is refused; the cl
     else process.env.ANTHROPIC_BEDROCK_MANTLE_BASE_URL = prev;
   }
 });
+// @relation(REQ-NF-041, TST-068, scope=range_end)
 
 test("Bedrock model ids: anthropic.* (Mantle, EU by endpoint) by default, eu.anthropic.* accepted, global/us profiles refused", () => {
   const p = new BedrockEuProvider();
@@ -93,7 +95,8 @@ test("a rejected model id is a configuration error (fails loudly), not an empty 
   assert.equal(notFound.retryable, false);
 });
 
-test("REQ-NF-041 TST-068 sovereign tenants never reach Bedrock or any Claude route", async () => {
+// @relation(REQ-NF-041, TST-068, scope=range_start)
+test("sovereign tenants never reach Bedrock or any Claude route", async () => {
   const eu = fake("bedrock-eu-central-1", "eu");
   const direct = fake("anthropic-direct", "global");
   await assert.rejects(new Gateway([eu, direct]).complete(req({ id: "t", residency: "sovereign" })), ResidencyError);
@@ -110,8 +113,10 @@ test("REQ-NF-041 TST-068 sovereign tenants never reach Bedrock or any Claude rou
     "stackit-mistral",
   );
 });
+// @relation(REQ-NF-041, TST-068, scope=range_end)
 
-test("REQ-NF-041 TST-068 the non-EU route needs the per-tenant opt-in, not only the global dev switch", async () => {
+// @relation(REQ-NF-041, TST-068, scope=range_start)
+test("the non-EU route needs the per-tenant opt-in, not only the global dev switch", async () => {
   const direct = fake("anthropic-direct", "global");
   const g = new Gateway([direct], { allowNonEu: true });
   await assert.rejects(g.complete(req({ id: "t", residency: "eu" })), ResidencyError, "no tenant opt-in");
@@ -123,8 +128,10 @@ test("REQ-NF-041 TST-068 the non-EU route needs the per-tenant opt-in, not only 
     "opt-in alone is not enough",
   );
 });
+// @relation(REQ-NF-041, TST-068, scope=range_end)
 
-test("REQ-NF-031 per-tenant budget: the gateway asks the budget guard before every call and stops at the limit", async () => {
+// @relation(REQ-NF-031, scope=range_start)
+test("per-tenant budget: the gateway asks the budget guard before every call and stops at the limit", async () => {
   const p = fake("eu", "eu");
   let spent = 0;
   const g = new Gateway([p], {
@@ -142,6 +149,7 @@ test("REQ-NF-031 per-tenant budget: the gateway asks the budget guard before eve
   );
   assert.equal(p.calls, 1);
 });
+// @relation(REQ-NF-031, scope=range_end)
 
 test("dev-only routes fail closed: they need LEADFAIR_ENV=dev|test, and NODE_ENV=production always refuses", () => {
   const prev = { ...process.env };

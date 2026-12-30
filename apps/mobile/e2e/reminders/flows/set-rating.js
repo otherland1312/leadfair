@@ -1,6 +1,8 @@
-// D29 (US-219/AC7, AC8): set the rating setting of the demo tenant's events from a flow. RATING = the JSON body of
+// @relation(US-219-AC7, scope=range_start)
+// D29 (AC8): set the rating setting of the demo tenant's events from a flow. RATING = the JSON body of
 // `rating` for PATCH /api/events/:id ('{}' = the default: on, Hot / Warm / Cold). output.rating = the HTTP statuses.
 var api = typeof API !== "undefined" && API ? API : "http://localhost:8891";
+// @relation(US-219-AC7, scope=range_end)
 var json = function (r) {
   return JSON.parse(r.body);
 };

@@ -1,4 +1,5 @@
-// Key-account rule (US-229/AC2), per event, set by the event manager in the console (pages/key-accounts.tsx):
+// @relation(US-229-AC2, scope=file)
+// Key-account rule, per event, set by the event manager in the console (pages/key-accounts.tsx):
 //   owned  every matched customer account with an owner (default)
 //   field  a CRM field condition: the account's field equals a value (HubSpot company property `type`, Salesforce
 //          Account.Type, or any other field name of the CRM)

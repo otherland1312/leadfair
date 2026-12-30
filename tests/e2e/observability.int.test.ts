@@ -1,4 +1,5 @@
-// REQ-NF-070 / ADR-016 baseline: one trace id per report from capture through the job to the CRM
+// @relation(REQ-NF-070, scope=file)
+// / ADR-016 baseline: one trace id per report from capture through the job to the CRM
 // write, and structured JSON logs with request id + tenant id and no contact data.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,7 +11,8 @@ before(async () => {
 });
 after(() => h.stop());
 
-test("TST-085 REQ-NF-070 a report keeps one trace id from capture to CRM write (incoming traceparent honoured)", async () => {
+// @relation(TST-085, REQ-NF-070, scope=range_start)
+test("a report keeps one trace id from capture to CRM write (incoming traceparent honoured)", async () => {
   const w = await h.workspace("Trace");
   const traceId = "4bf92f3577b34da6a3ce929d0e0e4736";
   const lead = h.lead(w.eventId);
@@ -32,6 +34,7 @@ test("TST-085 REQ-NF-070 a report keeps one trace id from capture to CRM write (
   assert.equal(jobLog?.traceId, traceId, "worker log line carries the trace id");
   assert.equal(jobLog?.tenantId, w.tenantId);
 });
+// @relation(TST-085, REQ-NF-070, scope=range_end)
 
 test("ADR-016 access log: JSON with request id, tenant id, route, status; no PII", async () => {
   const w = await h.workspace("Logs");

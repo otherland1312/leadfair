@@ -1,7 +1,7 @@
+// @relation(REQ-F-100, REQ-F-101, US-117, US-230, US-231, US-233, US-223, scope=file)
 // Consent logic (platform-free parts of the staff step and the visitor screen): which published text
 // is shown, what a tap stores, what the device uploads, the notice QR. The screens themselves are covered
 // by the Maestro flows in e2e/consent (e2e-device); the server record by tests/mail/consent-method.int.test.ts (int).
-// REQ-F-100 REQ-F-101 US-117 US-230 US-231 US-233 US-223
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
@@ -94,8 +94,10 @@ const qDe = shownQuestion(TEXTS, "de", NOW);
 const parse = (x: unknown) => JSON.parse(JSON.stringify(x)) as ConsentRecord;
 const merge = (...ps: object[]) => parse(Object.assign({ marketingEmail: false }, ...ps));
 
-describe("US-117 the phone shows the published text", () => {
-  test("US-117/AC1 given published v2 (DE, EN), the staff prompt and the visitor screen get v2 word for word, with its id", () => {
+// @relation(US-117, scope=range_start)
+describe("the phone shows the published text", () => {
+  // @relation(US-117-AC1, scope=range_start)
+  test("given published v2 (DE, EN), the staff prompt and the visitor screen get v2 word for word, with its id", () => {
     assert.deepEqual(de, {
       purpose: "marketing_email",
       language: "de",
@@ -114,8 +116,10 @@ describe("US-117 the phone shows the published text", () => {
     });
     assert.equal(shownText(TEXTS, "marketing_email", "de", Date.parse("2027-01-02T00:00:00Z")).version, "v3");
   });
+  // @relation(US-117-AC1, scope=range_end)
 
-  test("US-117 without a published text the built-in draft is shown, marked as draft, identical to the server's draft", () => {
+  // @relation(US-117, scope=range_start)
+  test("without a published text the built-in draft is shown, marked as draft, identical to the server's draft", () => {
     const n = shownText(TEXTS, "capture_notice", "en", NOW);
     assert.equal(n.published, false);
     assert.equal(n.textVersionId, undefined);
@@ -129,6 +133,7 @@ describe("US-117 the phone shows the published text", () => {
       "contract 1.2: the server's default question is the phone's built-in one",
     );
   });
+  // @relation(US-117, scope=range_end)
 
   test("visitor language tags map onto the text languages; others fall back to the staff language", () => {
     assert.equal(visitorLangOf("de-AT", "en"), "de");
@@ -137,7 +142,8 @@ describe("US-117 the phone shows the published text", () => {
     assert.equal(visitorLangOf(null, "en"), "en");
   });
 
-  test("US-230/AC1 staff read a short question: the published one when synced, else the built-in question per language", () => {
+  // @relation(US-230-AC1, scope=range_start)
+  test("staff read a short question: the published one when synced, else the built-in question per language", () => {
     assert.equal(qDe.published, false);
     assert.equal(qDe.version, BUILTIN_QUESTION_VERSION);
     assert.match(qDe.body, /^Dürfen wir Ihnen .*\?/);
@@ -153,8 +159,10 @@ describe("US-117 the phone shows the published text", () => {
       [true, "q2", Q_DE, "Dürfen wir Ihnen News mailen?"],
     );
   });
+  // @relation(US-230-AC1, scope=range_end)
 
-  test("US-231 partner sharing only in a language with a published partner text, and only once the contract stores per-purpose evidence", () => {
+  // @relation(US-231, scope=range_start)
+  test("partner sharing only in a language with a published partner text, and only once the contract stores per-purpose evidence", () => {
     const withDe = [
       ...TEXTS,
       row(
@@ -172,6 +180,7 @@ describe("US-117 the phone shows the published text", () => {
     assert.equal(perPurposeOnServer(), true, "contract 1.2 stores per-purpose consent");
     assert.equal(perPurposeOnServer({ shape: { purposes: {} } }), true);
   });
+  // @relation(US-231, scope=range_end)
 
   test("the staff quote does not change while being read aloud; an update is offered, a draft is replaced at once", () => {
     const v3 = shownText(TEXTS, "marketing_email", "de", Date.parse("2027-01-02T00:00:00Z"));
@@ -182,9 +191,12 @@ describe("US-117 the phone shows the published text", () => {
     assert.deepEqual(pinned(undefined, de), { shown: de, updated: false });
   });
 });
+// @relation(US-117, scope=range_end)
 
-describe("US-230 / US-231 what a tap stores", () => {
-  test("US-230/AC2 a spoken yes stores answer, wording version + id, language, time, method spoken and the question read; no recorder", () => {
+// @relation(US-230, US-231, scope=range_start)
+describe("what a tap stores", () => {
+  // @relation(US-230-AC2, scope=range_start)
+  test("a spoken yes stores answer, wording version + id, language, time, method spoken and the question read; no recorder", () => {
     const p = marketingPatch(true, "spoken", de, at, null, qDe);
     assert.equal(p.marketingEmail, true);
     assert.equal(p.method, "spoken");
@@ -205,6 +217,7 @@ describe("US-230 / US-231 what a tap stores", () => {
     assert.equal(answerOf(parse(marketingPatch(false, "spoken", de, at, null, qDe))), "no");
     assert.equal(answerOf(null), null);
   });
+  // @relation(US-230-AC2, scope=range_end)
 
   test("contract 1.2 servers keep the per-purpose evidence of the upload payload (legacy fields valid)", () => {
     const p = merge(marketingPatch(true, "spoken", de, at, null, qDe));
@@ -214,7 +227,8 @@ describe("US-230 / US-231 what a tap stores", () => {
     assert.equal(r.data.textVersionId, V2_DE);
   });
 
-  test("US-117/AC2 the stored language and version are those of the text shown at the tick, never a stale language", () => {
+  // @relation(US-117-AC2, scope=range_start)
+  test("the stored language and version are those of the text shown at the tick, never a stale language", () => {
     assert.equal(marketingPatch(true, "visitor_screen", de, at).language, "de");
     const draft = shownText([], "marketing_email", "en", NOW);
     const m = merge(marketingPatch(true, "spoken", de, at), marketingPatch(true, "spoken", draft, at));
@@ -222,6 +236,7 @@ describe("US-230 / US-231 what a tap stores", () => {
     assert.equal(m.noticeVersion, DEFAULT_TEXT_VERSION);
     assert.equal(m.language, "en");
   });
+  // @relation(US-117-AC2, scope=range_end)
 
   test("partner evidence is its own entry: partner text, language, time and method visitor_screen; a later marketing tick or withdrawal does not rewrite it", () => {
     const partnerEn = { ...en, purpose: "partner_sharing" as const, version: "p7", textVersionId: undefined };
@@ -247,7 +262,8 @@ describe("US-230 / US-231 what a tap stores", () => {
     assert.deepEqual([answerOf(s2), answerMethod(s2)], ["no", "spoken"]);
   });
 
-  test("US-231/AC3 a later partner tick or signature keeps the legacy language, version and time of a standing marketing yes", () => {
+  // @relation(US-231-AC3, scope=range_start)
+  test("a later partner tick or signature keeps the legacy language, version and time of a standing marketing yes", () => {
     const cur = merge(marketingPatch(true, "visitor_screen", de, at));
     const later = new Date(NOW + 60_000);
     const partnerEn = { ...en, purpose: "partner_sharing" as const, version: "p1" };
@@ -255,14 +271,18 @@ describe("US-230 / US-231 what a tap stores", () => {
     assert.deepEqual([m.language, m.noticeVersion, m.textVersionId, m.capturedAt], ["de", "v2", V2_DE, cur.capturedAt]);
     assert.equal(m.purposes?.marketing_email?.at, at.toISOString());
   });
+  // @relation(US-231-AC3, scope=range_end)
 
-  test("US-230/AC4 a signature is optional extra evidence: drawing or clearing it never changes the answer", () => {
+  // @relation(US-230-AC4, scope=range_start)
+  test("a signature is optional extra evidence: drawing or clearing it never changes the answer", () => {
     const cur = merge(marketingPatch(true, "spoken", de, at, null, qDe));
     assert.equal(answerOf(merge(cur, signaturePatch("", cur, de, at))), "yes");
     assert.equal(answerOf(merge(signaturePatch("M0 0", null, de, at))), null);
   });
+  // @relation(US-230-AC4, scope=range_end)
 
-  test("US-231/AC1 after a spoken yes the visitor box is not ticked; only the visitor's own tick ticks it", () => {
+  // @relation(US-231-AC1, scope=range_start)
+  test("after a spoken yes the visitor box is not ticked; only the visitor's own tick ticks it", () => {
     const spoken = merge(marketingPatch(true, "spoken", de, at, null, qDe));
     assert.equal(visitorTicked(spoken, "marketingEmail"), false);
     const own = merge(spoken, marketingPatch(true, "visitor_screen", de, at, spoken));
@@ -284,6 +304,7 @@ describe("US-230 / US-231 what a tap stores", () => {
       true,
     );
   });
+  // @relation(US-231-AC1, scope=range_end)
 
   test("giving back without an answer records 'shown, no answer', which is not a no and changes no standing answer", () => {
     const p = shownNoAnswerPatch(null, de, at)!;
@@ -318,8 +339,10 @@ describe("US-230 / US-231 what a tap stores", () => {
     assert.equal(staffTap(null, true, qDe), "write");
   });
 });
+// @relation(US-230, US-231, scope=range_end)
 
-describe("device upload (US-230/AC2, US-231/AC3, US-117/AC2)", () => {
+// @relation(US-230-AC2, US-231-AC3, US-117-AC2, scope=range_start)
+describe("device upload", () => {
   const EVENT = "0193a6c0-0000-7000-8000-0000000000e1";
   async function phone() {
     const db = new SqliteLocalDb();
@@ -332,7 +355,8 @@ describe("device upload (US-230/AC2, US-231/AC3, US-117/AC2)", () => {
   const queued = async (db: SqliteLocalDb): Promise<Mutation[]> =>
     ((await db.getCrudBatch(100))?.crud ?? []).map(crudToMutation).filter((m): m is Mutation => m !== null);
 
-  test("US-230/AC2 US-231/AC3 a spoken DE yes (with per-purpose evidence) and the visitor language reach the upload queue", async () => {
+  // @relation(US-230-AC2, US-231-AC3, scope=range_start)
+  test("a spoken DE yes (with per-purpose evidence) and the visitor language reach the upload queue", async () => {
     const p = await phone();
     const id = await p.repo.create({
       eventId: EVENT,
@@ -358,6 +382,7 @@ describe("device upload (US-230/AC2, US-231/AC3, US-117/AC2)", () => {
     assert.equal(after.visitor_language, "en");
     assert.equal(consentOf(after)!.language, "de");
   });
+  // @relation(US-230-AC2, US-231-AC3, scope=range_end)
 
   test("the visitor language goes through LeadRepo.setVisitorLanguage, which refuses a discarded lead", async () => {
     const p = await phone();
@@ -375,7 +400,8 @@ describe("device upload (US-230/AC2, US-231/AC3, US-117/AC2)", () => {
     assert.equal(called, "en");
   });
 
-  test("US-230/AC4 Complete with all required answers is not blocked by a missing signature or answer", async () => {
+  // @relation(US-230-AC4, scope=range_start)
+  test("Complete with all required answers is not blocked by a missing signature or answer", async () => {
     const p = await phone();
     const id = await p.repo.create({
       eventId: EVENT,
@@ -401,9 +427,12 @@ describe("device upload (US-230/AC2, US-231/AC3, US-117/AC2)", () => {
     assert.ok(r.completed_at);
     assert.equal(consentOf(r)?.signature, undefined);
   });
+  // @relation(US-230-AC4, scope=range_end)
 });
+// @relation(US-230-AC2, US-231-AC3, US-117-AC2, scope=range_end)
 
-describe("US-233/AC1 notice QR", () => {
+// @relation(US-233-AC1, scope=range_start)
+describe("notice QR", () => {
   const ref = createRequire(join(ROOT, "eval/package.json"))("qrcode") as {
     create(
       t: string,
@@ -411,7 +440,8 @@ describe("US-233/AC1 notice QR", () => {
     ): { version: number; maskPattern: number; modules: { size: number; get(r: number, c: number): number } };
   };
 
-  test("US-233/AC1 the QR matrix equals the reference encoder for every mask and version 1-10", () => {
+  // @relation(US-233-AC1, scope=range_start)
+  test("the QR matrix equals the reference encoder for every mask and version 1-10", () => {
     const urls = [
       "https://a.de",
       "https://kessler.example/datenschutz",
@@ -437,8 +467,10 @@ describe("US-233/AC1 notice QR", () => {
     assert.ok(versions.has(1) && versions.has(10));
     assert.throws(() => encodeQr("x".repeat(QR_MAX_BYTES + 1)));
   });
+  // @relation(US-233-AC1, scope=range_end)
 
-  test("US-233/AC1 the QR links only the declared privacy page: the row's privacy_url, else a link the notice labels as such", () => {
+  // @relation(US-233-AC1, scope=range_start)
+  test("the QR links only the declared privacy page: the row's privacy_url, else a link the notice labels as such", () => {
     const n = shownText(TEXTS, "capture_notice", "de", NOW);
     assert.equal(privacyLink(n), "https://kessler.example/datenschutz", "not the first link (the authority)");
     assert.equal(
@@ -467,6 +499,7 @@ describe("US-233/AC1 notice QR", () => {
     );
     assert.equal(privacyLink(declared), "https://kessler.example/ds");
   });
+  // @relation(US-233-AC1, scope=range_end)
 
   test("non-ASCII URLs are percent-encoded for any scanner; the host is shown under the QR", () => {
     assert.equal(qrUrl("https://müller.example/datenschutz-ü"), "https://m%C3%BCller.example/datenschutz-%C3%BC");
@@ -474,8 +507,10 @@ describe("US-233/AC1 notice QR", () => {
     assert.equal(urlHost("https://kessler.example/datenschutz?x=1"), "kessler.example");
   });
 });
+// @relation(US-233-AC1, scope=range_end)
 
-describe("visitor signature (US-231/AC4)", () => {
+// @relation(US-231-AC4, scope=range_start)
+describe("visitor signature", () => {
   test("strokes are added to the stored signature, never replacing it; the cap stops further points", () => {
     const stored = "M1.0 1.0 L2.0 2.0";
     const next = appendPoint(stored, "M", 10, 10)!;
@@ -491,10 +526,13 @@ describe("visitor signature (US-231/AC4)", () => {
     assert.match(src, /SAVE_DEBOUNCE_MS/);
   });
 });
+// @relation(US-231-AC4, scope=range_end)
 
-describe("US-223 the visitor screen renders nothing internal (source guard; e2e asserts the testIDs)", () => {
+// @relation(US-223, scope=range_start)
+describe("the visitor screen renders nothing internal (source guard; e2e asserts the testIDs)", () => {
   const src = readFileSync(join(import.meta.dirname, "../../app/visitor/consent.tsx"), "utf8");
-  test("US-223/AC1 no score, rating, type, step counter or staff-language text on the visitor screen", () => {
+  // @relation(US-223-AC1, scope=range_start)
+  test("no score, rating, type, step counter or staff-language text on the visitor screen", () => {
     for (const forbidden of [
       "displayScore",
       "RatingSegment",
@@ -511,16 +549,21 @@ describe("US-223 the visitor screen renders nothing internal (source guard; e2e 
     assert.ok(!/\btr\(/.test(src));
     assert.match(src, /<VisitorFrame /);
   });
-  test("US-231/AC2 the privacy notice control is not inside a consent box and only opens the sheet", () => {
+  // @relation(US-223-AC1, scope=range_end)
+  // @relation(US-231-AC2, scope=range_start)
+  test("the privacy notice control is not inside a consent box and only opens the sheet", () => {
     const boxFn = src.slice(src.indexOf("const box = "), src.indexOf("const spokenLine"));
     assert.ok(boxFn.length > 100 && !boxFn.includes("visitor-notice") && !boxFn.includes("setNoticeOpen"));
     const m = /testID="visitor-notice"[^>]*onPress=\{([^}]*)\}/.exec(src);
     assert.equal(m?.[1]?.trim(), "() => setNoticeOpen(true)");
   });
+  // @relation(US-231-AC2, scope=range_end)
 });
+// @relation(US-223, scope=range_end)
 
 describe("staff hint survives the contract 1.1 echo", () => {
-  test("US-231 a lead given back without an answer keeps the neutral staff state for the session", async () => {
+  // @relation(US-231, scope=range_start)
+  test("a lead given back without an answer keeps the neutral staff state for the session", async () => {
     const { markShownNoAnswer, wasShownNoAnswer } = await import("./session.ts");
     assert.equal(wasShownNoAnswer("lead-x"), false);
     markShownNoAnswer("lead-x");
@@ -528,4 +571,5 @@ describe("staff hint survives the contract 1.1 echo", () => {
     const src = readFileSync(join(import.meta.dirname, "../../app/visitor/consent.tsx"), "utf8");
     assert.match(src, /markShownNoAnswer\(id\);\s*guard\(repo\.patchConsent\(id, p\)\)/);
   });
+  // @relation(US-231, scope=range_end)
 });

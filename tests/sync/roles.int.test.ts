@@ -1,4 +1,5 @@
-// US-416 (REQ-F-097): roles per event. The role x action matrix for the conversation actions (team view,
+// @relation(US-416, REQ-F-097, scope=file)
+// Roles per event. The role x action matrix for the conversation actions (team view,
 // note append, console access, follow-up send) through the real API: the capabilities the console reads,
 // the PowerSync token's team events, the team-view route, a note append, a follow-up request.
 import { after, before, describe, test } from "node:test";
@@ -33,8 +34,10 @@ before(async () => {
 });
 after(async () => h?.stop());
 
-describe("US-416 roles per event", () => {
-  test("US-416/AC1 role x action matrix (team view, note append, console access, follow-up send) through the API", async () => {
+// @relation(US-416, scope=range_start)
+describe("roles per event", () => {
+  // @relation(US-416-AC1, scope=range_start)
+  test("role x action matrix (team view, note append, console access, follow-up send) through the API", async () => {
     for (const [role, [team, append, consoleAccess, followup]] of Object.entries(MATRIX)) {
       const u = await member(h, ws.ownerToken, role, [ws.eventId], `m${role}`);
       const caps = (await h.call("GET", "/api/sync/capabilities", { token: u.token })).json;
@@ -74,8 +77,10 @@ describe("US-416 roles per event", () => {
         );
     }
   });
+  // @relation(US-416-AC1, scope=range_end)
 
-  test("US-416 an event-scoped role has no team view, note append or lookup outside its events", async () => {
+  // @relation(US-416, scope=range_start)
+  test("an event-scoped role has no team view, note append or lookup outside its events", async () => {
     const ev = await h.call("POST", "/api/events", {
       token: ws.ownerToken,
       body: { slug: "elsewhere", name: "Elsewhere", questionnaire: { id: "q", title: "Q", questions: [] } },
@@ -99,9 +104,11 @@ describe("US-416 roles per event", () => {
     const caps = (await h.call("GET", "/api/sync/capabilities", { token: u.token })).json;
     assert.deepEqual(caps.teamEvents, [ev.json.id]);
   });
+  // @relation(US-416, scope=range_end)
 
   test("experts capture under a seat like booth staff (seat pool licensing)", () => {
     assert.ok(CAPTURING_ROLES.has("expert"));
     assert.ok(CAPTURING_ROLES.has("booth_staff"));
   });
 });
+// @relation(US-416, scope=range_end)

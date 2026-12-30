@@ -1,10 +1,9 @@
-# D24 / D27, US-219/AC3, US-218/AC1: the capture toast shows the name, Undo and the colleague label only, no A/B/C
+# @relation(US-219-AC3, US-218-AC1, scope=file)
+# D24 / D27: the capture toast shows the name, Undo and the colleague label only, no A/B/C
 # and no contact-type chip: capture is often the start of the conversation; rating and type come at its end.
 appId: app.leadfair.capture
-name: "US-219/AC3 US-218/AC1 the capture toast shows no rating control and no type chip (name and Undo only, D24 D27)"
+name: "the capture toast shows no rating control and no type chip (name and Undo only, D24 D27)"
 tags:
-  - US-219/AC3
-  - US-218/AC1
   - e2e-device
 ---
 - runFlow: _camera.yaml

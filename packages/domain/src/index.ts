@@ -35,16 +35,20 @@ export const ContactFields = z.object({
 export type ContactFields = z.infer<typeof ContactFields>;
 export const CONTACT_FIELD_KEYS = Object.keys(ContactFields.shape) as (keyof ContactFields)[];
 
-// REQ-F-026 manual entry, REQ-F-022 QR/vCard, card scan, REQ-F-023 badge (resolved by a provider)
+// @relation(REQ-F-026, REQ-F-022, REQ-F-023, scope=range_start)
+// Manual entry, QR/vCard, card scan, badge (resolved by a provider)
 export const CaptureSource = z.enum(["card", "qr", "manual", "badge"]);
+// @relation(REQ-F-026, REQ-F-022, REQ-F-023, scope=range_end)
 export type CaptureSource = z.infer<typeof CaptureSource>;
 
-// --- Questionnaire (REQ-F-011, REQ-F-012) ---
+// @relation(REQ-F-011, REQ-F-012, scope=range_start)
+// --- Questionnaire ---
 export const Condition = z.object({
   question: z.string(),
   equals: z.union([z.string(), z.boolean()]).optional(),
   includes: z.string().optional(), // for multi-select answers
 });
+// @relation(REQ-F-011, REQ-F-012, scope=range_end)
 export type Condition = z.infer<typeof Condition>;
 
 export const Question = z.object({
@@ -55,18 +59,22 @@ export const Question = z.object({
   required: z.boolean().optional(), // blocks completion and export
   important: z.boolean().optional(), // warns only
   showIf: z.array(Condition).optional(), // all conditions must hold (AND)
-  // US-112: this single-choice question is the conversation's intention (at most one per questionnaire)
+  // @relation(US-112, scope=range_start)
+  // This single-choice question is the conversation's intention (at most one per questionnaire)
   intention: z.boolean().optional(),
+  // @relation(US-112, scope=range_end)
 });
 export type Question = z.infer<typeof Question>;
 
-// REQ-F-040 rule-based score: weights per answer value
+// @relation(REQ-F-040, scope=range_start)
+// rule-based score: weights per answer value
 export const ScoreRule = z.object({
   question: z.string(),
   equals: z.union([z.string(), z.boolean()]).optional(),
   includes: z.string().optional(),
   points: z.number(),
 });
+// @relation(REQ-F-040, scope=range_end)
 export type ScoreRule = z.infer<typeof ScoreRule>;
 
 export const Questionnaire = z
@@ -77,8 +85,10 @@ export const Questionnaire = z
     scoreRules: z.array(ScoreRule).default([]),
   })
   .superRefine((q, ctx) => {
-    // US-112/AC2: exactly one question carries the intention flag when any does, and it is single-choice
+    // @relation(US-112-AC2, scope=range_start)
+    // Exactly one question carries the intention flag when any does, and it is single-choice
     const flagged = q.questions.map((x, i) => [x, i] as const).filter(([x]) => x.intention === true);
+    // @relation(US-112-AC2, scope=range_end)
     if (flagged.length > 1)
       ctx.addIssue({
         code: "custom",
@@ -148,9 +158,11 @@ export const Consent = z.object({
   marketingEmail: z.boolean(), // UWG §7: prior consent for marketing email
   capturedAt: z.string(),
   noticeVersion: z.string(),
-  // REQ-F-100: language of the consent text shown, optional partner sharing, visitor signature
+  // @relation(REQ-F-100, scope=range_start)
+  // Language of the consent text shown, optional partner sharing, visitor signature
   // (SVG path data drawn on the device). Optional, so older payloads stay valid.
   language: z.string().min(2).max(10).optional(),
+  // @relation(REQ-F-100, scope=range_end)
   partnerShare: z.boolean().optional(),
   signature: z.string().max(60_000).optional(),
   // Sync contract 1.1: how the consent was obtained and which published text
@@ -167,8 +179,9 @@ export const Consent = z.object({
 });
 export type Consent = z.infer<typeof Consent>;
 
+// @relation(REQ-F-062, scope=range_start)
 export const Lead = z.object({
-  id: z.uuid(), // client-generated; doubles as idempotency key (REQ-F-062)
+  id: z.uuid(), // client-generated; doubles as idempotency key
   eventId: z.string(),
   source: CaptureSource,
   contact: ContactFields,
@@ -184,16 +197,19 @@ export const Lead = z.object({
   rawQr: z.string().max(INPUT_LIMITS.rawQr).optional(),
   scoreOverride: z.object({ score: z.number().min(0).max(100), reason: z.string().min(1) }).optional(),
 });
+// @relation(REQ-F-062, scope=range_end)
 export type Lead = z.infer<typeof Lead>;
 
+// @relation(US-206-AC2, scope=range_start)
 export type SyncState =
   | { status: "pending" }
   | { status: "synced"; crmId: string; action: "created" | "updated"; at: string }
   | { status: "error"; reason: string; attempts: number; at: string }
-  // a possible duplicate waits for a human decision (SPEC-15 review queue)
+  // A possible duplicate waits for a human decision (SPEC-15 review queue)
   | { status: "review"; reason: string; at: string }
-  // US-206/AC2: a conversation without a person and no matching CRM account: final, in the CSV export
+  // A conversation without a person and no matching CRM account: final, in the CSV export
   | { status: "csv_only"; reason: string; at: string };
+// @relation(US-206-AC2, scope=range_end)
 
 // --- CRM mapping (SPEC-12) ---
 export * from "./crm.ts";

@@ -1,4 +1,5 @@
-// Settings -> profile photo (US-125/AC1): take a photo (front camera) or pick one from the gallery, crop it to
+// @relation(US-125-AC1, scope=file)
+// Settings -> profile photo: take a photo (front camera) or pick one from the gallery, crop it to
 // a square (the system crop UI), preview, then save; change or remove it later. Optional: without one the initials
 // stay. The phone sends a 512 px PNG (expo-image-manipulator re-renders the pixels: no EXIF/GPS); the server stores a
 // 256 px JPEG and hands colleagues of the same workspace a short-lived signed URL. When an admin set or imported the

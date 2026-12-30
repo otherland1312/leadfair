@@ -1,4 +1,5 @@
-// /v1 webhooks (SPEC-18, REQ-F-081): subscriptions, secret rotation, the delivery log and manual
+// @relation(REQ-F-081, scope=file)
+// /v1 webhooks (SPEC-18): subscriptions, secret rotation, the delivery log and manual
 // redelivery. The URL is checked with the egress rules when it is stored (https, public address,
 // no credentials) and again on every delivery (DNS can change). Secrets are generated here, shown
 // once, and sealed with the tenant data key. An event-scoped caller can only subscribe to (and see)

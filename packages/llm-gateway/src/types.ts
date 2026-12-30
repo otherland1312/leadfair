@@ -3,12 +3,14 @@ export type Residency = "eu" | "sovereign";
 /** "sovereign": routes allowed for the sovereign profile (ADR-014: no Claude, no US hyperscaler). */
 export type RegionTag = "eu" | "global" | "us" | "sovereign";
 
-/** Tenant routing context. nonEuOptIn: the tenant's stored opt-in for non-EU routes (REQ-NF-041). */
+// @relation(REQ-NF-041, scope=range_start)
+/** Tenant routing context. nonEuOptIn: the tenant's stored opt-in for non-EU routes. */
 export interface TenantRouting {
   id: string;
   residency: Residency;
   nonEuOptIn?: boolean;
 }
+// @relation(REQ-NF-041, scope=range_end)
 
 /**
  * Dev/test-only features (non-EU routes, the Claude Code CLI, record/replay) fail closed: they need

@@ -10,19 +10,22 @@ import { CustomerLogo } from "./CustomerLogo";
 import { useCustomerBrand } from "../branding/context";
 import { PressableBase } from "./PressableBase";
 
+// @relation(US-247, scope=range_start)
 /**
- * US-247: one overlay drawn on top of every screen (the help request banner). Registered by the app root, so
+ * One overlay drawn on top of every screen (the help request banner). Registered by the app root, so
  * this design-system scaffold does not depend on app features; a View after the native stack would sit under its
  * screens, so the overlay lives inside each screen.
  */
 let Overlay: ComponentType | null = null;
+// @relation(US-247, scope=range_end)
 export function setScreenOverlay(c: ComponentType | null) {
   Overlay = c;
 }
 
+// @relation(US-124, scope=range_start)
 /**
  * `brand`: the title is drawn as the logo (the title string stays its accessible name): the customer's logo when the
- * workspace has one and its file is on the phone (US-124), else the leadfair lockup.
+ * workspace has one and its file is on the phone, else the leadfair lockup.
  */
 export function Screen(p: {
   title?: string;
@@ -132,3 +135,4 @@ export function Screen(p: {
     </SafeAreaView>
   );
 }
+// @relation(US-124, scope=range_end)

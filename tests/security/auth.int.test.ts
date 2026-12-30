@@ -1,5 +1,6 @@
-// SPEC-20 through the HTTP API: sign-up (REQ-F-001), MFA for admin roles (REQ-NF-045),
-// roles + per-event scoping (REQ-F-097), API key scopes, expiry and revocation.
+// @relation(REQ-F-001, REQ-NF-045, REQ-F-097, scope=file)
+// SPEC-20 through the HTTP API: sign-up, MFA for admin roles,
+// roles + per-event scoping, API key scopes, expiry and revocation.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -27,7 +28,8 @@ const member = async (role: string, eventScopes: string[] | null = null, mfa = t
   return h.login(email, mfa);
 };
 
-test("TST-001 REQ-F-001 self-serve sign-up creates an EU workspace usable at once, no vendor step", async () => {
+// @relation(TST-001, REQ-F-001, scope=range_start)
+test("self-serve sign-up creates an EU workspace usable at once, no vendor step", async () => {
   const t0 = Date.now();
   const token = await h.login(`newuser-${randomUUID().slice(0, 6)}@new.test`);
   const before = await h.call("GET", "/api/tenant", { token });
@@ -41,8 +43,10 @@ test("TST-001 REQ-F-001 self-serve sign-up creates an EU workspace usable at onc
   assert.equal(first.json.residency, "eu");
   assert.ok(Date.now() - t0 < 120_000, "first login within 120 s");
 });
+// @relation(TST-001, REQ-F-001, scope=range_end)
 
-test("TST-072 REQ-NF-045 owner/admin without MFA get 403 mfa_required; MFA login passes", async () => {
+// @relation(TST-072, REQ-NF-045, scope=range_start)
+test("owner/admin without MFA get 403 mfa_required; MFA login passes", async () => {
   const noMfaOwner = await h.login(w.ownerEmail, false);
   const r = await h.call("GET", "/api/members", { token: noMfaOwner });
   assert.deepEqual([r.status, r.json.error], [403, "mfa_required"]);
@@ -56,8 +60,10 @@ test("TST-072 REQ-NF-045 owner/admin without MFA get 403 mfa_required; MFA login
     "MFA mandatory for admin roles only (MVP)",
   );
 });
+// @relation(TST-072, REQ-NF-045, scope=range_end)
 
-test("TST-045 REQ-F-097 booth staff scoped to one event: capture there only, sees only its leads", async () => {
+// @relation(TST-045, REQ-F-097, scope=range_start)
+test("booth staff scoped to one event: capture there only, sees only its leads", async () => {
   const staff = await member("booth_staff", [w.eventId]);
   const ok = h.lead(w.eventId);
   assert.equal((await h.call("PUT", `/api/leads/${ok.id}`, { token: staff, body: ok })).status, 200);
@@ -84,8 +90,10 @@ test("TST-045 REQ-F-097 booth staff scoped to one event: capture there only, see
   });
   assert.equal(hijack.status, 404);
 });
+// @relation(TST-045, REQ-F-097, scope=range_end)
 
-test("TST-045 REQ-F-097 role gates through the API", async () => {
+// @relation(TST-045, REQ-F-097, scope=range_start)
+test("role gates through the API", async () => {
   const viewer = await member("viewer");
   const l = h.lead(w.eventId);
   assert.equal((await h.call("PUT", `/api/leads/${l.id}`, { token: viewer, body: l })).json.reason, "role");
@@ -123,6 +131,7 @@ test("TST-045 REQ-F-097 role gates through the API", async () => {
     "admin cannot demote an owner",
   );
 });
+// @relation(TST-045, REQ-F-097, scope=range_end)
 
 test("SPEC-20 API keys: scope-limited, revocable, expiring; X-Tenant-Id cannot switch tenants", async () => {
   const k = (

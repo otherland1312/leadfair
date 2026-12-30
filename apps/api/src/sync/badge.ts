@@ -1,4 +1,5 @@
-// Badge resolution on the server (SPEC-13, REQ-F-023). The device stores the raw code offline; on
+// @relation(REQ-F-023, scope=file)
+// Badge resolution on the server (SPEC-13). The device stores the raw code offline; on
 // sync the server records a badge_scan and resolves it through the event's BadgeProvider in a job.
 //   - the decode with the admin's patterns runs in the job, time-limited, never in the sync request
 //   - provider credentials come from the encrypted tenant secret store, bound to one host;

@@ -1,5 +1,5 @@
-// HubSpot connector contract suite (ADR-012, SPEC-12): REQ-F-002 REQ-F-003 REQ-F-004 REQ-F-060
-// REQ-F-061 REQ-F-062 REQ-F-063 REQ-F-064; TST-002 TST-005 TST-032 TST-033.
+// @relation(REQ-F-002, REQ-F-003, REQ-F-004, REQ-F-060, REQ-F-061, REQ-F-062, REQ-F-063, REQ-F-064, TST-002, TST-005, TST-032, TST-033, scope=file)
+// HubSpot connector contract suite (ADR-012, SPEC-12):
 // Default: replay recorded fixtures (fixtures/hubspot). Live sandbox: CRM_CONTRACT_MODE=live with
 // HUBSPOT_SANDBOX_TOKEN (a private-app token of a developer test account).
 import { join } from "node:path";
@@ -54,7 +54,8 @@ runContractSuite({
     };
   },
   extra(contractCase) {
-    contractCase("REQ-F-061 a 409 conflict on a duplicate e-mail names the existing contact", {}, async (c) => {
+    // @relation(REQ-F-061, scope=range_start)
+    contractCase("a 409 conflict on a duplicate e-mail names the existing contact", {}, async (c) => {
       const lead = c.lead(20);
       const first = await c.connector.create("contacts", {
         email: lead.contact.email!,
@@ -78,8 +79,10 @@ runContractSuite({
       assert.equal(r.status === "synced" && r.person.ref.id, first.id, "the push links the existing contact");
       if (r.status === "synced" && r.organization) c.track(r.organization.ref);
     });
+    // @relation(REQ-F-061, scope=range_end)
+    // @relation(TST-002, REQ-F-002, scope=range_start)
     contractCase(
-      "TST-002 REQ-F-002 OAuth: authorize URL carries client id, scopes, redirect and state; the code exchange yields the portal id",
+      "OAuth: authorize URL carries client id, scopes, redirect and state; the code exchange yields the portal id",
       { fixtureOnly: true },
       async (c) => {
         assert.ok(c.oauth);
@@ -91,5 +94,6 @@ runContractSuite({
         assert.ok(c.oauth.tokens.refreshToken);
       },
     );
+    // @relation(TST-002, REQ-F-002, scope=range_end)
   },
 });

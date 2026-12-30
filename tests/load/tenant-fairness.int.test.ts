@@ -1,4 +1,5 @@
-// REQ-NF-043: one tenant flooding exports must not starve the shared pool for others.
+// @relation(REQ-NF-043, scope=file)
+// One tenant flooding exports must not starve the shared pool for others.
 // A production-like pool (10, bounded wait 5 s), the attacker tenant
 // holds 5,000 leads with 1 KB notes and 10 KB card images and sends 150 parallel CSV exports with a
 // device key; meanwhile the victim tenant lists its leads. Without the guards, most victim requests
@@ -18,8 +19,9 @@ after(() => h?.stop());
 
 const p95 = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.ceil(xs.length * 0.95) - 1]!;
 
+// @relation(REQ-NF-043, scope=range_start)
 test(
-  `REQ-NF-043 ${FLOOD} parallel exports of a ${LEADS}-lead tenant leave another tenant's requests at normal latency`,
+  `${FLOOD} parallel exports of a ${LEADS}-lead tenant leave another tenant's requests at normal latency`,
   { timeout: 300_000 },
   async () => {
     const atk = await h.workspace("Flood");
@@ -89,6 +91,7 @@ test(
     );
   },
 );
+// @relation(REQ-NF-043, scope=range_end)
 
 test("exports never read card images (the export query carries a marker at most)", async () => {
   const ws = await h.workspace("NoImg");

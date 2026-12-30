@@ -1,4 +1,5 @@
-# Quick-scan loop (REQ-F-024): camera screen, mode switch, Done to the list. Choosing the event opens the camera.
+# @relation(REQ-F-024, scope=file)
+# Quick-scan loop: camera screen, mode switch, Done to the list. Choosing the event opens the camera.
 # Captures with toasts are covered by the card-capture flows (they need the fixture build's frames, which this
 # harness's clearState launch would wipe).
 appId: app.leadfair.capture

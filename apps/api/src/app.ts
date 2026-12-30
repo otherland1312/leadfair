@@ -49,8 +49,10 @@ export interface AppDeps {
   edition?: Edition;
   /** false: no console and no redirect from / (tests) */
   serveWeb?: boolean;
-  /** total latency budget of POST /api/extract in ms (REQ-NF-004 authoritative 8 s minus margin) */
+  // @relation(REQ-NF-004, scope=range_start)
+  /** total latency budget of POST /api/extract in ms (authoritative 8 s minus margin) */
   extractBudgetMs?: number;
+  // @relation(REQ-NF-004, scope=range_end)
   /** POST /api/extract rate limits per minute */
   extractRate?: { perPrincipalPerMin: number; perTenantPerMin: number };
   /** exports (csv, xlsx, vcf) and audit chain verification per principal and tenant */
@@ -90,13 +92,15 @@ export function routeHelpers(): RouteHelpers {
       );
     return p;
   };
-  /** policy gate (REQ-F-097) */
+  // @relation(REQ-F-097, scope=range_start)
+  /** policy gate */
   const need = (c: Ctx, action: Action, resource: { eventId?: string } = {}): Principal => {
     const p = principal(c);
     const d = can(p, action, resource);
     if (!d.allow) fail(403, d.reason === "mfa_required" ? "mfa_required" : "forbidden", { action, reason: d.reason });
     return p;
   };
+  // @relation(REQ-F-097, scope=range_end)
   const body = async <T extends z.ZodType>(c: Ctx, schema: T): Promise<z.infer<T>> => {
     const raw = await c.req.json().catch(() => fail(400, "body must be JSON"));
     const r = schema.safeParse(raw);

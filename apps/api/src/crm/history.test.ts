@@ -1,5 +1,6 @@
-// US-334 AC2 (unit): the CRM history of a lead in sentences, without internal identifiers.
-// US-332 AC1 (helper): the closest valid picklist value.
+// @relation(US-334-AC2, US-332-AC1, scope=file)
+// unit: the CRM history of a lead in sentences, without internal identifiers.
+// helper: the closest valid picklist value.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { historySentences } from "./history.ts";
@@ -8,7 +9,8 @@ import { closestValue } from "./suggest.ts";
 const IDS =
   /[0-9a-f]{8}-[0-9a-f]{4}-|\b(00Q|003|001|00T|002|006)[A-Za-z0-9]{12,15}\b|fake-[a-z]?\d+|\b\d{4,}\b|lc-[0-9a-f]{6,}|[A-Z_]{6,}/;
 
-test("US-334/AC2 history sentences name what happened in words and never carry an internal identifier", () => {
+// @relation(US-334-AC2, scope=range_start)
+test("history sentences name what happened in words and never carry an internal identifier", () => {
   const s = historySentences(
     [
       {
@@ -49,8 +51,10 @@ test("US-334/AC2 history sentences name what happened in words and never carry a
   ]);
   for (const line of s) assert.doesNotMatch(line, IDS, line);
 });
+// @relation(US-334-AC2, scope=range_end)
 
-test("US-334/AC2 a history built from raw audit diffs with ids in them still shows no id", () => {
+// @relation(US-334-AC2, scope=range_start)
+test("a history built from raw audit diffs with ids in them still shows no id", () => {
   const s = historySentences(
     [
       {
@@ -74,11 +78,14 @@ test("US-334/AC2 a history built from raw audit diffs with ids in them still sho
   assert.deepEqual(s, ["created lead"]);
   assert.doesNotMatch(s.join(" "), IDS);
 });
+// @relation(US-334-AC2, scope=range_end)
 
-test("US-332 closest picklist value: case and punctuation first, then a plausible edit distance, else none", () => {
+// @relation(US-332, scope=range_start)
+test("closest picklist value: case and punctuation first, then a plausible edit distance, else none", () => {
   assert.equal(closestValue("trade show", ["Web", "Trade Show", "Other"]), "Trade Show");
   assert.equal(closestValue("Tradeshow 2026", ["Web", "Trade Show", "Other"]), "Trade Show");
   assert.equal(closestValue("Messe", ["Web", "Messe/Ausstellung", "Other"]), "Messe/Ausstellung");
   assert.equal(closestValue("Partner Referal", ["Web", "Partner Referral", "Other"]), "Partner Referral");
   assert.equal(closestValue("zzzz", ["Web", "Partner Referral"]), null);
 });
+// @relation(US-332, scope=range_end)

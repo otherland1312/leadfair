@@ -1,6 +1,8 @@
-// Quad geometry for the card fixture harness (US-202/AC3 on the device): IoU of two convex quads, the same
+// @relation(US-202-AC3, scope=range_start)
+// Quad geometry for the card fixture harness (on the device): IoU of two convex quads, the same
 // algorithm as the native core (Iou.java), so the e2e run reports the crop quality it measured.
 export type Quad = readonly number[]; // x0,y0,..,x3,y3
+// @relation(US-202-AC3, scope=range_end)
 
 function poly(q: Quad): [number, number][] {
   const out: [number, number][] = [];

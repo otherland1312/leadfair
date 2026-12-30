@@ -1,4 +1,5 @@
-// Sending domain (US-119): the admin enters the domain, gets the DNS records with copy buttons, presses
+// @relation(US-119, scope=file)
+// Sending domain: the admin enters the domain, gets the DNS records with copy buttons, presses
 // Verify and reads in words which record is missing or wrong (XG-CL-4). Rendered as the "Sending
 // domain" tab of the privacy page (/privacy?tab=domain).
 import { useState, type FormEvent } from "react";

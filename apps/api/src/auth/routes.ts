@@ -1,4 +1,5 @@
-// Identity routes (US-110, US-121, US-122, US-123, US-242, US-412, US-413). Registered from app.ts with the
+// @relation(US-110, US-121, US-122, US-123, US-242, US-412, US-413, scope=file)
+// Identity routes. Registered from app.ts with the
 // shared helpers. Public routes take an opaque token and answer the same way for unknown and wrong tokens.
 //   POST /api/auth/link                 e-mail sign-in link (console sign-up / sign-in, or the app) -> 202 always
 //   POST /api/auth/link/redeem          link -> session (console 12 h; app: device session)
@@ -7,7 +8,7 @@
 //   GET  /api/auth/session              who am I, MFA state, ending state (the app polls it on connect)
 //   POST /api/auth/session/refresh      extend a device session to the current event window
 //   POST /api/auth/sign-out             revoke this session (or keep it to upload the queue: keepForUpload)
-//   POST /api/auth/mfa/enrol | verify   TOTP for owners / admins signing in by e-mail link (US-412)
+//   POST /api/auth/mfa/enrol | verify   TOTP for owners / admins signing in by e-mail link
 //   POST /api/auth/invites              invite members by e-mail (per-address language), creates the membership
 //   POST /api/auth/invites/:userId/resend
 //   GET  /api/auth/readiness?event=     who is ready: invited / signed in / last sync / unsent (no lead counts)
@@ -146,7 +147,8 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
     return { required, enrolled: !!r?.confirmed_at, satisfied: !required || id.mfa, method: "totp" };
   }
 
-  /** a device session for this identity, long enough for every event in its memberships (US-242/AC3) */
+  // @relation(US-242-AC3, scope=range_start)
+  /** a device session for this identity, long enough for every event in its memberships */
   async function deviceSession(
     id: Identity,
     ms: Membership[],
@@ -169,8 +171,10 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
       expiresAt: deviceSessionExpiry(now(), ends, access),
     });
   }
+  // @relation(US-242-AC3, scope=range_end)
 
-  /** other devices of this member in the tenant that still hold unsent leads (US-122/AC3, lost phone) */
+  // @relation(US-122-AC3, scope=range_start)
+  /** other devices of this member in the tenant that still hold unsent leads (lost phone) */
   async function otherDevicesPending(tenantId: string, userId: string, deviceId: string) {
     const r = await db.read(tenantId, (q) =>
       q.query(
@@ -187,6 +191,7 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
       pending: r.rows.reduce((n, x) => n + Number(x.pending_count), 0),
     };
   }
+  // @relation(US-122-AC3, scope=range_end)
 
   async function eventInfo(tenantId: string, eventId: string | null) {
     if (!eventId) return null;
@@ -334,7 +339,7 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
     const ms = await memberships(id);
     const m = ms.find((x) => x.tenantId === tenantId && !x.ending);
     if (!m) fail(410, "invite_revoked", { inviter });
-    // the use cap is taken atomically (parallel redeems cannot pass it)
+    // The use cap is taken atomically (parallel redeems cannot pass it)
     const took = await db.command({ tenantId: tenantId!, actor: { type: "user", id: m!.userId } }, async (tx) => {
       const u = await tx.q(
         "update invite set uses = uses + 1, last_used_at = now() where tenant_id = $1 and id = $2 and uses < $3 and revoked_at is null returning uses",
@@ -389,8 +394,10 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
       if (!ev) return { error: "join_expired" as const };
       const userId = (await tx.q("select ensure_user_named($1, $2, null, $3) as id", [JOIN_ISSUER, subject, b.name]))
         .rows[0].id as string;
-      // US-123: temporary access ends with the fair (event end + 2 days); an event without an end date: 14 + 2 days (as invites)
+      // @relation(US-123, scope=range_start)
+      // Temporary access ends with the fair (event end + 2 days); an event without an end date: 14 + 2 days (as invites)
       const accessUntil = accessEnd(ev.end_ms === null ? null : Number(ev.end_ms));
+      // @relation(US-123, scope=range_end)
       // pending until an event manager approves: own captures only, no team view, no other event data
       await tx.q(
         "insert into membership (tenant_id, user_id, role, event_scopes, access_until, pending_since, join_code_id) values ($1, $2, 'booth_staff', $3, $4, now(), $5)",
@@ -435,7 +442,8 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
     const p = c.get("principal") as Principal | undefined;
     const ms = ((c.get("memberships") as Membership[] | undefined) ?? []).slice(0, 50);
     const s = p?.session ?? (bearer(c).startsWith("lfs_") ? await sessionInfo(bearer(c)) : undefined);
-    // US-411/AC2: the phone of this session learns its wipe here: that is the acknowledgement
+    // @relation(US-411-AC2, scope=range_start)
+    // The phone of this session learns its wipe here: that is the acknowledgement
     if (p?.ending === "wiped" && s?.deviceId && p.tenantId) {
       await db
         .command({ tenantId: p.tenantId, actor: { type: "system", id: "device-wipe" } }, async (tx) => {
@@ -449,6 +457,7 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
           log("warn", "device wipe acknowledgement not stored", { deviceId: s.deviceId, error: String(err) }),
         );
     }
+    // @relation(US-411-AC2, scope=range_end)
     return c.json({
       identity: { issuer: id.issuer, email: id.email ?? null, mfa: id.mfa },
       label: p?.label ?? id.email ?? null,
@@ -502,14 +511,17 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
     identityOf(c);
     const b = await h.body(c, SignOutBody).catch(() => ({ keepForUpload: false }));
     const tok = bearer(c);
-    // US-242: "sign out anyway" keeps the session so the phone can still send this person's leads
+    // @relation(US-242, scope=range_start)
+    // "sign out anyway" keeps the session so the phone can still send this person's leads
     // kept means upload-only (lead.capture), at most 7 more days
     if (tok.startsWith("lfs_"))
       await (b.keepForUpload ? keepForUpload(db, tok) : updateSession(db, tok, { revoke: "signed_out" }));
+    // @relation(US-242, scope=range_end)
     return c.json({ signedOut: true, kept: b.keepForUpload });
   });
 
-  // ---------------------------------------------------------------- MFA (US-412)
+  // @relation(US-412, scope=range_start)
+  // ---------------------------------------------------------------- MFA
   app.post("/api/auth/mfa/enrol", async (c) => {
     const id = identityOf(c);
     if (id.issuer !== emailIssuer) fail(409, "this login brings its own second factor (company login)");
@@ -539,6 +551,7 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
       svg: await QRCode.toString(uri, { type: "svg", errorCorrectionLevel: "M", margin: 2 }),
     });
   });
+  // @relation(US-412, scope=range_end)
 
   app.post("/api/auth/mfa/verify", async (c) => {
     const id = identityOf(c);
@@ -598,12 +611,14 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
     return c.json({ mfa: true });
   });
 
-  // ---------------------------------------------------------------- invites (US-121)
+  // @relation(US-121, scope=range_start)
+  // ---------------------------------------------------------------- invites
   /** may p invite `role` to `eventId`? owners/admins: anyone (owner only by owners); event managers: the event team of their events */
   function mayInvite(p: Principal, role: string, eventId: string | null) {
     if (can(p, "member.manage").allow) return role !== "owner" || can(p, "member.manage_owner").allow;
     return eventId !== null && EVENT_TEAM_ROLES.has(role) && can(p, "event.update", { eventId }).allow;
   }
+  // @relation(US-121, scope=range_end)
 
   async function issueInvite(
     p: Principal,
@@ -798,7 +813,8 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
     return c.json({ resent: true, expiresAt: r.expiresAt });
   });
 
-  // ---------------------------------------------------------------- readiness (US-121/AC3: no lead counts)
+  // @relation(US-121-AC3, scope=range_start)
+  // ---------------------------------------------------------------- readiness (no lead counts)
   app.get("/api/auth/readiness", async (c) => {
     const p = h.need(c, "member.read");
     const eventId = c.req.query("event") ?? null;
@@ -818,7 +834,8 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
         [p.tenantId, eventId],
       ),
     );
-    // US-125: the members' photos (signed short-lived URLs) for the console's member list
+    // @relation(US-125, scope=range_start)
+    // The members' photos (signed short-lived URLs) for the console's member list
     const photos = await db.read(p.tenantId, (q) =>
       photoRefs(
         q,
@@ -827,6 +844,7 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
         r.rows.map((x) => x.user_id),
       ),
     );
+    // @relation(US-125, scope=range_end)
     return c.json(
       r.rows.map((x) => ({
         userId: x.user_id,
@@ -846,8 +864,10 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
       })),
     );
   });
+  // @relation(US-121-AC3, scope=range_end)
 
-  // ---------------------------------------------------------------- join QR (US-121/AC2)
+  // @relation(US-121-AC2, scope=range_start)
+  // ---------------------------------------------------------------- join QR
   app.post("/api/auth/join-codes", async (c) => {
     const p = h.need(c, "tenant.read");
     const b = await h.body(c, JoinCodeBody);
@@ -881,10 +901,11 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
       },
     );
     const url = `${d.publicOrigin}/j/${t.token}`;
-    // the briefing projector shows it full screen: error correction M, quiet zone 2
+    // The briefing projector shows it full screen: error correction M, quiet zone 2
     const svg = await QRCode.toString(url, { type: "svg", errorCorrectionLevel: "M", margin: 2 });
     return c.json({ id: t.id, url, svg, validUntil: out.validUntil, event: { id: ev!.id, name: ev!.name } }, 201);
   });
+  // @relation(US-121-AC2, scope=range_end)
 
   app.post("/api/auth/join-codes/revoke", async (c) => {
     const p = h.need(c, "tenant.read");
@@ -1093,7 +1114,7 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
       "content-security-policy",
       "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     );
-    // the invite's language (?l=) before the browser's
+    // The invite's language (?l=) before the browser's
     const l = c.req.query("l");
     return c.html(
       landingPage(
@@ -1182,8 +1203,10 @@ export const InviteBody = z
       .max(INVITE_PER_REQUEST),
     role: z.enum(INVITE_ROLES).default("booth_staff"),
     eventId: z.uuid().nullable().default(null),
-    /** US-123: temporary access; default for booth roles on an event: event end + 2 days */
+    // @relation(US-123, scope=range_start)
+    /** Temporary access; default for booth roles on an event: event end + 2 days */
     temporary: z.boolean().optional(),
+    // @relation(US-123, scope=range_end)
   })
   .strict();
 /** POST /api/auth/invites/:userId/resend */

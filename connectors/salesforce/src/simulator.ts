@@ -111,11 +111,13 @@ export const SF_OBJECTS: Record<string, { prefix: string; fields: FieldDef[] }> 
       f("AnnualRevenue", "currency"),
       f("OwnerId", "reference", { nillable: false, defaultedOnCreate: true, reference: ["User"] }),
       ro("CreatedDate", "datetime", { nillable: false, defaultedOnCreate: true }),
-      // US-210: account recognition (last activity, last change, the standard Type picklist for a key-account rule)
+      // @relation(US-210, scope=range_start)
+      // Account recognition (last activity, last change, the standard Type picklist for a key-account rule)
       f("Type", "picklist", {
         picklist: ["Prospect", "Customer - Direct", "Customer - Channel", "Key Account", "Other"],
         restricted: false,
       }),
+      // @relation(US-210, scope=range_end)
       ro("LastActivityDate", "date"),
       ro("LastModifiedDate", "datetime", { nillable: false, defaultedOnCreate: true }),
     ],

@@ -1,4 +1,5 @@
-// Per-user upload queue on a shared booth phone (US-242/AC2). PowerSync keeps one ordered upload
+// @relation(US-242-AC2, scope=file)
+// Per-user upload queue on a shared booth phone. PowerSync keeps one ordered upload
 // queue (ps_crud). When a person signs out with unsent leads ("Sign out anyway"), the queue position at that
 // moment becomes a segment owned by that person: their device id (the server binds a device id to one login)
 // and their session token (kept in the keystore). Entries up to the segment end upload with that
@@ -155,7 +156,8 @@ export class QueueRouter {
     this.o = o;
   }
 
-  /** Close a person's part of the queue at sign-out (US-242 "Sign out anyway"). Returns null when nothing is queued. */
+  // @relation(US-242, scope=range_start)
+  /** Close a person's part of the queue at sign-out ("Sign out anyway"). Returns null when nothing is queued. */
   async closeSegment(o: {
     deviceId: string;
     token: string | null;
@@ -178,6 +180,7 @@ export class QueueRouter {
     await this.o.segments.save([...segs, seg]);
     return seg;
   }
+  // @relation(US-242, scope=range_end)
 
   /** Per-person unsent leads: the segments of signed-out people, then the current person. */
   async pendingByPerson(): Promise<{ label: string; pending: number; current: boolean }[]> {
@@ -228,10 +231,12 @@ export class QueueRouter {
     try {
       return await u.uploadOnce();
     } catch (e) {
+      // @relation(US-242, scope=range_start)
       // the kept session is gone (signed out elsewhere, removed past the grace): it cannot become valid again.
-      // Hold the entries as that person's (US-242); they go out as them after their next sign-in.
+      // Hold the entries as that person's; they go out as them after their next sign-in.
       if (e instanceof UploadDeferred && e.cause instanceof HttpError && e.cause.status === 401)
         return this.holdSegment(seg, db);
+      // @relation(US-242, scope=range_end)
       throw e;
     }
   }

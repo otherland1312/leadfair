@@ -1,4 +1,5 @@
-// US-352 fixture event with a HAND CALCULATION (the report must equal the hand calculation on the
+// @relation(US-352, scope=file)
+// Fixture event with a HAND CALCULATION (the report must equal the hand calculation on the
 // fixture event). The expected numbers below were worked out by hand from the table, not by running the code.
 // Used by the int tests (tests/reports/report.int.test.ts) and the console E2E (tests/console/report.spec.ts).
 //

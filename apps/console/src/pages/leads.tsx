@@ -1,7 +1,8 @@
-// Leads grid (US-301, REQ-F-070, REQ-NF-010): server-side filter, sort and pagination. Rating, contact type,
+// @relation(US-301, REQ-F-070, REQ-NF-010, US-315, scope=file)
+// Leads grid: server-side filter, sort and pagination. Rating, contact type,
 // topic (intention), owner and captured-by (a name; only while per-person statistics are on) beside the
 // CRM state. After the event ends the grid opens on the A-list: rating A, customers and prospects, best first
-// (XG-SP-4: two clicks from the nav at most). Selected rows can be deleted with the case dialog (US-315).
+// (XG-SP-4: two clicks from the nav at most). Selected rows can be deleted with the case dialog.
 import { useEffect, useState } from "react";
 import { CONTACT_TYPES } from "@leadfair/design-tokens/vocab";
 import { api } from "../api.ts";
@@ -94,8 +95,10 @@ export function Leads() {
     }
     navigate(`/leads${p.size ? `?${p}` : ""}`, { replace: true });
   };
-  // US-301: after the event's last day the grid opens on the A-list (until someone picks "Show all")
+  // @relation(US-301, scope=range_start)
+  // After the event's last day the grid opens on the A-list (until someone picks "Show all")
   const ev = events.find((e) => e.id === f.event);
+  // @relation(US-301, scope=range_end)
   const ended = Boolean(ev?.endsOn && ev.endsOn < today());
   const untouched = !FILTERS.some((k) => k !== "event" && query.get(k));
   useEffect(() => {
@@ -299,6 +302,7 @@ export function Leads() {
             <tbody>
               {items.map((r) => {
                 const label = r.name || r.email || r.company || r.id.slice(0, 8);
+                // @relation(US-219-AC5, scope=range_start)
                 return (
                   <tr key={r.id} className={sel.has(r.id) ? "row-selected" : ""} data-testid="grid-row">
                     {canDelete && (
@@ -323,7 +327,7 @@ export function Leads() {
                     </td>
                     <td>
                       <RatingLetter level={r.ratingLevel} />
-                      {/* US-219/AC5: the computed score is a muted hint beside the rating, never instead of it */}
+                      {/* the computed score is a muted hint beside the rating, never instead of it */}
                       {r.score !== null && <span className="score-hint">{t("leads.scoreHint", { n: r.score })}</span>}
                     </td>
                     <td>{typeWord(r.contactType)}</td>
@@ -366,6 +370,7 @@ export function Leads() {
                     <td>{dateTime(r.capturedAt)}</td>
                   </tr>
                 );
+                // @relation(US-219-AC5, scope=range_end)
               })}
             </tbody>
           </table>

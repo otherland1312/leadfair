@@ -1,8 +1,10 @@
-// TST-047 REQ-F-102 (console part): find a data subject, export JSON, erase with a typed confirmation.
+// @relation(TST-047, REQ-F-102, scope=file)
+// Console part: find a data subject, export JSON, erase with a typed confirmation.
 import { expect, test } from "@playwright/test";
 import { axe, call, lead, putLead, shot, signIn, until, watchConsole, workspace } from "./helpers.ts";
 
-test("TST-047 REQ-F-102 privacy page: search, export and erase a data subject", async ({ page, request }) => {
+// @relation(TST-047, REQ-F-102, scope=range_start)
+test("privacy page: search, export and erase a data subject", async ({ page, request }) => {
   const problems = watchConsole(page);
   const ws = await workspace(request);
   const l = await putLead(
@@ -44,8 +46,10 @@ test("TST-047 REQ-F-102 privacy page: search, export and erase a data subject", 
   await expect(page.getByRole("cell", { name: "Erasure" })).toBeVisible();
   expect(problems).toEqual([]);
 });
+// @relation(TST-047, REQ-F-102, scope=range_end)
 
-test("US-401/AC2 German page: confirmation word LÖSCHEN, the result in German sentences, record ids only under Details", async ({
+// @relation(US-401-AC2, scope=range_start)
+test("German page: confirmation word LÖSCHEN, the result in German sentences, record ids only under Details", async ({
   page,
   request,
 }) => {
@@ -83,3 +87,4 @@ test("US-401/AC2 German page: confirmation word LÖSCHEN, the result in German s
     await page.screenshot({ path: `${process.env.FIX_SHOTS}/m8-us401-erasure-de.png`, fullPage: true });
   expect(problems).toEqual([]);
 });
+// @relation(US-401-AC2, scope=range_end)

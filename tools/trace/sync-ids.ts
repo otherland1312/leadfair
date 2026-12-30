@@ -11,7 +11,8 @@ import { parseSdoc } from "./sdoc.ts";
 export interface Ids {
   source: string;
   reqs: Record<string, { title: string; mvp: boolean; verify: string }>;
-  tests: Record<string, { reqs: string[]; level: string; case: string }>;
+  /** reqs: the requirements a test case proves; criteria: the acceptance criteria it verifies (US-208-AC2) */
+  tests: Record<string, { reqs: string[]; criteria: string[]; level: string; case: string }>;
   specs: string[];
   adrs: string[];
   /** experience goals, XG-SM-1 */
@@ -35,7 +36,14 @@ export function buildIds(root: string): Ids {
   for (const n of sdoc("tests.sdoc").filter((x) => x.tag === "TEST_CASE")) {
     const id = n.fields.UID!;
     if (tests[id]) throw new Error(`duplicate test case ${id}`);
-    tests[id] = { reqs: n.parents, level: n.fields.LEVEL!, case: n.fields.TITLE! };
+    const proves = n.parents.filter((p) => p.startsWith("REQ-"));
+    const criteria = n.parents.filter((p) => /^US-\d{3}[a-z]?-AC\d+$/.test(p));
+    const other = n.parents.filter((p) => !proves.includes(p) && !criteria.includes(p));
+    if (other.length || !proves.length)
+      throw new Error(
+        `test case ${id}: parents must be requirements (at least one) and acceptance criteria, not ${other.join(", ")}`,
+      );
+    tests[id] = { reqs: proves, criteria, level: n.fields.LEVEL!, case: n.fields.TITLE! };
     if (n.fields.GATE === "yes") gated.push(id);
   }
   // ids from the file names: docs/adr/001-languages.md -> ADR-001, docs/spec/SPEC-05-sync.md -> SPEC-05

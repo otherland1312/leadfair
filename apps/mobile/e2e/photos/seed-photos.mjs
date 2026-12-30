@@ -1,4 +1,5 @@
-// US-125 device-test fixture, on top of the conversation seed (apps/mobile/e2e/conversation/seed.mjs: event, the
+// @relation(US-125, scope=file)
+// device-test fixture, on top of the conversation seed (apps/mobile/e2e/conversation/seed.mjs: event, the
 // phone's login booth@demo.test, the colleague jonas.weber@demo.test with his conversations). Jonas sets his own
 // profile photo through the API (his phone, simulated); the phone's own photo is picked on the device. Also writes
 // the gallery image the flow picks (a PNG with a clear centre square) to OUT.

@@ -1,4 +1,5 @@
-// Member photos on the phone (US-125), pure part (no React Native: unit-tested under node). The team-members
+// @relation(US-125, scope=file)
+// Member photos on the phone, pure part (no React Native: unit-tested under node). The team-members
 // answer (GET /api/sync/team-members, cached per event) carries each member's photo as a short-lived signed URL plus
 // its sha. The phone downloads each photo once per sha into its own storage and shows it from there (offline too);
 // a photo that was replaced or removed is deleted from the phone at the next refresh. Initials are the fallback.

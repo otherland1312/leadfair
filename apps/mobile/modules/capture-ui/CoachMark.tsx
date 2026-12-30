@@ -1,4 +1,5 @@
-// First-run hint (US-133): one coach mark on the camera for <= 3 s, never again on this install.
+// @relation(US-133, scope=file)
+// First-run hint: one coach mark on the camera for <= 3 s, never again on this install.
 // The "seen" marker is a file in the app's document directory, so it survives sign-out and event
 // changes (the encrypted local DB is cleared on sign-out). The flag is read through the session's
 // `takeFirstLaunch("coachmark")` (the same marker file).

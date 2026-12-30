@@ -178,7 +178,8 @@ test("note order never mixes HLC and wall time", () => {
   );
 });
 
-test("US-204 D24 a capture toast (name, type row, Undo; no rating) keeps its lines from the first frame (nothing moves under the thumb)", async () => {
+// @relation(US-204, scope=range_start)
+test("D24 a capture toast (name, type row, Undo; no rating) keeps its lines from the first frame (nothing moves under the thumb)", async () => {
   const { toastLines } = await import("./toast.ts");
   const first = toastLines({ kind: "capture" }, { row: true, hint: false, reserveHint: false });
   const lookup = toastLines({ kind: "capture" }, { row: true, hint: false, reserveHint: true });
@@ -192,8 +193,10 @@ test("US-204 D24 a capture toast (name, type row, Undo; no rating) keeps its lin
   // other toasts stay compact
   assert.deepEqual(toastLines({ kind: "info" }, { row: false, hint: false, reserveHint: false }), ["title"]);
 });
+// @relation(US-204, scope=range_end)
 
-test("US-218/AC1 US-219/AC3 US-204 D27 the camera's capture toast (name, Undo, colleague label; no type, no rating) keeps one height from the first frame", async () => {
+// @relation(US-218-AC1, US-219-AC3, US-204, scope=range_start)
+test("D27 the camera's capture toast (name, Undo, colleague label; no type, no rating) keeps one height from the first frame", async () => {
   const { toastLines } = await import("./toast.ts");
   const first = toastLines({ kind: "capture" }, { row: false, hint: false, reserveHint: false, fixed: true });
   const lookup = toastLines({ kind: "capture" }, { row: false, hint: false, reserveHint: true, fixed: true });
@@ -207,8 +210,10 @@ test("US-218/AC1 US-219/AC3 US-204 D27 the camera's capture toast (name, Undo, c
   // a list's "Lead deleted · Undo" (capture kind, not fixed) stays compact
   assert.deepEqual(toastLines({ kind: "capture" }, { row: false, hint: false, reserveHint: false }), ["title"]);
 });
+// @relation(US-218-AC1, US-219-AC3, US-204, scope=range_end)
 
-test("US-219/AC2 D27 the list row's rating is a quiet badge: the level's short label when rated, nothing when unrated", async () => {
+// @relation(US-219-AC2, scope=range_start)
+test("D27 the list row's rating is a quiet badge: the level's short label when rated, nothing when unrated", async () => {
   const { ratingBadgeModel } = await import("./rating.ts");
   // default scale (D29): Hot / Warm / Cold; a legacy B maps by position onto the second level
   assert.deepEqual(ratingBadgeModel("B"), { key: "warm", short: "Warm", label: "Warm", index: 1, captionKey: null });
@@ -223,8 +228,10 @@ test("US-219/AC2 D27 the list row's rating is a quiet badge: the level's short l
   assert.equal(ratingBadgeModel(""), null);
   assert.equal(ratingBadgeModel("bogus"), null, "an unknown value never draws a badge");
 });
+// @relation(US-219-AC2, scope=range_end)
 
-test("US-219/AC7 US-219/AC8 D29 the event's scale drives segment, badge and picker; off = no badge", async () => {
+// @relation(US-219-AC7, US-219-AC8, scope=range_start)
+test("D29 the event's scale drives segment, badge and picker; off = no badge", async () => {
   const { ratingBadgeModel, ratingSegmentModel } = await import("./rating.ts");
   const { ratingConfigOf } = await import("@leadfair/design-tokens/vocab");
   const custom = ratingConfigOf({
@@ -258,3 +265,4 @@ test("US-219/AC7 US-219/AC8 D29 the event's scale drives segment, badge and pick
   assert.equal(ratingBadgeModel("hot", off), null, "rating switched off: no badge");
   assert.equal(ratingConfigOf(null).scale, "hot_warm_cold", "not synced yet: the default scale");
 });
+// @relation(US-219-AC7, US-219-AC8, scope=range_end)

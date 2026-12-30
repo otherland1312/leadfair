@@ -1,4 +1,5 @@
-// Profile (US-125): the signed-in person's own profile photo. Optional; initials stay the fallback. A chosen
+// @relation(US-125, scope=file)
+// Profile: the signed-in person's own profile photo. Optional; initials stay the fallback. A chosen
 // image is cropped to its centre square in the browser (canvas: EXIF orientation applied by the browser, nothing else
 // of the file survives) and sent as a PNG of at most 512 px; the server re-encodes it to a 256 px JPEG without
 // metadata. When an admin set or imported the photo, the person sees who did and can replace or remove it.

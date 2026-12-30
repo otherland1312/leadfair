@@ -1,12 +1,11 @@
-# US-248/AC6 (D36): with the Teams button enabled, the team strip and a conversation offer "Teams chat" next to
+# @relation(US-248-AC6, US-248-AC2, scope=file)
+# D36: with the Teams button enabled, the team strip and a conversation offer "Teams chat" next to
 # "Teams call" for a colleague with a Teams address (GET /api/sync/team-members teamsAddress). Both are https links
 # (teams.microsoft.com/l/chat|call/0/0?users=…): the Teams app opens them when installed, otherwise the browser
 # (this emulator has no Teams app: the browser comes to the front).
 appId: app.leadfair.capture
-name: "US-248/AC6 US-248/AC2 Teams chat next to Teams call on the strip and the conversation; opens Teams or the browser; the note sheet asks about the chat"
+name: "Teams chat next to Teams call on the strip and the conversation; opens Teams or the browser; the note sheet asks about the chat"
 tags:
-  - US-248/AC6
-  - US-248/AC2
   - e2e-device
 ---
 - runFlow: _login.yaml

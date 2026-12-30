@@ -1,4 +1,5 @@
-// Rating badge + compact picker (D27, US-219/AC2): in the lead list the rating is a small, quiet badge, not a row of
+// @relation(US-219-AC2, scope=file)
+// Rating badge + compact picker (D27): in the lead list the rating is a small, quiet badge, not a row of
 // buttons. The badge is the level's short label (A, Hot, Kalt; the initial of a longer custom label) in a hairline
 // outline (neutral, never coloured by value, XG-TR-5); nothing is drawn for an unrated conversation, and nothing when
 // the event switched the rating off (D29). The hit area is the 48 dp minimum (hitSlop around the small mark).

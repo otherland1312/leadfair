@@ -1,4 +1,5 @@
-// US-346 live eval: every fixture of
+// @relation(US-346, scope=file)
+// Live eval: every fixture of
 // packages/llm-gateway/fixtures/followup (the 47 base fixtures + the probes from fu-48 on) through the REAL pipeline
 // (DraftWriter: reply mode without DOI, free draft + verifier with DOI) on the dev LLM route: the `claude` CLI
 // (ClaudeCodeProvider; it shells out to the CLI and never reads stored credentials). The fixture's hand-written model

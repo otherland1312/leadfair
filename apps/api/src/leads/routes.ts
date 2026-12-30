@@ -28,8 +28,10 @@ export interface LeadRouteDeps {
   hashSecret: string;
   /** POST /api/extract per principal and tenant */
   extractRate: RateLimiter;
-  /** total latency budget of POST /api/extract in ms (REQ-NF-004: authoritative 8 s minus margin) */
+  // @relation(REQ-NF-004, scope=range_start)
+  /** total latency budget of POST /api/extract in ms (authoritative 8 s minus margin) */
   extractBudgetMs?: number;
+  // @relation(REQ-NF-004, scope=range_end)
   /** max image-only leads waiting for backfill extraction per tenant */
   backfillCap?: number;
 }
@@ -45,8 +47,9 @@ export function registerLeadRoutes(app: App, d: LeadRouteDeps, h: RouteHelpers) 
   const { db, jobs, crm, extractor, hashSecret } = d;
   const { need, body, ctxOf, fail } = h;
 
+  // @relation(REQ-NF-004, scope=range_start)
   // ---------- capture ----------
-  // Card photo -> fields: the synchronous fast path (SPEC-08, REQ-NF-004). Haiku within 2.5 s, Sonnet
+  // Card photo -> fields: the synchronous fast path (SPEC-08). Haiku within 2.5 s, Sonnet
   // escalation inside the 7.5 s total budget. 202 {status:"queued"} when the fast path times out, is
   // rate-limited or the process is saturated: the client keeps the image on the lead and the backfill
   // job extracts it. Server-Timing carries the stage timings.
@@ -137,6 +140,7 @@ export function registerLeadRoutes(app: App, d: LeadRouteDeps, h: RouteHelpers) 
       return c.json({ error: "extraction failed", requestId: c.get("requestId") }, 502);
     }
   });
+  // @relation(REQ-NF-004, scope=range_end)
 
   app.post("/api/qr", async (c) => {
     need(c, "extract.run");
@@ -253,7 +257,8 @@ export function registerLeadRoutes(app: App, d: LeadRouteDeps, h: RouteHelpers) 
     return c.json(await db.read(p.tenantId, (q) => repo.attempts(q, p.tenantId, row.lead.id)));
   });
 
-  // REQ-F-071 (minimal): a reviewer releases a held lead to the CRM, optionally with corrected
+  // @relation(REQ-F-071, scope=range_start)
+  // minimal: a reviewer releases a held lead to the CRM, optionally with corrected
   // contact fields, or discards it. Held leads have status needs_review and their reasons.
   app.post("/api/leads/:id/review", async (c) => {
     // Same roles as the review queue (review.decide: owner, admin, event_manager, reviewer).
@@ -296,13 +301,16 @@ export function registerLeadRoutes(app: App, d: LeadRouteDeps, h: RouteHelpers) 
     });
     return c.json(out);
   });
+  // @relation(REQ-F-071, scope=range_end)
 
-  // REQ-NF-060: provenance + confidence of every AI-filled field (model, provider route, region,
+  // @relation(REQ-NF-060, scope=range_start)
+  // Provenance + confidence of every AI-filled field (model, provider route, region,
   // prompt version, confidence), per extraction run. No field values are stored here.
   app.get("/api/leads/:id/extraction", async (c) => {
     const { p, row } = await visibleLead(c, "lead.read");
     return c.json(await db.read(p.tenantId, (q) => repo.extractionRuns(q, p.tenantId, row.lead.id)));
   });
+  // @relation(REQ-NF-060, scope=range_end)
 
   app.post("/api/leads/:id/retry", async (c) => {
     const { p, row } = await visibleLead(c, "lead.sync_retry");

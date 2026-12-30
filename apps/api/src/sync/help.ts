@@ -1,4 +1,5 @@
-// US-247 "Need help at the booth": the sync upload's help requests and answers (sync contract 1.6 §4).
+// @relation(US-247, scope=file)
+// "Need help at the booth": the sync upload's help requests and answers (sync contract 1.6 §4).
 //   help_request: one tap + optional topic, to chosen colleagues (the event team only; others dropped) or everyone
 //                 on duty (targets null); asked from a conversation or the Team tab; expires 15 min after the server
 //                 took it (a request queued offline expires 15 min after it reached the server, never earlier than

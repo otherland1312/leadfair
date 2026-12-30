@@ -1,4 +1,5 @@
-// US-261/AC2: the Workflows URL allow-list and shape check.
+// @relation(US-261-AC2, scope=file)
+// The Workflows URL allow-list and shape check.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { checkWorkflowsUrl, urlTail, WorkflowsUrlRefused } from "./workflows.ts";
@@ -13,7 +14,8 @@ const reason = (url: string, policy = {}) => {
   }
 };
 
-test("US-261/AC2 only Workflows trigger URLs on https 443 of the allow-listed hosts are accepted", () => {
+// @relation(US-261-AC2, scope=range_start)
+test("only Workflows trigger URLs on https 443 of the allow-listed hosts are accepted", () => {
   const path =
     "/workflows/0a1b2c/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=abc";
   assert.equal(reason(`https://prod-12.westeurope.logic.azure.com:443${path}`), "ok");
@@ -46,8 +48,10 @@ test("US-261/AC2 only Workflows trigger URLs on https 443 of the allow-listed ho
   assert.equal(reason(`http://127.0.0.1:5123${path}`, { allowHttp: true, extraHosts: ["127.0.0.1"] }), "not_public");
   assert.equal(urlTail(`https://x.logic.azure.com${path}`), "ig=abc");
 });
+// @relation(US-261-AC2, scope=range_end)
 
-test("US-261/AC2 strict host labels and an anchored trigger path", () => {
+// @relation(US-261-AC2, scope=range_start)
+test("strict host labels and an anchored trigger path", () => {
   const path = "/workflows/0a1b2c/triggers/manual/paths/invoke?sig=abc";
   assert.equal(reason(`https://.logic.azure.com${path}`), "host_not_allowed");
   assert.equal(reason(`https://a..logic.azure.com${path}`), "host_not_allowed");
@@ -60,3 +64,4 @@ test("US-261/AC2 strict host labels and an anchored trigger path", () => {
   assert.equal(reason(`https://org1.environment.api.powerplatform.com/powerautomate/automations/direct${path}`), "ok");
   assert.equal(reason(`https://org1.environment.api.powerplatform.com/other/direct${path}`), "not_a_workflow");
 });
+// @relation(US-261-AC2, scope=range_end)

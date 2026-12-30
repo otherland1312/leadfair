@@ -1,5 +1,5 @@
-// Salesforce connector contract suite (ADR-012, SPEC-12), in both template modes: REQ-F-002
-// REQ-F-003 REQ-F-004 REQ-F-060 REQ-F-061 REQ-F-062 REQ-F-063 REQ-F-064; TST-002 TST-005 TST-032 TST-033.
+// @relation(REQ-F-002, REQ-F-003, REQ-F-004, REQ-F-060, REQ-F-061, REQ-F-062, REQ-F-063, REQ-F-064, TST-002, TST-005, TST-032, TST-033, scope=file)
+// Salesforce connector contract suite (ADR-012, SPEC-12), in both template modes:
 // Default: replay recorded fixtures. Live: CRM_CONTRACT_MODE=live with a Developer/sandbox org that
 // has the Leadfair_Id__c external-id field: SALESFORCE_SANDBOX_REFRESH_TOKEN, SALESFORCE_CLIENT_ID,
 // SALESFORCE_CLIENT_SECRET (and SALESFORCE_SANDBOX_LOGIN_URL, default https://test.salesforce.com).
@@ -83,8 +83,9 @@ for (const [mode, template] of [
       mode !== "lead"
         ? undefined
         : (contractCase) => {
+            // @relation(REQ-F-061, scope=range_start)
             contractCase(
-              "REQ-F-061 Lead mode: a person who is already a Contact gets the Task on the Contact, no Lead",
+              "Lead mode: a person who is already a Contact gets the Task on the Contact, no Lead",
               {},
               async (c) => {
                 const lead = c.lead(30);
@@ -108,8 +109,10 @@ for (const [mode, template] of [
                 assert.equal(leads.length, 0);
               },
             );
+            // @relation(REQ-F-061, scope=range_end)
+            // @relation(REQ-F-061, scope=range_start)
             contractCase(
-              "REQ-F-061 a duplicate-rule response is scored: a strong match is linked, a weak one goes to review",
+              "a duplicate-rule response is scored: a strong match is linked, a weak one goes to review",
               { fixtureOnly: true },
               async (c) => {
                 if (c.control instanceof SalesforceSimulator) c.control.duplicateRules.Lead = "block";
@@ -138,8 +141,10 @@ for (const [mode, template] of [
                 }
               },
             );
+            // @relation(REQ-F-061, scope=range_end)
+            // @relation(REQ-F-064, scope=range_start)
             contractCase(
-              "REQ-F-064 a missing required field is reported per field with the Salesforce error code",
+              "a missing required field is reported per field with the Salesforce error code",
               {},
               async (c) => {
                 await assert.rejects(c.connector.create("Lead", { FirstName: "Only" }), (e: unknown) => {
@@ -151,8 +156,10 @@ for (const [mode, template] of [
                 });
               },
             );
+            // @relation(REQ-F-064, scope=range_end)
+            // @relation(TST-002, REQ-F-002, scope=range_start)
             contractCase(
-              "TST-002 REQ-F-002 OAuth: authorize URL uses PKCE (S256) and the web-server flow scopes",
+              "OAuth: authorize URL uses PKCE (S256) and the web-server flow scopes",
               { fixtureOnly: true },
               async (c) => {
                 const u = new URL(c.oauth!.flow.authorizeUrl({ state: "st-2", codeChallenge: "abc123" }));
@@ -163,6 +170,7 @@ for (const [mode, template] of [
                 assert.equal(u.searchParams.get("scope"), "api refresh_token");
               },
             );
+            // @relation(TST-002, REQ-F-002, scope=range_end)
           },
   });
 }

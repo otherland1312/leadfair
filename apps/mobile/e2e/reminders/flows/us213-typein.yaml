@@ -1,9 +1,9 @@
-# US-213 type a lead by hand fast: a labelled "Type in" on the list opens a form with the first name focused,
+# @relation(US-213, US-213-AC1, scope=file)
+# Type a lead by hand fast: a labelled "Type in" on the list opens a form with the first name focused,
 # name, company and e-mail first, the rest folded under "More fields"; it saves as you type.
 appId: app.leadfair.capture
-name: "US-213/AC1 type in: labelled entry, first name focused, 4 fields + More fields, saves as you type"
+name: "type in: labelled entry, first name focused, 4 fields + More fields, saves as you type"
 tags:
-  - US-213/AC1
   - e2e-device
 ---
 - runFlow: _list.yaml

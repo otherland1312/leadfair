@@ -1,4 +1,5 @@
-// Outbound webhook delivery (SPEC-18, REQ-F-081, REQ-NF-074). graphile-worker jobs carry ids only:
+// @relation(REQ-F-081, REQ-NF-074, scope=file)
+// Outbound webhook delivery (SPEC-18). graphile-worker jobs carry ids only:
 //   webhook.deliver {tenantId, deliveryId}      one delivery (ordering "none"), job key whd.<id>
 //   webhook.drain   {tenantId, subscriptionId}  ordered subscriptions: oldest open delivery first,
 //                                              queue + job key whq.<subscription>

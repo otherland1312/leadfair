@@ -1,11 +1,12 @@
+// @relation(US-210, US-210-AC3, US-229, scope=file)
 // account.match {tenantId, leadId}: enqueued by the sync apply hook when a conversation with a company or e-mail is
 // captured (or its company / e-mail / website changed). Runs outside the sync transaction (CRM round trip):
-//   1. US-210: match the company to a CRM account (match.ts), resolve the owner (24 h cache), store lead_account;
-//      a matched (anchored) account sets the contact type to "customer" when nobody chose one (US-210/AC3, a stamped
+//   1. match the company to a CRM account (match.ts), resolve the owner (24 h cache), store lead_account;
+//      a matched (anchored) account sets the contact type to "customer" when nobody chose one (a stamped
 //      server write); a name-only match is stored as "possible" (no owner, no type, no alert) until a person
 //      confirms it (POST /api/accounts/lead/:id/confirm runs this job with `confirm`); every write re-checks
 //      the conversation under a share lock (an erasure during the CRM round trip wins);
-//   2. US-229: when the account is a key account (rule.ts), the owner is not the capturer, alerts are on for the event
+//   2. when the account is a key account (rule.ts), the owner is not the capturer, alerts are on for the event
 //      and the capture is from today (event time zone; an older offline capture is dropped, AC5): one key_account signal
 //      per account, owner, event and day (dedupe key; a new CRM owner gets their own), to the owner if they are a
 //      member; the e-mail channel covers owners
@@ -177,29 +178,35 @@ export async function runAccountMatch(
       ],
     );
     if (confirmed) await tx.audit("account.confirmed", "lead", leadId, { account: accountRef });
-    // US-210/AC3: a matched account makes the conversation a customer one, unless someone chose a type already
+    // @relation(US-210-AC3, scope=range_start)
+    // A matched account makes the conversation a customer one, unless someone chose a type already
     const typed = await tx.q(
       `update lead set contact_type = 'customer', field_hlc = field_hlc || jsonb_build_object('contactType', $3::text), version = version + 1, updated_at = now()
        where tenant_id = $1 and id = $2 and contact_type is null and deleted_at is null and erased_at is null and not (field_hlc ? 'contactType')`,
       [tenantId, leadId, serverNow()],
     );
+    // @relation(US-210-AC3, scope=range_end)
     if (typed.rowCount)
       await tx.audit("lead.updated", "lead", leadId, { via: "account_match", fields: ["contactType"] });
     if (!key || !rule.alertsEnabled || !a.ownerId) return "matched";
-    // US-229/AC5: an offline capture that syncs after its event day is not alerted late
+    // @relation(US-229-AC5, scope=range_start)
+    // An offline capture that syncs after its event day is not alerted late
     if (!lead.today) return "matched";
+    // @relation(US-229-AC5, scope=range_end)
     const capturerId = /^user:[0-9a-f-]{36}$/.test(lead.captured_by_principal)
       ? (lead.captured_by_principal as string).slice(5)
       : null;
     const capturer = capturerId
       ? (await tx.q("select display_name, email from app_user where id = $1", [capturerId])).rows[0]
       : null;
-    // US-229/AC1: O != the capturer
+    // @relation(US-229-AC1, scope=range_start)
+    // O != the capturer
     if (
       (ownerUserId && ownerUserId === capturerId) ||
       (owner?.email && capturer?.email && owner.email.trim().toLowerCase() === String(capturer.email).toLowerCase())
     )
       return "matched";
+    // @relation(US-229-AC1, scope=range_end)
     const s = await emitSignal(tx, d.jobs, {
       kind: "key_account",
       eventId,

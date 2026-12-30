@@ -1,4 +1,5 @@
-// TST-070 part for the console office: a cross-tenant probe per office route (nav counts, office grid, lead page
+// @relation(TST-070, scope=file)
+// Part for the console office: a cross-tenant probe per office route (nav counts, office grid, lead page
 // extras, card image, delete preview + delete, review queues). The office adds no table, so no fixture rows.
 import assert from "node:assert/strict";
 import type { Harness } from "../helpers/harness.ts";

@@ -1,10 +1,9 @@
-# Wrong scan (US-205): delete from the list by swipe (Delete button revealed) and by its visible "⋯" twin;
+# @relation(US-205, US-205-AC1, US-205-AC2, scope=file)
+# Wrong scan: delete from the list by swipe (Delete button revealed) and by its visible "⋯" twin;
 # delete on step 3 (consent) from the "⋯" at the bottom right; every confirmation states the case.
 appId: app.leadfair.capture
-name: "US-205/AC1 US-205/AC2 delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case"
+name: "delete by swipe, by the ⋯ twin and on the consent step; the confirm states the case"
 tags:
-  - US-205/AC1
-  - US-205/AC2
   - e2e-device
 ---
 - runFlow: _list.yaml

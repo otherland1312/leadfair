@@ -1,8 +1,10 @@
-// TST-038 REQ-F-071: duplicate review queue and CRM error queue render and act (flow e).
+// @relation(TST-038, REQ-F-071, scope=file)
+// Duplicate review queue and CRM error queue render and act (flow e).
 import { expect, test } from "@playwright/test";
 import { axe, call, lead, putLead, shot, signIn, until, watchConsole, workspace } from "./helpers.ts";
 
-test("TST-038 REQ-F-071 review queue (possible duplicates) and the CRM error queue", async ({ page, request }) => {
+// @relation(TST-038, REQ-F-071, US-311, scope=range_start)
+test("review queue (possible duplicates) and the CRM error queue", async ({ page, request }) => {
   const problems = watchConsole(page);
   const ws = await workspace(request);
   const first = await putLead(
@@ -35,7 +37,7 @@ test("TST-038 REQ-F-071 review queue (possible duplicates) and the CRM error que
   await signIn(page, ws.ownerEmail);
   await page.getByRole("link", { name: /^Review/ }).click();
   await expect(page.getByRole("heading", { name: "Review", exact: true })).toBeVisible();
-  // US-311: the duplicate tab is "Same person?" with both records and the reason in words
+  // The duplicate tab is "Same person?" with both records and the reason in words
   await page.getByRole("tab", { name: /Same person\?/ }).click();
   await expect(page.getByText(/^Same name/).first()).toBeVisible();
   await axe(page, "review-duplicates");
@@ -61,3 +63,4 @@ test("TST-038 REQ-F-071 review queue (possible duplicates) and the CRM error que
   );
   expect(problems).toEqual([]);
 });
+// @relation(TST-038, REQ-F-071, US-311, scope=range_end)

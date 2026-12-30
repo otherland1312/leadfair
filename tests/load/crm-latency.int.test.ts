@@ -1,12 +1,13 @@
-// TST-051 REQ-NF-003 latency "report complete -> CRM write", both CRMs, rate limits ON (the default
+// @relation(TST-051, REQ-NF-003, REQ-NF-012, scope=file)
+// Latency "report complete -> CRM write", both CRMs, rate limits ON (the default
 // HubSpot / Salesforce policies of the connectors), real clock, CRM latency 30 ms .. 1.5 s (heavy tail),
-// search index lag on HubSpot. Reports arrive at 25/s (the REQ-NF-012 sustained rate).
+// search index lag on HubSpot. Reports arrive at 25/s (the sustained rate).
 // Measured per report from sync_latency: raw = synced_at - ready_at; SLO value = raw - time in CRM
-// rate limiting (REQ-NF-003 excludes it and logs it). Expect SLO p50 <= 15 s and p95 <= 60 s.
+// rate limiting (excludes it and logs it). Expect SLO p50 <= 15 s and p95 <= 60 s.
 // Salesforce: LATENCY_LEADS (default 300; 1,000 via pnpm test:load), gated at 25/s.
 // HubSpot: one lowest-tier portal (100 calls / 10 s, search 5/s; 2 searches + 4 calls per new report)
 // sustains about 2 reports/s. Gated at 1.5 reports/s (100 reports); the 25/s single-portal burst is MEASURED AND LOGGED, NOT GATED: it misses
-// REQ-NF-003 for a single portal; the per-portal call budget is the limit.
+// for a single portal; the per-portal call budget is the limit.
 // Pools: 16 workers keep up with 25/s at the simulated CRM latency. The app pool covers what can
 // hold a connection at once: one per worker + the 5 parallel report uploads + the poll (22). With 16 it
 // queued (appPoolWaitPeak 5) when the shared server was slow, and the latencies then included that
@@ -137,8 +138,9 @@ async function run(kind: "salesforce" | "hubspot" | "fake", n: number, rate = RA
   return stats;
 }
 
+// @relation(TST-051, REQ-NF-003, scope=range_start)
 test(
-  `TST-051 REQ-NF-003 Salesforce, rate limits on: ${Number(process.env.LATENCY_LEADS ?? 300)} reports at ${RATE}/s, p50 <= 15 s, p95 <= 60 s`,
+  `Salesforce, rate limits on: ${Number(process.env.LATENCY_LEADS ?? 300)} reports at ${RATE}/s, p50 <= 15 s, p95 <= 60 s`,
   { timeout: 900_000 },
   async () => {
     const s = await run("salesforce", Number(process.env.LATENCY_LEADS ?? 300));
@@ -146,32 +148,38 @@ test(
     assert.ok(s.rawP95ms <= 60_000, "Salesforce has no short-window limit: the raw numbers hold too");
   },
 );
+// @relation(TST-051, REQ-NF-003, scope=range_end)
 
+// @relation(TST-051, REQ-NF-003, scope=range_start)
 test(
-  "TST-051 REQ-NF-003 HubSpot, rate limits on: 100 reports at 1.5/s (below what one lowest-tier portal sustains, about 2/s), p50 <= 15 s, p95 <= 60 s",
+  "HubSpot, rate limits on: 100 reports at 1.5/s (below what one lowest-tier portal sustains, about 2/s), p50 <= 15 s, p95 <= 60 s",
   { timeout: 900_000 },
   async () => {
     const s = await run("hubspot", 100, 1.5);
     assert.ok(s.sloP50ms <= 15_000 && s.sloP95ms <= 60_000, JSON.stringify(s));
   },
 );
+// @relation(TST-051, REQ-NF-003, scope=range_end)
 
+// @relation(TST-051, REQ-NF-003, scope=range_start)
 test(
-  "TST-051 REQ-NF-003 HubSpot, rate limits on: 100 reports at 25/s into ONE portal: measured, not gated (exceeds the portal's search quota)",
+  "HubSpot, rate limits on: 100 reports at 25/s into ONE portal: measured, not gated (exceeds the portal's search quota)",
   { timeout: 900_000 },
   async (t) => {
     const s = await run("hubspot", 100, 25);
     t.diagnostic(
-      `single-portal burst: SLO p50 ${s.sloP50ms} ms, p95 ${s.sloP95ms} ms (REQ-NF-003 not met at this rate)`,
+      `single-portal burst: SLO p50 ${s.sloP50ms} ms, p95 ${s.sloP95ms} ms (the SLO is not met at this rate)`,
     );
     assert.ok(s.reportsRateLimited > 0, "the burst is throttled by HubSpot's limits");
   },
 );
+// @relation(TST-051, REQ-NF-003, scope=range_end)
 
-// US-336 AC1: 1,000 completions at load against the fake CRM (REQ-NF-003: complete -> CRM write
+// @relation(US-336-AC1, REQ-NF-003, scope=range_start)
+// 1,000 completions at load against the fake CRM (complete -> CRM write
 // p50 <= 15 s, p95 <= 60 s; CRM-side throttling excluded and logged). Gated in test:int and test:load.
 test(
-  "US-336/AC1 REQ-NF-003 fake CRM: 1,000 completions at 25/s, complete -> CRM write p50 <= 15 s, p95 <= 60 s",
+  "fake CRM: 1,000 completions at 25/s, complete -> CRM write p50 <= 15 s, p95 <= 60 s",
   { timeout: 900_000 },
   async () => {
     const s = await run("fake", 1000);
@@ -179,3 +187,4 @@ test(
     assert.equal(s.reportsRateLimited, 0, "no CRM-side throttling in the fake CRM");
   },
 );
+// @relation(US-336-AC1, REQ-NF-003, scope=range_end)

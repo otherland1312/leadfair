@@ -1,4 +1,5 @@
-// Identity and workspace API (SPEC-20, REQ-F-001): the signed-in identity, self-serve workspace
+// @relation(REQ-F-001, scope=file)
+// Identity and workspace API (SPEC-20): the signed-in identity, self-serve workspace
 // sign-up, members, API keys, events and questionnaires, the capture app's boot config, and the
 // tenant's hash-chained audit log (SPEC-16).
 import { randomUUID } from "node:crypto";
@@ -31,7 +32,8 @@ export function registerWorkspaceRoutes(app: App, d: WorkspaceRouteDeps, h: Rout
   const { db, hashSecret } = d;
   const { need, body, ctxOf, fail } = h;
 
-  // ---------- identity + workspace (SPEC-20, REQ-F-001) ----------
+  // @relation(REQ-F-001, scope=range_start)
+  // ---------- identity + workspace (SPEC-20) ----------
   app.get("/api/me", async (c) => {
     const id = c.get("identity");
     const p = c.get("principal");
@@ -64,6 +66,7 @@ export function registerWorkspaceRoutes(app: App, d: WorkspaceRouteDeps, h: Rout
         : null,
     });
   });
+  // @relation(REQ-F-001, scope=range_end)
 
   // Self-serve sign-up: a verified identity creates an EU workspace and becomes its owner.
   app.post("/api/tenants", async (c) => {

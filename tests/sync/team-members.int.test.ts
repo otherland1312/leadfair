@@ -1,7 +1,8 @@
-// US-216/AC5: the Team tab's member strip reads GET /api/sync/team-members. The event team
+// @relation(US-216-AC5, US-356, scope=file)
+// The Team tab's member strip reads GET /api/sync/team-members. The event team
 // is the booth roles scoped to the event (or to every event), with display name, the owner label the team view carries,
 // and role; no pending join, no member of another event, no owner/admin/viewer; `perPerson` follows the works-council
-// switch (US-356), so the phone shows per-person counts only when it is on. Device keys (no team view) get 403.
+// switch, so the phone shows per-person counts only when it is on. Device keys (no team view) get 403.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { harness, type Harness } from "../helpers/harness.ts";
@@ -27,7 +28,8 @@ after(async () => {
   await h?.stop();
 });
 
-test("US-216/AC5 US-356 the event team's members (name, label, role) for the Team tab strip; per-person counts only with the works-council switch", async () => {
+// @relation(US-216-AC5, US-356, US-248, scope=range_start)
+test("the event team's members (name, label, role) for the Team tab strip; per-person counts only with the works-council switch", async () => {
   const jonas = await member(h, ws.ownerToken, "booth_staff", [ws.eventId], "jonas");
   const mia = await member(h, ws.ownerToken, "expert", null, "mia");
   const mgr = await member(h, ws.ownerToken, "event_manager", [ws.eventId], "manager");
@@ -57,14 +59,14 @@ test("US-216/AC5 US-356 the event team's members (name, label, role) for the Tea
   assert.equal(byLabel.get(jonas.email)!.displayName, null, "no display name set: the phone falls back to the label");
   assert.ok(!byLabel.has(other.email), "a member of another event is not in this event's team");
   assert.ok(!byLabel.has(viewer.email), "read-only roles are not booth team members");
-  // US-248: + the member's own phone number (null until they set it); + photo, null without one; + teamsAddress
+  // + the member's own phone number (null until they set it); + photo, null without one; + teamsAddress
   for (const m of byLabel.values())
     assert.deepEqual(
       Object.keys(m).sort(),
       ["displayName", "label", "phone", "photo", "role", "teamsAddress", "userId"],
       "only the strip's columns",
     );
-  assert.equal(r.json.perPerson, false, "US-356: off by default");
+  assert.equal(r.json.perPerson, false, "off by default");
   assert.equal(
     (
       await h.call("PUT", "/api/privacy/analytics-setting", {
@@ -86,3 +88,4 @@ test("US-216/AC5 US-356 the event team's members (name, label, role) for the Tea
   );
   assert.equal((await h.call("GET", "/api/sync/team-members?event=nope", { token: jonas.token })).status, 400);
 });
+// @relation(US-216-AC5, US-356, US-248, scope=range_end)

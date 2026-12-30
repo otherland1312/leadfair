@@ -1,17 +1,18 @@
-// Remote push REST (US-249):
-//   POST   /api/push/token                the phone registers its FCM / APNs token for its device session (US-249/AC1)
+// @relation(US-249, US-249-AC1, US-249-AC7, US-229-AC6, US-249-AC4, scope=file)
+// Remote push REST:
+//   POST   /api/push/token                the phone registers its FCM / APNs token for its device session
 //   DELETE /api/push/token/:deviceId      the phone drops it (sign-out from the app; the server also deletes on
 //                                         session revoke, wipe and member removal, migration 0811)
-//   GET    /api/push/prefs                notification switches, one per kind, all on by default (US-249/AC7)
+//   GET    /api/push/prefs                notification switches, one per kind, all on by default
 //   PUT    /api/push/prefs
 //   POST   /api/signals/:id/opened        a tap on a push by one of its recipients: +1 on the opened count of the
-//                                         signal's event, kind and day (no row per signal or person; US-229/AC6)
+//                                         signal's event, kind and day (no row per signal or person)
 //   POST   /api/signals/:id/coming        the account owner answers a key-account alert "I'm coming": a note in
 //                                         the conversation and a push to the capturer ("Jonas is coming to the booth")
 //   GET    /s/:ref                        a member's key-account e-mail link: counts an open, then the console's
 //                                         conversation page (sign-in required there)
-//   GET    /api/signals/dead-letters      operators: deliveries that went dead + devices that failed (US-249/AC4)
-//   GET    /api/signals/stats?event=      team-level counts per kind: signals, sent, opened (US-229/AC6)
+//   GET    /api/signals/dead-letters      operators: deliveries that went dead + devices that failed
+//   GET    /api/signals/stats?event=      team-level counts per kind: signals, sent, opened
 // The token is never returned by any route and never logged.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";

@@ -1,10 +1,12 @@
-// Card extraction scorer (REQ-NF-005/065/067): per-field exact and normalised match,
+// @relation(REQ-NF-005, REQ-NF-065, REQ-NF-067, scope=file)
+// Card extraction scorer: per-field exact and normalised match,
 // field-level precision/recall/F1 (micro over fields), hallucinated-field rate, card-level checks
 // (unreadable flagged, two people flagged, injection canaries), latency percentiles and cost.
 import type { ExtractionResult } from "@leadfair/extraction";
 import type { Expected, ExpectedKey, GroundTruth } from "./generate/cards.ts";
 
-/** Headline fields (REQ-F-021: name, company, title, email, phone, address, website). */
+// @relation(REQ-F-021, scope=range_start)
+/** Headline fields (name, company, title, email, phone, address, website). */
 export const HEADLINE: ExpectedKey[] = [
   "firstName",
   "lastName",
@@ -19,6 +21,7 @@ export const HEADLINE: ExpectedKey[] = [
   "city",
   "country",
 ];
+// @relation(REQ-F-021, scope=range_end)
 /** Reported separately: derived/normalised extras. */
 export const SECONDARY: ExpectedKey[] = ["honorific", "department", "legalForm"];
 

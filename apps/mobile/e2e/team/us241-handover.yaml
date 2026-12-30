@@ -1,10 +1,10 @@
-# US-241/AC2 (D30): on a conversation, "Hand to…" shows the event team strip; picking a colleague (with a note) makes
+# @relation(US-241-AC2, scope=file)
+# D30: on a conversation, "Hand to…" shows the event team strip; picking a colleague (with a note) makes
 # them the owner. The phone (booth@demo.test) hands its own conversation with Emma Roth to Jonas; the API (the team
 # view Jonas's phone receives) shows Jonas as owner, handed by the phone, with the note as a team entry.
 appId: app.leadfair.capture
-name: "US-241/AC2 'Hand to…' shows the event team strip; picking a colleague with a note makes them owner"
+name: "'Hand to…' shows the event team strip; picking a colleague with a note makes them owner"
 tags:
-  - US-241/AC2
   - e2e-device
 ---
 - runFlow: _login.yaml

@@ -1,4 +1,5 @@
-// SPEC-08 step 4 validators (REQ-F-021): phone E.164 with country inference, email, names,
+// @relation(REQ-F-021, scope=file)
+// SPEC-08 step 4 validators: phone E.164 with country inference, email, names,
 // job title / department, company legal forms, website and the email~website rule.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -15,7 +16,8 @@ import {
 } from "./index.ts";
 import { modelCard } from "../testing.ts";
 
-test("REQ-F-021 phone: E.164 with country from context, OCR artefacts, labels and types", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("phone: E.164 with country from context, OCR artefacts, labels and types", () => {
   assert.deepEqual(normalisePhone("Tel.: +49 (0) 511 123 45 67"), {
     e164: "+495111234567",
     type: "landline",
@@ -36,8 +38,10 @@ test("REQ-F-021 phone: E.164 with country from context, OCR artefacts, labels an
   assert.equal(normalisePhone("+49 1"), null);
   assert.equal(normalisePhone("+49 00000 0", "DE")!.valid, false, "parsed but invalid: kept, flagged by the pipeline");
 });
+// @relation(REQ-F-021, scope=range_end)
 
-test("REQ-F-021 country inference order: printed name > zip prefix > phone > ccTLD > locale", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("country inference order: printed name > zip prefix > phone > ccTLD > locale", () => {
   assert.deepEqual(inferCountry({ country: "Deutschland", emails: ["a@b.fr"] }), { cc: "DE", by: "name" });
   assert.deepEqual(inferCountry({ address: "D-30159 Hannover" }), { cc: "DE", by: "zip-prefix" });
   assert.deepEqual(inferCountry({ emails: ["m.rossi@azienda.it"] }), { cc: "IT", by: "tld" });
@@ -46,8 +50,10 @@ test("REQ-F-021 country inference order: printed name > zip prefix > phone > ccT
   assert.deepEqual(inferCountry({ country: "日本" }), { cc: "JP", by: "name" });
   assert.deepEqual(inferCountry({ emails: ["x@example.com"] }), {});
 });
+// @relation(REQ-F-021, scope=range_end)
 
-test("REQ-F-021 email: OCR/obfuscation clean-up and syntax validation", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("email: OCR/obfuscation clean-up and syntax validation", () => {
   assert.deepEqual(normaliseEmail("E-Mail: Erika.Muster (at) Firma.example"), {
     value: "erika.muster@firma.example",
     valid: true,
@@ -59,6 +65,7 @@ test("REQ-F-021 email: OCR/obfuscation clean-up and syntax validation", () => {
   assert.equal(normaliseEmail("@firma.example")!.valid, false);
   assert.equal(normaliseEmail(""), null);
 });
+// @relation(REQ-F-021, scope=range_end)
 
 test("MX check is cached per domain and unknown never fails", async () => {
   let n = 0;
@@ -78,7 +85,8 @@ test("MX check is cached per domain and unknown never fails", async () => {
   assert.equal(await slow.check("a@slow.example"), "unknown");
 });
 
-test("REQ-F-021 names: honorifics, particles, comma form, all-caps family names, CJK order", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("names: honorifics, particles, comma form, all-caps family names, CJK order", () => {
   assert.deepEqual(splitName("Prof. Dr.-Ing. Hans-Peter Müller"), {
     honorific: "Prof. Dr.-Ing.",
     givenName: "Hans-Peter",
@@ -112,8 +120,10 @@ test("REQ-F-021 names: honorifics, particles, comma form, all-caps family names,
     "an initial is not an honorific",
   );
 });
+// @relation(REQ-F-021, scope=range_end)
 
-test("REQ-F-021 job title and department", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("job title and department", () => {
   assert.deepEqual(splitTitle("Leiter Einkauf | Abteilung Beschaffung"), {
     jobTitle: "Leiter Einkauf",
     department: "Abteilung Beschaffung",
@@ -130,8 +140,10 @@ test("REQ-F-021 job title and department", () => {
   );
   assert.deepEqual(splitTitle("CEO", "Vorstand"), { jobTitle: "CEO", department: "Vorstand" });
 });
+// @relation(REQ-F-021, scope=range_end)
 
-test("REQ-F-021 company legal forms: canonical spelling per country", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("company legal forms: canonical spelling per country", () => {
   const n = (s: string) => normaliseCompany(s)!;
   assert.equal(n("Muster Maschinenbau Gmbh").name, "Muster Maschinenbau GmbH");
   assert.equal(n("Muster Maschinenbau G.m.b.H.").legalForm!.form, "GmbH");
@@ -151,15 +163,19 @@ test("REQ-F-021 company legal forms: canonical spelling per country", () => {
   assert.equal(n("Siemens").legalForm, undefined);
   assert.equal(n("AG").legalForm, undefined, "a bare legal form is not a company");
 });
+// @relation(REQ-F-021, scope=range_end)
 
-test("REQ-F-021 website normalisation", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("website normalisation", () => {
   assert.equal(normaliseWebsite("www.Firma.example/"), "https://www.firma.example");
   assert.equal(normaliseWebsite("Web: firma.example/kontakt"), "https://firma.example/kontakt");
   assert.equal(normaliseWebsite("not a url"), null);
   assert.equal(normaliseWebsite("localhost"), null);
 });
+// @relation(REQ-F-021, scope=range_end)
 
-test("REQ-F-021 normaliseModelCard: E.164 by inferred country, legal form, review issues, email~website rule", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("normaliseModelCard: E.164 by inferred country, legal form, review issues, email~website rule", () => {
   const card = modelCard({
     fields: {
       given_name: "Erika",
@@ -187,8 +203,10 @@ test("REQ-F-021 normaliseModelCard: E.164 by inferred country, legal form, revie
   assert.ok(n.values.email!.issues.includes("email_website_mismatch"));
   assert.ok(n.values.email!.confidence <= 0.9);
 });
+// @relation(REQ-F-021, scope=range_end)
 
-test("REQ-F-021 evidence must occur in the OCR text, else the value is inferred and capped", () => {
+// @relation(REQ-F-021, scope=range_start)
+test("evidence must occur in the OCR text, else the value is inferred and capped", () => {
   const card = modelCard({
     fields: { given_name: "Erika", family_name: "Mustermann", company: "Muster GmbH", city: "Hannover" },
   });
@@ -200,3 +218,4 @@ test("REQ-F-021 evidence must occur in the OCR text, else the value is inferred 
   const textOnly = normaliseModelCard(card, { ocrText: ocr, hadImage: false });
   assert.equal(textOnly.values.city!.confidence, 0.5, "text-only: a value not in the text is a guess");
 });
+// @relation(REQ-F-021, scope=range_end)

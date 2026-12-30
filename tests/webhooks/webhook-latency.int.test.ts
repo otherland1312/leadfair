@@ -1,4 +1,5 @@
-// TST-087 REQ-NF-074 webhook latency with the real job runner (graphile-worker, real clock): first
+// @relation(TST-087, REQ-NF-074, scope=file)
+// Webhook latency with the real job runner (graphile-worker, real clock): first
 // attempt p95 <= 10 s after the event, also while the subscriber is down; delivery after recovery.
 // (The 2 h outage and the 24 h dead-letter run in virtual time: tests/chaos/webhook-chaos.int.test.ts.)
 import { after, before, test } from "node:test";
@@ -8,7 +9,9 @@ import { harness, type Harness } from "../helpers/harness.ts";
 import { Receiver } from "../helpers/webhooks.ts";
 
 const EVENTS = Number(process.env.WEBHOOK_LATENCY_EVENTS ?? 150);
-const RATE = 25; // events per second (REQ-NF-012 burst profile scale)
+// @relation(REQ-NF-012, scope=range_start)
+const RATE = 25; // events per second (burst profile scale)
+// @relation(REQ-NF-012, scope=range_end)
 let h: Harness;
 let rx: Receiver;
 
@@ -29,7 +32,8 @@ after(async () => {
 
 const pct = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.max(0, Math.ceil(xs.length * p) - 1)]!;
 
-test(`TST-087 REQ-NF-074 ${EVENTS} events at ${RATE}/s, subscriber down for the first 3 s: first attempt p95 <= 10 s, all delivered after recovery`, async () => {
+// @relation(TST-087, REQ-NF-074, scope=range_start)
+test(`${EVENTS} events at ${RATE}/s, subscriber down for the first 3 s: first attempt p95 <= 10 s, all delivered after recovery`, async () => {
   const ws = await h.workspace("WhLatency");
   const s = await h.call("POST", "/v1/webhooks", {
     token: ws.ownerToken,
@@ -92,3 +96,4 @@ test(`TST-087 REQ-NF-074 ${EVENTS} events at ${RATE}/s, subscriber down for the 
     "all delivered after recovery",
   );
 });
+// @relation(TST-087, REQ-NF-074, scope=range_end)

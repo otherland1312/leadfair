@@ -1,4 +1,5 @@
-// TST-040 REQ-F-080 contract + property tests of /v1 against its own OpenAPI document (SPEC-17 test
+// @relation(TST-040, REQ-F-080, scope=file)
+// Contract + property tests of /v1 against its own OpenAPI document (SPEC-17 test
 // hook; the Schemathesis run is `pnpm test:contract`, this is the TypeScript fuzzer that runs in
 // every integration build). For every operation, fast-check generates requests from the document's
 // JSON Schemas (valid ones, and invalid ones by mutation) and checks each response:
@@ -259,7 +260,8 @@ function conform(opId: string, op: Json, r: { res: Response; text: string; url: 
   }
 }
 
-test("TST-040 REQ-F-080 every operation: generated valid and invalid requests conform to the OpenAPI document", async () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+test("every operation: generated valid and invalid requests conform to the OpenAPI document", async () => {
   const ops: [string, string, Json][] = [];
   for (const [path, item] of Object.entries(spec.paths as Record<string, Json>))
     for (const [m, op] of Object.entries(item)) ops.push([path, m, op]);
@@ -361,8 +363,10 @@ test("TST-040 REQ-F-080 every operation: generated valid and invalid requests co
     `operations that never succeeded: ${own.filter((x) => !reached.includes(x)).join(", ")}`,
   );
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-test("TST-040 REQ-F-080 unsupported methods answer 405 with Allow; unknown paths 404; both problem+json", async () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+test("unsupported methods answer 405 with Allow; unknown paths 404; both problem+json", async () => {
   for (const [path, item] of Object.entries(spec.paths as Record<string, Json>)) {
     const concrete = path.replace(/\{\w+\}/g, randomUUID());
     for (const m of ["put", "delete", "patch", "post", "get"].filter((x) => !(x in item))) {
@@ -376,3 +380,4 @@ test("TST-040 REQ-F-080 unsupported methods answer 405 with Allow; unknown paths
     }
   }
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)

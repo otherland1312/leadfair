@@ -13,8 +13,10 @@ export interface ServerLeadRecord {
   /** path -> HLC of the stored value (field_clock) */
   clocks: Record<string, string>;
   version: number;
-  /** number of conflicts recorded on this lead (REQ-F-037 flag) */
+  // @relation(REQ-F-037, scope=range_start)
+  /** number of conflicts recorded on this lead (flag) */
   conflicts: number;
+  // @relation(REQ-F-037, scope=range_end)
 }
 
 export type ApplyOutcome =

@@ -1,5 +1,6 @@
-// Console setup: badge source (US-116), connect now or later (US-113), mapping fixes (US-114),
-// test lead with CRM link (US-118), consent-text checklist item + one e-mail (US-117/AC3).
+// @relation(US-116, US-113, US-114, US-118, US-117-AC3, scope=file)
+// Console setup: badge source, connect now or later, mapping fixes,
+// test lead with CRM link, consent-text checklist item + one e-mail.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -35,7 +36,8 @@ function pretixStub(positions: Record<string, unknown>) {
   return s;
 }
 
-describe("US-116 what a badge scan gives us at this fair", () => {
+// @relation(US-116, scope=range_start)
+describe("what a badge scan gives us at this fair", () => {
   let ws: Ws;
   before(async () => {
     ws = await h.workspace("Badges");
@@ -45,7 +47,8 @@ describe("US-116 what a badge scan gives us at this fair", () => {
     delete badgeRuntime.retryBaseMs;
   });
 
-  test("US-116/AC1 a pasted sample decodes to vCard values, MeCard values or 'ID only'", async () => {
+  // @relation(US-116-AC1, scope=range_start)
+  test("a pasted sample decodes to vCard values, MeCard values or 'ID only'", async () => {
     const v = await test_(ws, VCARD);
     assert.equal(v.status, 200, v.text);
     assert.equal(v.json.result, "vcard");
@@ -67,8 +70,10 @@ describe("US-116 what a badge scan gives us at this fair", () => {
       null,
     );
   });
+  // @relation(US-116-AC1, scope=range_end)
 
-  test("US-116/AC2 choosing 'ID only' switches the event's camera default to card mode", async () => {
+  // @relation(US-116-AC2, scope=range_start)
+  test("choosing 'ID only' switches the event's camera default to card mode", async () => {
     const put = await h.call("PUT", `/api/events/${ws.eventId}/badge-setup`, {
       token: ws.ownerToken,
       body: { kind: "id_only" },
@@ -93,8 +98,10 @@ describe("US-116 what a badge scan gives us at this fair", () => {
       403,
     );
   });
+  // @relation(US-116-AC2, scope=range_end)
 
-  test("US-116/AC3 pretix: a sample badge resolves to fields; a failed lookup is queued and resolved later without a rescan", async () => {
+  // @relation(US-116-AC3, scope=range_start)
+  test("pretix: a sample badge resolves to fields; a failed lookup is queued and resolved later without a rescan", async () => {
     const stub = pretixStub({
       "PSN-77": {
         order: "ABC12",
@@ -166,10 +173,14 @@ describe("US-116 what a badge scan gives us at this fair", () => {
     });
     assert.equal(other.status, 422);
   });
+  // @relation(US-116-AC3, scope=range_end)
 });
+// @relation(US-116, scope=range_end)
 
-describe("US-113 / US-114 / US-118 CRM: connect now or later, mapping fixes, test lead", () => {
-  test("US-113/AC1 connecting loads the field list within 30 s and the setup step shows 'Connected to <portal>'", async () => {
+// @relation(US-113, US-114, US-118, scope=range_start)
+describe("CRM: connect now or later, mapping fixes, test lead", () => {
+  // @relation(US-113-AC1, scope=range_start)
+  test("connecting loads the field list within 30 s and the setup step shows 'Connected to <portal>'", async () => {
     const ws = await h.workspace("Connect");
     const conn = await h.connectHubSpot(ws);
     assert.ok(conn.done.discoveryMs < 30_000);
@@ -184,8 +195,10 @@ describe("US-113 / US-114 / US-118 CRM: connect now or later, mapping fixes, tes
     assert.equal(crm.summary.kind, "hubspot");
     assert.ok(crm.summary.name, "the portal name for 'Connected to <portal>'");
   });
+  // @relation(US-113-AC1, scope=range_end)
 
-  test("US-114/AC1 a type mismatch and a missing required CRM field are listed per row with a fix; activation stays blocked; one-click picklist fix", async () => {
+  // @relation(US-114-AC1, scope=range_start)
+  test("a type mismatch and a missing required CRM field are listed per row with a fix; activation stays blocked; one-click picklist fix", async () => {
     const ws = await h.workspace("Mapfix");
     const conn = await h.connectSalesforce(ws);
     const id = conn.integrationId;
@@ -268,8 +281,10 @@ describe("US-113 / US-114 / US-118 CRM: connect now or later, mapping fixes, tes
       403,
     );
   });
+  // @relation(US-114-AC1, scope=range_end)
 
-  test("US-114/AC1 several bad values: every one needs a translation; no answer is dropped silently", async () => {
+  // @relation(US-114-AC1, scope=range_start)
+  test("several bad values: every one needs a translation; no answer is dropped silently", async () => {
     const ws = await h.workspace("Mapmulti");
     const conn = await h.connectSalesforce(ws);
     const id = conn.integrationId;
@@ -326,8 +341,10 @@ describe("US-113 / US-114 / US-118 CRM: connect now or later, mapping fixes, tes
     assert.equal(gc.canActivate, false);
     assert.ok(gc.issues.some((i: any) => i.code === "values_untranslated" && i.fix.en.includes(bad[1]!)));
   });
+  // @relation(US-114-AC1, scope=range_end)
 
-  test("US-118/AC1 the test lead shows 'in the CRM' with a link to the record", async () => {
+  // @relation(US-118-AC1, scope=range_start)
+  test("the test lead shows 'in the CRM' with a link to the record", async () => {
     const ws = await h.workspace("Testlead");
     const conn = await h.connectHubSpot(ws);
     assert.equal(
@@ -344,8 +361,10 @@ describe("US-113 / US-114 / US-118 CRM: connect now or later, mapping fixes, tes
     assert.match(t.recordUrl, /^https:\/\/app\.hubspot\.com\/contacts\/4242\/record\/0-1\/[\w-]+$/);
     assert.ok(conn.sim.list("contacts").some((c: any) => c.id === t.crmId || JSON.stringify(c).includes(t.crmId)));
   });
+  // @relation(US-118-AC1, scope=range_end)
 
-  test("US-118/AC1 without a CRM the test lead is stored and waits for the CSV export", async () => {
+  // @relation(US-118-AC1, scope=range_start)
+  test("without a CRM the test lead is stored and waits for the CSV export", async () => {
     const ws = await h.workspace("Csvlead");
     await h.call("POST", `/api/events/${ws.eventId}/setup/skip-crm`, { token: ws.ownerToken, body: { skipped: true } });
     await h.call("POST", `/api/events/${ws.eventId}/setup/test-lead`, { token: ws.ownerToken });
@@ -354,9 +373,12 @@ describe("US-113 / US-114 / US-118 CRM: connect now or later, mapping fixes, tes
       "stored_for_csv",
     );
   });
+  // @relation(US-118-AC1, scope=range_end)
 });
+// @relation(US-113, US-114, US-118, scope=range_end)
 
-describe("US-117/AC3 consent text missing <= 72 h before the event", () => {
+// @relation(US-117-AC3, scope=range_start)
+describe("consent text missing <= 72 h before the event", () => {
   // dates in the event's time zone (Europe/Berlin), where the checklist counts days
   const soon = (days: number) =>
     new Date(Date.now() + days * 86_400_000).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
@@ -366,7 +388,8 @@ describe("US-117/AC3 consent text missing <= 72 h before the event", () => {
       body: { purpose, language, version: `v-${randomUUID().slice(0, 6)}`, body: `Text ${purpose} ${language}` },
     });
 
-  test("US-117/AC3 a blocking checklist item and exactly one e-mail to the event manager", async () => {
+  // @relation(US-117-AC3, scope=range_start)
+  test("a blocking checklist item and exactly one e-mail to the event manager", async () => {
     const ws = await h.workspace("Consentcheck");
     const emEmail = `em-${randomUUID().slice(0, 6)}@consentcheck.test`;
     await h.call("POST", "/api/members", {
@@ -415,8 +438,10 @@ describe("US-117/AC3 consent text missing <= 72 h before the event", () => {
     c = (await h.call("GET", `/api/events/${ws.eventId}/setup/checklist`, { token: ws.ownerToken })).json;
     assert.equal(item().state, "done");
   });
+  // @relation(US-117-AC3, scope=range_end)
 
-  test("US-117/AC3 the hourly sweep sends the notice without anyone opening the console", async () => {
+  // @relation(US-117-AC3, scope=range_start)
+  test("the hourly sweep sends the notice without anyone opening the console", async () => {
     const ws = await h.workspace("Consentsweep");
     await h.call("PATCH", `/api/events/${ws.eventId}`, {
       token: ws.ownerToken,
@@ -432,10 +457,14 @@ describe("US-117/AC3 consent text missing <= 72 h before the event", () => {
       "no event manager: the owner gets it",
     );
   });
+  // @relation(US-117-AC3, scope=range_end)
 });
+// @relation(US-117-AC3, scope=range_end)
 
-describe("US-116 provider sample tests are rate limited", () => {
-  test("US-116/AC3 an event manager cannot harvest attendees through the sample test", async () => {
+// @relation(US-116, scope=range_start)
+describe("provider sample tests are rate limited", () => {
+  // @relation(US-116-AC3, scope=range_start)
+  test("an event manager cannot harvest attendees through the sample test", async () => {
     const ws = await h.workspace("Harvest");
     await h.call("PUT", `/api/events/${ws.eventId}/badge-provider`, {
       token: ws.ownerToken,
@@ -447,4 +476,6 @@ describe("US-116 provider sample tests are rate limited", () => {
     assert.equal(codes[11], 429);
     assert.equal((await test_(ws, VCARD)).status, 200, "decoding a vCard needs no lookup and is not limited");
   });
+  // @relation(US-116-AC3, scope=range_end)
 });
+// @relation(US-116, scope=range_end)

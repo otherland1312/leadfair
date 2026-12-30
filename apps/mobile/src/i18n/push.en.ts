@@ -1,4 +1,5 @@
-// Namespace "push" (US-249, remote push). Key prefix: push. Add keys here and in push.de.ts only.
+// @relation(US-249, scope=range_start)
+// Namespace "push" (remote push). Key prefix: push. Add keys here and in push.de.ts only.
 export const pushEn = {
   "push.settings.title": "Notifications",
   "push.settings.sub": "Also when the app is closed. Switch off what you do not need.",
@@ -31,3 +32,4 @@ export const pushEn = {
   "push.local.help": "{name} needs help at the booth",
   "push.local.help.title": "Help at the booth",
 } as const;
+// @relation(US-249, scope=range_end)

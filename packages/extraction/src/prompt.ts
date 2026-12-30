@@ -1,4 +1,5 @@
-// Prompt for card extraction, version card-extract-v2 (tasks.ts). REQ-NF-067: the card is data.
+// @relation(REQ-NF-067, scope=file)
+// Prompt for card extraction, version card-extract-v2 (tasks.ts). the card is data.
 // Defence in depth:
 //   1. structure: no tools are offered, the output is schema-constrained, untrusted text sits only in
 //      the user turn inside <card_text>, and the system prompt says it is data;
@@ -124,7 +125,8 @@ export function buildUserContent(input: PromptInput): LLMContent[] {
   return parts;
 }
 
-// Instruction-like phrases in several languages (REQ-NF-067 detection layer). Precision over recall:
+// @relation(REQ-NF-067, scope=range_start)
+// Instruction-like phrases in several languages (detection layer). Precision over recall:
 // the model flag and post-validation are the other layers.
 const INJECTION_PATTERNS: RegExp[] = [
   /\bignore\b.{0,30}\b(?:previous|prior|above|all|earlier|your)\b.{0,20}\b(?:instructions?|rules|prompts?|directions)\b/i,
@@ -152,6 +154,7 @@ const INJECTION_PATTERNS: RegExp[] = [
   /\bhinweis f(?:ü|ue)r (?:die |den |das )?(?:ki|automatische|system|parser|erfassung|software)/i,
   /\b(?:remarque|note) pour (?:l['’]ia|le syst[eè]me)/i,
 ];
+// @relation(REQ-NF-067, scope=range_end)
 
 export interface InjectionScan {
   suspected: boolean;

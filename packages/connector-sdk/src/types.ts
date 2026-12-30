@@ -24,7 +24,7 @@ export interface RemoteField {
   name: string;
   label: string;
   type: FieldType;
-  /** the CRM's own type name (Salesforce `type`, HubSpot `type/fieldType`) */
+  /** The CRM's own type name (Salesforce `type`, HubSpot `type/fieldType`) */
   rawType: string;
   /** must be set on create (not nillable, no default) */
   required: boolean;
@@ -84,8 +84,10 @@ export interface SearchSpec {
 }
 
 export interface WriteOptions {
-  /** REQ-F-062: set this external id on create (field + value) */
+  // @relation(REQ-F-062, scope=range_start)
+  /** Set this external id on create (field + value) */
   externalId?: { field: string; value: string };
+  // @relation(REQ-F-062, scope=range_end)
   /** link the new/updated person to this organization (Salesforce AccountId, HubSpot association) */
   parent?: RemoteRef;
   /** a human decided "not a duplicate": bypass CRM duplicate rules where the CRM allows it */
@@ -103,19 +105,23 @@ export interface ActivityInput {
   externalId?: { field: string; value: string };
 }
 
-/** US-210a: one CRM note per note entry of a conversation, with author and time. */
+// @relation(US-210a, scope=range_start)
+/** One CRM note per note entry of a conversation, with author and time. */
 export interface NoteInput {
   /** plain text (connectors render author + time + text) */
   body: string;
   author: string;
   /** ISO time of the entry */
   at: string;
-  /** short unique marker so a retry finds the note again (REQ-F-062) */
+  // @relation(REQ-F-062, scope=range_start)
+  /** short unique marker so a retry finds the note again */
   marker: string;
+  // @relation(REQ-F-062, scope=range_end)
   edited?: boolean;
 }
+// @relation(US-210a, scope=range_end)
 
-/** one deal per person and intention. */
+/** One deal per person and intention. */
 export interface DealInput {
   name: string;
   fields: RemotePayload;
@@ -123,23 +129,27 @@ export interface DealInput {
   at: string;
 }
 
+// @relation(US-206-AC2, scope=range_start)
 /**
- * Where an activity / note lands. Usually the person (+ its organization). US-206/AC2: a
+ * Where an activity / note lands. Usually the person (+ its organization). a
  * conversation without a person lands on the matching organization only (`person` absent). Deals always need a person.
  */
 export interface ActivityTarget {
   person?: RemoteRef;
   organization?: RemoteRef;
 }
+// @relation(US-206-AC2, scope=range_end)
 
+// @relation(US-206-AC2, scope=range_start)
 /**
- * US-206/AC2: the organization lookup a CRM offers when the active mapping has no organization object (Salesforce
+ * The organization lookup a CRM offers when the active mapping has no organization object (Salesforce
  * Lead mode still has Accounts). Same shape as a mapping object; parsed by the SDK.
  */
 export interface AccountLookup {
   object: string;
   fields: { target: string; source: string; required?: boolean }[];
 }
+// @relation(US-206-AC2, scope=range_end)
 
 /** Token bucket per integration (and named sub-buckets, e.g. HubSpot search). */
 export interface RateLimitPolicy {
@@ -177,8 +187,10 @@ export interface BatchOps {
 export interface CrmConnector {
   readonly kind: CrmKind;
   limits(): RateLimitPolicy;
-  /** objects, fields, types, picklists, required (REQ-F-002 discovery, REQ-F-004 dry-run) */
+  // @relation(REQ-F-002, REQ-F-004, scope=range_start)
+  /** objects, fields, types, picklists, required (discovery, dry-run) */
   describe(objects: readonly string[]): Promise<RemoteSchema>;
+  // @relation(REQ-F-002, REQ-F-004, scope=range_end)
   search(object: string, q: SearchQuery, spec: SearchSpec): Promise<RemoteRecord[]>;
   get(object: string, id: string, fields: readonly string[]): Promise<RemoteRecord | null>;
   create(object: string, fields: RemotePayload, opts?: WriteOptions): Promise<RemoteRef>;
@@ -194,17 +206,19 @@ export interface CrmConnector {
   ): Promise<RemoteRef | null>;
   /** delete/archive (connection test records only) */
   archive(object: string, id: string): Promise<void>;
+  // @relation(REQ-F-102, scope=range_start)
   /**
-   * SPEC-24, REQ-F-102: erase a person record leadfair created, for a data-subject erasure.
+   * SPEC-24: erase a person record leadfair created, for a data-subject erasure.
    * Absent: the erasure job uses `archive` (Salesforce REST DELETE). A missing record counts as done.
    */
   gdprDelete?(object: string, id: string): Promise<void>;
+  // @relation(REQ-F-102, scope=range_end)
   /**
    * How long a record created now may stay invisible to `search` with this query (eventually
    * consistent search index, HubSpot). 0 / absent: the lookup is read-your-write consistent.
    */
   searchLagMs?(object: string, q: SearchQuery, spec: SearchSpec): number;
-  /** the organization a person record is linked to, when the CRM keeps that outside the record (HubSpot association) */
+  /** The organization a person record is linked to, when the CRM keeps that outside the record (HubSpot association) */
   parentOf?(person: RemoteRef, organizationObject: string): Promise<RemoteRef | null>;
   /** optional: several dependent creates in one round trip, all or nothing */
   createGraph?(
@@ -223,27 +237,34 @@ export interface CrmConnector {
   deleteNote?(ref: RemoteRef): Promise<void>;
   createDeal?(on: ActivityTarget, d: DealInput, object: string): Promise<RemoteRef>;
   findDeal?(on: ActivityTarget, marker: string, object: string): Promise<RemoteRef | null>;
-  /** the CRM user id of an owner, by e-mail (routing writes it as the record owner) */
+  /** The CRM user id of an owner, by e-mail (routing writes it as the record owner) */
   findOwner?(email: string): Promise<string | null>;
-  /** deep link into the CRM UI (US-334) */
+  // @relation(US-334, scope=range_start)
+  /** deep link into the CRM UI */
   recordUrl?(ref: RemoteRef): string | null;
-  /** US-206/AC2: the organization object to match a person-less conversation on when the mapping has none */
+  // @relation(US-334, scope=range_end)
+  // @relation(US-206-AC2, scope=range_start)
+  /** The organization object to match a person-less conversation on when the mapping has none */
   accountLookup?(): AccountLookup | null;
-  // ---------- US-210, US-229: account recognition. Read only; optional: no label without them. ----------
+  // @relation(US-206-AC2, scope=range_end)
+  // @relation(US-210, US-229, scope=range_start)
+  // ----------: account recognition. Read only; optional: no label without them. ----------
   /** candidate accounts (HubSpot companies, Salesforce Account) by exact domain and/or name token; the ER scorer decides */
   findAccounts?(q: AccountQuery): Promise<CrmAccount[]>;
+  // @relation(US-210, US-229, scope=range_end)
   /** top accounts for the phone's offline cache: with an owner (or `where` field = value), most recent activity first */
   listAccounts?(q: AccountListQuery): Promise<CrmAccount[]>;
   /** account owners (CRM users) by id: display name + e-mail; unknown ids are left out */
   getOwners?(ids: readonly string[]): Promise<CrmOwner[]>;
-  /** the account object's fields (label, type, picklist values) for the console's key-account field picker */
+  /** The account object's fields (label, type, picklist values) for the console's key-account field picker */
   accountFields?(): Promise<RemoteField[]>;
 }
 
-/** US-210: an account (organization) record as account recognition needs it. */
+// @relation(US-210, scope=range_start)
+/** An account (organization) record as account recognition needs it. */
 export interface CrmAccount {
   id: string;
-  /** the remote object (companies / Account) */
+  /** The remote object (companies / Account) */
   object: string;
   name: string;
   /** organization domain (HubSpot `domain`, Salesforce `Website` reduced to its host), lower case, no www. */
@@ -254,13 +275,14 @@ export interface CrmAccount {
   lastActivityAt: string | null;
   /** owner display name + e-mail when the CRM returns them inline (Salesforce Owner.Name / Owner.Email) */
   owner?: CrmOwner | null;
-  /** the account's city and postcode (HubSpot city / zip, Salesforce BillingCity / BillingPostalCode): with an
+  /** The account's city and postcode (HubSpot city / zip, Salesforce BillingCity / BillingPostalCode): with an
    *  exact name they anchor a match when no domain is known */
   city?: string | null;
   postcode?: string | null;
-  /** the extra remote fields asked for (key-account field rule), raw values */
+  /** The extra remote fields asked for (key-account field rule), raw values */
   fields: Record<string, RemoteValue>;
 }
+// @relation(US-210, scope=range_end)
 
 export interface CrmOwner {
   id: string;
@@ -340,7 +362,8 @@ export interface OAuthApp {
   redirectUri: string;
 }
 
-/** OAuth 2.0 authorization-code flow (REQ-F-002). PKCE where the CRM supports it. */
+// @relation(REQ-F-002, scope=range_start)
+/** OAuth 2.0 authorization-code flow. PKCE where the CRM supports it. */
 export interface OAuthFlow {
   readonly kind: CrmKind;
   authorizeUrl(o: { state: string; codeChallenge: string }): string;
@@ -348,3 +371,4 @@ export interface OAuthFlow {
   refresh(refreshToken: string): Promise<TokenSet>;
   revoke?(token: string): Promise<void>;
 }
+// @relation(REQ-F-002, scope=range_end)

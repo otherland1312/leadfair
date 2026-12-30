@@ -1,4 +1,5 @@
-// Organiser export import (US-316): upload in parts -> parse -> column mapping (remembered per
+// @relation(US-316, scope=file)
+// Organiser export import: upload in parts -> parse -> column mapping (remembered per
 // organiser) -> dry-run summary -> import -> per-row result (table + CSV download) -> undo.
 //   POST /api/events/:id/imports            start an upload {fileName, bytes, parts, organiser?}
 //   PUT  /api/imports/:id/parts/:n          one part {data: base64} (<= 640 KB, under the 1 MB body cap); the last

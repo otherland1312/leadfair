@@ -75,10 +75,11 @@ ROUND is the target: now (must pass before a merge to the main branch), R+1 (the
 pilot fair) or later. STATUS is the state of the build: done, done-code (in the code, not run on a device), partial,
 missing or broken. A story that left round "now" names the decision that moved it (DECIDED_BY, see decisions.sdoc).
 
-Tests carry the story and criterion in their names, for example "US-208/AC2 ..." for US-208-AC2. The story gate
-(tools/trace/stories-gate.ts) checks that every criterion of a "now" story has a passing test at its level or higher.
-On the published pages, each criterion lists the tests that cite it (TESTS) and links to their source lines. The
-build fills these in from the test sources (tools/trace/criteria-tests.ts), so they are not written here.
+Tests are linked to a criterion with a StrictDoc marker around the test, ``@relation(US-208-AC2, scope=range_start)``
+... ``scope=range_end``; StrictDoc shows them as File relations. The story gate (tools/trace/stories-gate.ts) checks
+that every criterion of a "now" story has a passing test at its level or higher. On the published pages, each
+criterion also lists its tests by name (TESTS) and the test cases of tests.sdoc that check it. The build fills TESTS in
+from the markers (tools/trace/criteria-tests.ts), so it is not written here.
 
 Personas: booth staff (often temporary, multilingual), product experts called to the booth, field sales reps, event and
 marketing managers, inside sales, CRM admins, IT and security officers, data protection officers, buyers, visitors (the

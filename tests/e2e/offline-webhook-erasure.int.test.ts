@@ -1,10 +1,10 @@
+// @relation(REQ-F-035, REQ-F-037, REQ-F-080, REQ-F-081, REQ-F-102, REQ-NF-046, scope=file)
 // Sync, webhooks and erasure in one flow: a lead captured offline on a device is uploaded
 // later (sync path), reaches the device buckets through the sync database `<db>_sync` (as the
 // PowerSync source role), fires a /v1 webhook and lands in a /v1 export file; the DSAR access
 // export contains the lead, the export file and the webhook notification; erasure then removes
 // it from the main database, from both copies of the device projection, from the export files and
 // from the webhook outbox and delivery log, and nothing about it is sent afterwards.
-// REQ-F-035 REQ-F-037 REQ-F-080 REQ-F-081 REQ-F-102 REQ-NF-046.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";

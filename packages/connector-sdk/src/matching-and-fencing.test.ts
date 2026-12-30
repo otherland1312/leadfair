@@ -1,4 +1,5 @@
-// Edge cases of matching and journal fencing in the SDK: REQ-F-061 REQ-F-062 REQ-F-063.
+// @relation(REQ-F-061, REQ-F-062, REQ-F-063, scope=file)
+// Edge cases of matching and journal fencing in the SDK:
 // Legal form / name-only org links; shared phone and role mailboxes; journal fencing.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +10,8 @@ import { FAKE_TEMPLATE, FakeCrm } from "./fake.ts";
 import { MemoryJournal, syncLead } from "./sync.ts";
 import { canonicalLead } from "./testing/contract.ts";
 
-test("REQ-F-061 different legal forms are different entities; a bare name is no auto-link anchor", () => {
+// @relation(REQ-F-061, scope=range_start)
+test("different legal forms are different entities; a bare name is no auto-link anchor", () => {
   assert.notEqual(band(scoreOrg({ name: "Müller GmbH" }, { name: "Müller AG" })), "auto");
   assert.notEqual(band(scoreOrg({ name: "Schmidt GmbH" }, { name: "Schmidt GmbH" })), "auto", "name alone: review");
   assert.equal(
@@ -28,8 +30,10 @@ test("REQ-F-061 different legal forms are different entities; a bare name is no 
   );
   assert.notEqual(band(p), "auto", "person at a company with another legal form");
 });
+// @relation(REQ-F-061, scope=range_end)
 
-test("REQ-F-061 a shared switchboard phone or a role mailbox never auto-links a different person", () => {
+// @relation(REQ-F-061, scope=range_start)
+test("a shared switchboard phone or a role mailbox never auto-links a different person", () => {
   const p = scorePerson(
     {
       firstName: "Anna",
@@ -53,8 +57,10 @@ test("REQ-F-061 a shared switchboard phone or a role mailbox never auto-links a 
   );
   assert.equal(band(same), "auto", "same name + same phone still links");
 });
+// @relation(REQ-F-061, scope=range_end)
 
-test("REQ-F-062 journal steps are fenced: a live begun step of another owner blocks; an expired one is taken over; a stale owner cannot commit", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("journal steps are fenced: a live begun step of another owner blocks; an expired one is taken over; a stale owner cannot commit", async () => {
   let now = 1_000_000;
   const j = new MemoryJournal({ now: () => now, leaseMs: 5_000 });
   const a = j.as("worker-a");
@@ -73,8 +79,10 @@ test("REQ-F-062 journal steps are fenced: a live begun step of another owner blo
   await b.commit("k:person", { ref: { object: "contact", id: "1" }, action: "created" });
   assert.equal((await j.get("k:person"))?.state, "committed");
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-062 two workers on one lead (expired lease): exactly one contact and one note", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("two workers on one lead (expired lease): exactly one contact and one note", async () => {
   const crm = new FakeCrm();
   const mapping = MappingDoc.parse(FAKE_TEMPLATE);
   const l = canonicalLead("f0f0f0f0", "2026-11-27T10:00:00.000Z", 1);
@@ -89,3 +97,4 @@ test("REQ-F-062 two workers on one lead (expired lease): exactly one contact and
   assert.equal(again.status, "synced");
   assert.deepEqual([crm.contacts.size, crm.companies.size, crm.notes.length], [1, 1, 1]);
 });
+// @relation(REQ-F-062, scope=range_end)

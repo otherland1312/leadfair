@@ -1,4 +1,5 @@
-// Namespace "teams" (US-261, US-248 AC4-6, Teams channel cards and Teams addresses). Key prefix: teams.
+// @relation(US-261, US-248-AC4, US-248-AC5, US-248-AC6, scope=range_start)
+// Namespace "teams" (Teams channel cards and Teams addresses). Key prefix: teams.
 // Add keys here and in teams.de.ts only.
 export const teamsEn = {
   "teams.nav": "Microsoft Teams",
@@ -151,3 +152,4 @@ export const teamsEn = {
   "teams.dom.apply": "Replace domain for all defaults",
   "teams.dom.done": "{n, plural, one {# Teams address changed.} other {# Teams addresses changed.}}",
 } as const;
+// @relation(US-261, US-248-AC4, US-248-AC5, US-248-AC6, scope=range_end)

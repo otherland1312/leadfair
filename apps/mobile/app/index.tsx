@@ -1,5 +1,6 @@
+// @relation(US-214, scope=file)
 // Entry: sign-in -> event selection -> capture. With an active event the app opens on the camera
-// (US-214); the lead list is one tap away (Done / close).
+// ; the lead list is one tap away (Done / close).
 import { View } from "react-native";
 import { Redirect } from "expo-router";
 import { useSession } from "../src/session";

@@ -1,5 +1,6 @@
+// @relation(REQ-F-037, REQ-NF-001, REQ-NF-047, REQ-F-039, scope=file)
 // Device-side edge cases of the upload queue, against the shared batch core through
-// MemoryServer. REQ-F-037, REQ-NF-001, REQ-NF-047, REQ-F-039.
+// MemoryServer.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
@@ -21,7 +22,8 @@ async function phone(clock = { now: () => Date.now() }) {
   return { db, device, repo: new LeadRepo(device) };
 }
 
-describe("REQ-F-037 patches the server drops are surfaced", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("patches the server drops are surfaced", () => {
   test("notes over the limit: the drop lands in sync_issues and the lead shows Fix", async () => {
     const { db, device, repo } = await phone();
     const server = new MemoryServer({ clock: { now: () => Date.now() } });
@@ -39,8 +41,10 @@ describe("REQ-F-037 patches the server drops are surfaced", () => {
     );
   });
 });
+// @relation(REQ-F-037, scope=range_end)
 
-describe("REQ-NF-001 an app kill between recording issues and completing never locks the queue", () => {
+// @relation(REQ-NF-001, scope=range_start)
+describe("an app kill between recording issues and completing never locks the queue", () => {
   test("the next try rewrites the same issue rows and completes", async () => {
     const { db, device, repo } = await phone();
     await repo.create({ eventId: EVENT, source: "manual", capturedBy: "x" });
@@ -80,8 +84,10 @@ describe("REQ-NF-001 an app kill between recording issues and completing never l
     assert.equal((await db.getAll("SELECT * FROM sync_issues")).length, 1);
   });
 });
+// @relation(REQ-NF-001, scope=range_end)
 
-describe("REQ-F-037 a refused lead stays visible and can be retried", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("a refused lead stays visible and can be retried", () => {
   test("after download the refused create is listed as parked; retry uploads it once the scope is fixed", async () => {
     const { db, device, repo } = await phone();
     const server = new MemoryServer({ clock: { now: () => Date.now() } });
@@ -112,8 +118,10 @@ describe("REQ-F-037 a refused lead stays visible and can be retried", () => {
     assert.equal((await parkedLeads(repo)).length, 0);
   });
 });
+// @relation(REQ-F-037, scope=range_end)
 
-describe("REQ-NF-047 skewed device clocks", () => {
+// @relation(REQ-NF-047, scope=range_start)
+describe("skewed device clocks", () => {
   test("device clock +30 min, create + edits offline: everything arrives after one re-stamp", async () => {
     const now = Date.now();
     const { device, repo } = await phone({ now: () => now + 30 * 60_000 });
@@ -145,8 +153,10 @@ describe("REQ-NF-047 skewed device clocks", () => {
     assert.equal(server.records.get(id)!.lead.notes, "v2 newer");
   });
 });
+// @relation(REQ-NF-047, scope=range_end)
 
-describe("REQ-F-039 a wiped device", () => {
+// @relation(REQ-F-039, scope=range_start)
+describe("a wiped device", () => {
   test("410 from the server is DeviceWiped (the app clears its store), not a queue full of issues", async () => {
     const { db, device, repo } = await phone();
     await repo.create({ eventId: EVENT, source: "manual", capturedBy: "x" });
@@ -159,3 +169,4 @@ describe("REQ-F-039 a wiped device", () => {
     assert.equal((await db.getAll("SELECT * FROM sync_issues")).length, 0);
   });
 });
+// @relation(REQ-F-039, scope=range_end)

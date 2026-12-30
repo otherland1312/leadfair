@@ -1,8 +1,9 @@
-// Key-account e-mail channel (US-229/AC3): the account owner who is not a leadfair member gets three lines by
+// @relation(US-229-AC3, US-248, US-229, US-229-AC7, scope=file)
+// Key-account e-mail channel: the account owner who is not a leadfair member gets three lines by
 // e-mail through the workspace's sending path: company, booth / event, and the colleague at the booth with a way to
 // reach them (phone, Teams). Rules:
-//   - no sign-in link for a non-member (they cannot sign in); the capturer's phone (US-248, their own profile
-//     number) and effective Teams address (US-248: their own / admin-set address, else the sign-in e-mail; none when
+//   - no sign-in link for a non-member (they cannot sign in); the capturer's phone (their own profile
+//     number) and effective Teams address (their own / admin-set address, else the sign-in e-mail; none when
 //     switched off) instead; the visitor appears only as the company;
 //   - a member owner who switched key-account alerts off gets nothing, also no e-mail;
 //   - a member owner gets the e-mail only when the push could not reach them (push delivery skipped or dead:
@@ -10,8 +11,8 @@
 //     the member variant keeps the link to the conversation (they can sign in);
 //   - the send is claimed (push_send row "mail:owner", status 'sending' with a 60 s lease): two deliveries
 //     never both send; after a crash the lease runs out and the next attempt sends (at least once).
-// The owner's e-mail comes from the 24 h owner cache only (account_owner) and is used for nothing else (US-229
-// privacy). The mail carries no visitor name, e-mail or phone, no consent, rating or score (US-229/AC7).
+// The owner's e-mail comes from the 24 h owner cache only (account_owner) and is used for nothing else (
+// privacy). The mail carries no visitor name, e-mail or phone, no consent, rating or score.
 import type { Db } from "@leadfair/db";
 import type { SignalChannel, SignalChannelResult, SignalDelivery } from "@leadfair/domain";
 import { OWNER_CACHE_MS } from "@leadfair/domain";
@@ -41,8 +42,10 @@ export interface OwnerMailVars {
   company: string;
   /** the colleague at the booth: display name (or first name) */
   name: string | null;
-  /** their own phone number (US-248), E.164 */
+  // @relation(US-248, scope=range_start)
+  /** their own phone number, E.164 */
   phone: string | null;
+  // @relation(US-248, scope=range_end)
   /** their Teams address (default: sign-in e-mail) */
   teams: string | null;
   booth: string | null;

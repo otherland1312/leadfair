@@ -1,4 +1,5 @@
-// Billing (SPEC-22, REQ-F-090/091/092): prices from the configurable catalogue, the event pass per
+// @relation(REQ-F-090, REQ-F-091, REQ-F-092, scope=file)
+// Billing (SPEC-22): prices from the configurable catalogue, the event pass per
 // event (Stripe Checkout), entitlements incl. trial and soft-limit overage, seats, invoices, portal.
 import { useEffect, useState } from "react";
 import { api } from "../api.ts";

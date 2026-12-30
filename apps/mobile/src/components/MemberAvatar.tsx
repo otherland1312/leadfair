@@ -1,4 +1,5 @@
-// <MemberAvatar> (US-125): a colleague's photo or their initials, in the token sizes sm 32 / md 40 / lg 64
+// @relation(US-125, scope=file)
+// <MemberAvatar>: a colleague's photo or their initials, in the token sizes sm 32 / md 40 / lg 64
 // (@leadfair/design-tokens/avatar, shared with the console). The photo comes from the phone's member photo directory
 // (src/photos/store.ts: the cached team list and the own profile) and is shown from the downloaded file, so it
 // works offline; without a file (no photo, not downloaded yet, failed) the initials show; me without a photo is a

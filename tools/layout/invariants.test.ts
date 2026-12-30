@@ -226,6 +226,8 @@ test("shown: an open modal hides the screen under it; an opaque view drawn later
   );
 });
 
+// the fixture results carry story ids as data, like the layout run
+// @relation(skip, scope=range_start)
 test("JUnit: one case per screen x theme x language, bare story tag, e2e-device level for the gate", () => {
   reset();
   const xml = junit(
@@ -252,6 +254,7 @@ test("JUnit: one case per screen x theme x language, bare story tag, e2e-device 
   assert.equal(cases[1]!.status, "fail");
   assert.equal(cases[2]!.status, "pass");
 });
+// @relation(skip, scope=range_end)
 
 test("checkAll on a clean probe is empty; png crop round-trips", () => {
   reset();

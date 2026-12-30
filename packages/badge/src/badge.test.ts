@@ -1,5 +1,6 @@
+// @relation(TST-017, REQ-F-023, TST-055, REQ-NF-006, scope=file)
 // SPEC-13 tests. Adapter contract suite, run against the fake and against pretix with recorded
-// fixtures: TST-017 (REQ-F-023), TST-055 (REQ-NF-006). The decoder conformance set is in
+// fixtures: The decoder conformance set is in
 // @leadfair/badge-decode.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -25,7 +26,8 @@ interface ContractSubject {
 
 /** Every BadgeProvider must pass this (SPEC-13 test hook: "a contract suite per provider with fixtures"). */
 function contract(name: string, make: () => ContractSubject) {
-  describe(`TST-017 TST-055 REQ-F-023 REQ-NF-006 BadgeProvider contract: ${name}`, () => {
+  // @relation(TST-017, TST-055, REQ-F-023, REQ-NF-006, scope=range_start)
+  describe(`BadgeProvider contract: ${name}`, () => {
     test("resolves a known id to contact fields", async () => {
       const s = make();
       const r = await s.provider.resolve(s.knownId);
@@ -52,6 +54,7 @@ function contract(name: string, make: () => ContractSubject) {
       assert.ok(ok >= 99, `${ok}/100`);
     });
   });
+  // @relation(TST-017, TST-055, REQ-F-023, REQ-NF-006, scope=range_end)
 }
 
 contract("fake", () => {
@@ -96,7 +99,8 @@ contract("pretix (recorded fixtures)", () => {
   };
 });
 
-describe("REQ-F-023 pretix specifics", () => {
+// @relation(REQ-F-023, scope=range_start)
+describe("pretix specifics", () => {
   test("maps attendee name parts, company, address and the job-title question", async () => {
     const p = new PretixProvider({
       baseUrl: "https://p.example",
@@ -142,8 +146,10 @@ describe("REQ-F-023 pretix specifics", () => {
     await assert.rejects(net.resolve("x"), (e: unknown) => e instanceof BadgeLookupError && e.retryable);
   });
 });
+// @relation(REQ-F-023, scope=range_end)
 
-describe("REQ-F-022 configuration and generic HTTP lookup", () => {
+// @relation(REQ-F-022, scope=range_start)
+describe("configuration and generic HTTP lookup", () => {
   test("config schema: secrets only as secret:<name> references, never env: or inline", () => {
     const base = { provider: "pretix", baseUrl: "https://p.example", organizer: "o", event: "e" };
     assert.equal(BadgeProviderConfig.safeParse({ provider: { ...base, tokenRef: "secret:pretix" } }).success, true);
@@ -231,6 +237,7 @@ describe("REQ-F-022 configuration and generic HTTP lookup", () => {
     assert.deepEqual(await p.resolve("nope"), { status: "not_found" });
   });
 });
+// @relation(REQ-F-022, scope=range_end)
 
 describe("egress guard (SSRF)", () => {
   test("blocks loopback, private, link-local/metadata, CGNAT, ULA and mapped addresses", () => {

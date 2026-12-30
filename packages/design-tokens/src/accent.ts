@@ -1,4 +1,5 @@
-// Customer accent colour gate (US-124/AC5): a workspace may bring its own accent colour, but it is applied in a
+// @relation(US-124-AC5, scope=file)
+// Customer accent colour gate: a workspace may bring its own accent colour, but it is applied in a
 // theme only when every contrast pair of contrast-pairs.json that uses an accent role still passes there; otherwise
 // the theme keeps its own accent and the admin sees why. One function for the API (validation, console message),
 // the console (CSS variables) and the phone (theme provider), so all three decide the same.

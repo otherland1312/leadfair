@@ -197,7 +197,8 @@ export class SalesforceConnector implements CrmConnector {
     return object === "Contact" ? "AccountId" : null;
   }
 
-  /** US-206/AC2: Lead mode has no organization object in the mapping; a person-less conversation is matched on Accounts */
+  // @relation(US-206-AC2, scope=range_start)
+  /** Lead mode has no organization object in the mapping; a person-less conversation is matched on Accounts */
   accountLookup() {
     return {
       object: "Account",
@@ -207,14 +208,17 @@ export class SalesforceConnector implements CrmConnector {
       ],
     };
   }
+  // @relation(US-206-AC2, scope=range_end)
 
   private taskBody(on: ActivityTarget, a: ActivityInput) {
     return {
       Subject: a.subject.slice(0, 255),
       Description: a.body.slice(0, 32_000),
       ...(on.person ? { WhoId: on.person.id } : {}),
-      // WhatId cannot be set when WhoId is a Lead; without a person (US-206/AC2) the Task lies on the Account only
+      // @relation(US-206-AC2, scope=range_start)
+      // WhatId cannot be set when WhoId is a Lead; without a person the Task lies on the Account only
       ...(on.organization && (!on.person || on.person.object === "Contact") ? { WhatId: on.organization.id } : {}),
+      // @relation(US-206-AC2, scope=range_end)
       ActivityDate: a.at.slice(0, 10),
       Status: "Completed",
       Priority: "Normal",
@@ -260,11 +264,13 @@ export class SalesforceConnector implements CrmConnector {
     await this.update(ref.object, ref.id, { Subject: a.subject.slice(0, 255), Description: a.body.slice(0, 32_000) });
   }
 
-  /** US-210a AC5: one classic Note per note entry; the title carries author, time and the marker */
+  // @relation(US-210a-AC5, scope=range_start)
+  /** One classic Note per note entry; the title carries author, time and the marker */
   private noteBody(n: NoteInput) {
     const head = `${n.author} · ${n.at.slice(0, 16).replace("T", " ")}${n.edited ? " (edited)" : ""}`;
     return { Title: `${head.slice(0, 80 - n.marker.length - 3)} [${n.marker}]`, Body: n.body.slice(0, 32_000) };
   }
+  // @relation(US-210a-AC5, scope=range_end)
   async createNote(on: ActivityTarget, n: NoteInput): Promise<RemoteRef> {
     const parent = on.person ?? on.organization;
     if (!parent) throw new ConnectorError("a note needs a parent record", false, 400, { code: "NO_PARENT" });
@@ -290,7 +296,7 @@ export class SalesforceConnector implements CrmConnector {
     await this.archive("Note", ref.id);
   }
 
-  /** one Opportunity per person and intention (Contact + Account mode), the marker in its name */
+  /** One Opportunity per person and intention (Contact + Account mode), the marker in its name */
   async createDeal(on: ActivityTarget, d: DealInput, object = "Opportunity"): Promise<RemoteRef> {
     const close = new Date(Date.parse(d.at) + 30 * 86_400_000).toISOString().slice(0, 10);
     const body = {
@@ -315,11 +321,13 @@ export class SalesforceConnector implements CrmConnector {
     return rows[0] ? { object, id: rows[0].Id } : null;
   }
 
-  // ---------- US-210: account recognition (read only) ----------
+  // ----------: account recognition (read only) ----------
 
+  // @relation(US-210, scope=range_start)
   private accountSelect(extra: readonly string[]) {
     return [...new Set([...ACCOUNT_FIELDS, ...extra])].map(ident).join(", ");
   }
+  // @relation(US-210, scope=range_end)
 
   private toAccount(x: any, extra: readonly string[]): CrmAccount {
     const owner =

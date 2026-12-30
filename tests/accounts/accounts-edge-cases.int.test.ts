@@ -138,7 +138,8 @@ describe("account recognition", () => {
     });
   });
 
-  test("US-210/AC4 a bare company name never auto-picks one of several same-named accounts: no label, no contact type, no alert, no e-mail", async () => {
+  // @relation(US-210-AC4, scope=range_start)
+  test("a bare company name never auto-picks one of several same-named accounts: no label, no contact type, no alert, no e-mail", async () => {
     const r = await match(ws, anna.token, { company: "Schmidt" });
     assert.deepEqual(
       [r.json.status, r.json.reason, r.json.accountName, r.json.ownerName],
@@ -160,8 +161,10 @@ describe("account recognition", () => {
       "nobody is told about a visit without an anchor",
     );
   });
+  // @relation(US-210-AC4, scope=range_end)
 
-  test("US-210/AC4 an anchor picks the right one of same-named accounts: the e-mail domain, or the exact name with city or postcode", async () => {
+  // @relation(US-210-AC4, scope=range_start)
+  test("an anchor picks the right one of same-named accounts: the e-mail domain, or the exact name with city or postcode", async () => {
     assert.deepEqual(
       [
         (await match(ws, anna.token, { company: "Schmidt GmbH", email: "h@schmidt-a.de" })).json.ownerName,
@@ -179,8 +182,10 @@ describe("account recognition", () => {
       "matched",
     );
   });
+  // @relation(US-210-AC4, scope=range_end)
 
-  test("US-210/AC4 the name alone of a single account is 'possible': named as a question without owner, no contact type, no alert; one tap confirms it, then the label, the type and the alert follow", async () => {
+  // @relation(US-210-AC4, scope=range_start)
+  test("the name alone of a single account is 'possible': named as a question without owner, no contact type, no alert; one tap confirms it, then the label, the type and the alert follow", async () => {
     const r = await match(ws, anna.token, { company: "Weber Pumpen AG" });
     assert.deepEqual(
       [r.json.status, r.json.accountName, r.json.ownerName, r.json.keyAccount],
@@ -229,14 +234,18 @@ describe("account recognition", () => {
       1,
     );
   });
+  // @relation(US-210-AC4, scope=range_end)
 
-  test("US-210/AC4 the search token skips titles and generic words ('Dr. Oetker' finds the account)", async () => {
+  // @relation(US-210-AC4, scope=range_start)
+  test("the search token skips titles and generic words ('Dr. Oetker' finds the account)", async () => {
     const r = await match(ws, anna.token, { company: "Dr. Oetker", email: "x@oetker.example" });
     assert.equal(r.json.status, "matched");
     assert.equal((await match(ws, anna.token, { company: "Dr. Oetker" })).json.accountName, "Dr. Oetker KG");
   });
+  // @relation(US-210-AC4, scope=range_end)
 
-  test("US-210 a match that races an erasure writes nothing and alerts nobody", async () => {
+  // @relation(US-210, scope=range_start)
+  test("a match that races an erasure writes nothing and alerts nobody", async () => {
     const l = dA.create(ws.eventId, {
       contact: { lastName: "Race", email: "r@mueller.example", company: "Müller GmbH" },
       completed: true,
@@ -261,8 +270,10 @@ describe("account recognition", () => {
     assert.equal((await q1(ws, "select count(*)::int as n from lead_account where lead_id = $1", [l.id]))[0].n, 0);
     assert.equal((await q1(ws, "select count(*)::int as n from booth_signal where lead_id = $1", [l.id]))[0].n, 0);
   });
+  // @relation(US-210, scope=range_end)
 
-  test("US-229/AC1 after the CRM owner changed during the day, the new owner gets their own alert", async () => {
+  // @relation(US-229-AC1, scope=range_start)
+  test("after the CRM owner changed during the day, the new owner gets their own alert", async () => {
     const l1 = dA.create(ws.eventId, {
       contact: { lastName: "Eins", email: "a@weber-pumpen.example", company: "Weber Pumpen AG" },
       completed: true,
@@ -304,8 +315,10 @@ describe("account recognition", () => {
     assert.equal((r2 as any).owner_ref, "o-b");
     void r1;
   });
+  // @relation(US-229-AC1, scope=range_end)
 
-  test("US-210 the customer lookup: capturing roles only, rate-limited per person, every lookup audited; the CRM is asked once per cache period", async () => {
+  // @relation(US-210, scope=range_start)
+  test("the customer lookup: capturing roles only, rate-limited per person, every lookup audited; the CRM is asked once per cache period", async () => {
     const reviewer = await member(h, ws.ownerToken, "reviewer", [ws.eventId], "rev");
     assert.equal((await match(ws, reviewer.token, { company: "Müller GmbH" })).status, 403);
     const n0 = (await q1(ws, "select count(*)::int as n from audit_log where action = 'account.looked_up'"))[0].n;
@@ -340,10 +353,12 @@ describe("account recognition", () => {
       await h.call("POST", "/api/dev/fake-crm/outage", { token: ws.ownerToken, body: { down: null } });
     }
   });
+  // @relation(US-210, scope=range_end)
 });
 
 describe("console key-account rule", () => {
-  test("US-229/AC2 the field rule offers the CRM's own fields (label, type, options), never a typed API name; the stored list comes back as typed", async () => {
+  // @relation(US-229-AC2, scope=range_start)
+  test("the field rule offers the CRM's own fields (label, type, options), never a typed API name; the stored list comes back as typed", async () => {
     const ws = await h.workspace("RevRule");
     const em = await member(h, ws.ownerToken, "event_manager", [ws.eventId], "em");
     const staff = await member(h, ws.ownerToken, "booth_staff", [ws.eventId], "staff");
@@ -384,6 +399,7 @@ describe("console key-account rule", () => {
     const r = (await h.call("GET", `/api/key-accounts/rule?event=${ws.eventId}`, { token: em.token })).json;
     assert.deepEqual([r.mode, r.list, r.listCount], ["list", lines, 4]);
   });
+  // @relation(US-229-AC2, scope=range_end)
 });
 
 describe("key-account delivery", () => {
@@ -441,7 +457,8 @@ describe("key-account delivery", () => {
       tx.q("delete from booth_signal where tenant_id = $1 and kind = 'key_account'", [ws.tenantId]),
     );
 
-  test("US-229/AC3 the e-mail to an owner outside leadfair: no sign-in link; the colleague's name, phone and Teams; booth and event; the visitor only as the company", async () => {
+  // @relation(US-229-AC3, scope=range_start)
+  test("the e-mail to an owner outside leadfair: no sign-in link; the colleague's name, phone and Teams; booth and event; the visitor only as the company", async () => {
     const before = mail.sent.length;
     const p = await capture("Petra Kunde AG", "einkauf@petra-kunde.example");
     const m = (await h.until(
@@ -462,8 +479,10 @@ describe("key-account delivery", () => {
     }, 10_000)) as any;
     assert.equal(v.ownerName, "Petra Schulz");
   });
+  // @relation(US-229-AC3, scope=range_end)
 
-  test("US-229/AC3 a member owner who switched key-account alerts off gets neither push nor e-mail", async () => {
+  // @relation(US-229-AC3, scope=range_start)
+  test("a member owner who switched key-account alerts off gets neither push nor e-mail", async () => {
     await freshDay();
     const dev = await register(jonas.token);
     assert.equal(dev.r.status, 200, dev.r.text);
@@ -495,8 +514,10 @@ describe("key-account delivery", () => {
       tx.q("delete from push_token where tenant_id = $1 and user_id = $2", [ws.tenantId, uid(jonas)]),
     );
   });
+  // @relation(US-229-AC3, scope=range_end)
 
-  test("US-229/AC3 a member owner whose push cannot arrive (token reported invalid) gets the e-mail instead, with the sign-in link", async () => {
+  // @relation(US-229-AC3, scope=range_start)
+  test("a member owner whose push cannot arrive (token reported invalid) gets the e-mail instead, with the sign-in link", async () => {
     await freshDay();
     const dev = await register(jonas.token);
     provider.invalidTokens.add(dev.push);
@@ -524,8 +545,10 @@ describe("key-account delivery", () => {
     ]);
     provider.invalidTokens.clear();
   });
+  // @relation(US-229-AC3, scope=range_end)
 
-  test("US-229/AC3 two deliveries of the owner e-mail at the same time send it once", async () => {
+  // @relation(US-229-AC3, scope=range_start)
+  test("two deliveries of the owner e-mail at the same time send it once", async () => {
     await freshDay();
     const before = mail.sent.length;
     const l = await capture("Petra Kunde AG", "zwei@petra-kunde.example");
@@ -579,8 +602,10 @@ describe("key-account delivery", () => {
       "the first delivery's mail + exactly one replay",
     );
   });
+  // @relation(US-229-AC3, scope=range_end)
 
-  test("US-229 the owner sees who captured it and answers 'I'm coming': a note in the conversation and a push to the capturer; nobody else can", async () => {
+  // @relation(US-229, scope=range_start)
+  test("the owner sees who captured it and answers 'I'm coming': a note in the conversation and a push to the capturer; nobody else can", async () => {
     await freshDay();
     const lisaDev = await register(lisa.token);
     const dev = await register(jonas.token);
@@ -632,8 +657,10 @@ describe("key-account delivery", () => {
     assert.equal(after.alert, "coming");
     void dev;
   });
+  // @relation(US-229, scope=range_end)
 
-  test("US-229 the key-account push reads '<company> · your customer' / 'at booth B3 now, with Lisa'; it carries no CRM account id", async () => {
+  // @relation(US-229, scope=range_start)
+  test("the key-account push reads '<company> · your customer' / 'at booth B3 now, with Lisa'; it carries no CRM account id", async () => {
     const m = provider.sent.filter((x) => x.data.kind === "key_account").at(-1)!;
     assert.equal(m.title, "Müller GmbH · your customer");
     assert.equal(m.body, "at booth B3 now, with Lisa");
@@ -642,6 +669,7 @@ describe("key-account delivery", () => {
     assert.equal(m.collapseKey, `key_account:${m.data.signalId}`);
     assert.equal(m.channelId, "key_account");
   });
+  // @relation(US-229, scope=range_end)
 });
 
 describe("push channel and routes", () => {
@@ -662,7 +690,8 @@ describe("push channel and routes", () => {
     conv = c.id;
   });
 
-  test("US-249/AC4 a configuration error keeps every token (dead letter, no deletion); an APNs BadDeviceToken deletes only when another iOS token was accepted recently", async () => {
+  // @relation(US-249-AC4, scope=range_start)
+  test("a configuration error keeps every token (dead letter, no deletion); an APNs BadDeviceToken deletes only when another iOS token was accepted recently", async () => {
     const a = await register(jonas.token);
     provider.script.push({ status: "failed", error: "SENDER_ID_MISMATCH" });
     const s1 = await h.db.command(sys(ws), (tx) =>
@@ -725,8 +754,10 @@ describe("push channel and routes", () => {
     assert.equal((await q1(ws, "select count(*)::int as n from push_token where token = $1", [ios.push]))[0].n, 0);
     void ios2;
   });
+  // @relation(US-249-AC4, scope=range_end)
 
-  test("US-249/AC4 a device claimed by a running delivery is not pushed a second time; parallel sends finish a large team quickly", async () => {
+  // @relation(US-249-AC4, scope=range_start)
+  test("a device claimed by a running delivery is not pushed a second time; parallel sends finish a large team quickly", async () => {
     const b = await register(mia.token);
     const s = await h.db.command(sys(ws), async (tx) => {
       const x = await h.signals.emit(tx, {
@@ -777,8 +808,10 @@ describe("push channel and routes", () => {
       provider.delayMs = 0;
     }
   });
+  // @relation(US-249-AC4, scope=range_end)
 
-  test("US-247/AC3 one phone cannot flood the team: 100 help requests in one batch ring once; a person's mentions are capped per minute", async () => {
+  // @relation(US-247-AC3, scope=range_start)
+  test("one phone cannot flood the team: 100 help requests in one batch ring once; a person's mentions are capped per minute", async () => {
     const muts = Array.from({ length: 100 }, () =>
       helpRequestMutation(dA.hlc, { id: randomUUID(), eventId: ws.eventId, topic: "x" }),
     );
@@ -826,8 +859,10 @@ describe("push channel and routes", () => {
     )[0].n;
     assert.ok(ho <= 10, `${ho} hand-over signals`);
   });
+  // @relation(US-247-AC3, scope=range_end)
 
-  test("US-249 the push channel sends at most RECIPIENT_CAP pushes of a kind per person and minute", async () => {
+  // @relation(US-249, scope=range_start)
+  test("the push channel sends at most RECIPIENT_CAP pushes of a kind per person and minute", async () => {
     const x = await member(h, ws.ownerToken, "booth_staff", [ws.eventId], "capped");
     const dev = await register(x.token);
     const ids: string[] = [];
@@ -851,8 +886,10 @@ describe("push channel and routes", () => {
     )[0];
     assert.deepEqual([last.status, last.last_error], ["skipped", "rate_capped"]);
   });
+  // @relation(US-249, scope=range_end)
 
-  test("US-229/AC6 opens: only a recipient's tap counts, stored per event, kind and day without a signal or person; few signals show no opened count", async () => {
+  // @relation(US-229-AC6, scope=range_start)
+  test("opens: only a recipient's tap counts, stored per event, kind and day without a signal or person; few signals show no opened count", async () => {
     const s = await h.db.command(sys(ws), (tx) =>
       h.signals.emit(tx, {
         kind: "key_account",
@@ -884,8 +921,10 @@ describe("push channel and routes", () => {
     const mention = st.find((x: any) => x.kind === "mention");
     assert.ok(mention.signals >= STATS_MIN_SIGNALS && typeof mention.opened === "number");
   });
+  // @relation(US-229-AC6, scope=range_end)
 
-  test("US-249/AC1 only a phone's device session registers a token outside dev; a colleague's live token is never taken over", async () => {
+  // @relation(US-249-AC1, scope=range_start)
+  test("only a phone's device session registers a token outside dev; a colleague's live token is never taken over", async () => {
     const dev = {
       session: {
         id: "s",
@@ -919,4 +958,5 @@ describe("push channel and routes", () => {
       [move.deviceId],
     );
   });
+  // @relation(US-249-AC1, scope=range_end)
 });

@@ -1,8 +1,8 @@
-# US-209 the visitor comes back: my earlier conversations (yesterday, from my other phone) with Continue / New.
+# @relation(US-209, US-209-AC1, scope=file)
+# The visitor comes back: my earlier conversations (yesterday, from my other phone) with Continue / New.
 appId: app.leadfair.capture
-name: "US-209/AC1 return visit: picker with Continue (note input focused) and New conversation"
+name: "return visit: picker with Continue (note input focused) and New conversation"
 tags:
-  - US-209/AC1
   - e2e-device
 ---
 - runFlow: _login.yaml
@@ -30,7 +30,7 @@ tags:
       id: "conversation-picker"
     timeout: 10000
 - assertVisible: "You talked to Jonas Krause before"
-# the choice does not block the camera: shutter area and Done stay on screen and usable
+# The choice does not block the camera: shutter area and Done stay on screen and usable
 - assertVisible:
     id: "scan-done"
 - takeScreenshot: results/m5-picker-docked

@@ -1,5 +1,6 @@
+// @relation(REQ-F-037, REQ-NF-047, scope=file)
 // Unit + property tests of the sync contract (SPEC-05 test hook: "property-based tests over random
-// mutation interleavings -> convergence and no lost add-only items"). REQ-F-037, REQ-NF-047.
+// mutation interleavings -> convergence and no lost add-only items").
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import fc from "fast-check";
@@ -27,7 +28,8 @@ import { MutationBatch, uuidv7 } from "./mutation.ts";
 
 const fixed = (t: number) => ({ now: () => t });
 
-describe("REQ-NF-047 hybrid logical clock", () => {
+// @relation(REQ-NF-047, scope=range_start)
+describe("hybrid logical clock", () => {
   test("encoding keeps string order equal to HLC order", () => {
     const a = encodeHlc({ wall: 1_700_000_000_000, counter: 9, node: "a" });
     const b = encodeHlc({ wall: 1_700_000_000_000, counter: 10, node: "a" });
@@ -81,6 +83,7 @@ describe("REQ-NF-047 hybrid logical clock", () => {
     assert.ok(a < b);
   });
 });
+// @relation(REQ-NF-047, scope=range_end)
 
 // A synthetic entity that exercises every merge kind.
 const SPEC: EntitySpec = {
@@ -100,7 +103,8 @@ const SPEC: EntitySpec = {
   requiredOnCreate: ["k"],
 };
 
-describe("REQ-F-037 per-field merge", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("per-field merge", () => {
   test("LWW by HLC; the losing value is returned, never silently dropped", () => {
     const h1 = new HlcSource("d1", fixed(1000));
     const h2 = new HlcSource("d2", fixed(2000));
@@ -235,8 +239,10 @@ describe("REQ-F-037 per-field merge", () => {
     );
   });
 });
+// @relation(REQ-F-037, scope=range_end)
 
-describe("REQ-F-037 lead entity", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("lead entity", () => {
   const lead: StoredLead = {
     id: "0193a6c0-0000-7000-8000-000000000001",
     eventId: "0193a6c0-0000-7000-8000-0000000000e1",
@@ -313,3 +319,4 @@ describe("REQ-F-037 lead entity", () => {
     );
   });
 });
+// @relation(REQ-F-037, scope=range_end)

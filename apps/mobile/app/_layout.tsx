@@ -23,9 +23,10 @@ function Gate() {
       <View style={{ flex: 1, backgroundColor: t.color.bg }} />
     );
   }
+  // @relation(US-124, US-303-AC2, US-248, scope=range_start)
   return (
     <PowerSyncContext.Provider value={s.db}>
-      {/* US-124: the customer's logo and accent colour (per theme, where it passes) below this point */}
+      {/* the customer's logo and accent colour (per theme, where it passes) below this point */}
       <CustomerBrandProvider>
         {/* icons follow the chosen theme, not the OS: a forced dark theme on a light phone keeps light icons */}
         <StatusBar style={statusBarStyle(t)} />
@@ -33,15 +34,16 @@ function Gate() {
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.color.bg } }}>
           <Stack.Screen name="scan" options={{ presentation: "fullScreenModal", animation: "fade" }} />
         </Stack>
-        {/* reminders over every screen, incl. the camera (US-303 AC2) */}
+        {/* reminders over every screen, incl. the camera */}
         <ReminderHost />
         {/* D30: hand-overs to me: local notification + "Handed to you" (live sync, no remote push) */}
         {s.status === "ready" ? <HandoverHost /> : null}
-        {/* US-248: back from a call started on a conversation -> the call note */}
+        {/* back from a call started on a conversation -> the call note */}
         {s.status === "ready" ? <CallNoteHost /> : null}
       </CustomerBrandProvider>
     </PowerSyncContext.Provider>
   );
+  // @relation(US-124, US-303-AC2, US-248, scope=range_end)
 }
 
 export default function RootLayout() {

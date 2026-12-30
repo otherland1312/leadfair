@@ -1,4 +1,5 @@
-// Time source for latency budgets (REQ-NF-004). Production uses the monotonic clock; the burst
+// @relation(REQ-NF-004, scope=file)
+// Time source for latency budgets. Production uses the monotonic clock; the burst
 // load-shape test injects a virtual clock so queueing behaviour is simulated deterministically.
 
 export interface Clock {

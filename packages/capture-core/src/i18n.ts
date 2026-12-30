@@ -1,7 +1,9 @@
-// UI language helpers (REQ-NF-023). The EN/DE string catalogue itself moved to the app in design system
+// @relation(REQ-NF-023, scope=range_start)
+// UI language helpers. The EN/DE string catalogue itself moved to the app in design system
 // v0.2: apps/mobile/src/i18n/<area>.{en,de}.ts (one namespace per area). This module keeps
 // the platform-free parts: language list, OS-locale pick and the pseudo-locale for layout tests.
 export type Lang = "en" | "de";
+// @relation(REQ-NF-023, scope=range_end)
 export const LANGS: readonly Lang[] = ["en", "de"];
 
 /** First supported language from the OS preference list (e.g. ["de-DE", "en-US"]). */

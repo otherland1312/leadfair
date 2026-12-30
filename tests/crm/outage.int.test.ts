@@ -1,4 +1,5 @@
-// US-337: the CRM is down during the fair. One incident instead of red rows, a calm booth state
+// @relation(US-337, scope=file)
+// The CRM is down during the fair. One incident instead of red rows, a calm booth state
 // (crm_status = paused through the sync projection), one reconnect mail on 401, and a drain with 0
 // duplicates. The 2-minute threshold is shortened for the test (harness incident config).
 import { after, before, test } from "node:test";
@@ -44,7 +45,8 @@ const paused = (ws: { tenantId: string }, ids: string[]) =>
     20_000,
   );
 
-test("US-337/AC1 5xx for longer than the threshold: booth phones show 'CRM paused' (no error), the console one incident with cause and start time", async () => {
+// @relation(US-337-AC1, US-337-AC3, scope=range_start)
+test("5xx for longer than the threshold: booth phones show 'CRM paused' (no error), the console one incident with cause and start time", async () => {
   const ws = await h.workspace("Outage");
   const fake = h.fakeCrm(ws.tenantId);
   fake.down = { status: 503 };
@@ -89,7 +91,7 @@ test("US-337/AC1 5xx for longer than the threshold: booth phones show 'CRM pause
     "device keys do not read incidents",
   );
 
-  // US-337/AC3 (same outage): the CRM comes back; lost responses during the drain still write nothing twice
+  // Same outage: the CRM comes back; lost responses during the drain still write nothing twice
   let lose = 2;
   fake.faults = (op) => (op === "create" && lose-- > 0 ? "after" : undefined);
   fake.down = null;
@@ -111,8 +113,10 @@ test("US-337/AC1 5xx for longer than the threshold: booth phones show 'CRM pause
   assert.match(all[0].banner, /^\d leads? sent after the outage\.$/);
   assert.equal((await syncOf(h, ws, ids[0]!)).crm_status, "synced");
 });
+// @relation(US-337-AC1, US-337-AC3, scope=range_end)
 
-test("US-337/AC3 the queue drains with 0 duplicates after a long outage with many leads", async () => {
+// @relation(US-337-AC3, scope=range_start)
+test("the queue drains with 0 duplicates after a long outage with many leads", async () => {
   const ws = await h.workspace("Drain");
   const fake = h.fakeCrm(ws.tenantId);
   fake.down = { status: 503 };
@@ -157,8 +161,10 @@ test("US-337/AC3 the queue drains with 0 duplicates after a long outage with man
   ).rows.map((r) => r.message);
   assert.deepEqual([inc.pausedLeads, inc.sentAfter], [12, 12], JSON.stringify({ dbg, log }));
 });
+// @relation(US-337-AC3, scope=range_end)
 
-test("US-337/AC2 a revoked token (401): one reconnect e-mail to the CRM admins, however many leads and probes", async () => {
+// @relation(US-337-AC2, scope=range_start)
+test("a revoked token (401): one reconnect e-mail to the CRM admins, however many leads and probes", async () => {
   const ws = await h.workspace("Revoke");
   const admin = `admin-${Date.now()}@revoke.test`;
   await h.call("POST", "/api/members", { token: ws.ownerToken, body: { email: admin, role: "admin" } });
@@ -198,8 +204,10 @@ test("US-337/AC2 a revoked token (401): one reconnect e-mail to the CRM admins, 
   );
   assert.equal(fake.contacts.size, 3);
 });
+// @relation(US-337-AC2, scope=range_end)
 
-test("US-337 a short blip (one 5xx) is retried quietly and opens no incident", async () => {
+// @relation(US-337, scope=range_start)
+test("a short blip (one 5xx) is retried quietly and opens no incident", async () => {
   const ws = await h.workspace("Notoutage");
   const fake = h.fakeCrm(ws.tenantId);
   fake.faults = (op) => (op === "create" ? "before" : undefined);
@@ -212,8 +220,10 @@ test("US-337 a short blip (one 5xx) is retried quietly and opens no incident", a
   await allSynced(h, ws, [l.id]);
   assert.equal(((await incidents(ws.ownerToken)) as any[]).length, 0, "a short blip opens no incident");
 });
+// @relation(US-337, scope=range_end)
 
-test("US-337/AC1 a test puts the demo CRM into an outage through the API: the booth sees 'paused'; switched back, the leads drain", async () => {
+// @relation(US-337-AC1, scope=range_start)
+test("a test puts the demo CRM into an outage through the API: the booth sees 'paused'; switched back, the leads drain", async () => {
   const ws = await h.workspace("OutageRoute");
   assert.equal(
     (await h.call("POST", "/api/dev/fake-crm/outage", { token: ws.deviceKey, body: { down: 503 } })).status,
@@ -235,3 +245,4 @@ test("US-337/AC1 a test puts the demo CRM into an outage through the API: the bo
   );
   await allSynced(h, ws, [l.id]);
 });
+// @relation(US-337-AC1, scope=range_end)

@@ -1,4 +1,5 @@
-// TOTP second factor (RFC 6238, SHA-1, 6 digits, 30 s) for e-mail-link identities (US-412, REQ-NF-045).
+// @relation(US-412, REQ-NF-045, scope=file)
+// TOTP second factor (RFC 6238, SHA-1, 6 digits, 30 s) for e-mail-link identities.
 // Company logins through Zitadel bring their own MFA (amr). The secret is sealed with AES-256-GCM under a key
 // derived from the server hash secret; the AAD binds it to the identity, so a sealed value cannot be moved.
 import { createCipheriv, createDecipheriv, createHmac, randomBytes } from "node:crypto";

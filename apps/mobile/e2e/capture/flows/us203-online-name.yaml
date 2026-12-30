@@ -1,9 +1,9 @@
-# US-203/AC2 online: the toast and the list row update to the visitor's name and company; nothing says
+# @relation(US-203-AC2, scope=file)
+# online: the toast and the list row update to the visitor's name and company; nothing says
 # "Name follows when online" while online and fields exist. (Server: mock extraction from the OCR text.)
 appId: app.leadfair.capture
-name: "US-203/AC2 name and company on the toast and list row online"
+name: "name and company on the toast and list row online"
 tags:
-  - US-203/AC2
   - e2e-device
 ---
 - runFlow: _camera.yaml

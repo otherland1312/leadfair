@@ -1,4 +1,5 @@
-// Token-bucket rate limits of the public API (SPEC-17, REQ-NF-075 defaults: 10 req/s, burst 50 per
+// @relation(REQ-NF-075, scope=file)
+// Token-bucket rate limits of the public API (SPEC-17, defaults: 10 req/s, burst 50 per
 // key; one bucket per API key, shared by its OAuth tokens, and one per tenant). In process: each
 // API process keeps its own buckets. Headers follow the IETF
 // RateLimit fields draft (RateLimit-Limit/-Remaining/-Reset, RateLimit-Policy) plus Retry-After.

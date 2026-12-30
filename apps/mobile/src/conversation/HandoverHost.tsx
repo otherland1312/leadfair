@@ -1,13 +1,14 @@
+// @relation(US-417, US-249, US-210, scope=file)
 // D30: the new owner's side of a hand-over. Mounted once at the root (like ReminderHost): watches the team view for
 // conversations handed TO me (sync contract 1.6), and
-//   - shows ONE local notification per hand-over (one summary for a bulk hand-over, US-417) while the app runs or
+//   - shows ONE local notification per hand-over (one summary for a bulk hand-over) while the app runs or
 //     is in the background, only if the OS permission is already granted (asked only from Settings); without
 //     it the in-app entry is all;
 //   - keeps "Handed to you" entries until the conversation is opened (useHandedToMe, the list's section).
-// D36 (US-249): a phone whose app was swiped away gets the same item as a remote push (FCM / APNs) from the
+// D36: a phone whose app was swiped away gets the same item as a remote push (FCM / APNs) from the
 // server; the local notification here uses the server's collapse key as its identifier, so the OS keeps one of the
 // two, and with the app running the remote push is not presented (push/usePush.ts). usePush() also registers the
-// push token and routes taps on pushes; useAccountCache() keeps the offline top-account cache (US-210).
+// push token and routes taps on pushes; useAccountCache() keeps the offline top-account cache.
 // State per login in local_kv (`handover.inbox:<user id>`): baseline, notified keys, opened keys (inbox.ts).
 // The live-sync notification honours the push switches, is not posted when the same item's push was shown or
 // opened already or the conversation is open, says what the push says (company first, the colleague's first
@@ -117,13 +118,15 @@ export async function markMentionsOpened(
   await kvSet(db, stateKey(userId), JSON.stringify(remember(cur, { opened: keys }, Date.now())));
 }
 
-/** "Mentioned you" (US-246): entries mentioning me, not opened yet. */
+// @relation(US-246, scope=range_start)
+/** "Mentioned you": entries mentioning me, not opened yet. */
 export function useMentionedMe(): MentionRow[] {
   const me = useMe();
   const rows = useQuery<MentionRow>(MENTION_SQL, [me.userId ? `%${me.userId}%` : "-"]).data;
   const { state } = useInboxState(me.userId);
   return useMemo(() => (state ? mentionInbox(rows, me, state) : []), [rows, me, state]);
 }
+// @relation(US-246, scope=range_end)
 
 /** "Handed to you": hand-overs to me not opened yet, newest first. */
 export function useHandedToMe(): HandedRow[] {
@@ -149,8 +152,10 @@ export function HandoverHost() {
     "SELECT id, company FROM leads UNION ALL SELECT id, company FROM team_conversations",
   ).data;
   const { state, raw } = useInboxState(me.userId);
-  // mentions of me (US-246) and help requests (US-247) over the same live sync
+  // @relation(US-246, US-247, scope=range_start)
+  // mentions of me and help requests over the same live sync
   const mentions = useQuery<MentionRow>(MENTION_SQL, [me.userId ? `%${me.userId}%` : "-"]).data;
+  // @relation(US-246, US-247, scope=range_end)
   const [tick, setTick] = useState(() => Math.floor(Date.now() / 30_000));
   useEffect(() => {
     const h = setInterval(() => setTick(Math.floor(Date.now() / 30_000)), 30_000);
@@ -346,5 +351,7 @@ export function HandoverHost() {
 // dev builds started for e2e device flows (EXPO_PUBLIC_E2E=1) keep the LogBox toasts out of the way of taps
 if (__DEV__ && process.env.EXPO_PUBLIC_E2E === "1") LogBox.ignoreAllLogs();
 
-// US-247: open requests for me ("On my way") and my answered ones ("Jonas is on the way") on every screen
+// @relation(US-247, scope=range_start)
+// Open requests for me ("On my way") and my answered ones ("Jonas is on the way") on every screen
 setScreenOverlay(HelpBanner);
+// @relation(US-247, scope=range_end)

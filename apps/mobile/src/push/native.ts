@@ -1,5 +1,6 @@
+// @relation(US-249-AC1, scope=file)
 // expo-notifications, loaded lazily (an installed build without the native module keeps working without push),
-// plus the remote-push registration (US-249/AC1): the native FCM / APNs token for this device session, sent to
+// plus the remote-push registration: the native FCM / APNs token for this device session, sent to
 // POST /api/push/token. Never asks for the permission (only Settings asks); without it nothing registers.
 import { Platform } from "react-native";
 import Constants from "expo-constants";

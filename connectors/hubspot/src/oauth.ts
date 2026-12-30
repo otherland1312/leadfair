@@ -1,4 +1,5 @@
-// HubSpot OAuth 2.0 authorization-code flow (REQ-F-002).
+// @relation(REQ-F-002, scope=file)
+// HubSpot OAuth 2.0 authorization-code flow.
 import {
   HttpClient,
   realClock,

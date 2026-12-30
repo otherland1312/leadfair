@@ -1,4 +1,5 @@
-// US-209/AC3 for the type-in form (mounted in app/lead/[id].tsx): once the typed
+// @relation(US-209-AC3, scope=file)
+// For the type-in form (mounted in app/lead/[id].tsx): once the typed
 // e-mail names a person I already talked to at this event, the same return-visit picker as after a scan opens
 // ("Continue" discards the typed draft and opens my conversation with the note input focused; "New
 // conversation" or closing keeps the draft). One check per draft; offline it uses my own conversations only.

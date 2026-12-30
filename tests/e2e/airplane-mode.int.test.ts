@@ -1,11 +1,12 @@
+// @relation(TST-020, REQ-F-035, TST-019, REQ-F-026, TST-012, REQ-F-020, REQ-F-037, REQ-F-100, REQ-F-023, scope=file)
 // Airplane-mode E2E, logic level and headless. No phone or
 // emulator runs here, so the device is the real capture-core (quick scan, repository, upload queue,
 // uploader) on node:sqlite, and "the network" is the in-process API with real Postgres (RLS), real
 // graphile-worker jobs and the fake CRM. Downloads are the real sync-rule queries for the device's
 // token. The same flow on a device is scripted for Maestro in apps/mobile/e2e/ (not run here).
-// TST-020 (REQ-F-035): card, badge decode, QR, typed lead, all offline; data
-// survives an app kill. TST-019 (REQ-F-026) manual entry offline. TST-012 (REQ-F-020) all capture
-// paths in one app. REQ-F-037 status per report, REQ-F-100 consent with signature, REQ-F-023.
+// card, badge decode, QR, typed lead, all offline; data
+// survives an app kill. manual entry offline. all capture
+// paths in one app. status per report, consent with signature.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -43,7 +44,8 @@ const VCARD =
 const CARD =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==";
 
-test("TST-020 TST-019 TST-012 REQ-F-035 REQ-F-026 REQ-F-020 REQ-F-037 REQ-F-100 airplane mode: capture everything offline, kill the app, reconnect, everything arrives", async () => {
+// @relation(TST-020, TST-019, TST-012, REQ-F-035, REQ-F-026, REQ-F-020, REQ-F-037, REQ-F-100, scope=range_start)
+test("airplane mode: capture everything offline, kill the app, reconnect, everything arrives", async () => {
   const file = join(dir, "phone.db");
   let app: SimApp = await simApp(h, W.deviceKey, syncDb, { path: file });
   // online once (sign-in): events and questionnaire arrive, the clock offset is learned
@@ -150,3 +152,4 @@ test("TST-020 TST-019 TST-012 REQ-F-035 REQ-F-026 REQ-F-020 REQ-F-037 REQ-F-100 
   assert.ok([...crm.contacts.values()].some((c: any) => c.lastName === "Lambert"));
   app.close();
 });
+// @relation(TST-020, TST-019, TST-012, REQ-F-035, REQ-F-026, REQ-F-020, REQ-F-037, REQ-F-100, scope=range_end)

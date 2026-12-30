@@ -1,4 +1,5 @@
-// Namensraum "push" (US-249, Remote-Push). Gleiche Schlüssel wie push.en.ts.
+// @relation(US-249, scope=file)
+// Namensraum "push" (Remote-Push). Gleiche Schlüssel wie push.en.ts.
 import type { pushEn } from "./push.en.ts";
 
 export const pushDe: Record<keyof typeof pushEn, string> = {

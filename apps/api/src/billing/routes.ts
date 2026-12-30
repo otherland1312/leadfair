@@ -1,4 +1,5 @@
-// Billing API (SPEC-22, REQ-F-091/092): catalogue, entitlements, Stripe Checkout (test mode), the
+// @relation(REQ-F-091, REQ-F-092, scope=file)
+// Billing API (SPEC-22): catalogue, entitlements, Stripe Checkout (test mode), the
 // signature-verified idempotent webhook, invoices, the customer portal link, seats, usage.
 import { z } from "zod";
 import type { Db, Tx } from "@leadfair/db";
@@ -47,7 +48,8 @@ const system = (tenantId: string, id: string) => ({ tenantId, actor: { type: "sy
 export const CAPTURING_ROLES = new Set(["owner", "admin", "event_manager", "booth_staff", "expert"]);
 
 export function registerSeatGate(app: App, d: BillingDeps, h: RouteHelpers) {
-  // REQ-F-092: a capturing user login without a seat of an active seat pool gets no new capture
+  // @relation(REQ-F-092, scope=range_start)
+  // A capturing user login without a seat of an active seat pool gets no new capture
   // session. Registered before the sync routes; uploads (POST /api/sync/mutations) are never gated.
   app.use("/api/sync/token", async (c, next) => {
     const p = c.get("principal");
@@ -61,7 +63,8 @@ export function registerSeatGate(app: App, d: BillingDeps, h: RouteHelpers) {
     }
     await next();
   });
-  // a web capture by a user takes a free seat like the app login does. It is never refused
+  // @relation(REQ-F-092, scope=range_end)
+  // A web capture by a user takes a free seat like the app login does. It is never refused
   // (ADR-017); without a seat the lead is stored and flagged as overage (lead_seat trigger, 0401).
   app.use("/api/leads/:id", async (c, next) => {
     const p = c.get("principal");
@@ -207,7 +210,8 @@ export function registerBillingRoutes(app: App, d: BillingDeps, h: RouteHelpers)
     return c.json(r);
   });
 
-  // ---------- Stripe Checkout (REQ-F-091) ----------
+  // @relation(REQ-F-091, scope=range_start)
+  // ---------- Stripe Checkout ----------
   // No transaction stays open across a Stripe call: (1) the pending licence is committed, (2) the
   // customer and the session are created with idempotency keys (tenant / licence), (3) the session id
   // is stored. A failed call leaves a pending licence without a session, which nothing can activate.
@@ -217,6 +221,7 @@ export function registerBillingRoutes(app: App, d: BillingDeps, h: RouteHelpers)
       : (() => {
           throw e;
         })();
+  // @relation(REQ-F-091, scope=range_end)
 
   async function ensureCustomer(c: Ctx, p: ReturnType<typeof need>): Promise<string> {
     const have = await db.read(p.tenantId, (q) =>
@@ -455,13 +460,15 @@ export function registerBillingRoutes(app: App, d: BillingDeps, h: RouteHelpers)
     );
   });
 
-  // ---------- seats (REQ-F-092): unlimited reassignment, effective at the next login ----------
+  // @relation(REQ-F-092, scope=range_start)
+  // ---------- seats: unlimited reassignment, effective at the next login ----------
   async function seatTarget(c: Ctx) {
     const p = need(c, "billing.manage");
     const licenceId = uuidParam(c, "id");
     const userId = uuidParam(c, "userId");
     return { p, licenceId, userId };
   }
+  // @relation(REQ-F-092, scope=range_end)
   app.put("/api/billing/licences/:id/seats/:userId", async (c) => {
     const { p, licenceId, userId } = await seatTarget(c);
     const out = await db.command(ctxOf(c, p), async (tx) => {
@@ -530,7 +537,8 @@ export function registerBillingRoutes(app: App, d: BillingDeps, h: RouteHelpers)
     return c.json({ removed: true });
   });
 
-  // REQ-F-092: move a seat from one member to another in one transaction under the licence lock
+  // @relation(REQ-F-092, scope=range_start)
+  // Move a seat from one member to another in one transaction under the licence lock
   app.post("/api/billing/licences/:id/seats/move", async (c) => {
     const p = need(c, "billing.manage");
     const licenceId = uuidParam(c, "id");
@@ -574,6 +582,7 @@ export function registerBillingRoutes(app: App, d: BillingDeps, h: RouteHelpers)
     });
     return c.json({ moved: true, from: b.from, to: b.to });
   });
+  // @relation(REQ-F-092, scope=range_end)
 
   // ---------- Stripe webhook: signature-verified, idempotent per event id, order-safe ----------
   app.post("/api/billing/webhook", async (c) => {

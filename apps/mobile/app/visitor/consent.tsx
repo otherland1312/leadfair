@@ -1,4 +1,5 @@
-// Visitor screen "For you / Für Sie" (US-231, US-223, US-117; optional per D18/D22 (3)): staff hands the
+// @relation(US-231, US-223, US-117, scope=file)
+// Visitor screen "For you / Für Sie" (optional per D18/D22 (3)): staff hands the
 // phone over from the consent step. Only visitor content inside the VisitorFrame: the DPO-published
 // consent text in the visitor's language as one large box, the privacy notice in a sheet (opening it never
 // ticks anything), how to withdraw, an optional signature, and "Give back to staff". No score, rating,

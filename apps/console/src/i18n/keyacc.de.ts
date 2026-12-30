@@ -1,4 +1,5 @@
-// Namensraum "keyacc" (US-210, US-229, Bestandskunde und Key-Account-Hinweis). Gleiche Schlüssel wie keyacc.en.ts.
+// @relation(US-210, US-229, scope=file)
+// Namensraum "keyacc" (Bestandskunde und Key-Account-Hinweis). Gleiche Schlüssel wie keyacc.en.ts.
 // Die Konsole siezt (wie setup.de.ts).
 import type { keyaccEn } from "./keyacc.en.ts";
 

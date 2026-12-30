@@ -1,3 +1,4 @@
+// @relation(US-202, US-212, scope=file)
 package app.leadfair.cardcapture
 
 import android.content.Context
@@ -60,7 +61,7 @@ data class OcrResult(val text: String, val lines: List<OcrLine>, val ms: Long, v
 object CardPipeline {
   const val MAX_BYTES = 300 * 1024
   const val OUT_LONG = 1024
-  const val OUT_SHORT = 640 // aspect 1.6 (US-202)
+  const val OUT_SHORT = 640 // aspect 1.6
 
   /** Live analysis drives auto-capture; capture re-detects at a higher resolution. */
   val liveDetector: QuadDetector = QuadDetector.live()
@@ -249,7 +250,7 @@ object CardPipeline {
 
   /**
    * Copy a shared or picked image into the private staging dir RIGHT AWAY, while the URI grant is
-   * valid (US-212: a Google Photos share is readable only during the hand-over). Only content:// URIs
+   * valid (a Google Photos share is readable only during the hand-over). Only content:// URIs
    * of other apps' providers are accepted, never the app's own providers (confused deputy).
    */
   fun stage(context: Context, uri: Uri): File {

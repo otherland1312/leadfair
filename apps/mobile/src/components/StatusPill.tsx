@@ -1,5 +1,6 @@
+// @relation(REQ-F-037, scope=file)
 // Status pill (status-pill.md): kept for existing callers; renders the v0.2 SyncStatus from the
-// app's REQ-F-037 lead status. New code uses <SyncStatus state=… /> directly.
+// app's lead status. New code uses <SyncStatus state=… /> directly.
 import type { LeadStatus } from "@leadfair/capture-core";
 import { SyncStatus } from "./SyncStatus";
 import { syncStateOf, underlyingState } from "./model/sync";

@@ -97,9 +97,11 @@ export function useThumb(ref: string | null | undefined, fallback?: string | nul
   return uri ?? (fallback?.startsWith("data:image/") ? fallback : null);
 }
 
-// ---------------------------------------------------------------- reminders (US-303 AC2)
+// ---------------------------------------------------------------- reminders
 
+// @relation(US-303-AC2, scope=range_start)
 const K_TIME = "reminder_time"; // "HH:MM" | "off"
+// @relation(US-303-AC2, scope=range_end)
 const K_LAST = "reminder_last";
 const K_OPEN = "reminder_open_day";
 const timeListeners = new Set<(t: string | null) => void>();
@@ -277,7 +279,8 @@ export function useBoothDay(eventId: string | null): {
     const h = setInterval(() => setMinute(Date.now()), 60_000);
     return () => clearInterval(h);
   }, []);
-  // US-331/AC3: what the phone holds back itself (sign in again / no connection) is named, never "refused"
+  // @relation(US-331-AC3, scope=range_start)
+  // What the phone holds back itself (sign in again / no connection) is named, never "refused"
   const parkedBy = useMemo(
     () =>
       parkedCauses([
@@ -286,6 +289,7 @@ export function useBoothDay(eventId: string | null): {
       ]),
     [sets.parkedHere, parked],
   );
+  // @relation(US-331-AC3, scope=range_end)
   const v = useMemo(
     () => verdict(items, { now: Math.max(minute, Date.now()), online, parked: parkedBy }),
     [items, minute, online, parkedBy],
@@ -297,15 +301,17 @@ export function useBoothDay(eventId: string | null): {
 
 let unfinishedWanted: false | "sheet" | "docked" = false;
 const unfinishedListeners = new Set<() => void>();
+// @relation(US-211-AC1, scope=range_start)
 /**
  * Ask the Leads list to open the Unfinished sheet (reminders: the sheet) or, from the camera's "Done"
- * (US-211/AC1), the same list docked above the tab bar (no scrim, the list and the tab
+ * , the same list docked above the tab bar (no scrim, the list and the tab
  * bar stay usable). No deep-link parameter.
  */
 export function requestUnfinished(how: "sheet" | "docked" = "sheet") {
   unfinishedWanted = how;
   for (const l of unfinishedListeners) l();
 }
+// @relation(US-211-AC1, scope=range_end)
 export function useUnfinishedRequest(open: (how: "sheet" | "docked") => void) {
   const ref = useRef(open);
   ref.current = open;
@@ -367,8 +373,9 @@ export function usePendingDeleteIds(): Set<string> {
 // ---------------------------------------------------------------- badge IDs the service cannot resolve
 
 const NF = "badgenf:";
+// @relation(US-201-AC2, US-116, scope=range_start)
 /**
- * Badge scans the badge service answered "not found" for (US-201/AC2, US-116): the server knows (`badge_scan.status`),
+ * Badge scans the badge service answered "not found" for: the server knows (`badge_scan.status`),
  * so while online the phone asks for its own scans of this event (`GET /api/badge-scans`, own leads only) whenever a
  * badge lead still has no name, and remembers the answer in `local_kv` (offline the row keeps saying it).
  */
@@ -406,3 +413,4 @@ export function useBadgeNotFound(eventId: string | null, items: readonly LeadLis
     [items, known],
   );
 }
+// @relation(US-201-AC2, US-116, scope=range_end)

@@ -39,7 +39,8 @@ async function teamNote(leadId: string, author: Member, body: string) {
 }
 
 describe("material list", () => {
-  test("US-346/AC3 the event manager sets the material list (console and /v1, same rule); refused names come back with the reason; other roles and workspaces cannot", async () => {
+  // @relation(US-346-AC3, scope=range_start)
+  test("the event manager sets the material list (console and /v1, same rule); refused names come back with the reason; other roles and workspaces cannot", async () => {
     const r = await h.call("PATCH", `/api/events/${ws.eventId}`, {
       token: manager.token,
       body: { materials: ["Preisliste", "  Datenblatt   DR-40 ", "Katalog"] },
@@ -123,8 +124,10 @@ describe("material list", () => {
       "Datenblatt DR-40",
     ]);
   });
+  // @relation(US-346-AC3, scope=range_end)
 
-  test("US-346/AC3 a reply-mode draft names a requested listed material by name; the same material with an amount, % or offer word is still struck", async () => {
+  // @relation(US-346-AC3, scope=range_start)
+  test("a reply-mode draft names a requested listed material by name; the same material with an amount, % or offer word is still struck", async () => {
     assert.equal(
       (
         await h.call("PATCH", `/api/events/${ws.eventId}`, {
@@ -164,4 +167,5 @@ describe("material list", () => {
     assert.equal(r2.status, 201, r2.text);
     assert.ok(!/Preisliste/.test(r2.json.body), r2.json.body);
   });
+  // @relation(US-346-AC3, scope=range_end)
 });

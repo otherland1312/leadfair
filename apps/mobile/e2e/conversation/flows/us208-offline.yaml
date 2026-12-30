@@ -1,8 +1,8 @@
-# US-208/AC3 offline (or a lookup slower than 1.5 s): no label at all; the capture is a new conversation.
+# @relation(US-208-AC3, scope=file)
+# Offline (or a lookup slower than 1.5 s): no label at all; the capture is a new conversation.
 appId: app.leadfair.capture
-name: "US-208/AC3 offline: no label, a new conversation"
+name: "offline: no label, a new conversation"
 tags:
-  - US-208/AC3
   - e2e-device
 ---
 - runFlow: _login.yaml

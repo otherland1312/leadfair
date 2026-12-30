@@ -1,10 +1,12 @@
-// US-417 console E2E: the event manager hands every open conversation of a departing agency member to a
+// @relation(US-417, scope=file)
+// Console E2E: the event manager hands every open conversation of a departing agency member to a
 // colleague from the team page: preview count per event, confirm, one step; the owners change, the colleague's
 // phones get the hand-over through the team view (handed_at / handed_by), audited.
 import { expect, test } from "@playwright/test";
 import { axe, call, lead, putLead, signIn, uid, workspace } from "./helpers.ts";
 
-test("US-417/AC2 'Hand over all conversations to…' moves every open conversation of the member in one step with a preview count", async ({
+// @relation(US-417-AC2, scope=range_start)
+test("'Hand over all conversations to…' moves every open conversation of the member in one step with a preview count", async ({
   page,
   request,
 }) => {
@@ -63,3 +65,4 @@ test("US-417/AC2 'Hand over all conversations to…' moves every open conversati
   expect(rows.map((r: any) => r.owner_user_id)).toEqual([b.json.userId, b.json.userId, b.json.userId]);
   expect(new Set(rows.map((r: any) => r.handed_at)).size).toBe(1);
 });
+// @relation(US-417-AC2, scope=range_end)

@@ -1,4 +1,5 @@
-// Retention (SPEC-24): TST-048 / REQ-F-103 the purge removes items older than N days and writes an
+// @relation(TST-048, REQ-F-103, scope=file)
+// Retention (SPEC-24): the purge removes items older than N days and writes an
 // audit entry; unqualified and old leads are erased like a DSAR (without CRM propagation); leads still
 // on their way to the CRM are kept; the daily cron fan-out reaches every tenant.
 import { after, before, describe, test } from "node:test";
@@ -23,8 +24,10 @@ const endCoolOff = (tenantId: string) =>
 const png =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
 
-describe("TST-048 REQ-F-103 retention policies and the purge job", () => {
-  test("defaults per REQ-F-103; policy changes are validated and audited", async () => {
+// @relation(TST-048, REQ-F-103, scope=range_start)
+describe("retention policies and the purge job", () => {
+  // @relation(REQ-F-103, scope=range_start)
+  test("defaults; policy changes are validated and audited", async () => {
     const ws = await h.workspace("Policy");
     const r = (await h.call("GET", "/api/privacy/retention", { token: ws.ownerToken })).json;
     assert.deepEqual([r.rules.cardImagesDays, r.rules.unqualifiedLeadsDays, r.rules.allLeadsDays], [90, 365, null]);
@@ -64,8 +67,10 @@ describe("TST-048 REQ-F-103 retention policies and the purge job", () => {
       "retention.policy_change_scheduled",
     );
   });
+  // @relation(REQ-F-103, scope=range_end)
 
-  test("US-403/AC1 N = 30 for images: images older than 30 days are deleted, younger ones kept, and the purge is audited", async () => {
+  // @relation(US-403-AC1, scope=range_start)
+  test("N = 30 for images: images older than 30 days are deleted, younger ones kept, and the purge is audited", async () => {
     const ws = await h.workspace("Images");
     const rules = (await h.call("GET", "/api/privacy/retention", { token: ws.ownerToken })).json.rules;
     await h.call("PUT", "/api/privacy/retention", { token: ws.ownerToken, body: { ...rules, cardImagesDays: 30 } });
@@ -112,6 +117,7 @@ describe("TST-048 REQ-F-103 retention policies and the purge job", () => {
     assert.equal(swept.diff.cardImages, 1);
     assert.equal(swept.diff.rules.cardImagesDays, 30);
   });
+  // @relation(US-403-AC1, scope=range_end)
 
   test("unqualified leads past N days are erased (tombstones, no CRM propagation); leads in flight and young leads stay", async () => {
     const ws = await h.workspace("Leads");
@@ -218,3 +224,4 @@ describe("TST-048 REQ-F-103 retention policies and the purge job", () => {
     }
   });
 });
+// @relation(TST-048, REQ-F-103, scope=range_end)

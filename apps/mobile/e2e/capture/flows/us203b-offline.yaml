@@ -1,9 +1,9 @@
-# US-203b/AC1 airplane mode: name/company from on-device OCR, marked provisional. Timing (<= 1.5 s
+# @relation(US-203b-AC1, scope=file)
+# Airplane mode: name/company from on-device OCR, marked provisional. Timing (<= 1.5 s
 # p95 on the reference phone) is device-lab; here the INS line ocr.done carries the emulator time.
 appId: app.leadfair.capture
-name: "US-203b/AC1 offline name from on-device OCR, marked provisional"
+name: "offline name from on-device OCR, marked provisional"
 tags:
-  - US-203b/AC1
   - e2e-device
 ---
 - runFlow: _camera.yaml

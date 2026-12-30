@@ -1,4 +1,5 @@
-// Sync error queue (REQ-F-064, TST-034): a CRM validation error shows up for the CRM admin within
+// @relation(REQ-F-064, TST-034, scope=file)
+// Sync error queue: a CRM validation error shows up for the CRM admin within
 // 60 s with the CRM's error text and per-field detail; edit-and-retry and retry-all work.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -12,7 +13,8 @@ after(() => h?.stop());
 
 const errorsOf = async (token: string) => (await h.call("GET", "/api/sync-errors", { token })).json as any[];
 
-test("TST-034 REQ-F-064 a Salesforce validation error is in the queue within 60 s with the CRM text; edit and retry syncs it", async () => {
+// @relation(TST-034, REQ-F-064, scope=range_start)
+test("a Salesforce validation error is in the queue within 60 s with the CRM text; edit and retry syncs it", async () => {
   const ws = await h.workspace("Errco");
   const { sim } = await h.connectSalesforce(ws);
   const lead = h.lead(ws.eventId, {
@@ -64,8 +66,10 @@ test("TST-034 REQ-F-064 a Salesforce validation error is in the queue within 60 
     "only leads in the queue",
   );
 });
+// @relation(TST-034, REQ-F-064, scope=range_end)
 
-test("REQ-F-064 fix in the CRM, then retry all: a restricted picklist without our value blocks every push until the admin adds it", async () => {
+// @relation(REQ-F-064, scope=range_start)
+test("fix in the CRM, then retry all: a restricted picklist without our value blocks every push until the admin adds it", async () => {
   const ws = await h.workspace("Pickco");
   const { sim } = await h.connectSalesforce(ws);
   const ls = sim.schema.Lead!.fields.find((f) => f.name === "LeadSource")!;
@@ -102,8 +106,10 @@ test("REQ-F-064 fix in the CRM, then retry all: a restricted picklist without ou
     "retried as one sObject Collections insert (never an upsert)",
   );
 });
+// @relation(REQ-F-064, scope=range_end)
 
-test("REQ-F-064 transient errors retry with backoff; rate limits reschedule without using attempts and are excluded from latency", async () => {
+// @relation(REQ-F-064, scope=range_start)
+test("transient errors retry with backoff; rate limits reschedule without using attempts and are excluded from latency", async () => {
   const ws = await h.workspace("Limitco");
   const { sim } = await h.connectHubSpot(ws, { externalIdProperty: true });
   sim.failNext(429, { retryAfterSec: 2, times: 3 });
@@ -130,3 +136,4 @@ test("REQ-F-064 transient errors retry with backoff; rate limits reschedule with
   );
   assert.ok(!log.some((x) => x.outcome === "error"), "a rate limit is not an error");
 });
+// @relation(REQ-F-064, scope=range_end)

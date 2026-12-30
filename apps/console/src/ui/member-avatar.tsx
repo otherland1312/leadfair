@@ -1,4 +1,5 @@
-// <MemberAvatar> (US-125): a member's photo or their initials, in the token sizes sm 32 / md 40 / lg 64
+// @relation(US-125, scope=file)
+// <MemberAvatar>: a member's photo or their initials, in the token sizes sm 32 / md 40 / lg 64
 // (@leadfair/design-tokens/avatar, shared with the phone). The photo URL is a short-lived signed URL the API hands to
 // members of the same workspace; when it fails to load (expired, removed) the initials show. Decorative next to the
 // member's name (alt=""); pass `label` where the avatar stands alone.

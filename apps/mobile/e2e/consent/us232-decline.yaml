@@ -1,9 +1,9 @@
-# US-232/AC2: the visitor says "No": staff see a neutral confirmation (no warning, no red),
+# @relation(US-232-AC2, scope=file)
+# The visitor says "No": staff see a neutral confirmation (no warning, no red),
 # the conversation still completes, and the server stores the "No".
 appId: app.leadfair.capture
-name: "US-232/AC2 a spoken No: staff see a neutral confirmation and the conversation completes"
+name: "a spoken No: staff see a neutral confirmation and the conversation completes"
 tags:
-  - US-232/AC2
   - e2e-device
 env:
   LAST_NAME: "Declined${STAMP}"

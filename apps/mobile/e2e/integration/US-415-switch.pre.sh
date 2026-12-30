@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Before US-415-switch.yaml: the booth key must see a second event "Second Messe 2027". Idempotent.
+# @relation(US-415, scope=file)
+# Before -switch.yaml: the booth key must see a second event "Second Messe 2027". Idempotent.
 # API: the API as this host reaches it (default http://localhost:$API_PORT).
 set -euo pipefail
 API=${API:-http://localhost:${API_PORT:-8891}}

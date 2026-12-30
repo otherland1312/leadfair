@@ -1,4 +1,5 @@
-// US-346/AC4 compose links: the user's own mailbox opens with recipient, subject and body (Outlook web compose deep
+// @relation(US-346-AC4, scope=file)
+// Compose links: the user's own mailbox opens with recipient, subject and body (Outlook web compose deep
 // link, Gmail compose URL, mailto:). Nothing is sent by leadfair and no mailbox permission is needed. When a link with
 // the body would be too long for the browser or the mail program, the link carries recipient and subject only and the
 // body goes to the clipboard (the panel says so). The recipient is the conversation's address, never model output.

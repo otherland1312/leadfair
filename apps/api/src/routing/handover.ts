@@ -1,9 +1,10 @@
+// @relation(US-241, US-344, US-417, scope=file)
 // Handing conversations to colleagues.
-//   - US-241 (phone): the queued `handover` mutation of the sync upload (sync contract 1.6 §4), applied here inside
+//   - phone: the queued `handover` mutation of the sync upload (sync contract 1.6 §4), applied here inside
 //     the batch's savepoint: who may hand over (`canHandOver`: capturer, current owner or a manager of the event),
-//     who may receive (`ownerCandidate`: the US-344 owner rule plus an active membership), the owner set as a manual
+//     who may receive (`ownerCandidate`: the owner rule plus an active membership), the owner set as a manual
 //     choice (routing never changes it again), the optional note as a team note entry, one audit row.
-//   - US-417 (console): GET  /api/members/:userId/handover-preview?event=&to=  counts per event (+ events the
+//   - console: GET  /api/members/:userId/handover-preview?event=&to=  counts per event (+ events the
 //                                                                               receiver cannot take, with the reason)
 //                       POST /api/members/:userId/handover {toUserId, eventId}  every open conversation of that member
 //                                                                               in one step, audited per conversation
@@ -24,9 +25,10 @@ import type { App, Ctx } from "../http/index.ts";
 
 export type OwnerCandidate = { ok: true; label: string; email: string | null } | { ok: false; reason: string };
 
+// @relation(US-344, scope=range_start)
 /**
  * Whether `userId` may own conversations of `eventId`: a member of the workspace with a role that owns
- * (OWNER_ROLES, US-344 m11), access to the event (owners / admins: every event), approved and not ended.
+ * (OWNER_ROLES, m11), access to the event (owners / admins: every event), approved and not ended.
  */
 export async function ownerCandidate(
   q: Queryable,
@@ -54,6 +56,7 @@ export async function ownerCandidate(
     email: (m.email as string | null) ?? null,
   };
 }
+// @relation(US-344, scope=range_end)
 
 /** The label a hand-over shows as "X handed you …": the login's display name, else its e-mail, else the principal label. */
 async function handerLabel(q: Queryable, p: Principal): Promise<{ userId: string | null; label: string }> {
@@ -151,8 +154,9 @@ export function handoverStore(tx: Tx, p: Principal, deviceId: string): HandoverS
   };
 }
 
-// ---------------------------------------------------------------- US-417 console
+// ---------------------------------------------------------------- console
 
+// @relation(US-417, scope=range_start)
 /** POST /api/members/:userId/handover */
 export const MemberHandoverBody = z
   .object({
@@ -161,6 +165,7 @@ export const MemberHandoverBody = z
     eventId: z.string().uuid().nullable().default(null),
   })
   .strict();
+// @relation(US-417, scope=range_end)
 
 const OPEN = "l.deleted_at is null and l.erased_at is null and l.status <> 'discarded'";
 

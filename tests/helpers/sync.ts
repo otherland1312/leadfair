@@ -69,8 +69,10 @@ export class TestDevice {
   }
 }
 
-/** A stable device id per login, so token requests satisfy the device binding (REQ-F-039). */
+// @relation(REQ-F-039, scope=range_start)
+/** A stable device id per login, so token requests satisfy the device binding. */
 export const deviceFor = (token: string) => `t${createHash("sha256").update(token).digest("hex").slice(0, 15)}`;
+// @relation(REQ-F-039, scope=range_end)
 
 /** GET /api/sync/token for one login (its own device id). */
 export const syncTokenFor = (h: Harness, token: string) =>

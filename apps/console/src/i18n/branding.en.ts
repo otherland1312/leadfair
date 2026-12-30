@@ -1,4 +1,5 @@
-// Namespace "branding" (US-124, customer branding). Key prefix: brand. Add keys here and in branding.de.ts only.
+// @relation(US-124, scope=range_start)
+// Namespace "branding" (customer branding). Key prefix: brand. Add keys here and in branding.de.ts only.
 export const brandingEn = {
   "brand.nav": "Branding",
   "brand.title": "Your logo",
@@ -61,3 +62,4 @@ export const brandingEn = {
   "brand.theme.light": "Light",
   "brand.theme.dark": "Dark",
 };
+// @relation(US-124, scope=range_end)

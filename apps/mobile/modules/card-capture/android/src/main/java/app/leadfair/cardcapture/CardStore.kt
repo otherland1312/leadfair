@@ -1,3 +1,4 @@
+// @relation(REQ-F-103, scope=file)
 package app.leadfair.cardcapture
 
 import android.content.Context
@@ -26,7 +27,7 @@ import javax.crypto.spec.GCMParameterSpec
 object CardStore {
   private const val ALIAS = "leadfair.cards.v1"
   const val SCHEME = "leadfaircard://"
-  const val THUMB_MAX_AGE_MS = 90L * 24 * 3600 * 1000 // REQ-F-103 default card-image retention
+  const val THUMB_MAX_AGE_MS = 90L * 24 * 3600 * 1000 // default card-image retention
   private val random = SecureRandom()
 
   fun dir(context: Context): File = File(context.filesDir, "cards").apply { mkdirs() }

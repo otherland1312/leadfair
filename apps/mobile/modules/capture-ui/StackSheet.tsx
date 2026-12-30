@@ -1,4 +1,5 @@
-// Stack sheet (US-204 AC2, US-211 base): the captures of the last 60 s, newest first. Each row says who
+// @relation(US-204-AC2, US-211, scope=file)
+// Stack sheet (base): the captures of the last 60 s, newest first. Each row says who
 // (name, or "Badge ···1234"), the company and the age ("Just now", "12 s ago"), with a 56 dp Undo.
 // An undone row stays in place as "<name> removed · Restore" for 10 s, so the rows never move under the
 // finger; the confirmation is inside the sheet.

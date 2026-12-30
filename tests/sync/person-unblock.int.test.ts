@@ -32,7 +32,8 @@ async function put(ws: Ws, l: Record<string, unknown>) {
 }
 
 describe("person-key block escape", () => {
-  test("US-208 a typo that blocked an address is fixed: the address links the visitor's conversations again", async () => {
+  // @relation(US-208, scope=range_start)
+  test("a typo that blocked an address is fixed: the address links the visitor's conversations again", async () => {
     const ws = await h.workspace("Unblock");
     const email = "anna.becker@kessler.example";
     const a = h.lead(ws.eventId, { contact: { firstName: "Anna", lastName: "Becker", email, company: "Kessler" } });
@@ -49,6 +50,7 @@ describe("person-key block escape", () => {
     await put(ws, c);
     assert.equal(await personOf(ws, c.id), await personOf(ws, a.id), "a later conversation joins Anna's person");
   });
+  // @relation(US-208, scope=range_end)
 
   test("a shared mailbox of two real people stays blocked", async () => {
     const ws = await h.workspace("Shared");

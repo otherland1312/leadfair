@@ -11,7 +11,8 @@ import { issueOrigin, issueReason, parkedCauses, syncSetsOf } from "./issues.ts"
 
 const say = (r: ReturnType<typeof issueReason>, lang: "en" | "de" = "en") => translate(lang, r.key as never, r.params);
 
-test("US-242 a change held because the session ended (401) is 'Not sent yet — sign in again', never 'Server refused'", () => {
+// @relation(US-242, scope=range_start)
+test("a change held because the session ended (401) is 'Not sent yet — sign in again', never 'Server refused'", () => {
   const held = { lead_id: "l1", code: "held", reason: "nora@leadfair.test" };
   assert.equal(issueOrigin(held.code, held.reason), "signin");
   assert.equal(say(issueReason(held, "nora@leadfair.test")), "Not sent yet — sign in again.");
@@ -25,8 +26,10 @@ test("US-242 a change held because the session ended (401) is 'Not sent yet — 
   assert.equal(issueOrigin("http_403", "session of the signed-out person ended"), "signin");
   assert.equal(issueOrigin("http_403", "no session for the signed-out person"), "signin");
 });
+// @relation(US-242, scope=range_end)
 
-test("US-242 a change parked for lack of connection says 'Waiting for connection'; a real server rejection keeps 'refused'", () => {
+// @relation(US-242, scope=range_start)
+test("a change parked for lack of connection says 'Waiting for connection'; a real server rejection keeps 'refused'", () => {
   assert.equal(issueOrigin("network", "upload failed"), "network");
   assert.equal(say(issueReason({ lead_id: "l", code: "network", reason: "x" }, "me")), "Waiting for connection.");
   for (const [code, reason] of [
@@ -39,8 +42,10 @@ test("US-242 a change parked for lack of connection says 'Waiting for connection
     assert.equal(say(issueReason({ lead_id: "l", code, reason }, "me")), `Server refused this change: ${reason}`);
   }
 });
+// @relation(US-242, scope=range_end)
 
-test("US-242 a held lead counts as 'on this phone' in the row and the verdict, not as refused by the server", () => {
+// @relation(US-242, scope=range_start)
+test("a held lead counts as 'on this phone' in the row and the verdict, not as refused by the server", () => {
   const mine = row({ completed_at: new Date(NOW - 60_000).toISOString(), crm_status: null });
   const refused = row({ crm_status: null });
   const sets = syncSetsOf(
@@ -67,8 +72,10 @@ test("US-242 a held lead counts as 'on this phone' in the row and the verdict, n
   );
   assert.notEqual(v.kind, "refused");
 });
+// @relation(US-242, scope=range_end)
 
-test("US-331/AC3 the verdict (list and Settings) names the cause of changes the server never received, never 'refused'", () => {
+// @relation(US-331-AC3, scope=range_start)
+test("the verdict (list and Settings) names the cause of changes the server never received, never 'refused'", () => {
   const held = row({ completed_at: new Date(NOW - 60_000).toISOString(), crm_status: null });
   const waiting = row({ completed_at: new Date(NOW - 60_000).toISOString(), crm_status: null });
   const issues = [
@@ -89,3 +96,4 @@ test("US-331/AC3 the verdict (list and Settings) names the cause of changes the 
   assert.equal(say(net), "1 lead is waiting for a connection. It goes out by itself.");
   assert.doesNotMatch(translate("de", both.key as never, both.params), /abgelehnt/);
 });
+// @relation(US-331-AC3, scope=range_end)

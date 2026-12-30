@@ -1,4 +1,5 @@
-// The consent / notice wording the phone shows (US-117): the DPO-published version from the synced
+// @relation(US-117, scope=file)
+// The consent / notice wording the phone shows: the DPO-published version from the synced
 // `consent_texts` table (sync contract 1.1, bucket consent_texts), newest valid one per purpose x language;
 // until a workspace publishes, the built-in drafts the server also uses (apps/api/src/privacy/notices.ts,
 // version `default-v1`, no text version id). The phone never shows hard-coded consent wording of its own.

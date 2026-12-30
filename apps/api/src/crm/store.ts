@@ -1,5 +1,6 @@
+// @relation(REQ-F-062, scope=file)
 // Postgres side of the connector framework: integration rows, mappings, schema cache, the step
-// journal (REQ-F-062) and the shared token-bucket rate limiter (SPEC-12). Every call is its own
+// journal and the shared token-bucket rate limiter (SPEC-12). Every call is its own
 // short transaction; no transaction stays open across CRM HTTP calls (except the token refresh,
 // which holds the integration row lock so that only one worker refreshes).
 import type { Db, Queryable, Tx } from "@leadfair/db";
@@ -148,7 +149,8 @@ export async function storeSchema(tx: Tx, integrationId: string, s: RemoteSchema
   );
 }
 
-// ---------------------------------------------------------------- step journal (REQ-F-062)
+// @relation(REQ-F-062, scope=range_start)
+// ---------------------------------------------------------------- step journal
 /**
  * One worker's view of the journal. `begin` claims the step with a lease: it refuses a step
  * another owner holds with a live lease and takes over an expired one; `commit` is refused only while
@@ -241,10 +243,11 @@ export class PgStepJournal implements StepJournal {
       ),
     );
   }
+  // @relation(REQ-F-062, scope=range_start)
   /**
    * the push of this owner ended; its begun steps may be taken over after a short grace (a write
    * whose request timed out on our side may still land at the CRM for a moment). They stay begun, so the
-   * next owner searches before it writes (REQ-F-062).
+   * next owner searches before it writes.
    */
   async release(graceMs = 5_000) {
     await this.db.command(this.ctx(), (tx) =>
@@ -254,7 +257,9 @@ export class PgStepJournal implements StepJournal {
       ),
     );
   }
+  // @relation(REQ-F-062, scope=range_end)
 }
+// @relation(REQ-F-062, scope=range_end)
 
 // ---------------------------------------------------------------- rate limiter (per tenant + integration)
 export class PgRateLimiter implements RateLimiter {

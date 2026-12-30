@@ -1,4 +1,5 @@
-// SPEC-23 unit tests: TST-026 / REQ-F-050 variant and conditional attachment chosen by answer and
+// @relation(TST-026, REQ-F-050, scope=file)
+// SPEC-23 unit variant and conditional attachment chosen by answer and
 // language; placeholder whitelist; MIME building is header-injection safe.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -51,12 +52,15 @@ const t = FollowUpTemplate.parse({
   ],
 });
 
-test("TST-026 REQ-F-050 answer 'product X' preselects variant X and attaches brochure X", () => {
+// @relation(TST-026, REQ-F-050, scope=range_start)
+test("answer 'product X' preselects variant X and attaches brochure X", () => {
   const s = selectVariant(t, q, { answers: { interest: ["X"] } });
   assert.deepEqual([s.variant.key, s.language, s.attachments], ["x_en", "en", [A]]);
 });
+// @relation(TST-026, REQ-F-050, scope=range_end)
 
-test("TST-026 REQ-F-050 language picks the variant set; a German visitor gets the German fallback and the German brochure", () => {
+// @relation(TST-026, REQ-F-050, scope=range_start)
+test("language picks the variant set; a German visitor gets the German fallback and the German brochure", () => {
   const s = selectVariant(t, q, {
     answers: { interest: ["X"] },
     consent: { marketingEmail: true, capturedAt: "x", noticeVersion: "v", language: "de" },
@@ -65,8 +69,10 @@ test("TST-026 REQ-F-050 language picks the variant set; a German visitor gets th
   assert.equal(leadLanguage({ locale: "de-AT" }, t), "de");
   assert.equal(leadLanguage({ locale: "fr-FR" }, t), "en", "unsupported language -> template default");
 });
+// @relation(TST-026, REQ-F-050, scope=range_end)
 
-test("TST-026 REQ-F-050 answers of hidden questions are ignored (SPEC-07 semantics); no match -> fallback, no attachment", () => {
+// @relation(TST-026, REQ-F-050, scope=range_start)
+test("answers of hidden questions are ignored (SPEC-07 semantics); no match -> fallback, no attachment", () => {
   assert.equal(selectVariant(t, q, { answers: { budget: true, detail: "B" } }).variant.key, "detail_b");
   assert.equal(
     selectVariant(t, q, { answers: { budget: false, detail: "B" } }).variant.key,
@@ -75,6 +81,7 @@ test("TST-026 REQ-F-050 answers of hidden questions are ignored (SPEC-07 semanti
   );
   assert.deepEqual(selectVariant(t, q, { answers: { interest: ["Y"] } }).attachments, []);
 });
+// @relation(TST-026, REQ-F-050, scope=range_end)
 
 test("SPEC-23 template rules: a default-language fallback is required; subjects cannot carry line breaks", () => {
   assert.equal(

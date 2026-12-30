@@ -1,8 +1,8 @@
-# US-122/AC1: the invite link opened on the phone signs in on the right event; no password, server or key.
+# @relation(US-122-AC1, scope=file)
+# The invite link opened on the phone signs in on the right event; no password, server or key.
 appId: app.leadfair.capture
-name: "US-122/AC1 invite link -> signed in on the event, no technical fields"
+name: "invite link -> signed in on the event, no technical fields"
 tags:
-  - US-122/AC1
   - e2e-device
 ---
 - launchApp:
@@ -23,7 +23,7 @@ tags:
 - assertVisible: "Demo Expo 2027 · .*"
 - tapOn:
     id: "signin-go"
-# the store-like screen never shows a server or key field on this path
+# The store-like screen never shows a server or key field on this path
 - assertNotVisible: "Server"
 - assertNotVisible: "lfk_…"
 - extendedWaitUntil:

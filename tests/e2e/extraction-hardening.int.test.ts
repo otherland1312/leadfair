@@ -64,7 +64,8 @@ const status = async (w: { tenantId: string }, id: string) =>
   ).rows[0];
 const settle = () => new Promise((r) => setTimeout(r, 1200));
 
-test("REQ-NF-067 TST-084 REQ-F-071 an injection-flagged backfill result is held, not pushed; a reviewer releases it", async () => {
+// @relation(REQ-NF-067, TST-084, REQ-F-071, scope=range_start)
+test("an injection-flagged backfill result is held, not pushed; a reviewer releases it", async () => {
   reset(() => modelCardJson({ ...good, suspicious: true }));
   const w = await h.workspace("Hold");
   const lead = h.lead(w.eventId, { source: "card", contact: {}, cardImage: PNG });
@@ -88,8 +89,10 @@ test("REQ-NF-067 TST-084 REQ-F-071 an injection-flagged backfill result is held,
   assert.equal(r.status, 200, r.text);
   await h.until(() => h.fakeCrm(w.tenantId).contacts.size === 1);
 });
+// @relation(REQ-NF-067, TST-084, REQ-F-071, scope=range_end)
 
-test("REQ-NF-067 TST-084 sync path: a lead linked to an injection-flagged /api/extract run is held on PUT", async () => {
+// @relation(REQ-NF-067, TST-084, scope=range_start)
+test("sync path: a lead linked to an injection-flagged /api/extract run is held on PUT", async () => {
   reset(() => modelCardJson({ ...good, suspicious: true }));
   const w = await h.workspace("HoldSync");
   const leadId = crypto.randomUUID();
@@ -101,6 +104,7 @@ test("REQ-NF-067 TST-084 sync path: a lead linked to an injection-flagged /api/e
   await settle();
   assert.equal(h.fakeCrm(w.tenantId).contacts.size, 0);
 });
+// @relation(REQ-NF-067, TST-084, scope=range_end)
 
 test("an unreadable card is extracted exactly once and ends in needs_review (no backfill loop)", async () => {
   reset(() => modelCardJson({ legible: false }));
@@ -120,7 +124,8 @@ test("an unreadable card is extracted exactly once and ends in needs_review (no 
   assert.equal(h.fakeCrm(w.tenantId).contacts.size, 0);
 });
 
-test("REQ-NF-004 TST-052 sync slow-path timeout: the lead is re-extracted authoritatively; user edits win", async () => {
+// @relation(REQ-NF-004, TST-052, scope=range_start)
+test("sync slow-path timeout: the lead is re-extracted authoritatively; user edits win", async () => {
   // Fast result lacks the company (escalates); the slow path hangs in the sync call, answers in the backfill.
   let sync = true;
   reset((req) => {
@@ -144,6 +149,7 @@ test("REQ-NF-004 TST-052 sync slow-path timeout: the lead is re-extracted author
   assert.equal(c.company, "Weser Antriebe GmbH", "authoritative value filled in");
   assert.equal(c.firstName, "Jonas-Peter", "user edit kept");
 });
+// @relation(REQ-NF-004, TST-052, scope=range_end)
 
 test("the backfill passes device OCR text and locale (national number resolved)", async () => {
   reset(() => modelCardJson({ ...good, phones: [{ value: "0511 7654321", type: "landline" }] }));
@@ -200,7 +206,8 @@ test("/api/extract is rate-limited per principal; image-only backfills are cappe
   }
 });
 
-test("REQ-NF-031 the per-tenant budget guard stops model calls at the monthly limit", async () => {
+// @relation(REQ-NF-031, scope=range_start)
+test("the per-tenant budget guard stops model calls at the monthly limit", async () => {
   const w = await h.workspace("Budget");
   await h.db.command({ tenantId: w.tenantId, actor: { type: "system", id: "test" } }, (tx) =>
     tx.q("update tenant set llm_budget_usd_month = 0.01 where id = $1", [w.tenantId]),
@@ -215,6 +222,7 @@ test("REQ-NF-031 the per-tenant budget guard stops model calls at the monthly li
   );
   await assert.rejects(guard.check(w.tenantId), (e: unknown) => e instanceof LLMError && e.kind === "budget");
 });
+// @relation(REQ-NF-031, scope=range_end)
 
 test("body and image limits: oversized bodies 413, mislabelled images 400", async () => {
   const w = await h.workspace("Limits");

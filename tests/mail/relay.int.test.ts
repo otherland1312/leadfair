@@ -17,8 +17,9 @@ const skip =
     ? false
     : "MAILPIT_TLS_URL / SMTP_TLS_CA_FILE not set (TLS mail catcher, see header)";
 
+// @relation(US-119, scope=range_start)
 test(
-  "US-119 the relay adapter delivers over STARTTLS with AUTH and a DKIM signature of the tenant domain",
+  "the relay adapter delivers over STARTTLS with AUTH and a DKIM signature of the tenant domain",
   { skip },
   async () => {
     const ca = readFileSync(process.env.SMTP_TLS_CA_FILE!, "utf8");
@@ -81,3 +82,4 @@ test(
     );
   },
 );
+// @relation(US-119, scope=range_end)

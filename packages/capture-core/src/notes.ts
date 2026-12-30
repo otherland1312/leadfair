@@ -1,4 +1,5 @@
-// Note log on the device (US-210a; sync contract §4 `entity: "note_entry"`).
+// @relation(US-210a, scope=file)
+// Note log on the device (sync contract §4 `entity: "note_entry"`).
 // Every write is a local transaction on `note_entries` that stamps the changed paths with the device
 // HLC (`edit_meta`, as LeadRepo does for leads); the uploader turns the queued CRUD entries into
 // note_entry mutations, in the same queue and order as the lead writes. The author is never sent: the
@@ -13,7 +14,8 @@ import type { NoteRow } from "./schema.ts";
 
 export class NoteNotFound extends Error {}
 
-/** US-246: the `mentions` column (JSON array of user ids; synced rows and local writes alike). */
+// @relation(US-246, scope=range_start)
+/** The `mentions` column (JSON array of user ids; synced rows and local writes alike). */
 export function parseMentions(v: string | null | undefined): string[] {
   try {
     const a = JSON.parse(v ?? "[]") as unknown;
@@ -22,6 +24,7 @@ export function parseMentions(v: string | null | undefined): string[] {
     return [];
   }
 }
+// @relation(US-246, scope=range_end)
 export class NoteInvalid extends Error {}
 
 const clean = (body: string) => {
@@ -48,9 +51,10 @@ export class NoteRepo {
     return dev.persistClock(tx).then(() => meta);
   }
 
+  // @relation(US-210a, scope=range_start)
   /**
    * Append an entry to a conversation: an own lead (`leads`) or a colleague's one from the team view
-   * (`team_conversations`, US-210a). Returns the entry id.
+   * (`team_conversations`). Returns the entry id.
    */
   async add(leadId: string, body: string, mentions: readonly string[] = []): Promise<string> {
     const text = clean(body);
@@ -71,8 +75,10 @@ export class NoteRepo {
             )
             .catch(() => null);
       const conv = own ?? team;
-      // US-246: the mentioned colleagues (user ids) travel as the LWW path `mentions`
+      // @relation(US-246, scope=range_start)
+      // The mentioned colleagues (user ids) travel as the LWW path `mentions`
       const meta = await this.stamp(tx, ["leadId", "createdAt", "body", ...(ids.length ? ["mentions"] : [])]);
+      // @relation(US-246, scope=range_end)
       const createdAt = new Date(dev.hlc.physical()).toISOString();
       await tx.execute(
         "INSERT INTO note_entries (id, tenant_id, lead_id, event_id, author_label, body, created_at, hlc, updated_at, edit_meta, mentions) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -93,6 +99,7 @@ export class NoteRepo {
     });
     return id;
   }
+  // @relation(US-210a, scope=range_end)
 
   /** The author edits the text (the server refuses edits of other people's entries: canEditNote). */
   async edit(id: string, body: string, mentions?: readonly string[]): Promise<void> {

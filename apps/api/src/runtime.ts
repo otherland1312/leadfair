@@ -187,7 +187,8 @@ export function makeExtractor(db: Db): { extractor: Extractor; mode: string } {
   throw new Error(`LLM_MODE must be mock|live|record|replay, got ${mode}`);
 }
 
-/** US-248: promises in a call note, proposed as tasks (mock mode: rule-based; else the EU LLM route). */
+// @relation(US-248, scope=range_start)
+/** Promises in a call note, proposed as tasks (mock mode: rule-based; else the EU LLM route). */
 export function makePromiseProposer(db: Db): PromiseProposer {
   const mode = process.env.LLM_MODE ?? (process.env.ANTHROPIC_API_KEY ? "live" : "mock");
   if (mode === "mock") return new RulePromiseProposer();
@@ -199,6 +200,7 @@ export function makePromiseProposer(db: Db): PromiseProposer {
     new RecordReplayClient({ inner: null, mode: "replay", dir, onCall: llmCallRecorder(db) }),
   );
 }
+// @relation(US-248, scope=range_end)
 
 export function makeAuth(): { providers: AuthProvider[]; dev?: DevAuthProvider; memberIssuer: string } {
   const mode = process.env.AUTH_MODE ?? "oidc";

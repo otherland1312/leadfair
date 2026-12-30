@@ -1,4 +1,5 @@
-// Namespace "photos" (US-125, member profile photos). Key prefix: photo. Add keys here and in photos.de.ts only.
+// @relation(US-125, scope=range_start)
+// Namespace "photos" (member profile photos). Key prefix: photo. Add keys here and in photos.de.ts only.
 export const photosEn = {
   "photo.section": "Profile photo",
   "photo.sub":
@@ -22,3 +23,4 @@ export const photosEn = {
   "photo.a11y.current": "Your profile photo",
   "photo.a11y.none": "No profile photo, your initials show",
 } as const;
+// @relation(US-125, scope=range_end)

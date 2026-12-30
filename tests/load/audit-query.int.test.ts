@@ -1,6 +1,7 @@
-// TST-076 (REQ-NF-050): audit log query p95 <= 2 s over 1 M entries, through the API.
+// @relation(TST-076, REQ-NF-050, scope=file)
+// Audit log query p95 <= 2 s over 1 M entries, through the API.
 // Rows are bulk-generated for one dedicated tenant (their hashes are not a valid chain; the chain
-// itself is covered by TST-075). AUDIT_LOAD_ROWS lowers the volume for quick local runs.
+// itself has a test case of its own). AUDIT_LOAD_ROWS lowers the volume for quick local runs.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { harness, type Harness } from "../helpers/harness.ts";
@@ -26,7 +27,8 @@ before(async () => {
 });
 after(() => h.stop());
 
-test(`TST-076 REQ-NF-050 audit query p95 <= 2 s over ${ROWS.toLocaleString("en")} entries`, async () => {
+// @relation(TST-076, REQ-NF-050, scope=range_start)
+test(`audit query p95 <= 2 s over ${ROWS.toLocaleString("en")} entries`, async () => {
   const ms: number[] = [];
   for (let i = 0; i < 40; i++) {
     const path = i % 2 ? `/api/audit?entity=lead&entityId=lead-${(i * 997) % 50000}&limit=200` : "/api/audit?limit=200";
@@ -41,3 +43,4 @@ test(`TST-076 REQ-NF-050 audit query p95 <= 2 s over ${ROWS.toLocaleString("en")
   console.log(`audit query over ${ROWS} rows: p50 ${ms[19]!.toFixed(1)} ms, p95 ${p95.toFixed(1)} ms`);
   assert.ok(p95 <= 2000, `p95 ${p95} ms`);
 });
+// @relation(TST-076, REQ-NF-050, scope=range_end)

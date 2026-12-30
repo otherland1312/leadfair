@@ -1,5 +1,6 @@
+// @relation(US-119, scope=file)
 // RFC 5322 message builder + DKIM signing (RFC 6376, rsa-sha256, relaxed/relaxed) for tenant sending
-// domains (US-119). The platform holds one DKIM key per tenant domain, so a mail from
+// domains. The platform holds one DKIM key per tenant domain, so a mail from
 // messe@kessler.example carries d=kessler.example and passes DMARC alignment with any relay (SES SMTP, an EU ESP).
 import { createHash, createSign, randomUUID } from "node:crypto";
 

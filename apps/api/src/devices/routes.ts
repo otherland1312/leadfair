@@ -1,4 +1,5 @@
-// Devices (US-411, US-122/AC3). The routes in sync/routes.ts stay (GET /api/devices, POST /api/devices/:id/wipe);
+// @relation(US-411, US-122-AC3, scope=file)
+// Devices. The routes in sync/routes.ts stay (GET /api/devices, POST /api/devices/:id/wipe);
 // these add what the console's device list and the lost-phone notice need:
 //   POST /api/devices/:id/status     the phone reports its unsent count + app version (own device only)
 //   GET  /api/devices/overview       device, person, last seen, app version, unsent; sorted by unsent desc (owner/admin)

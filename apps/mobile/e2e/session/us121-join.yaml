@@ -1,8 +1,8 @@
-# US-121/AC2: the join QR names the event before Join; the joiner waits for approval (own leads only).
+# @relation(US-121-AC2, scope=file)
+# The join QR names the event before Join; the joiner waits for approval (own leads only).
 appId: app.leadfair.capture
-name: "US-121/AC2 join QR: event named, pending approval"
+name: "join QR: event named, pending approval"
 tags:
-  - US-121/AC2
   - e2e-device
 ---
 - launchApp:

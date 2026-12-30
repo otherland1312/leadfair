@@ -1,4 +1,5 @@
-// CRM outage model (US-337, REQ-F-064, REQ-NF-015). One incident instead of hundreds of red rows:
+// @relation(US-337, REQ-F-064, REQ-NF-015, scope=file)
+// CRM outage model. One incident instead of hundreds of red rows:
 //   - a 5xx, a network error / timeout or a 401 (token revoked, refresh refused) is an outage signal,
 //     never a lead error: the lead is retried quietly while the streak is younger than the threshold
 //     (2 min), then paused (lead_sync.status = 'paused' -> the booth shows "Saved. CRM is paused; we
@@ -18,8 +19,10 @@ export const JOB_CRM_PROBE = "crm.incident_probe";
 export const JOB_CRM_PUSH_NAME = "crm.push";
 
 export interface IncidentConfig {
-  /** an outage streak this long opens the incident (US-337: 2 min) */
+  // @relation(US-337, scope=range_start)
+  /** an outage streak this long opens the incident (2 min) */
   thresholdMs: number;
+  // @relation(US-337, scope=range_end)
   /** probe interval while an incident is open */
   probeMs: number;
   /** quiet retry interval of a lead before the incident opens */
@@ -233,7 +236,8 @@ export async function drain(tx: Tx, jobs: JobRunner, incidentId: string) {
   return rows.length;
 }
 
-/** US-337 AC2: one reconnect mail per incident to the workspace's CRM admins (owner, admin) */
+// @relation(US-337-AC2, scope=range_start)
+/** One reconnect mail per incident to the workspace's CRM admins (owner, admin) */
 export async function reconnectMail(d: OutageDeps, tenantId: string, incidentId: string) {
   if (!d.mail) return 0;
   const claim = await d.db.command(sys(tenantId, "crm-incident"), async (tx) => {
@@ -279,3 +283,4 @@ export async function reconnectMail(d: OutageDeps, tenantId: string, incidentId:
   }
   return claim.to.length;
 }
+// @relation(US-337-AC2, scope=range_end)

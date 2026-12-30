@@ -1,4 +1,5 @@
-// Member avatar model (US-125), shared by the phone's and the console's <MemberAvatar>: a member's photo when
+// @relation(US-125, scope=file)
+// Member avatar model, shared by the phone's and the console's <MemberAvatar>: a member's photo when
 // one is set and loadable, else their initials. Sizes are token steps (space scale): sm 32 (team strip, pickers,
 // note runs), md 40 (lists, console sidebar), lg 64 (profile). Pure: no React, no platform.
 import { initials } from "./notes.ts";

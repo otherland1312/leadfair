@@ -1,4 +1,5 @@
-// Branding (US-124): the workspace logo (light + optional dark variant), an optional accent colour with its
+// @relation(US-124, scope=file)
+// Branding: the workspace logo (light + optional dark variant), an optional accent colour with its
 // per-theme contrast verdict, a per-event override logo, and a preview of the logo in the phone header, on the visitor
 // screen, in the console and in a mail. SVG files are drawn here once to measure their visible content (the trim box)
 // and to make the PNG raster the phone and mail clients need; the server sanitises and checks everything again.

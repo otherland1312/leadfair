@@ -1,15 +1,11 @@
+# @relation(US-230-AC1, US-230-AC4, US-233-AC1, REQ-F-100, REQ-F-101, scope=file)
 # D18/D22 default path: staff reads the published question in the visitor's language and records the
 # spoken answer with one tap; the notice QR is one tap away; Complete never needs a signature. The server
 # record (host script) carries method spoken, the DE text version id the phone showed, language de, the
 # recorder, and a pending double opt-in (the DOI mail itself: tests/mail/doi.int.test.ts).
 appId: app.leadfair.capture
-name: "US-230/AC1 US-230/AC4 US-233/AC1 spoken consent with one tap, published wording, notice QR; Complete without a signature"
+name: "spoken consent with one tap, published wording, notice QR; Complete without a signature"
 tags:
-  - US-230/AC1
-  - US-230/AC4
-  - US-233/AC1
-  - REQ-F-100
-  - REQ-F-101
   - e2e-device
 env:
   LAST_NAME: "Spoken${STAMP}"
@@ -19,7 +15,7 @@ env:
 # The consent step has no score card any more (staff may turn the phone)
 - assertNotVisible:
     id: "lead-score"
-# US-230/AC1: the published wording in the visitor's language, Yes / No, Show the visitor
+# The published wording in the visitor's language, Yes / No, Show the visitor
 - tapOn:
     id: "consent-lang-de"
 # staff read a short question (built-in until the DPO publishes one), the agreed text below it
@@ -44,7 +40,7 @@ env:
     text: ${TEXT_EN}
 - tapOn:
     id: "consent-lang-de"
-# US-230/AC1 one tap records the answer
+# One tap records the answer
 - tapOn:
     id: "consent-yes"
 - assertVisible:
@@ -53,7 +49,7 @@ env:
 - assertVisible:
     id: "consent-yes"
     checked: true
-# US-233/AC1: the notice QR with one tap, linking the privacy page of the published notice
+# The notice QR with one tap, linking the privacy page of the published notice
 - tapOn:
     id: "consent-notice"
 - assertVisible:
@@ -92,10 +88,10 @@ env:
 - assertVisible:
     id: "consent-note"
     text: "The visitor gets an e-mail to confirm."
-# US-230/AC4: Complete without any signature
+# Complete without any signature
 - tapOn:
     id: "lead-complete"
-# the toast lives 1.2 s before the form closes (slow emulator: not gating; the server record below is)
+# The toast lives 1.2 s before the form closes (slow emulator: not gating; the server record below is)
 - extendedWaitUntil:
     visible: "Lead complete.*"
     timeout: 3000

@@ -1,4 +1,5 @@
-// Column mapping of an organiser export (US-316/AC3): which column holds the badge ID, the name, the
+// @relation(US-316-AC3, scope=file)
+// Column mapping of an organiser export: which column holds the badge ID, the name, the
 // company, … Guessed from the header names (DE/EN, the wording of LeadSuccess / Scan2Lead / DMAG-type
 // exports) and remembered per organiser once the CRM admin confirms it.
 import { sanitizeFields } from "@leadfair/badge";

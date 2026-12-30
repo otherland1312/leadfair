@@ -1,8 +1,8 @@
-# US-201/AC5: 40 different codes fed at 3/s -> >= 20 stored per minute and none dropped (all 40 stored).
+# @relation(US-201-AC5, scope=file)
+# 40 different codes fed at 3/s -> >= 20 stored per minute and none dropped (all 40 stored).
 appId: app.leadfair.capture
-name: "US-201/AC5 40 codes at 3/s: none dropped"
+name: "40 codes at 3/s: none dropped"
 tags:
-  - US-201/AC5
   - e2e-device
 ---
 - runFlow: _camera.yaml

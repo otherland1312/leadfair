@@ -1,11 +1,13 @@
-// US-346/AC3: in the event settings the event manager lists the materials a follow-up mail without
+// @relation(US-346-AC3, scope=file)
+// In the event settings the event manager lists the materials a follow-up mail without
 // double opt-in may name ("Preisliste", "Datenblatt DR-40"); a name with an amount, % or offer word is refused with the
 // reason. The draft then names a requested listed material; the same material with "10 % Rabatt" stays struck.
 import { expect, test } from "@playwright/test";
 import { axe, call, lead, putLead, shot, signIn, watchConsole, workspace } from "./helpers.ts";
 import { owner } from "./mail-helpers.ts";
 
-test("US-346/AC3 the event manager lists follow-up materials; refused names say why; the draft names a requested listed material, never its discount", async ({
+// @relation(US-346-AC3, scope=range_start)
+test("the event manager lists follow-up materials; refused names say why; the draft names a requested listed material, never its discount", async ({
   page,
   request,
 }) => {
@@ -66,3 +68,4 @@ test("US-346/AC3 the event manager lists follow-up materials; refused names say 
   await shot(page, "d38-02-draft-material");
   expect(problems).toEqual([]);
 });
+// @relation(US-346-AC3, scope=range_end)

@@ -1,7 +1,8 @@
-// HubSpot connector (REQ-F-002), CRM v3/v4 API. Auth: OAuth app (authorization code + refresh)
+// @relation(REQ-F-002, REQ-F-062, scope=file)
+// HubSpot connector, CRM v3/v4 API. Auth: OAuth app (authorization code + refresh)
 // or a private-app token. Objects: contacts + companies (association), notes as the activity.
 // OAuth scopes: see HUBSPOT_SCOPES. Private apps need the same scopes.
-// Idempotency (REQ-F-062): a unique custom property `leadfair_id` (created by ensureSchema when
+// Idempotency: a unique custom property `leadfair_id` (created by ensureSchema when
 // the schema-write scope is granted) plus HubSpot's unique e-mail. Consistent reads by idProperty
 // are used before the (eventually consistent) search index.
 // Files: templates (default mappings, scopes, limits), format (request and response helpers),

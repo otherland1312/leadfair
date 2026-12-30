@@ -1,4 +1,5 @@
-// Erasure integration test, TST-047 / REQ-F-102, SPEC-24.
+// @relation(TST-047, REQ-F-102, scope=file)
+// Erasure integration test, SPEC-24.
 //   1. Inventory: every table in schemas public and sync is classified in the PII plan (fails on a new
 //      table; sync tables are schema-qualified).
 //   2. One data subject is written into every personal-data table through the real paths (web
@@ -39,7 +40,8 @@ const tables = async () =>
     )
   ).rows.map((r) => r.t as string);
 
-describe("TST-047 REQ-F-102 personal-data inventory", () => {
+// @relation(TST-047, REQ-F-102, scope=range_start)
+describe("personal-data inventory", () => {
   test("every table in schemas public and sync is classified in the PII plan, and the plan names no missing table", async () => {
     const all = await tables();
     const missing = all.filter((t) => !PII_PLAN[t] && !(PII_EXEMPT as readonly string[]).includes(t));
@@ -52,6 +54,7 @@ describe("TST-047 REQ-F-102 personal-data inventory", () => {
     assert.deepEqual(stale, [], `PII plan lists tables that do not exist: ${stale.join(", ")}`);
   });
 });
+// @relation(TST-047, REQ-F-102, scope=range_end)
 
 const IDENTITY_TABLES = ["auth_session", "sign_in_link", "user_mfa"];
 
@@ -93,7 +96,8 @@ async function scan(tenantId: string, markers: string[]) {
   return [...new Set(hits)];
 }
 
-describe("TST-047 REQ-F-102 erasure removes the subject from every table; CRM erasure per connector", () => {
+// @relation(TST-047, REQ-F-102, US-248, US-346, scope=range_start)
+describe("erasure removes the subject from every table; CRM erasure per connector", () => {
   let ws: Ws;
   const tag = randomUUID().slice(0, 6);
   const subject = {
@@ -225,7 +229,7 @@ describe("TST-047 REQ-F-102 erasure removes the subject from every table; CRM er
         ((await h.call("GET", `/api/leads/${web.id}/follow-up`, { token: ws.ownerToken })).json as any[])[0]?.status ===
         "sent",
     );
-    // (e2) US-248: a task the owner confirmed from a call note about the subject
+    // (e2): a task the owner confirmed from a call note about the subject
     assert.equal(
       (
         await h.call("POST", `/api/leads/${web.id}/tasks`, {
@@ -235,7 +239,7 @@ describe("TST-047 REQ-F-102 erasure removes the subject from every table; CRM er
       ).status,
       201,
     );
-    // (e3) US-346: an AI follow-up draft about the subject
+    // (e3): an AI follow-up draft about the subject
     assert.equal((await h.call("POST", `/api/leads/${web.id}/drafts`, { token: ws.ownerToken, body: {} })).status, 201);
     // (f) a /v1 export file that holds the subject's leads (api_export)
     const exp = await h.call("POST", "/v1/exports", {
@@ -552,11 +556,14 @@ describe("TST-047 REQ-F-102 erasure removes the subject from every table; CRM er
     assert.ok(["pending", "done"].includes(rows.find((x) => x.object === "notes").status));
   });
 });
+// @relation(TST-047, REQ-F-102, US-248, US-346, scope=range_end)
 
-// US-125/AC4: a member's profile photo is staff data (out of a visitor DSAR) and goes with the member: after the
+// @relation(US-125-AC4, scope=range_start)
+// A member's profile photo is staff data (out of a visitor DSAR) and goes with the member: after the
 // member is removed, no table holds any of the photo's bytes or its signed URL (the audit keeps the sha only).
-describe("US-125/AC4 staff data: a removed member's photo is gone from every table", () => {
-  test("US-125/AC4 member removal erases the profile photo everywhere (full-table scan of the stored bytes)", async () => {
+describe("staff data: a removed member's photo is gone from every table", () => {
+  // @relation(US-125-AC4, scope=range_start)
+  test("member removal erases the profile photo everywhere (full-table scan of the stored bytes)", async () => {
     const ws = await h.workspace("ErasePhoto");
     const email = `photo-${randomUUID().slice(0, 6)}@staff.test`;
     const m = await h.call("POST", "/api/members", {
@@ -590,4 +597,6 @@ describe("US-125/AC4 staff data: a removed member's photo is gone from every tab
     assert.equal((await h.call("DELETE", `/api/members/${m.json.userId}`, { token: ws.ownerToken })).status, 200);
     assert.deepEqual(await scan(ws.tenantId, markers), [], "after: no copy of the photo in any table");
   });
+  // @relation(US-125-AC4, scope=range_end)
 });
+// @relation(US-125-AC4, scope=range_end)

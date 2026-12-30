@@ -1,5 +1,6 @@
+// @relation(TST-042, REQ-F-090, REQ-F-091, scope=file)
 // SPEC-22 unit tests: webhook signature scheme, form encoding, routing metadata, key mode guard,
-// catalogue validation (TST-042 / REQ-F-090: no add-on SKU), pass validity (REQ-F-091), usage
+// catalogue validation (no add-on SKU), pass validity, usage
 // rollups (property: rollup sums equal the ledger), concurrent-device peaks.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -77,7 +78,8 @@ test("SPEC-22 live keys are refused outside production; malformed keys refused",
   assert.equal(new StripeClient({ secretKey: "sk_test_abc" }).testMode, true);
 });
 
-test("TST-042 REQ-F-090 catalogue: every plan includes every feature; no add-on SKU exists; invalid catalogues are refused", () => {
+// @relation(TST-042, REQ-F-090, scope=range_start)
+test("catalogue: every plan includes every feature; no add-on SKU exists; invalid catalogues are refused", () => {
   const c = Catalogue.parse(DEFAULT_CATALOGUE);
   for (const [key, p] of Object.entries(c.plans)) {
     const fields = Object.keys(p).sort();
@@ -116,8 +118,10 @@ test("TST-042 REQ-F-090 catalogue: every plan includes every feature; no add-on 
   assert.equal(priceOf(custom.plans.only!), 12_300, "prices are configuration");
   assert.equal(priceOf(DEFAULT_CATALOGUE.plans.seats!, 7), 7 * 2_900);
 });
+// @relation(TST-042, REQ-F-090, scope=range_end)
 
-test("TST-043 REQ-F-091 the pass expires at the end of the event's last day + grace days (UTC)", () => {
+// @relation(TST-043, REQ-F-091, scope=range_start)
+test("the pass expires at the end of the event's last day + grace days (UTC)", () => {
   assert.equal(passValidUntil("2027-04-16", 14), "2027-04-30T23:59:59.999Z");
   assert.equal(passValidUntil("2027-12-31", 1), "2028-01-01T23:59:59.999Z");
   assert.equal(passValidUntil("2027-02-28", 0), "2027-02-28T23:59:59.999Z");
@@ -127,6 +131,7 @@ test("TST-043 REQ-F-091 the pass expires at the end of the event's last day + gr
   assert.equal(usable({ status: "pending", validUntil: null }, now), false);
   assert.equal(usable({ status: "disputed", validUntil: null }, now), false, "a disputed licence is not usable");
 });
+// @relation(TST-043, REQ-F-091, scope=range_end)
 
 test("the pass ends at the end of the last day in the event's time zone (DST-aware)", () => {
   assert.equal(passValidUntil("2027-04-16", 14, "Europe/Berlin"), "2027-04-30T21:59:59.999Z", "CEST, UTC+2");

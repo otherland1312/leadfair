@@ -1,7 +1,8 @@
+// @relation(REQ-F-061, TST-030, REQ-NF-066, scope=file)
 // Entity resolution (SPEC-11, ADR-011): normalisers, phonetic codes, score properties, bands, and
-// an eval on a SYNTHETIC labelled pair set (REQ-F-061, TST-030). The synthetic set checks the
+// an eval on a SYNTHETIC labelled pair set. The synthetic set checks the
 // pipeline and guards regressions; it does not replace the real labelled set (>= 1,000 pairs with
-// provenance, REQ-NF-066), which is still open.
+// provenance), which is still open.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as er from "./er.ts";
@@ -53,7 +54,8 @@ test("Kölner Phonetik and Metaphone codes", () => {
 });
 
 const P = (o: PersonKeys) => o;
-test("REQ-F-061 bands: e-mail is an anchor; name + company exact is an anchor; name alone is review", () => {
+// @relation(REQ-F-061, scope=range_start)
+test("bands: e-mail is an anchor; name + company exact is an anchor; name alone is review", () => {
   const a = P({ firstName: "Erika", lastName: "Mustermann", company: "Acme GmbH", email: "erika@acme.example" });
   assert.equal(band(scorePerson(a, P({ email: "ERIKA@acme.example" }))), "auto");
   assert.equal(band(scorePerson(a, P({ firstName: "Erika", lastName: "Mustermann", company: "ACME" }))), "auto");
@@ -100,6 +102,7 @@ test("REQ-F-061 bands: e-mail is an anchor; name + company exact is an anchor; n
     "phone anchor across phone/mobile",
   );
 });
+// @relation(REQ-F-061, scope=range_end)
 
 test("explained scores: every non-missing field has a contribution", () => {
   const s = scorePerson(
@@ -158,10 +161,12 @@ test("blocking keys catch typos and spelling variants of the same person", () =>
   );
 });
 
-// ---------------------------------------------------------------- synthetic eval (TST-030)
+// @relation(TST-030, scope=range_start)
+// ---------------------------------------------------------------- synthetic eval
 function prng(seed: number) {
   return () => ((seed = (seed * 1664525 + 1013904223) >>> 0), seed / 2 ** 32);
 }
+// @relation(TST-030, scope=range_end)
 const pick = <T>(r: () => number, a: readonly T[]) => a[Math.floor(r() * a.length)]!;
 const FIRST = [
   "Anna",
@@ -284,7 +289,8 @@ function hardNegative(p: PersonKeys, r: () => number): PersonKeys {
   return other;
 }
 
-test("TST-030 REQ-F-061 synthetic labelled pairs: precision and recall, reasons on every match", (t) => {
+// @relation(TST-030, REQ-F-061, scope=range_start)
+test("synthetic labelled pairs: precision and recall, reasons on every match", (t) => {
   const r = prng(20261127);
   const pairs: { a: PersonKeys; b: PersonKeys; same: boolean }[] = [];
   for (let i = 0; i < 1200; i++) {
@@ -310,7 +316,7 @@ test("TST-030 REQ-F-061 synthetic labelled pairs: precision and recall, reasons 
       );
     }
   }
-  // REQ-F-061 P/R are measured on the automatic action (auto-link); the review band is "suggest".
+  // P/R are measured on the automatic action (auto-link); the review band is "suggest".
   const pAuto = tpAuto / (tpAuto + fpAuto);
   const rAuto = tpAuto / pos;
   const pSuggest = tpMatch / (tpMatch + fpMatch);
@@ -326,11 +332,12 @@ test("TST-030 REQ-F-061 synthetic labelled pairs: precision and recall, reasons 
     }),
   );
   assert.ok(pairs.length >= 1000);
-  assert.ok(pAuto >= 0.98, `auto-link precision ${pAuto} (REQ-F-061 >= 0.95, SPEC-11 target >= 0.98)`);
-  assert.ok(rAuto >= 0.9, `auto-link recall ${rAuto} (REQ-F-061 >= 0.90)`);
+  assert.ok(pAuto >= 0.98, `auto-link precision ${pAuto} (>= 0.95, SPEC-11 target >= 0.98)`);
+  assert.ok(rAuto >= 0.9, `auto-link recall ${rAuto} (>= 0.90)`);
   assert.ok(rSuggest >= 0.97, `link-or-suggest recall ${rSuggest}: true duplicates rarely go unnoticed`);
   assert.ok(pSuggest >= 0.85, `link-or-suggest precision ${pSuggest}: the review queue is not flooded`);
 });
+// @relation(TST-030, REQ-F-061, scope=range_end)
 
 test("CRM value helpers: website host, company search token, timestamps", () => {
   assert.equal(er.websiteHost("https://www.Example.COM/path?x"), "example.com");

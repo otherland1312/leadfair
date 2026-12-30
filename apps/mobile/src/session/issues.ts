@@ -1,8 +1,9 @@
+// @relation(US-242, scope=file)
 // Who parked a change, and what the booth is told. `sync_issues` holds two kinds of rows:
 // - the server's judgement: a permanent rejection of a mutation (code = the server's code, `http_4xx` for a whole
 //   request, `dropped:*` for one refused patch). Only these read "Server refused this change: …" and count as refused.
 // - the phone's own parking, never seen by the server: `held` (the person's session ended with a 401; reason = that
-//   person's label, US-242), and `network` (reserved: the uploader defers on network errors and parks nothing
+//   person's label), and `network` (reserved: the uploader defers on network errors and parks nothing
 //   today). Older app versions parked a signed-out person's 401 as `http_403` with a reason of their own making.
 //   These say the real reason, count as "on this phone", and go out again by themselves: `held` after that person
 //   signs in again (releaseHeld), `network` on the next session check with a connection.
@@ -75,7 +76,8 @@ export function syncSetsOf(
   };
 }
 
-/** lead id -> why the phone itself holds it back (for the verdict, US-331/AC3). */
+// @relation(US-331-AC3, scope=range_start)
+/** lead id -> why the phone itself holds it back (for the verdict). */
 export function parkedCauses(issues: readonly IssueRow[]): Map<string, "signin" | "network"> {
   const out = new Map<string, "signin" | "network">();
   const refused = new Set(issues.filter((i) => issueOrigin(i.code, i.reason) === "server").map((i) => i.lead_id));
@@ -85,3 +87,4 @@ export function parkedCauses(issues: readonly IssueRow[]): Map<string, "signin" 
   }
   return out;
 }
+// @relation(US-331-AC3, scope=range_end)

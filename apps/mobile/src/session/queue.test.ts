@@ -1,4 +1,5 @@
-// Unit: the per-person upload queue (US-242/AC2) and the sign-in deadlines (US-122/AC2).
+// @relation(US-242-AC2, US-122-AC2, scope=file)
+// Unit: the per-person upload queue and the sign-in deadlines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
@@ -46,7 +47,8 @@ function recorder() {
   return { seen, api };
 }
 
-test("US-242/AC2 unit: a signed-out person's part of the queue uploads with their token and device id, the rest with the next person's", async () => {
+// @relation(US-242-AC2, scope=range_start)
+test("unit: a signed-out person's part of the queue uploads with their token and device id, the rest with the next person's", async () => {
   const db = new SqliteLocalDb();
   const devA = await openDevice(db, { clock, random });
   const a = new LeadRepo(devA);
@@ -105,6 +107,7 @@ test("US-242/AC2 unit: a signed-out person's part of the queue uploads with thei
   assert.equal(await pendingLeads(db), 0);
   db.close();
 });
+// @relation(US-242-AC2, scope=range_end)
 
 test("boundedDb: a batch never crosses the segment end, so complete() keeps the next person's entries", async () => {
   const db = new SqliteLocalDb();
@@ -124,7 +127,8 @@ test("boundedDb: a batch never crosses the segment end, so complete() keeps the 
   db.close();
 });
 
-test("US-242/AC2 a kept session that ended (401) holds that person's entries as theirs (not 'refused'); they upload as that person after they sign in again", async () => {
+// @relation(US-242-AC2, scope=range_start)
+test("a kept session that ended (401) holds that person's entries as theirs (not 'refused'); they upload as that person after they sign in again", async () => {
   const db = new SqliteLocalDb();
   const dev = await openDevice(db, { clock, random });
   const id = await new LeadRepo(dev).create({
@@ -175,8 +179,10 @@ test("US-242/AC2 a kept session that ended (401) holds that person's entries as 
   );
   db.close();
 });
+// @relation(US-242-AC2, scope=range_end)
 
-test("US-242 a kept segment whose token the keystore lost is held for its author, not refused", async () => {
+// @relation(US-242, scope=range_start)
+test("a kept segment whose token the keystore lost is held for its author, not refused", async () => {
   const db = new SqliteLocalDb();
   const dev = await openDevice(db, { clock, random });
   await new LeadRepo(dev).create({ eventId: "e", source: "manual", capturedBy: "a", contact: { lastName: "Lost" } });
@@ -201,8 +207,10 @@ test("US-242 a kept segment whose token the keystore lost is held for its author
   );
   db.close();
 });
+// @relation(US-242, scope=range_end)
 
-test("US-122/AC2 unit: a call that does not answer fails within its deadline as Unreachable; a sign-out cuts a backoff sleep short", async () => {
+// @relation(US-122-AC2, scope=range_start)
+test("unit: a call that does not answer fails within its deadline as Unreachable; a sign-out cuts a backoff sleep short", async () => {
   const hang = sessionApi("http://x", null, {
     timeoutMs: 50,
     fetch: (_u, i) => new Promise((_, rej) => i.signal?.addEventListener("abort", () => rej(new Error("aborted")))),
@@ -234,8 +242,10 @@ test("US-122/AC2 unit: a call that does not answer fails within its deadline as 
     (e) => e instanceof HttpError && (e as HttpError & { body: { inviter: string } }).body.inviter === "Anna",
   );
 });
+// @relation(US-122-AC2, scope=range_end)
 
-test("US-242 a person whose session ended keeps their queue: held as theirs, never sent as the next person; back in the queue when they sign in again", async () => {
+// @relation(US-242, scope=range_start)
+test("a person whose session ended keeps their queue: held as theirs, never sent as the next person; back in the queue when they sign in again", async () => {
   const db = new SqliteLocalDb();
   const devA = await openDevice(db, { clock, random });
   const a = new LeadRepo(devA);
@@ -271,8 +281,10 @@ test("US-242 a person whose session ended keeps their queue: held as theirs, nev
   );
   db.close();
 });
+// @relation(US-242, scope=range_end)
 
-test("US-242 writes the old identity made after its sign-out (a delete, a late OCR update) are held for that person at the next sign-in, never sent with the new device", async () => {
+// @relation(US-242, scope=range_start)
+test("writes the old identity made after its sign-out (a delete, a late OCR update) are held for that person at the next sign-in, never sent with the new device", async () => {
   const db = new SqliteLocalDb();
   const devA = await openDevice(db, { clock, random });
   const a = new LeadRepo(devA);
@@ -310,3 +322,4 @@ test("US-242 writes the old identity made after its sign-out (a delete, a late O
   );
   db.close();
 });
+// @relation(US-242, scope=range_end)

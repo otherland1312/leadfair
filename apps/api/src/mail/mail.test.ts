@@ -1,5 +1,6 @@
+// @relation(US-119, US-235-AC1, US-233-AC2, scope=file)
 // unit tests: signed links (DOI, unsubscribe), DKIM canonicalization + signature, DNS record
-// verification rules (US-119), relay host allow-list, DOI mail texts (US-235 AC1, US-233 AC2).
+// verification rules, relay host allow-list, DOI mail texts.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash, createPublicKey, createVerify, generateKeyPairSync, randomBytes, randomUUID } from "node:crypto";
@@ -16,8 +17,10 @@ const key = "tenant-hash-key";
 const T = randomUUID();
 const C = randomUUID();
 
-describe("US-235 signed links", () => {
-  test("US-235/AC1 a DOI token verifies, carries its cycle, expires and refuses any change; short, no personal data", () => {
+// @relation(US-235, scope=range_start)
+describe("signed links", () => {
+  // @relation(US-235-AC1, scope=range_start)
+  test("a DOI token verifies, carries its cycle, expires and refuses any change; short, no personal data", () => {
     const exp = new Date(Date.now() + 86_400_000);
     const tok = doiToken(key, T, C, exp, 3);
     assert.equal(tok.length, 72, "short link");
@@ -45,7 +48,9 @@ describe("US-235 signed links", () => {
     );
     assert.ok(!/@/.test(tok));
   });
-  test("US-343/AC4 an unsubscribe token verifies per message", () => {
+  // @relation(US-235-AC1, scope=range_end)
+  // @relation(US-343-AC4, scope=range_start)
+  test("an unsubscribe token verifies per message", () => {
     const m = randomUUID();
     const tok = unsubscribeToken(key, T, m);
     assert.equal(tok.length, 64);
@@ -59,9 +64,12 @@ describe("US-235 signed links", () => {
     );
     assert.equal(esc(`<a href="x">'&`), "&lt;a href=&quot;x&quot;&gt;&#39;&amp;");
   });
+  // @relation(US-343-AC4, scope=range_end)
 });
+// @relation(US-235, scope=range_end)
 
-describe("US-119 DKIM and DNS records", () => {
+// @relation(US-119, scope=range_start)
+describe("DKIM and DNS records", () => {
   const { publicKey, privateKey } = generateKeyPairSync("rsa", {
     modulusLength: 2048,
     publicKeyEncoding: { type: "spki", format: "der" },
@@ -72,7 +80,8 @@ describe("US-119 DKIM and DNS records", () => {
     assert.equal(relaxedBody("a  b \r\nc\t\r\n\r\n\r\n"), "a b\r\nc\r\n");
     assert.equal(relaxedBody("\r\n\r\n"), "");
   });
-  test("US-119 the platform signs with the tenant domain key; the signature verifies with the published record", () => {
+  // @relation(US-119, scope=range_start)
+  test("the platform signs with the tenant domain key; the signature verifies with the published record", () => {
     const pub = (publicKey as Buffer).toString("base64");
     const raw = buildMime({
       from: { name: "Kessler", address: "messe@kessler.example" },
@@ -118,7 +127,9 @@ describe("US-119 DKIM and DNS records", () => {
     );
     assert.match(raw, new RegExp(`^X-SES-MESSAGE-TAGS: lc_tenant=${T}, lc_message=${C}, lc_kind=doi\\r$`, "m"));
   });
-  test("US-119 the private key is sealed per tenant and domain row", () => {
+  // @relation(US-119, scope=range_end)
+  // @relation(US-119, scope=range_start)
+  test("the private key is sealed per tenant and domain row", () => {
     const id = randomUUID();
     const sealed = sealPrivateKey(DKIM_KEY, T, id, privateKey as string);
     assert.ok(!sealed.toString("latin1").includes("PRIVATE KEY"));
@@ -126,7 +137,9 @@ describe("US-119 DKIM and DNS records", () => {
     assert.throws(() => openPrivateKey(DKIM_KEY, randomUUID(), id, sealed));
     assert.throws(() => openPrivateKey(DKIM_KEY, T, randomUUID(), sealed));
   });
-  test("US-119/AC1 verification names missing and mismatching records; DMARC accepts the customer's policy", async () => {
+  // @relation(US-119, scope=range_end)
+  // @relation(US-119-AC1, scope=range_start)
+  test("verification names missing and mismatching records; DMARC accepts the customer's policy", async () => {
     const cfg = mailDomainConfig({});
     const recs = domainRecords("kessler.example", "lc1", "QUJD", cfg);
     const dns = new StubDns();
@@ -167,7 +180,9 @@ describe("US-119 DKIM and DNS records", () => {
       "bounce.mailjet.com",
     );
   });
+  // @relation(US-119-AC1, scope=range_end)
 });
+// @relation(US-119, scope=range_end)
 
 describe("P2 production relay configuration", () => {
   test("the relay adapter talks only to allow-listed hosts with credentials; SES EU endpoints by default", () => {
@@ -221,8 +236,10 @@ describe("P2 production relay configuration", () => {
   });
 });
 
-describe("US-235 / US-233 mail texts", () => {
-  test("US-235/AC1 US-233/AC2 the DOI mail cites the wording and version, has one confirm and one no-thanks link and the Art. 14 notice", () => {
+// @relation(US-235, US-233, scope=range_start)
+describe("mail texts", () => {
+  // @relation(US-235-AC1, US-233-AC2, scope=range_start)
+  test("the DOI mail cites the wording and version, has one confirm and one no-thanks link and the Art. 14 notice", () => {
     const v = {
       firstName: "Erika",
       company: "Kessler GmbH",
@@ -257,4 +274,6 @@ describe("US-235 / US-233 mail texts", () => {
     assert.match(n.text, /Privacy notice \(Art\. 14 GDPR, version n3\)/);
     assert.ok(!n.text.includes("/doi/"), "a notice mail has no consent link");
   });
+  // @relation(US-235-AC1, US-233-AC2, scope=range_end)
 });
+// @relation(US-235, US-233, scope=range_end)

@@ -1,4 +1,5 @@
-// The note log on the sync wire (US-210a; ADR-003 exception to per-field LWW). Each entry is its own
+// @relation(US-210a, scope=file)
+// The note log on the sync wire (ADR-003 exception to per-field LWW). Each entry is its own
 // entity "note_entry" with a client-generated id (UUIDv7), so concurrent offline appends by several
 // people never touch the same record: they all survive and order by the HLC of their creation. Inside
 // one entry only its author writes (policy canEditNote), LWW per field across the author's devices.
@@ -26,8 +27,10 @@ const FIELDS: Record<string, FieldSpec> = {
   deletedAt: { kind: "lww", value: iso.nullable() },
   // "team" = the event team sees it; "owner" = only the conversation's capturer and the managers
   visibility: { kind: "lww", value: z.enum(["team", "owner"]) },
-  // 1.6 (US-246): the colleagues this entry mentions (user ids; the server keeps event team members only)
+  // @relation(US-246, scope=range_start)
+  // 1.6: the colleagues this entry mentions (user ids; the server keeps event team members only)
   mentions: { kind: "lww", value: z.array(z.uuid()).max(20) },
+  // @relation(US-246, scope=range_end)
 };
 
 export const NOTE_SPEC: EntitySpec = {
@@ -44,8 +47,10 @@ export interface StoredNote {
   createdAt: string;
   deletedAt?: string;
   visibility?: "team" | "owner";
-  /** US-246: mentioned user ids */
+  // @relation(US-246, scope=range_start)
+  /** Mentioned user ids */
   mentions?: string[];
+  // @relation(US-246, scope=range_end)
   authorPrincipal: string;
   /** HLC of the creation: the log order */
   hlc: string;
@@ -154,10 +159,12 @@ export function applyNoteMutation(
   };
 }
 
-/** Log order (US-210a/AC3): creation HLC, a total order that every replica computes the same way. */
+// @relation(US-210a-AC3, scope=range_start)
+/** Log order: creation HLC, a total order that every replica computes the same way. */
 export function noteOrder<T extends { hlc: string; id: string }>(entries: readonly T[]): T[] {
   return [...entries].sort((a, b) => (a.hlc < b.hlc ? -1 : a.hlc > b.hlc ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
+// @relation(US-210a-AC3, scope=range_end)
 
 // ---------------------------------------------------------------- device-side builders (capture-core)
 

@@ -1,6 +1,7 @@
-// Retention policies (REQ-F-103, SPEC-24) and the sweeper. Defaults per REQ-F-103: card images 90 d,
+// @relation(REQ-F-103, REQ-NF-050, scope=file)
+// Retention policies (SPEC-24) and the sweeper. Defaults: card images 90 d,
 // unqualified leads 12 months; audio does not exist yet (voice is planned). The audit log is append-only and
-// kept >= 365 d by design (REQ-NF-050); backups age out in 35 d (DPA, not in the app).
+// kept >= 365 d by design; backups age out in 35 d (DPA, not in the app).
 // The sweep runs daily per tenant (cron fan-out, jobs.ts) and on demand from the console.
 import { z } from "zod";
 import type { Db } from "@leadfair/db";

@@ -16,5 +16,5 @@ must not be edited by hand, except where the table says so.
 CI fails when a generated file differs from its source (`node tools/trace/sync-ids.ts --check`,
 `node tools/trace/stories-sync.ts --check`).
 
-Tag tests with `US-xxx/ACn` in the test name (node:test, Playwright title, Maestro flow `name:` and `tags:`) and with
-`REQ-...` / `TST-...` ids. `pnpm gate:stories` runs the story gate over every `junit-*.xml` in the repository root.
+Link tests with StrictDoc markers around the test, `@relation(US-xxx-ACn, REQ-..., TST-..., scope=range_start)` ...
+`scope=range_end`, or one `scope=file` marker on the first line of a Maestro flow (see docs/development.md). `pnpm gate:stories` runs the story gate over every `junit-*.xml` in the repository root.

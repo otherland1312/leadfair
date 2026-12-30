@@ -1,9 +1,9 @@
-# Airplane mode (REQ-F-035, TST-020; REQ-F-026, TST-019): type a lead, answer the questions,
+# @relation(REQ-F-035, TST-020, REQ-F-026, TST-019, US-207-AC1, scope=file)
+# Airplane mode: type a lead, answer the questions,
 # record the visitor's spoken consent (one tap, D18), complete; kill the app; reconnect; the lead syncs.
 appId: app.leadfair.capture
-name: "US-207/AC1 airplane mode: capture, qualify, complete, survive a force-stop, upload on reconnect"
+name: "airplane mode: capture, qualify, complete, survive a force-stop, upload on reconnect"
 tags:
-  - US-207/AC1
 ---
 - runFlow: ../_harness/login-event.yaml
 - setAirplaneMode: enabled

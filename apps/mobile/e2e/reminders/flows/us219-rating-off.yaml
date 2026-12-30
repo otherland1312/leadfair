@@ -1,10 +1,10 @@
+# @relation(US-219-AC7, scope=file)
 # D29: the event manager switched the rating off for the event. The conversation's last staff step has the contact
 # type only (no rating control, no first-use hint), the list row draws no rating badge and the row's "⋯" sheet offers
 # no "Rate the conversation". The setting reaches the phone with the event (sync contract 1.4, events.rating).
 appId: app.leadfair.capture
-name: "US-219/AC7 rating switched off for the event: no rating control on the conversation step, no list badge, no picker"
+name: "rating switched off for the event: no rating control on the conversation step, no list badge, no picker"
 tags:
-  - US-219/AC7
   - e2e-device
 ---
 - runScript:

@@ -1,8 +1,9 @@
-// US-421/AC3, REQ-F-080: UI-vs-OpenAPI parity. The UI write-action inventory is generated from the
+// @relation(US-421-AC3, REQ-F-080, US-421, scope=file)
+// UI-vs-OpenAPI parity. The UI write-action inventory is generated from the
 // console sources (every literal `api("POST"|"PUT"|"PATCH"|"DELETE", path)` and `v1(...)` call); the API side is
 // the generated OpenAPI document (docs/api/openapi.json, drift-checked against the code by v1.test.ts).
-// Parity = every UI write action in the REQ-F-080 domains (leads, events, questionnaires, mappings; plus
-// webhooks for US-421) is an OpenAPI operation with the same permission (`x-required-scope` = the /api route's
+// Parity = every UI write action in the domains (leads, events, questionnaires, mappings; plus
+// webhooks) is an OpenAPI operation with the same permission (`x-required-scope` = the /api route's
 // policy action). Known gaps live in requirements/api-parity.json and may only shrink (like the story gate).
 // The console routes without a /v1 resource of their own have a /v1 operation that stands for
 // them (`x-console-route`, v1/console.ts); the gap list is empty.
@@ -67,8 +68,10 @@ export function consoleSources(root: string): { path: string; text: string }[] {
 export interface ParityConfig {
   /** first matching rule wins: [regex on "METHOD path", domain] */
   domains: [string, string][];
-  /** REQ-F-080 domains (+ webhooks) */
+  // @relation(REQ-F-080, scope=range_start)
+  /** Domains (+ webhooks) */
   scope: string[];
+  // @relation(REQ-F-080, scope=range_end)
   /** POST calls that do not change anything (dry runs, previews, searches) */
   reads: string[];
   /** "METHOD /api/path" -> OpenAPI operationId with the same permission */

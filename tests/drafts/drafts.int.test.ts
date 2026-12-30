@@ -1,4 +1,5 @@
-// US-346 follow-up draft, integration level: who may draft, the record-only call through the gateway on
+// @relation(US-346, scope=file)
+// follow-up draft, integration level: who may draft, the record-only call through the gateway on
 // the EU route with llm_call accounting and the tenant budget (AC1), the stored "AI draft" with model / time / prompt
 // version, the audit entry, "mark sent" as a note entry, deletion with the conversation and the Art. 15 export (AC6),
 // no compose recipient without an e-mail address (AC7), and the marketing state the UWG guard works from (AC3).
@@ -91,8 +92,10 @@ const llmCalls = async (tenantId: string) =>
   ).rows;
 const sys = (tenantId: string) => ({ tenantId, actor: { type: "system" as const, id: "test" } });
 
-describe("US-346 follow-up draft", () => {
-  test("US-346/AC1 'Draft follow-up' by the owner calls the follow-up task with the record only (EU route, counted against the budget); subject + body in the visitor's language; without DOI the reply mode (fixed structure from data + one checked sentence)", async () => {
+// @relation(US-346, scope=range_start)
+describe("follow-up draft", () => {
+  // @relation(US-346-AC1, scope=range_start)
+  test("'Draft follow-up' by the owner calls the follow-up task with the record only (EU route, counted against the budget); subject + body in the visitor's language; without DOI the reply mode (fixed structure from data + one checked sentence)", async () => {
     const r = await h.call("POST", `/api/leads/${conv}/drafts`, { token: anna.token, body: {} });
     assert.equal(r.status, 201, r.text);
     const d = r.json;
@@ -145,8 +148,10 @@ describe("US-346 follow-up draft", () => {
     assert.match(en.json.body, /^Dear Vera Visitor,/);
     assert.deepEqual(en.json.options, { language: "en", shorter: false, formal: true, address: null });
   });
+  // @relation(US-346-AC1, scope=range_end)
 
-  test("US-346/AC1 only the owner, the capturer or someone who may edit the conversation drafts; other workspaces see nothing", async () => {
+  // @relation(US-346-AC1, scope=range_start)
+  test("only the owner, the capturer or someone who may edit the conversation drafts; other workspaces see nothing", async () => {
     assert.equal(
       (await h.call("POST", `/api/leads/${conv}/drafts`, { token: jonas.token, body: {} })).status,
       403,
@@ -173,8 +178,10 @@ describe("US-346 follow-up draft", () => {
       400,
     );
   });
+  // @relation(US-346-AC1, scope=range_end)
 
-  test("US-346/AC1 with the tenant's LLM budget used up the draft is refused with a clear text", async () => {
+  // @relation(US-346-AC1, scope=range_start)
+  test("with the tenant's LLM budget used up the draft is refused with a clear text", async () => {
     const ws3 = await h.workspace("DraftsBudget");
     const l = h.lead(ws3.eventId, { contact: { firstName: "Bo", lastName: "Budget", email: "bo@budget.test" } });
     assert.equal((await h.call("PUT", `/api/leads/${l.id}`, { token: ws3.deviceKey, body: l })).status, 200);
@@ -187,8 +194,10 @@ describe("US-346 follow-up draft", () => {
     assert.match(r.json.message, /AI budget for this month is used up/);
     assert.equal((await llmCalls(ws3.tenantId)).length, 0, "no model call");
   });
+  // @relation(US-346-AC1, scope=range_end)
 
-  test("US-346/AC7 a visitor without an e-mail address gets no compose recipient (copy only)", async () => {
+  // @relation(US-346-AC7, scope=range_start)
+  test("a visitor without an e-mail address gets no compose recipient (copy only)", async () => {
     const l = h.lead(ws.eventId, { contact: { firstName: "No", lastName: "Mail", company: "Paper GmbH" } });
     assert.equal((await h.call("PUT", `/api/leads/${l.id}`, { token: ws.deviceKey, body: l })).status, 200);
     const g = await h.call("GET", `/api/leads/${l.id}/drafts`, { token: ws.ownerToken });
@@ -199,8 +208,10 @@ describe("US-346 follow-up draft", () => {
       "vera.visitor@visit.test",
     );
   });
+  // @relation(US-346-AC7, scope=range_end)
 
-  test("US-346/AC3 the guard works from the marketing state: requested material only until the double opt-in is confirmed", async () => {
+  // @relation(US-346-AC3, scope=range_start)
+  test("the guard works from the marketing state: requested material only until the double opt-in is confirmed", async () => {
     const g1 = await h.call("GET", `/api/leads/${conv}/drafts`, { token: anna.token });
     assert.equal(g1.json.marketing, "requested_only", "booth consent without the DOI click");
     await h.db.command({ tenantId: ws.tenantId, actor: { type: "system", id: "test" } }, (tx) =>
@@ -229,8 +240,10 @@ describe("US-346 follow-up draft", () => {
     // the invented discount is still not grounded, so it is dropped even with consent
     assert.ok(!d.json.body.includes("Messerabatt"));
   });
+  // @relation(US-346-AC3, scope=range_end)
 
-  test("US-346/AC6 the draft is stored as 'AI draft' (model id, time, prompt version) for the audit log; 'mark sent' adds the note entry once; drafts leave with the conversation and are in the Art. 15 export", async () => {
+  // @relation(US-346-AC6, US-401, scope=range_start)
+  test("the draft is stored as 'AI draft' (model id, time, prompt version) for the audit log; 'mark sent' adds the note entry once; drafts leave with the conversation and are in the Art. 15 export", async () => {
     const list = await h.call("GET", `/api/leads/${conv}/drafts`, { token: anna.token });
     assert.equal(list.status, 200);
     assert.ok(list.json.drafts.length >= 3);
@@ -292,7 +305,7 @@ describe("US-346 follow-up draft", () => {
     });
     assert.equal(exp.status, 200, exp.text);
     assert.ok(exp.json.followUpDrafts.length >= 3);
-    // erasure (US-401): the drafts are deleted with the conversation
+    // erasure: the drafts are deleted with the conversation
     const count = async () =>
       (
         await h.db.read(ws.tenantId, (q) =>
@@ -321,8 +334,10 @@ describe("US-346 follow-up draft", () => {
       "an erased conversation has no drafts",
     );
   });
+  // @relation(US-346-AC6, US-401, scope=range_end)
 
-  test("US-346 the AI note switch ships off; owners and admins set it; with it on the draft carries the line", async () => {
+  // @relation(US-346, scope=range_start)
+  test("the AI note switch ships off; owners and admins set it; with it on the draft carries the line", async () => {
     assert.equal((await h.call("GET", "/api/workspace/draft-settings", { token: ws.ownerToken })).json.aiNote, false);
     assert.equal(
       (await h.call("PUT", "/api/workspace/draft-settings", { token: anna.token, body: { aiNote: true } })).status,
@@ -345,10 +360,14 @@ describe("US-346 follow-up draft", () => {
       200,
     );
   });
+  // @relation(US-346, scope=range_end)
 });
+// @relation(US-346, scope=range_end)
 
-describe("US-346 follow-up draft: privacy and race guards", () => {
-  test("US-346/AC1 an owner-only note never reaches the model record; a shared phone's label is not a colleague; visitor addresses in notes are masked before the call", async () => {
+// @relation(US-346, scope=range_start)
+describe("follow-up draft: privacy and race guards", () => {
+  // @relation(US-346-AC1, scope=range_start)
+  test("an owner-only note never reaches the model record; a shared phone's label is not a colleague; visitor addresses in notes are masked before the call", async () => {
     const l = h.lead(ws.eventId, {
       contact: { firstName: "Pia", lastName: "Privat", email: "pia@privat.test", company: "Privat KG" },
       locale: "de-DE",
@@ -380,8 +399,10 @@ describe("US-346 follow-up draft: privacy and race guards", () => {
     assert.ok(!/booth-1|device/i.test(d.json.body), "no device label in the text");
     assert.ok(!/Vorkasse|pia\.privat@|2345678/.test(JSON.stringify(d.json)));
   });
+  // @relation(US-346-AC1, scope=range_end)
 
-  test("US-346/AC3 the loader carries lead_task.note_id; in reply mode a task appears only when linked by id to a request note or of a non-commercial kind, never fuzzily matched", async () => {
+  // @relation(US-346-AC3, scope=range_start)
+  test("the loader carries lead_task.note_id; in reply mode a task appears only when linked by id to a request note or of a non-commercial kind, never fuzzily matched", async () => {
     const l = h.lead(ws.eventId, {
       contact: { firstName: "Tina", lastName: "Task", email: "tina@task.test" },
       locale: "de-DE",
@@ -424,8 +445,10 @@ describe("US-346 follow-up draft: privacy and race guards", () => {
       [["not_requested"], ["offer_without_consent"]],
     );
   });
+  // @relation(US-346-AC3, scope=range_end)
 
-  test("US-346/AC1 the daily cap holds under parallel requests (atomic reservation)", async () => {
+  // @relation(US-346-AC1, scope=range_start)
+  test("the daily cap holds under parallel requests (atomic reservation)", async () => {
     const l = h.lead(ws.eventId, { contact: { firstName: "Rita", lastName: "Race", email: "rita@race.test" } });
     assert.equal((await h.call("PUT", `/api/leads/${l.id}`, { token: ws.deviceKey, body: l })).status, 200);
     await h.db.command(sys(ws.tenantId), (tx) =>
@@ -446,8 +469,10 @@ describe("US-346 follow-up draft: privacy and race guards", () => {
     ).rows[0].n;
     assert.equal(n, 5);
   });
+  // @relation(US-346-AC1, scope=range_end)
 
-  test("US-346/AC3 consent withdrawn after drafting: the stored draft reads stale and cannot be marked sent; the panel names the double opt-in; the text marked as sent is kept", async () => {
+  // @relation(US-346-AC3, scope=range_start)
+  test("consent withdrawn after drafting: the stored draft reads stale and cannot be marked sent; the panel names the double opt-in; the text marked as sent is kept", async () => {
     const l = h.lead(ws.eventId, {
       contact: { firstName: "Wanda", lastName: "Widerruf", email: "wanda@widerruf.test" },
       locale: "en-GB",
@@ -499,8 +524,10 @@ describe("US-346 follow-up draft: privacy and race guards", () => {
     assert.equal(s2.status, 409, s2.text);
     assert.equal(s2.json.error, "consent_changed");
   });
+  // @relation(US-346-AC3, scope=range_end)
 
-  test("US-346/AC3 race: consent withdrawn while the model writes a DOI draft: the stored draft comes back stale and cannot be marked sent; expired / declined DOI is named as such", async () => {
+  // @relation(US-346-AC3, scope=range_start)
+  test("race: consent withdrawn while the model writes a DOI draft: the stored draft comes back stale and cannot be marked sent; expired / declined DOI is named as such", async () => {
     const l = h.lead(ws.eventId, {
       contact: { firstName: "Rita", lastName: "Race", email: "rita@race.test" },
       locale: "en-GB",
@@ -560,8 +587,10 @@ describe("US-346 follow-up draft: privacy and race guards", () => {
       "doi_declined",
     );
   });
+  // @relation(US-346-AC3, scope=range_end)
 
-  test("US-346 mock mode is refused outside dev / test, and production without the EU route fails at startup, not per request", () => {
+  // @relation(US-346, scope=range_start)
+  test("mock mode is refused outside dev / test, and production without the EU route fails at startup, not per request", () => {
     const saved = process.env.LEADFAIR_ENV;
     try {
       delete process.env.LEADFAIR_ENV;
@@ -576,4 +605,6 @@ describe("US-346 follow-up draft: privacy and race guards", () => {
       if (saved !== undefined) process.env.LEADFAIR_ENV = saved;
     }
   });
+  // @relation(US-346, scope=range_end)
 });
+// @relation(US-346, scope=range_end)

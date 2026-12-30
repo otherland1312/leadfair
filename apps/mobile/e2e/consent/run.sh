@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Consent device tests (US-117, US-223, US-230, US-231, US-232, US-233) on an emulator with the fixture build.
+# @relation(US-117, US-223, US-230, US-231, US-232, US-233, scope=file)
+# Consent device tests on an emulator with the fixture build.
 #   run.sh [flow ...]     default: every us*.yaml here; JUnit -> results/
 # Needs the device backend (e2e/lib/backend.sh) and the fixture build against it (e2e/lib/build-android.sh en1).
 # Publishes fresh DE/EN consent and notice versions first, so every run proves that the phone shows the newest

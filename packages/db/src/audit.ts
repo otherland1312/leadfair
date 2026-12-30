@@ -1,4 +1,5 @@
-// SPEC-16 audit log: append-only, hash-chained per tenant (REQ-NF-050).
+// @relation(REQ-NF-050, scope=file)
+// SPEC-16 audit log: append-only, hash-chained per tenant.
 //   hash_n = sha256(prev_hash || "\n" || canonical(row_n without hash))
 // The chain head (seq, hash) lives in audit_head and is row-locked while appending, so appends
 // of one tenant serialise and the chain has no forks. The verifier recomputes every hash and also

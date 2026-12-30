@@ -1,5 +1,6 @@
+// @relation(REQ-NF-060, REQ-NF-004, scope=file)
 // Extraction through the API: POST /api/extract (sync fast path, 202 queued), the backfill job,
-// extraction_run provenance (REQ-NF-060) and stage timings (REQ-NF-004). Real Postgres + RLS +
+// extraction_run provenance and stage timings. Real Postgres + RLS +
 // graphile-worker; the LLM is scripted (no network).
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -51,7 +52,8 @@ before(async () => {
 });
 after(() => h.stop());
 
-test("REQ-F-021 TST-013 REQ-NF-060 TST-077 POST /api/extract: fields with confidence and provenance, Server-Timing, extraction_run without values", async () => {
+// @relation(REQ-F-021, TST-013, REQ-NF-060, TST-077, scope=range_start)
+test("POST /api/extract: fields with confidence and provenance, Server-Timing, extraction_run without values", async () => {
   llm.mode = "ok";
   const leadId = crypto.randomUUID();
   const r = await h.call("POST", "/api/extract", {
@@ -82,8 +84,10 @@ test("REQ-F-021 TST-013 REQ-NF-060 TST-077 POST /api/extract: fields with confid
   assert.ok(run.costUsd > 0);
   assert.ok(!JSON.stringify(run).includes("Brückner"), "no field values in extraction_run (data minimisation)");
 });
+// @relation(REQ-F-021, TST-013, REQ-NF-060, TST-077, scope=range_end)
 
-test("REQ-NF-004 TST-052 POST /api/extract answers 202 queued when the provider rate-limits the fast path", async () => {
+// @relation(REQ-NF-004, TST-052, scope=range_start)
+test("POST /api/extract answers 202 queued when the provider rate-limits the fast path", async () => {
   llm.mode = "rate_limit";
   const t0 = Date.now();
   const r = await h.call("POST", "/api/extract", { token: ws.deviceKey, body: { image: PNG } });
@@ -93,6 +97,7 @@ test("REQ-NF-004 TST-052 POST /api/extract answers 202 queued when the provider 
   assert.match(r.headers.get("server-timing") ?? "", /total;dur=\d+/);
   llm.mode = "ok";
 });
+// @relation(REQ-NF-004, TST-052, scope=range_end)
 
 test("POST /api/extract validates its input", async () => {
   assert.equal((await h.call("POST", "/api/extract", { token: ws.deviceKey, body: {} })).status, 400);
@@ -107,7 +112,8 @@ test("POST /api/extract validates its input", async () => {
   assert.equal(textOnly.status, 200, "device OCR text alone is accepted");
 });
 
-test("REQ-F-035 REQ-NF-004 TST-052 backfill job: queued card is extracted with timings, provenance run and E.164, then pushed", async () => {
+// @relation(REQ-F-035, REQ-NF-004, TST-052, scope=range_start)
+test("backfill job: queued card is extracted with timings, provenance run and E.164, then pushed", async () => {
   llm.mode = "ok";
   const w = await h.workspace("Backfill");
   // The device locale resolves the national phone number; without it the lead would be held.
@@ -131,3 +137,4 @@ test("REQ-F-035 REQ-NF-004 TST-052 backfill job: queued card is extracted with t
   );
   assert.equal(calls.rows[0].n, 1);
 });
+// @relation(REQ-F-035, REQ-NF-004, TST-052, scope=range_end)

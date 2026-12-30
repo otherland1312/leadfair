@@ -1,4 +1,5 @@
-// REQ-NF-046: a PowerSync instance started from zero (new bucket storage, new
+// @relation(REQ-NF-046, scope=file)
+// A PowerSync instance started from zero (new bucket storage, new
 // replication slot) against the dev database, with the replication role exactly as the migrations
 // leave it: SELECT on the sync projections only, nothing on lead/event. Proves the initial snapshot
 // (rows written before the instance existed), incremental inserts and updates, tombstones and hard
@@ -97,7 +98,8 @@ after(async () => {
   await h?.stop();
 });
 
-describe("TST-073 REQ-NF-046 fresh PowerSync instance from zero on the sync projections", () => {
+// @relation(TST-073, REQ-NF-046, scope=range_start)
+describe("fresh PowerSync instance from zero on the sync projections", () => {
   test("the PowerSync source role cannot connect to the main database; it reads the sync database (no widening for the snapshot)", async (t) => {
     if (why) return t.skip(why);
     // legacy = the source role of older installations (leadfair_sync); a fresh cluster has no such role
@@ -179,3 +181,4 @@ describe("TST-073 REQ-NF-046 fresh PowerSync instance from zero on the sync proj
     for (const row of other.values()) assert.equal(row.tenant_id, T2.tenantId);
   });
 });
+// @relation(TST-073, REQ-NF-046, scope=range_end)

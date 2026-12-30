@@ -1,11 +1,11 @@
-# US-222 check only the fields the app was unsure about (plus provisional names in the list):
+# @relation(US-222, US-222-AC1, scope=file)
+# Check only the fields the app was unsure about (plus provisional names in the list):
 # offline, a card's on-device read stays provisional: the list row shows the card thumbnail and the name in
 # italics with "?"; on the lead the unsure fields say "Please check" with the read offered ("Use"), and while one
 # has focus the card is shown above it. Online, no row says "Name follows when online".
 appId: app.leadfair.capture
-name: "US-222/AC1 unsure fields marked, card shown on focus; thumbnails and provisional names in the list"
+name: "unsure fields marked, card shown on focus; thumbnails and provisional names in the list"
 tags:
-  - US-222/AC1
   - e2e-device
 ---
 - runFlow: _list.yaml

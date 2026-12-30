@@ -1,10 +1,10 @@
-# US-210/AC1 (D36): the trainee types in the card of a customer: the lead screen names the customer
+# @relation(US-210-AC1, scope=file)
+# D36: the trainee types in the card of a customer: the lead screen names the customer
 # ("Customer Müller Hydraulik GmbH · J. Weber") within 3 s, through the real capture path (no deep link), and the
 # contact type becomes "customer".
 appId: app.leadfair.capture
-name: "US-210/AC1 type-in of an existing customer: the lead screen shows the customer line"
+name: "type-in of an existing customer: the lead screen shows the customer line"
 tags:
-  - US-210/AC1
   - e2e-device
 ---
 - runFlow: _dev.yaml

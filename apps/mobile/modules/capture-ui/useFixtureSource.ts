@@ -69,8 +69,10 @@ export function useFixtureSource(params: FixtureParams, counts: { stored: number
     if (FIXTURE_BUILD && fps) setPerf(`fps=${fps.toFixed(1)} ms=${(analysisMs ?? 0).toFixed(1)}`);
   }, []);
 
-  // crop quality against the labelled corners of the fixture on screen (US-202/AC3 on the device)
+  // @relation(US-202-AC3, scope=range_start)
+  // crop quality against the labelled corners of the fixture on screen (on the device)
   const [crop, setCrop] = useState("");
+  // @relation(US-202-AC3, scope=range_end)
   const checkCrop = useCallback(
     (ev: CaptureEvent) => {
       if (!frameSource) return;

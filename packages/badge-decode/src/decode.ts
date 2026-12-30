@@ -1,13 +1,15 @@
-// Generic badge/QR decoder (SPEC-13, SPEC-02, REQ-F-022). Pure and offline: it runs on the device
+// @relation(REQ-F-022, REQ-F-023, scope=file)
+// Generic badge/QR decoder (SPEC-13, SPEC-02). Pure and offline: it runs on the device
 // right after the camera reads a code. It never needs a network:
 //   vCard / MeCard          -> contact fields (deterministic parser in qr.ts)
-//   admin-defined patterns  -> a provider badge id (resolved later by the BadgeProvider, REQ-F-023)
+//   admin-defined patterns  -> a provider badge id (resolved later by the BadgeProvider)
 //   URL                     -> kept as raw (digital-card resolver is later)
 //   anything else           -> a raw badge id, resolved later when the event has a provider
 import type { ContactFields } from "@leadfair/domain";
 import { parseQr } from "./qr.ts";
 
-/** An admin-configured pattern ("no code", REQ-F-022): a regex and the capture group holding the id. */
+// @relation(REQ-F-022, scope=range_start)
+/** An admin-configured pattern ("no code"): a regex and the capture group holding the id. */
 export interface BadgePattern {
   /** JavaScript regular expression source, matched against the whole trimmed payload */
   regex: string;
@@ -16,6 +18,7 @@ export interface BadgePattern {
   /** provider kind that resolves ids of this pattern, e.g. "pretix" */
   provider?: string;
 }
+// @relation(REQ-F-022, scope=range_end)
 
 export type Decoded =
   | { kind: "vcard" | "mecard"; fields: ContactFields; raw: string }

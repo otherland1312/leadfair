@@ -1,18 +1,11 @@
+# @relation(US-231-AC1, US-231-AC2, US-231-AC3, US-231-AC4, US-231-AC5, US-223-AC1, US-117-AC2, REQ-F-100, scope=file)
 # Optional visitor screen (D18): "For you" in the VisitorFrame shows only visitor content in the visitor's
 # language: the published text with an unticked box, the privacy notice (opening it never ticks), an
 # optional signature with "Zurücksetzen", "Give back to staff". A tick records method visitor_screen and
 # the language shown at the tick; a later switch keeps the tick; the last choice is the visitor language.
 appId: app.leadfair.capture
-name: "US-231/AC1 US-231/AC2 US-231/AC3 US-231/AC4 US-231/AC5 US-223/AC1 US-117/AC2 visitor screen: own room, published text, notice never ticks, language at the tick, v2 + de + time stored"
+name: "visitor screen: own room, published text, notice never ticks, language at the tick, v2 + de + time stored"
 tags:
-  - US-231/AC1
-  - US-231/AC2
-  - US-231/AC3
-  - US-231/AC4
-  - US-231/AC5
-  - US-223/AC1
-  - US-117/AC2
-  - REQ-F-100
   - e2e-device
 env:
   LAST_NAME: "Visitor${STAMP}"
@@ -45,7 +38,7 @@ env:
     visible:
       id: "visitor-frame"
     timeout: 5000
-# US-223/AC1: nothing internal on the visitor screen
+# Nothing internal on the visitor screen
 - assertNotVisible:
     id: "lead-score"
 - assertNotVisible:
@@ -58,7 +51,7 @@ env:
 - assertNotVisible: "Lead score.*"
 - assertNotVisible:
     id: "lead-rating-A"
-# US-231/AC1: published text in the chosen language, language switch visible without scrolling, box unticked
+# Published text in the chosen language, language switch visible without scrolling, box unticked
 - assertVisible:
     id: "visitor-header"
     text: "For you"
@@ -78,9 +71,9 @@ env:
 - assertVisible:
     id: "visitor-box-marketingEmail"
     checked: false
-# the box is there (run once with the OS in dark mode as well)
+# The box is there (run once with the OS in dark mode as well)
 - takeScreenshot: results/m9-visitor-box
-# US-231/AC2: the privacy notice opens and changes no box
+# The privacy notice opens and changes no box
 - scrollUntilVisible:
     element:
       id: "visitor-notice"
@@ -98,7 +91,7 @@ env:
 - assertVisible:
     id: "visitor-box-marketingEmail"
     checked: false
-# the system back does not leave the visitor screen (only "Give back" does)
+# The system back does not leave the visitor screen (only "Give back" does)
 - back
 - assertVisible:
     id: "visitor-frame"
@@ -108,7 +101,7 @@ env:
 - assertVisible:
     id: "visitor-box-marketingEmail"
     checked: true
-# US-231/AC4: optional signature, clear labelled "Zurücksetzen" (not "Löschen")
+# Optional signature, clear labelled "Zurücksetzen" (not "Löschen")
 - scrollUntilVisible:
     element:
       id: "signature-clear"
@@ -133,13 +126,13 @@ env:
 - assertVisible:
     id: "visitor-text-marketingEmail"
     text: ${TEXT_EN}
-# US-231/AC5: the screen ends with "Give back to staff", not a staff action
+# The screen ends with "Give back to staff", not a staff action
 - assertVisible:
     id: "visitor-giveback"
     text: "Give back to staff"
 - tapOn:
     id: "visitor-giveback"
-# US-231/AC3: back with staff; the staff UI is in the staff language again
+# Back with staff; the staff UI is in the staff language again
 - extendedWaitUntil:
     visible:
       id: "consent-quote"
@@ -166,7 +159,7 @@ env:
 - assertTrue: ${output.method == "visitor_screen"}
 - assertTrue: ${output.language == "de"}
 - assertTrue: ${output.textVersionId == ID_DE}
-# US-117/AC2: the record carries the published version, language de and the time of the tick
+# The record carries the published version, language de and the time of the tick
 - assertTrue: ${output.version == VER}
 - assertTrue: ${output.at != "none"}
 - assertTrue: ${output.signature == "true"}

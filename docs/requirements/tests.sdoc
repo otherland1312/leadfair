@@ -31,8 +31,9 @@ ELEMENTS:
 
 [TEXT]
 STATEMENT: >>>
-The registered test cases (TST ids). Each one proves one or more requirements (its parents). A test file that cites a
-TST id must also cite the requirement of that test case. GATE yes means the trace gate fails when a JUnit case that
+The registered test cases (TST ids). Each one proves one or more requirements and may check acceptance criteria of the
+user stories (its parents). A marker in a test that names a TST id must also name, or lie inside a marker of, a
+requirement of that test case; a marker that names a TST and a criterion needs that relation here. GATE yes means the trace gate fails when a JUnit case that
 carries this id fails. LEVEL is the lowest test level that can prove the case. The page of the requirements shows how
 test cases, requirements, the architecture and the tests in the code fit together.
 <<<
@@ -48,6 +49,10 @@ GATE: yes
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-001
+- TYPE: Parent
+  VALUE: US-110-AC1
+- TYPE: Parent
+  VALUE: US-110-AC2
 
 [TEST_CASE]
 UID: TST-002
@@ -57,6 +62,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-002
+- TYPE: Parent
+  VALUE: US-113-AC1
 
 [TEST_CASE]
 UID: TST-003
@@ -66,6 +73,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-002
+- TYPE: Parent
+  VALUE: US-118-AC1
 
 [TEST_CASE]
 UID: TST-004
@@ -75,6 +84,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-003
+- TYPE: Parent
+  VALUE: US-114-AC2
 
 [TEST_CASE]
 UID: TST-005
@@ -84,6 +95,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-004
+- TYPE: Parent
+  VALUE: US-114-AC1
 
 [TEST_CASE]
 UID: TST-006
@@ -93,6 +106,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-005
+- TYPE: Parent
+  VALUE: US-111-AC1
 
 [TEST_CASE]
 UID: TST-007
@@ -111,6 +126,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-010
+- TYPE: Parent
+  VALUE: US-221b-AC3
 
 [TEST_CASE]
 UID: TST-009
@@ -129,6 +146,12 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-011
+- TYPE: Parent
+  VALUE: US-112-AC1
+- TYPE: Parent
+  VALUE: US-112-AC2
+- TYPE: Parent
+  VALUE: US-221-AC1
 
 [TEST_CASE]
 UID: TST-011
@@ -138,6 +161,12 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-012
+- TYPE: Parent
+  VALUE: US-112-AC4
+- TYPE: Parent
+  VALUE: US-211-AC2
+- TYPE: Parent
+  VALUE: US-221-AC2
 
 [TEST_CASE]
 UID: TST-012
@@ -156,6 +185,8 @@ GATE: yes
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-021
+- TYPE: Parent
+  VALUE: US-222-AC1
 
 [TEST_CASE]
 UID: TST-014
@@ -165,6 +196,8 @@ GATE: yes
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-021
+- TYPE: Parent
+  VALUE: US-202b-AC1
 
 [TEST_CASE]
 UID: TST-015
@@ -174,6 +207,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-022
+- TYPE: Parent
+  VALUE: US-116-AC1
 
 [TEST_CASE]
 UID: TST-016
@@ -192,6 +227,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-023
+- TYPE: Parent
+  VALUE: US-116-AC3
+- TYPE: Parent
+  VALUE: US-201-AC2
 
 [TEST_CASE]
 UID: TST-018
@@ -201,6 +240,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-024
+- TYPE: Parent
+  VALUE: US-201-AC5
+- TYPE: Parent
+  VALUE: US-212-AC2
 
 [TEST_CASE]
 UID: TST-019
@@ -210,6 +253,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-026
+- TYPE: Parent
+  VALUE: US-207-AC1
+- TYPE: Parent
+  VALUE: US-213-AC1
 
 [TEST_CASE]
 UID: TST-020
@@ -219,6 +266,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-035
+- TYPE: Parent
+  VALUE: US-207-AC1
 
 [TEST_CASE]
 UID: TST-021
@@ -228,6 +277,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-037
+- TYPE: Parent
+  VALUE: US-207-AC1
 
 [TEST_CASE]
 UID: TST-022
@@ -237,6 +288,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-039
+- TYPE: Parent
+  VALUE: US-411-AC2
 
 [TEST_CASE]
 UID: TST-023
@@ -264,6 +317,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-043
+- TYPE: Parent
+  VALUE: US-314-AC1
 
 [TEST_CASE]
 UID: TST-026
@@ -273,6 +328,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-050
+- TYPE: Parent
+  VALUE: US-341-AC1
 
 [TEST_CASE]
 UID: TST-027
@@ -282,6 +339,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-051
+- TYPE: Parent
+  VALUE: US-119-AC3
 
 [TEST_CASE]
 UID: TST-028
@@ -291,6 +350,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-052
+- TYPE: Parent
+  VALUE: US-232-AC1
+- TYPE: Parent
+  VALUE: US-341-AC2
 
 [TEST_CASE]
 UID: TST-029
@@ -309,6 +372,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-061
+- TYPE: Parent
+  VALUE: US-210-AC4
+- TYPE: Parent
+  VALUE: US-311-AC1
 
 [TEST_CASE]
 UID: TST-031
@@ -318,6 +385,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-062
+- TYPE: Parent
+  VALUE: US-208b-AC2
+- TYPE: Parent
+  VALUE: US-337-AC3
 
 [TEST_CASE]
 UID: TST-032
@@ -327,6 +398,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-062
+- TYPE: Parent
+  VALUE: US-208b-AC2
+- TYPE: Parent
+  VALUE: US-332-AC1
 
 [TEST_CASE]
 UID: TST-033
@@ -336,6 +411,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-063
+- TYPE: Parent
+  VALUE: US-317-AC5
 
 [TEST_CASE]
 UID: TST-034
@@ -345,6 +422,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-064
+- TYPE: Parent
+  VALUE: US-332-AC1
 
 [TEST_CASE]
 UID: TST-035
@@ -354,6 +433,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-066
+- TYPE: Parent
+  VALUE: US-335-AC1
 
 [TEST_CASE]
 UID: TST-036
@@ -363,6 +444,12 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-070
+- TYPE: Parent
+  VALUE: US-301-AC1
+- TYPE: Parent
+  VALUE: US-312-AC1
+- TYPE: Parent
+  VALUE: US-313-AC1
 
 [TEST_CASE]
 UID: TST-037
@@ -381,6 +468,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-071
+- TYPE: Parent
+  VALUE: US-222-AC2
+- TYPE: Parent
+  VALUE: US-302-AC1
 
 [TEST_CASE]
 UID: TST-039
@@ -390,6 +481,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-072
+- TYPE: Parent
+  VALUE: US-351-AC1
 
 [TEST_CASE]
 UID: TST-040
@@ -399,6 +492,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-080
+- TYPE: Parent
+  VALUE: US-421-AC3
 
 [TEST_CASE]
 UID: TST-041
@@ -408,6 +503,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-081
+- TYPE: Parent
+  VALUE: US-421-AC1
+- TYPE: Parent
+  VALUE: US-421-AC2
 
 [TEST_CASE]
 UID: TST-042
@@ -426,6 +525,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-091
+- TYPE: Parent
+  VALUE: US-101-AC1
 
 [TEST_CASE]
 UID: TST-044
@@ -435,6 +536,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-092
+- TYPE: Parent
+  VALUE: US-102-AC1
+- TYPE: Parent
+  VALUE: US-102-AC3
 
 [TEST_CASE]
 UID: TST-045
@@ -444,6 +549,10 @@ GATE: yes
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-097
+- TYPE: Parent
+  VALUE: US-210a-AC6
+- TYPE: Parent
+  VALUE: US-416-AC1
 
 [TEST_CASE]
 UID: TST-046
@@ -453,6 +562,10 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-100
+- TYPE: Parent
+  VALUE: US-230-AC2
+- TYPE: Parent
+  VALUE: US-235-AC2
 
 [TEST_CASE]
 UID: TST-047
@@ -462,6 +575,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-102
+- TYPE: Parent
+  VALUE: US-401-AC1
 
 [TEST_CASE]
 UID: TST-048
@@ -471,6 +586,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-F-103
+- TYPE: Parent
+  VALUE: US-403-AC1
 
 [TEST_CASE]
 UID: TST-049
@@ -480,6 +597,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-001
+- TYPE: Parent
+  VALUE: US-207-AC1
 
 [TEST_CASE]
 UID: TST-050
@@ -498,6 +617,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-003
+- TYPE: Parent
+  VALUE: US-336-AC1
 
 [TEST_CASE]
 UID: TST-052
@@ -507,6 +628,8 @@ GATE: yes
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-004
+- TYPE: Parent
+  VALUE: US-203-AC1
 
 [TEST_CASE]
 UID: TST-053
@@ -525,6 +648,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-006
+- TYPE: Parent
+  VALUE: US-116-AC1
 
 [TEST_CASE]
 UID: TST-055
@@ -534,6 +659,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-006
+- TYPE: Parent
+  VALUE: US-116-AC3
 
 [TEST_CASE]
 UID: TST-056
@@ -633,6 +760,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-040
+- TYPE: Parent
+  VALUE: US-104-AC1
 
 [TEST_CASE]
 UID: TST-067
@@ -687,6 +816,8 @@ GATE: yes
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-045
+- TYPE: Parent
+  VALUE: US-412-AC1
 
 [TEST_CASE]
 UID: TST-073
@@ -696,6 +827,16 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-046
+- TYPE: Parent
+  VALUE: US-117-AC1
+- TYPE: Parent
+  VALUE: US-216-AC1
+- TYPE: Parent
+  VALUE: US-216-AC2
+- TYPE: Parent
+  VALUE: US-216-AC3
+- TYPE: Parent
+  VALUE: US-414-AC1
 
 [TEST_CASE]
 UID: TST-074
@@ -705,6 +846,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-047
+- TYPE: Parent
+  VALUE: US-205b-AC3
 
 [TEST_CASE]
 UID: TST-075
@@ -732,6 +875,10 @@ GATE: yes
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-060
+- TYPE: Parent
+  VALUE: US-405-AC1
+- TYPE: Parent
+  VALUE: US-405-AC2
 
 [TEST_CASE]
 UID: TST-078
@@ -741,6 +888,8 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-061
+- TYPE: Parent
+  VALUE: US-302-AC2
 
 [TEST_CASE]
 UID: TST-079
@@ -822,5 +971,7 @@ GATE: no
 RELATIONS:
 - TYPE: Parent
   VALUE: REQ-NF-074
+- TYPE: Parent
+  VALUE: US-421-AC1
 
 [[/SECTION]]

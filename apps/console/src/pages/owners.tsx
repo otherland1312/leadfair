@@ -1,4 +1,5 @@
-// Owners (US-344/AC2, light routing): the "Needs owner" queue with one-click assignment and the routing
+// @relation(US-344-AC2, scope=file)
+// Owners (light routing): the "Needs owner" queue with one-click assignment and the routing
 // rules of the selected event as sentences ("PLZ 30000–31999 → M. Schulz"), in their fixed order: key account →
 // postcode → country; rules for every event follow; nobody matched → needs owner. Rules are saved as one set
 // (PUT /api/routing-rules) and conversations are routed again; a manual assignment is never re-routed.
@@ -308,11 +309,13 @@ function RuleEditor({
 }) {
   const { t } = useI18n();
   const d = useLoad<any[]>(() => api("GET", `/api/routing-rules?event=${eventId}`), [eventId]);
-  // US-344: per event, "Capturer owns unmatched leads" (default off)
+  // @relation(US-344, scope=range_start)
+  // Per event, "Capturer owns unmatched leads" (default off)
   const st = useLoad<{ capturerOwnsUnmatched: boolean }>(
     () => api("GET", `/api/routing/settings?event=${eventId}`),
     [eventId],
   );
+  // @relation(US-344, scope=range_end)
   const [capturer, setCapturer] = useState<boolean | null>(null);
   useEffect(() => {
     if (st.data) setCapturer(st.data.capturerOwnsUnmatched);

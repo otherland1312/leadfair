@@ -1,4 +1,5 @@
-// US-124 unit: the SVG sanitiser against XSS / external-reference payloads, the PNG decode -> trim -> encode
+// @relation(US-124, scope=file)
+// unit: the SVG sanitiser against XSS / external-reference payloads, the PNG decode -> trim -> encode
 // round trip, and the logo legibility measure.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,14 +11,17 @@ const LOGO =
 const clean = (body: string, root = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50"') =>
   sanitizeSvg(`<svg ${root}>${body}<rect width="10" height="10"/></svg>`).svg;
 
-test("US-124: a plain SVG logo survives the sanitiser with its viewBox and size", () => {
+// @relation(US-124, scope=range_start)
+test("a plain SVG logo survives the sanitiser with its viewBox and size", () => {
   const r = sanitizeSvg(LOGO);
   assert.match(r.svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 200 50" width="200" height="50">/);
   assert.match(r.svg, /<rect x="10" y="10" width="100" height="30" fill="#123456"><\/rect>/);
   assert.deepEqual([r.width, r.height], [200, 50]);
 });
+// @relation(US-124, scope=range_end)
 
-test("US-124: XSS payloads are removed (scripts, handlers, foreignObject, javascript: links, animation, CSS)", () => {
+// @relation(US-124, scope=range_start)
+test("XSS payloads are removed (scripts, handlers, foreignObject, javascript: links, animation, CSS)", () => {
   const payloads = [
     "<script>alert(1)</script>",
     "<script><![CDATA[alert(1)]]></script>",
@@ -60,8 +64,10 @@ test("US-124: XSS payloads are removed (scripts, handlers, foreignObject, javasc
     /fill="url\(#g\)".*href="#g"/,
   );
 });
+// @relation(US-124, scope=range_end)
 
-test("US-124: DOCTYPE / entities, non-SVG and empty files are refused", () => {
+// @relation(US-124, scope=range_start)
+test("DOCTYPE / entities, non-SVG and empty files are refused", () => {
   assert.throws(
     () =>
       sanitizeSvg(
@@ -82,13 +88,16 @@ test("US-124: DOCTYPE / entities, non-SVG and empty files are refused", () => {
     /512 KB/,
   );
 });
+// @relation(US-124, scope=range_end)
 
-test("US-124: the trim box replaces the viewBox (automatic bounding box) and must lie inside it", () => {
+// @relation(US-124, scope=range_start)
+test("the trim box replaces the viewBox (automatic bounding box) and must lie inside it", () => {
   const r = sanitizeSvg(LOGO, { x: 10, y: 10, w: 100, h: 30 });
   assert.match(r.svg, /viewBox="10 10 100 30" width="100" height="30"/);
   assert.deepEqual([r.width, r.height], [100, 30]);
   assert.throws(() => sanitizeSvg(LOGO, { x: -50, y: 0, w: 100, h: 30 }), /outside/);
 });
+// @relation(US-124, scope=range_end)
 
 function img(w: number, h: number, paint: (x: number, y: number) => [number, number, number, number]): Image {
   const rgba = new Uint8Array(w * h * 4);
@@ -96,7 +105,8 @@ function img(w: number, h: number, paint: (x: number, y: number) => [number, num
   return { width: w, height: h, rgba };
 }
 
-test("US-124: PNG round trip, trim to the visible pixels, and refusal of broken files", () => {
+// @relation(US-124, scope=range_start)
+test("PNG round trip, trim to the visible pixels, and refusal of broken files", () => {
   // transparent 60x40 with a navy block at (10..29, 5..14)
   const src = img(60, 40, (x, y) => (x >= 10 && x < 30 && y >= 5 && y < 15 ? [26, 37, 71, 255] : [0, 0, 0, 0]));
   const png = encodePng(src);
@@ -125,8 +135,10 @@ test("US-124: PNG round trip, trim to the visible pixels, and refusal of broken 
   assert.equal(decodePng(huge).width, 4096);
   assert.throws(() => decodePng(encodePng(img(4096, 2048, () => [0, 0, 0, 0]))), /too large/);
 });
+// @relation(US-124, scope=range_end)
 
-test("US-124: legibility: navy on light passes, white on light fails, an opaque plate carries its own background", () => {
+// @relation(US-124, scope=range_start)
+test("legibility: navy on light passes, white on light fails, an opaque plate carries its own background", () => {
   const navy = img(10, 10, (x) => (x < 5 ? [26, 37, 71, 255] : [0, 0, 0, 0]));
   const white = img(10, 10, (x) => (x < 5 ? [255, 255, 255, 255] : [0, 0, 0, 0]));
   assert.equal(legibleShare(navy, "#FFFFFF"), 1);
@@ -135,3 +147,4 @@ test("US-124: legibility: navy on light passes, white on light fails, an opaque 
   const plate = img(10, 10, (x, y) => (x > 3 && x < 7 && y > 3 && y < 7 ? [26, 37, 71, 255] : [255, 255, 255, 255]));
   assert.equal(legibleShare(plate, "#0A0F14"), 1);
 });
+// @relation(US-124, scope=range_end)

@@ -1,4 +1,5 @@
-// Follow-up e-mail templates (SPEC-23 MVP, REQ-F-050): variants chosen by questionnaire answers and
+// @relation(REQ-F-050, scope=file)
+// Follow-up e-mail templates (SPEC-23 MVP): variants chosen by questionnaire answers and
 // language, conditional attachments. Conditions use the questionnaire's own condition semantics
 // (SPEC-07: equals / includes, hidden-branch answers ignored). Rendering is plain text with a fixed
 // placeholder whitelist (no template code runs; MJML/Handlebars are deferred).
@@ -83,7 +84,8 @@ export interface Selection {
   attachments: string[];
 }
 
-/** REQ-F-050: the first conditional variant whose conditions hold, else the language's fallback. */
+// @relation(REQ-F-050, scope=range_start)
+/** The first conditional variant whose conditions hold, else the language's fallback. */
 export function selectVariant(
   t: FollowUpTemplate,
   q: Questionnaire,
@@ -104,6 +106,7 @@ export function selectVariant(
     .map((a) => a.assetId);
   return { variant, language, attachments: [...new Set(attachments)] };
 }
+// @relation(REQ-F-050, scope=range_end)
 
 const PLACEHOLDERS: Record<string, (x: RenderInput) => string | undefined> = {
   "contact.firstName": (x) => x.contact.firstName,
@@ -130,8 +133,9 @@ export function render(text: string, x: RenderInput, opts: { subject?: boolean }
   return opts.subject ? out.replace(/[\r\n]+/g, " ").slice(0, 250) : out;
 }
 
+// @relation(US-341-AC3, scope=range_start)
 /**
- * US-341 AC3: the default template of an event without a saved one, sent in the company's name. The lead page previews it and the
+ * The default template of an event without a saved one, sent in the company's name. The lead page previews it and the
  * event settings start from it, so both agree that a template exists (same text as the console starter).
  */
 export function defaultTemplate(companyName: string, _eventName = "", lang: Lang = "en"): FollowUpTemplate {
@@ -158,3 +162,4 @@ export function defaultTemplate(companyName: string, _eventName = "", lang: Lang
     attachments: [],
   };
 }
+// @relation(US-341-AC3, scope=range_end)

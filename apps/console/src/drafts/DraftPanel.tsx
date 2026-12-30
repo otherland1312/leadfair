@@ -1,6 +1,7 @@
-// US-346 follow-up draft on the lead page. leadfair drafts, the owner sends from their own mailbox.
+// @relation(US-346, US-341, scope=file)
+// follow-up draft on the lead page. leadfair drafts, the owner sends from their own mailbox.
 // FollowUpArea is the lead page's one follow-up card: one consent line for both channels, the personal mail
-// (this AI draft, sent from the user's own mailbox) and, below it, the event's template mail (US-341, sent by leadfair,
+// (this AI draft, sent from the user's own mailbox) and, below it, the event's template mail (sent by leadfair,
 // passed in by the lead page). DraftPanel: "Draft follow-up" (progress line; after 10 s the user may leave),
 // options (language, shorter, more formal, Sie / Du; "options changed" hint), the draft marked as AI-written (AI Act
 // Art. 50; model and prompt under Details), sentences the record does not support struck through IN PLACE with one

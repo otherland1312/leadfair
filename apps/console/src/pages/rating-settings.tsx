@@ -1,4 +1,5 @@
-// US-219/AC6: the event's manual rating. The event manager switches it on or off and picks the scale: the
+// @relation(US-219-AC6, scope=file)
+// The event's manual rating. The event manager switches it on or off and picks the scale: the
 // preset Hot / Warm / Cold (default, Salesforce's Lead Rating values), A / B / C, or 2-5 custom levels (labels DE / EN,
 // CRM value, emphasis, order best -> worst). The levels read as sentences (like the routing rules) and a preview shows
 // how the phone draws them (conversation step + list badge). Saved with PATCH /api/events/:id { rating }.

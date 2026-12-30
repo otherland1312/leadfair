@@ -1,4 +1,5 @@
-// Customer branding on the phone (US-124), pure part (no React Native: unit-tested under node). The event row
+// @relation(US-124, scope=range_start)
+// Customer branding on the phone, pure part (no React Native: unit-tested under node). The event row
 // carries the effective branding as JSON text (sync contract 1.5, `events.branding`): the company name, the PNG shas
 // of the light and the optional dark logo, and the accent colour. The phone downloads each PNG once (the sha is the
 // version) and shows it from its own storage, so it works offline; without a file the leadfair logo stays.
@@ -8,6 +9,7 @@ export interface Branding {
   dark: string | null;
   accent: string | null;
 }
+// @relation(US-124, scope=range_end)
 const SHA = /^[0-9a-f]{64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

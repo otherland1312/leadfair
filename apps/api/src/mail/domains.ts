@@ -1,4 +1,5 @@
-// Tenant sending domain (US-119, REQ-F-051): the admin enters a domain, the console shows the DNS
+// @relation(US-119, REQ-F-051, scope=file)
+// Tenant sending domain: the admin enters a domain, the console shows the DNS
 // records to publish (DKIM key of the platform, return path MX + SPF, DMARC), "Verify" checks them and
 // names the missing or wrong record in plain words. DOI and follow-up mails leave only from an active
 // domain (`domain_unverified` otherwise).
@@ -144,7 +145,8 @@ export interface Sender {
   returnPath: string;
   dkim: DkimKey;
 }
-/** The active sending domain of a tenant, or null (US-119 AC2: sends are blocked). */
+// @relation(US-119-AC2, scope=range_start)
+/** The active sending domain of a tenant, or null (sends are blocked). */
 export async function activeSender(
   q: Queryable,
   tenantId: string,
@@ -170,6 +172,7 @@ export async function activeSender(
     },
   };
 }
+// @relation(US-119-AC2, scope=range_end)
 
 export const DomainBody = z
   .object({

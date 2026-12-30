@@ -1,4 +1,5 @@
-// The phone's encrypted local store: PowerSync over SQLCipher (REQ-F-039) with a random key kept in the keystore,
+// @relation(REQ-F-039, scope=file)
+// The phone's encrypted local store: PowerSync over SQLCipher with a random key kept in the keystore,
 // the device identity (id + HLC) on it, and the keystore entries of the session.
 import * as SecureStore from "expo-secure-store";
 import * as Crypto from "expo-crypto";
@@ -28,7 +29,8 @@ export type Core = { db: AbstractPowerSyncDatabase; local: LocalDb & PendingSour
 
 const KEYSTORE = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
 
-/** Keystore-backed SQLCipher key, created on first start (REQ-F-039, TST-023 inspection). */
+// @relation(REQ-F-039, TST-023, scope=range_start)
+/** Keystore-backed SQLCipher key, created on first start (inspection). */
 async function databaseKey(): Promise<string> {
   let k = await SecureStore.getItemAsync(KEY_DB);
   if (!k) {
@@ -37,6 +39,7 @@ async function databaseKey(): Promise<string> {
   }
   return k;
 }
+// @relation(REQ-F-039, TST-023, scope=range_end)
 
 /** Keystore access for the tokens of people whose unsent leads are still queued on this phone. */
 export const vault: TokenVault = {

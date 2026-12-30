@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Profile-photo device test (US-125) on an emulator with the fixture build. Seeds a fresh event and a colleague's
+# @relation(US-125, scope=file)
+# Profile-photo device test on an emulator with the fixture build. Seeds a fresh event and a colleague's
 # photo, puts one picture into the emulator's gallery, clears the app.
 #   run.sh [flow.yaml ...]      JUnit -> results/
 # Needs the device backend (e2e/lib/backend.sh) and the fixture build against it. Env: see e2e/lib/common.sh.

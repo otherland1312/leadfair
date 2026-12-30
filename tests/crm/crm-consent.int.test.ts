@@ -1,7 +1,8 @@
+// @relation(US-235-AC2, US-404-AC1, scope=file)
 // The connector updateConsent that the crm.consent_update job calls. The
 // CRM consent field (the mapping's consent.* fields) follows the derived marketing permission
 // (lead_marketing_permission: booth consent + confirmed DOI, not withdrawn, not suppressed).
-// Contributes to US-235 AC2 / US-404 AC1.
+// Contributes to.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { harness, type Harness } from "../helpers/harness.ts";

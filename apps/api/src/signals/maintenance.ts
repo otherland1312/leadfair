@@ -1,9 +1,10 @@
+// @relation(US-210-AC5, US-229, US-123, US-249-AC1, scope=file)
 // Signals maintenance: hourly, per workspace (sched_tenant_ids):
 //   - retention: booth signals older than SIGNAL_RETENTION_DAYS (default 30) are deleted with their deliveries, push
 //     sends and opened marks (cascade); team-level counts are taken from the live rows, so nothing per person is kept;
-//   - owner cache older than 24 h is deleted (US-210/AC5, US-229 privacy: the owner e-mail lives 24 h at most);
-//   - push tokens of ended memberships (temporary staff after the event, US-123; removed members) and of sessions that
-//     can no longer receive pushes (expired, revoked, upload-only) are deleted (US-249/AC1).
+//   - owner cache older than 24 h is deleted (privacy: the owner e-mail lives 24 h at most);
+//   - push tokens of ended memberships (temporary staff after the event; removed members) and of sessions that
+//     can no longer receive pushes (expired, revoked, upload-only) are deleted.
 import type { Db } from "@leadfair/db";
 import type { JobRunner } from "@leadfair/jobs";
 import { OWNER_CACHE_MS } from "@leadfair/domain";

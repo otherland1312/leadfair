@@ -12,7 +12,8 @@ export type Notice =
   | { kind: "sessionEnded"; pending?: number }
   | { kind: "pending" };
 
-/** The sign-out guard sheet (US-242): unsent leads are named before anyone signs out. */
+// @relation(US-242, scope=range_start)
+/** The sign-out guard sheet: unsent leads are named before anyone signs out. */
 export interface Guard {
   open: boolean;
   pending: number;
@@ -23,6 +24,7 @@ export interface Guard {
   signOutAnyway(): Promise<void>;
   cancel(): void;
 }
+// @relation(US-242, scope=range_end)
 
 export interface SessionState {
   status: "loading" | "signedOut" | "ready";
@@ -43,8 +45,10 @@ export interface SessionState {
   dismissNotice(): void;
   /** Dev / device-key sign-in (dev and fixture builds only; the store build has no technical fields) */
   signIn(o: { base: string; email?: string; deviceKey?: string }): Promise<void>;
-  /** Invite link, join QR (+ name) or e-mail link -> signed in on this phone (US-122) */
+  // @relation(US-122, scope=range_start)
+  /** Invite link, join QR (+ name) or e-mail link -> signed in on this phone */
   redeem(o: RedeemInput): Promise<{ eventId: string | null; eventName: string | null }>;
+  // @relation(US-122, scope=range_end)
   /** What a link, invite or QR would do (account, workspace, event), before anything happens */
   preview(token: string): Promise<Preview>;
   /** Mail a new sign-in link: "sent" only when the server took it (the phone does not check the account) */

@@ -1,4 +1,5 @@
-// REQ-NF-046, REQ-NF-043: what the PowerSync source role can reach.
+// @relation(REQ-NF-046, REQ-NF-043, scope=file)
+// What the PowerSync source role can reach.
 // PowerSync replicates from the separate sync database `<db>_sync`, which holds only
 // the projections (sync.lead_v + sync.event_v, the team view, note log and consent texts; device-visible
 // columns: no card images, trace ids, content hashes, score overrides), fed from the main database by
@@ -61,7 +62,8 @@ const sourceUrl = (db: string) => {
   return u.toString();
 };
 
-test("REQ-NF-046 the main database publishes only the projections of the frozen contract, to the sync feed; no powersync publication there", async () => {
+// @relation(REQ-NF-046, scope=range_start)
+test("the main database publishes only the projections of the frozen contract, to the sync feed; no powersync publication there", async () => {
   const r = await h.owner.query(
     "select pubname, schemaname || '.' || tablename as t, attnames::text[] as attnames from pg_publication_tables order by 1, 2",
   );
@@ -112,6 +114,7 @@ test("REQ-NF-046 the main database publishes only the projections of the frozen 
     }
   }
 });
+// @relation(REQ-NF-046, scope=range_end)
 
 test("no PowerSync role can connect to the main database (no slot there, so no decoding of its tables)", async () => {
   const r = await h.owner.query("select has_database_privilege($1, current_database(), 'connect') as src", [ROLE_SYNC]);

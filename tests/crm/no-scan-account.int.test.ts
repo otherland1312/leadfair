@@ -1,4 +1,5 @@
-// US-206/AC2: "A conversation without a person syncs as an activity on the matching account,
+// @relation(US-206-AC2, scope=file)
+// "A conversation without a person syncs as an activity on the matching account,
 // or stays CSV-only if no account matches; it has no consent or notice step." Through the app: the phone's no-scan
 // upload (company + interest, completed without a consent payload) -> CRM push job -> fake CRM, HubSpot and
 // Salesforce simulators. Complement-only (the account is linked, never written, never created), idempotent (a re-run
@@ -47,8 +48,10 @@ const consentRows = async (ws: Ws, id: string) =>
     )
   ).rows;
 
-describe("US-206/AC2 a conversation without a person", () => {
-  test("US-206/AC2 fake CRM: an activity on the matching account; no contact, no account created; re-run writes nothing; no consent step", async () => {
+// @relation(US-206-AC2, scope=range_start)
+describe("a conversation without a person", () => {
+  // @relation(US-206-AC2, scope=range_start)
+  test("fake CRM: an activity on the matching account; no contact, no account created; re-run writes nothing; no consent step", async () => {
     const ws = await h.workspace("NsAcc");
     const fake = h.fakeCrm(ws.tenantId);
     fake.companies.set("acc-k", { name: "Kessler Antriebe GmbH", domain: "kessler.example" });
@@ -89,8 +92,10 @@ describe("US-206/AC2 a conversation without a person", () => {
     );
     assert.ok(!h.mail.sent.some((m: any) => JSON.stringify(m).includes(id)), "no mail for this conversation");
   });
+  // @relation(US-206-AC2, scope=range_end)
 
-  test("US-206/AC2 no matching account: CSV-only (final, not an error), in the CSV export, visible to the device; nothing in the CRM", async () => {
+  // @relation(US-206-AC2, scope=range_start)
+  test("no matching account: CSV-only (final, not an error), in the CSV export, visible to the device; nothing in the CRM", async () => {
     const ws = await h.workspace("NsCsv");
     const fake = h.fakeCrm(ws.tenantId);
     fake.companies.set("acc-k", { name: "Kessler Antriebe GmbH" });
@@ -127,8 +132,10 @@ describe("US-206/AC2 a conversation without a person", () => {
     await allSynced(h, ws, [id]);
     assert.equal(fake.contacts.size, 1);
   });
+  // @relation(US-206-AC2, scope=range_end)
 
-  test("US-206/AC2 HubSpot: the note on the matching company only; a lost response and the retry give one note", async () => {
+  // @relation(US-206-AC2, scope=range_start)
+  test("HubSpot: the note on the matching company only; a lost response and the retry give one note", async () => {
     const ws = await h.workspace("NsHub");
     const { sim } = await h.connectHubSpot(ws, { externalIdProperty: true });
     sim.indexLagMs = 0; // the company existed long before the fair
@@ -149,8 +156,10 @@ describe("US-206/AC2 a conversation without a person", () => {
     assert.equal(sim.list("companies").length, 1);
     assert.equal(lose, false, "the lost response happened");
   });
+  // @relation(US-206-AC2, scope=range_end)
 
-  test("US-206/AC2 Salesforce (Lead mode): a Task on the matching Account (WhatId, no WhoId); no Lead; no match -> CSV-only", async () => {
+  // @relation(US-206-AC2, scope=range_start)
+  test("Salesforce (Lead mode): a Task on the matching Account (WhatId, no WhoId); no Lead; no match -> CSV-only", async () => {
     const ws = await h.workspace("NsSf");
     const { sim } = await h.connectSalesforce(ws);
     const admin = new SalesforceConnector({
@@ -171,4 +180,6 @@ describe("US-206/AC2 a conversation without a person", () => {
     assert.equal(tasks[0]!.WhoId ?? null, null);
     assert.deepEqual([sim.list("Lead").length, sim.list("Contact").length, sim.list("Account").length], [0, 0, 1]);
   });
+  // @relation(US-206-AC2, scope=range_end)
 });
+// @relation(US-206-AC2, scope=range_end)

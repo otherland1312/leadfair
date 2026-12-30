@@ -1,4 +1,5 @@
-// US-246 composer mention rules.
+// @relation(US-246, scope=file)
+// Composer mention rules.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { insertMention, mentionCandidates, mentionIdsIn, mentionQuery } from "./mentions.ts";
@@ -21,7 +22,8 @@ const team = [
   { id: "jm", name: "Jana Meier" },
 ];
 
-test("US-246/AC1 typing @ opens the team picker; a pick writes @Name and the note carries the ids still in the text", () => {
+// @relation(US-246-AC1, scope=range_start)
+test("typing @ opens the team picker; a pick writes @Name and the note carries the ids still in the text", () => {
   assert.equal(mentionQuery("Hi @"), "");
   assert.equal(mentionQuery("Hi @Jo"), "Jo");
   assert.equal(mentionQuery("mail@x.de"), null, "an e-mail address is no mention");
@@ -39,12 +41,14 @@ test("US-246/AC1 typing @ opens the team picker; a pick writes @Name and the not
   assert.deepEqual(mentionIdsIn(`${t}and @Mia Expert, booth 3`, team), ["j", "m"]);
   assert.deepEqual(mentionIdsIn("booth 3", team), [], "deleting the name drops the mention");
 });
+// @relation(US-246-AC1, scope=range_end)
 
 const T0 = Date.parse("2026-11-30T10:00:00Z");
 const iso = (ms: number) => new Date(ms).toISOString();
 const me = { userId: "u-me" };
 
-test("US-246/AC2 a mention of me by a colleague notifies once (an edit keeps the entry: no second notification); my own and other people's never", () => {
+// @relation(US-246-AC2, scope=range_start)
+test("a mention of me by a colleague notifies once (an edit keeps the entry: no second notification); my own and other people's never", () => {
   const n = (o: Partial<MentionRow> & { id: string }): MentionRow => ({
     lead_id: "l1",
     author_user_id: "u-anna",
@@ -74,8 +78,10 @@ test("US-246/AC2 a mention of me by a colleague notifies once (an edit keeps the
   );
   assert.deepEqual(mentionInbox(edited, me, remember(s2, { opened: [mentionKey(rows[0]!)] }, T0)), []);
 });
+// @relation(US-246-AC2, scope=range_end)
 
-test("US-247/AC1 help: notified to the chosen colleagues or everyone on duty, not to the requester; answered or expired requests leave; the requester hears who is on the way, once", () => {
+// @relation(US-247-AC1, scope=range_start)
+test("help: notified to the chosen colleagues or everyone on duty, not to the requester; answered or expired requests leave; the requester hears who is on the way, once", () => {
   const h = (o: Partial<HelpRow> & { id: string }): HelpRow => ({
     event_id: "e",
     lead_id: null,
@@ -120,3 +126,4 @@ test("US-247/AC1 help: notified to the chosen colleagues or everyone on duty, no
     ["Jonas"],
   );
 });
+// @relation(US-247-AC1, scope=range_end)

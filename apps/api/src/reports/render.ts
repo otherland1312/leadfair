@@ -1,4 +1,5 @@
-// US-352/AC1, AC5: the one-page management report as PDF (German by default, English on request). Board-ready and
+// @relation(US-352-AC1, scope=file)
+// AC5: the one-page management report as PDF (German by default, English on request). Board-ready and
 // neutral: the customer's logo top left, the 'via leadfair' mark top right, numbers before anything
 // else, one A4 page. The console page (apps/console/src/pages/report.tsx) shows the same figures with the same
 // formatting rules (fmt below); tests/console/report.spec.ts compares the two.
@@ -460,8 +461,10 @@ export function renderReportPdf(
     color: INK,
   });
 
-  // ---- per person (US-356): at most 8 rows; more are summed in a '+ N more' row ----
+  // @relation(US-356, scope=range_start)
+  // ---- per person: at most 8 rows; more are summed in a '+ N more' row ----
   const PP_MAX = 8;
+  // @relation(US-356, scope=range_end)
   const perPersonH = f.perPerson ? 30 + Math.min(f.perPerson.length, PP_MAX) * 13 + 10 : 0;
 
   // ---- top conversations: two columns, as many as fit ----

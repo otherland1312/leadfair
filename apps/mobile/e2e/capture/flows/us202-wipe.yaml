@@ -1,8 +1,8 @@
+# @relation(US-202-AC1, scope=file)
 # Card images are encrypted at rest and deleted on sign-out (the fixture build's stats show the stored files).
 appId: app.leadfair.capture
-name: "US-202/AC1 card files encrypted at rest and deleted on sign-out"
+name: "card files encrypted at rest and deleted on sign-out"
 tags:
-  - US-202/AC1
   - e2e-device
 ---
 - runFlow: _camera.yaml

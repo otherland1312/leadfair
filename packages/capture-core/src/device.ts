@@ -1,5 +1,6 @@
+// @relation(REQ-NF-047, scope=file)
 // Device context: a stable device id, the HLC (state survives app restarts), and the clock offset
-// measured against the server (REQ-NF-047). Stored in the local-only `local_kv` table.
+// measured against the server. Stored in the local-only `local_kv` table.
 import { HlcSource, uuidv7, type Clock, type HlcState } from "@leadfair/sync-core";
 import type { LocalDb, LocalTx } from "./localdb.ts";
 

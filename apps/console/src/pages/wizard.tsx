@@ -1,8 +1,9 @@
-// Setup wizard (REQ-F-006): event -> questionnaire (rules, topic) ->
-// badges (what a badge scan gives us, US-116) -> CRM (skippable) -> mapping (dry-run with fixes, US-114)
-// -> staff -> test lead (CRM link, US-118). The server step list (GET /api/events/:id/setup) carries six
+// @relation(REQ-F-006, US-116, US-114, US-118, US-117-AC3, scope=file)
+// Setup wizard: event -> questionnaire (rules, topic) ->
+// badges (what a badge scan gives us) -> CRM (skippable) -> mapping (dry-run with fixes)
+// -> staff -> test lead (CRM link). The server step list (GET /api/events/:id/setup) carries six
 // steps; the badge step reads GET /api/events/:id/badge-setup. Above the steps: the checklist items that
-// block the fair (consent text missing <= 72 h, US-117/AC3).
+// block the fair (consent text missing <= 72 h).
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, api } from "../api.ts";
 import { useI18n, type Key } from "../i18n/index.tsx";
@@ -282,7 +283,8 @@ function summary(
   }
 }
 
-// ---------------------------------------------------------------- checklist (US-117/AC3)
+// @relation(US-117-AC3, scope=range_start)
+// ---------------------------------------------------------------- checklist
 interface ChecklistItem {
   key: "consent_text" | "badges";
   state: "done" | "todo" | "blocking";
@@ -291,6 +293,7 @@ interface ChecklistItem {
   daysToStart?: number | null;
   notice?: { sentAt: string; recipients: number } | null;
 }
+// @relation(US-117-AC3, scope=range_end)
 
 export function SetupChecklist({ eventId }: { eventId: string }) {
   const { t, dateTime } = useI18n();
@@ -498,8 +501,10 @@ function StepEvent({
   );
 }
 
-// ---------------------------------------------------------------- questionnaire (US-112)
+// @relation(US-112, scope=range_start)
+// ---------------------------------------------------------------- questionnaire
 type QType = "text" | "single" | "multi" | "boolean" | "number";
+// @relation(US-112, scope=range_end)
 interface Cond {
   question: string;
   equals?: string | boolean;
@@ -615,15 +620,17 @@ function template(lang: "en" | "de"): {
 
 function StepQuestionnaire({ event, onDone }: { event: any; onDone: () => void }) {
   const { t } = useI18n();
+  // @relation(US-219-AC6, scope=range_start)
   return (
     <>
       <Card title={t("q.title")}>
         <QuestionnaireEditor event={event} onSaved={onDone} saveLabel={t("q.save")} />
       </Card>
-      {/* US-219/AC6: the rating belongs to what staff fill in at the end of a conversation */}
+      {/* the rating belongs to what staff fill in at the end of a conversation */}
       <RatingSettings eventId={event.id} />
     </>
   );
+  // @relation(US-219-AC6, scope=range_end)
 }
 
 /** The builder: questions, choices, required / important, "show if" rules as sentences, the topic flag. */
@@ -1005,7 +1012,8 @@ function RuleEditor({
   );
 }
 
-// ---------------------------------------------------------------- badges (US-116)
+// @relation(US-116, scope=range_start)
+// ---------------------------------------------------------------- badges
 type SampleResult = {
   result: "vcard" | "lookup" | "lookup_not_found" | "lookup_failed" | "id_only" | "url" | "empty";
   fields?: Record<string, string>;
@@ -1014,6 +1022,7 @@ type SampleResult = {
   retryable?: boolean;
   suggestion: { kind: "vcard" | "pretix" | "id_only" | "none"; cameraDefault: "badge" | "card" };
 };
+// @relation(US-116, scope=range_end)
 
 /** Badge source: test a sample, choose what the phones do, tell the DPO whose data it is. Also on Event settings. */
 export function BadgeSetup({
@@ -1192,7 +1201,8 @@ export function BadgeSetup({
   );
 }
 
-/** US-116/AC4: per source, whose data it is (for the DPO). Card capture is always our own. */
+// @relation(US-116-AC4, scope=range_start)
+/** Per source, whose data it is (for the DPO). Card capture is always our own. */
 function DpoSentences({ kind }: { kind: string | null }) {
   const { t } = useI18n();
   const rows = [kind && kind !== "none" ? kind : null, "card"].filter(Boolean) as string[];
@@ -1210,6 +1220,7 @@ function DpoSentences({ kind }: { kind: string | null }) {
     </div>
   );
 }
+// @relation(US-116-AC4, scope=range_end)
 
 function PretixForm({ eventId, data, onSaved }: { eventId: string; data: BadgeSetupData | null; onSaved: () => void }) {
   const { t } = useI18n();
@@ -1293,12 +1304,14 @@ function PretixForm({ eventId, data, onSaved }: { eventId: string; data: BadgeSe
   );
 }
 
-// ---------------------------------------------------------------- CRM (US-113)
+// @relation(US-113, scope=range_start)
+// ---------------------------------------------------------------- CRM
 interface CrmConnector {
   kind: string;
   displayName: string;
   oauth: boolean;
 }
+// @relation(US-113, scope=range_end)
 
 function StepCrm({
   setup,
@@ -1407,7 +1420,8 @@ function StepCrm({
   );
 }
 
-// ---------------------------------------------------------------- mapping (US-114)
+// @relation(US-114, scope=range_start)
+// ---------------------------------------------------------------- mapping
 interface Issue {
   severity: "error" | "warning";
   object: string;
@@ -1421,6 +1435,7 @@ interface Issue {
     translate?: { bad: string[]; allowed: string[]; truncated: boolean; suggested: Record<string, string> };
   };
 }
+// @relation(US-114, scope=range_end)
 
 /** every bad value needs a CRM value; nothing is guessed across vocabularies */
 function TranslateTable({
@@ -1744,7 +1759,8 @@ function StepStaff({ eventId, setup, onDone }: { eventId: string; setup: Setup; 
   );
 }
 
-// ---------------------------------------------------------------- test lead (US-118)
+// @relation(US-118, scope=range_start)
+// ---------------------------------------------------------------- test lead
 interface TestLead {
   state: "none" | "in_crm" | "rejected" | "review" | "waiting" | "stored_for_csv";
   crm?: string;
@@ -1752,6 +1768,7 @@ interface TestLead {
   recordUrl?: string | null;
   reason?: string | null;
 }
+// @relation(US-118, scope=range_end)
 const crmLabel = (k?: string) => (k === "salesforce" ? "Salesforce" : k === "hubspot" ? "HubSpot" : "CRM");
 
 function StepTest({

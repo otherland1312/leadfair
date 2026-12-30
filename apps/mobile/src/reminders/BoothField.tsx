@@ -1,5 +1,6 @@
+// @relation(US-213, US-222, scope=file)
 // BoothField = the DS TextField (text-field.md v0.2, same look, same tokens) plus `autoFocus` and `onFocus`,
-// which the DS component does not take yet: US-213 needs the first name focused, US-222 shows the card crop
+// which the DS component does not take yet: the type-in form needs the first name focused, the field check shows the card crop
 // while a "Please check" field has focus. Temporary adapter: once TextField takes both props,
 // this file goes.
 import { useState } from "react";

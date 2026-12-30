@@ -1,4 +1,5 @@
-// TST-070 part for US-124 (customer branding): fixture rows in brand_asset, brand_logo and brand_setting for
+// @relation(TST-070, US-124, scope=file)
+// Part for customer branding: fixture rows in brand_asset, brand_logo and brand_setting for
 // both tenants (so the RLS table sweep is not vacuous), and a cross-tenant probe per branding route, including the
 // public, tenant-scoped logo files (B's file under A's id is a 404; the bytes never depend on who asks).
 import assert from "node:assert/strict";

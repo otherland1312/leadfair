@@ -31,8 +31,10 @@ export const eventsDe: Record<keyof typeof eventsEn, string> = {
   "es.importSub":
     "Badges mit nur einer ID? Importieren Sie den Export des Veranstalters nach der Messe: Namen werden ergänzt, neue Besucher kommen ohne Dubletten dazu.",
   "es.importGo": "Export des Veranstalters importieren",
-  // US-219/AC6: die Bewertung je Messe
+  // @relation(US-219-AC6, scope=range_start)
+  // Die Bewertung je Messe
   "rs.title": "Bewertung",
+  // @relation(US-219-AC6, scope=range_end)
   "rs.sub":
     "Das Standpersonal bewertet jedes Gespräch am Ende mit einem Tipp. Der Vertrieb sieht am nächsten Morgen die beste Stufe zuerst; das CRM erhält den CRM-Wert jeder Stufe.",
   "rs.enabled": "Gespräche auf dem Handy bewerten",

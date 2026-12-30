@@ -1,3 +1,4 @@
+# @relation(US-214, US-211, US-205, US-213, US-221, US-230, US-124, US-216, US-210a, US-331, scope=file)
 # Layout tour: every main screen and sheet once, in the theme THEME and the app language UI_LANG,
 # with a layout-check step on each (tools/layout/run.ts runs it once per theme x language and serves LAYOUT_URL).
 # Data: the conversation fixture (apps/mobile/e2e/conversation/seed.mjs): EVENT with the colleague's conversations.

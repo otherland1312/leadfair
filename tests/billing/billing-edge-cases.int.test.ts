@@ -80,8 +80,10 @@ const member = async (ws: Ws, role: string, prefix: string) => {
   return { id: r.json.userId as string, token: await h.login(email, false) };
 };
 
-describe("event pass rules (REQ-F-091)", () => {
-  test("REQ-F-091 a pass covers at most 7 calendar days, never an event that is over; dates and identity are locked once bought", async () => {
+// @relation(REQ-F-091, scope=range_start)
+describe("event pass rules", () => {
+  // @relation(REQ-F-091, scope=range_start)
+  test("a pass covers at most 7 calendar days, never an event that is over; dates and identity are locked once bought", async () => {
     const long = await dated("LongCo", 0, 9);
     const r = await h.call("POST", "/api/billing/checkout", {
       token: long.ownerToken,
@@ -130,8 +132,10 @@ describe("event pass rules (REQ-F-091)", () => {
     assert.equal(audit.length, 1);
     assert.match(JSON.stringify(audit[0].data), /ticket 4711/);
   });
+  // @relation(REQ-F-091, scope=range_end)
 
-  test("REQ-F-091 a lead captured during the paid days still reaches the CRM when it syncs after the pass ended; captures outside the days wait", async () => {
+  // @relation(REQ-F-091, scope=range_start)
+  test("a lead captured during the paid days still reaches the CRM when it syncs after the pass ended; captures outside the days wait", async () => {
     const ws = await dated("LateCo", -2, 0);
     const { licenceId } = await buyPass(ws);
     // the pass is over (status expired by the sweep), but the lead was captured yesterday and arrives within the grace window
@@ -151,8 +155,10 @@ describe("event pass rules (REQ-F-091)", () => {
     assert.equal((await h.call("PUT", `/api/leads/${after.id}`, { token: ws.deviceKey, body: after })).status, 200);
     await h.until(async () => /outside the paid event days/.test((await syncOf(ws, after.id)).waiting ?? ""));
   });
+  // @relation(REQ-F-091, scope=range_end)
 
-  test("REQ-F-091 a second checkout for the same event reuses the open session; a second paid pass is refunded automatically and alerted, never a 500", async () => {
+  // @relation(REQ-F-091, scope=range_start)
+  test("a second checkout for the same event reuses the open session; a second paid pass is refunded automatically and alerted, never a 500", async () => {
     const ws = await dated("DupCo");
     const [c1, c2] = await Promise.all(
       [1, 2].map(() =>
@@ -210,8 +216,10 @@ describe("event pass rules (REQ-F-091)", () => {
       JSON.stringify(alerts),
     );
   });
+  // @relation(REQ-F-091, scope=range_end)
 
-  test("REQ-F-091 a lost webhook: the return page and the reconcile job activate the paid pass from the Checkout Session", async () => {
+  // @relation(REQ-F-091, scope=range_start)
+  test("a lost webhook: the return page and the reconcile job activate the paid pass from the Checkout Session", async () => {
     const ws = await dated("LostCo");
     const co = await h.call("POST", "/api/billing/checkout", {
       token: ws.ownerToken,
@@ -253,6 +261,7 @@ describe("event pass rules (REQ-F-091)", () => {
       ),
     );
   });
+  // @relation(REQ-F-091, scope=range_end)
 
   test("SPEC-22 tax on top of the price (amount_total > amount_subtotal) still activates the pass", async () => {
     const ws = await dated("TaxCo");
@@ -270,6 +279,7 @@ describe("event pass rules (REQ-F-091)", () => {
     assert.equal(r.json.outcome, "activated");
   });
 });
+// @relation(REQ-F-091, scope=range_end)
 
 describe("Stripe ordering, disputes, routing", () => {
   test("SPEC-22 an older subscription event never overwrites a newer one; a pool always gets an end date", async () => {
@@ -415,8 +425,10 @@ describe("Stripe ordering, disputes, routing", () => {
   });
 });
 
-describe("seats (REQ-F-092)", () => {
-  test("REQ-F-092 every capturing role needs a seat; a seatless capture is stored, flagged as overage and never reaches the CRM under the pool", async () => {
+// @relation(REQ-F-092, scope=range_start)
+describe("seats", () => {
+  // @relation(REQ-F-092, scope=range_start)
+  test("every capturing role needs a seat; a seatless capture is stored, flagged as overage and never reaches the CRM under the pool", async () => {
     const ws = await h.workspace("SeatRule");
     await buySeats(ws, 1);
     const A = await member(ws, "booth_staff", "a");
@@ -452,8 +464,10 @@ describe("seats (REQ-F-092)", () => {
     await h.call("PUT", `/api/leads/${lk.id}`, { token: ws.deviceKey, body: lk });
     await h.until(async () => /without a seat/.test((await syncOf(ws, lk.id)).waiting ?? ""));
   });
+  // @relation(REQ-F-092, scope=range_end)
 
-  test("REQ-F-092 a removed seat is not taken back by the previous holder's token refresh; the atomic move works in one call", async () => {
+  // @relation(REQ-F-092, scope=range_start)
+  test("a removed seat is not taken back by the previous holder's token refresh; the atomic move works in one call", async () => {
     const ws = await h.workspace("MoveCo");
     const { licenceId } = await buySeats(ws, 1);
     const A = await member(ws, "booth_staff", "a");
@@ -473,7 +487,9 @@ describe("seats (REQ-F-092)", () => {
     assert.equal((await syncTokenFor(h, A.token)).status, 200);
     assert.equal((await syncTokenFor(h, B.token)).status, 402);
   });
+  // @relation(REQ-F-092, scope=range_end)
 });
+// @relation(REQ-F-092, scope=range_end)
 
 describe("concurrent-device meter (SPEC-22)", () => {
   test("every capture path counts, on the device-local event day; the device pool is compared tenant-wide", async () => {

@@ -113,8 +113,10 @@ export const ROUTE_MODULES: readonly RouteModule[] = [
         h,
       ),
   },
-  // REQ-F-092: a capturing login needs a seat of an active seat pool; must run before the sync routes
+  // @relation(REQ-F-092, scope=range_start)
+  // A capturing login needs a seat of an active seat pool; must run before the sync routes
   { name: "seat-gate", editions: hosted, register: (app, x, h) => registerSeatGate(app, billingDeps(x), h) },
+  // @relation(REQ-F-092, scope=range_end)
   {
     name: "sync",
     register: (app, x, h) =>

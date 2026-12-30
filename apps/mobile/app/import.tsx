@@ -1,4 +1,5 @@
-// Import card photos (US-212, D15): from the share sheet (one explicit confirmation) or the system picker
+// @relation(US-212, scope=file)
+// Import card photos (D15): from the share sheet (one explicit confirmation) or the system picker
 // (choosing the photos is the confirmation). Each image goes through the same native crop + OCR as a
 // camera capture and becomes a lead of the active event; the server extraction follows when online.
 // Security: this screen never takes URIs from route params or deep links. The native module

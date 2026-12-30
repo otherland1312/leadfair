@@ -1,6 +1,7 @@
-// New lead without a scan: `/lead/new` = "Type in" (US-213): creates an empty manual lead and opens the
+// @relation(US-213, US-206, scope=file)
+// New lead without a scan: `/lead/new` = "Type in": creates an empty manual lead and opens the
 // lead form with the first name focused, 4 fields + "More fields", saving as you type. `/lead/new?mode=noscan`
-// = "No scan" (US-206): only what the visitor agrees to: company + interest chips, optionally name / e-mail
+// = "No scan": only what the visitor agrees to: company + interest chips, optionally name / e-mail
 // typed by the visitor on a screen that shows no other lead (VisitorFrame). No image is stored, and there is
 // no consent or notice step. The lead is created with the first input, so backing out leaves nothing.
 import { useEffect, useRef, useState } from "react";
@@ -102,8 +103,10 @@ function NoScan() {
         setConsentMode(true);
         return;
       }
-      // a conversation without a person: no consent or notice step; the questionnaire does not block it (US-206 AC2)
+      // @relation(US-206-AC2, scope=range_start)
+      // a conversation without a person: no consent or notice step; the questionnaire does not block it
       await repo.complete(x, NO_QUESTIONS);
+      // @relation(US-206-AC2, scope=range_end)
       setToast({ id: "noscan-saved", kind: "success", title: tr("lead.noscan.saved") });
       setTimeout(() => router.back(), t.timing.completeReturn);
     } catch (e) {
@@ -156,7 +159,8 @@ function NoScan() {
     );
   }
   if (visitor) {
-    // the visitor holds the phone: their own two fields only, no other lead, no staff UI (US-206 AC3, B7)
+    // @relation(US-206-AC3, scope=range_start)
+    // the visitor holds the phone: their own two fields only, no other lead, no staff UI (B7)
     return (
       <VisitorFrame
         lang={visitorLang}
@@ -201,6 +205,7 @@ function NoScan() {
         </View>
       </VisitorFrame>
     );
+    // @relation(US-206-AC3, scope=range_end)
   }
   return (
     <Screen

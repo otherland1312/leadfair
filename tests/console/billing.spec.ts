@@ -1,11 +1,13 @@
-// TST-043 REQ-F-091 (console part): the event pass is bought through Stripe Checkout (stripe-mock in
+// @relation(TST-043, REQ-F-091, scope=file)
+// Console part: the event pass is bought through Stripe Checkout (stripe-mock in
 // test mode); the signed webhook activates it and the billing page shows it. Prices come from the catalogue.
 import { expect, test } from "@playwright/test";
 import { signWebhook } from "../../apps/api/src/billing/stripe.ts";
 import { WEBHOOK_SECRET, BASE } from "./env.ts";
 import { axe, call, shot, signIn, watchConsole, workspace } from "./helpers.ts";
 
-test("TST-043 REQ-F-091 billing page: buy an event pass, webhook activates it", async ({ page, request }) => {
+// @relation(TST-043, REQ-F-091, scope=range_start)
+test("billing page: buy an event pass, webhook activates it", async ({ page, request }) => {
   const problems = watchConsole(page);
   const ws = await workspace(request);
   await signIn(page, ws.ownerEmail);
@@ -62,3 +64,4 @@ test("TST-043 REQ-F-091 billing page: buy an event pass, webhook activates it", 
   await shot(page, "11-billing-active");
   expect(problems).toEqual([]);
 });
+// @relation(TST-043, REQ-F-091, scope=range_end)

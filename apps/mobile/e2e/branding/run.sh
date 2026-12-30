@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Customer-logo device test (US-124): the logo on the phone (lead list header, visitor screen, offline cache), once
+# @relation(US-124, scope=file)
+# Customer-logo device test: the logo on the phone (lead list header, visitor screen, offline cache), once
 # per test logo (wide 6:1, tall 1:2), on an emulator with the fixture build.
 #   run.sh [wide] [tall]        JUnit -> results/
 # Needs the device backend (e2e/lib/backend.sh) and the fixture build against it. Env: see e2e/lib/common.sh.

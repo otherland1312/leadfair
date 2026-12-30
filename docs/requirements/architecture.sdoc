@@ -226,8 +226,8 @@ component's integration tests.
 - (a17) a person uses no container of leadfair, or a use has no note.
 - (a18) a container has no component, or a component has no unit.
 
-Code and tests may name ARCH ids in comments like requirement ids, and the trace gate (tools/trace/trace.ts) checks that
-they exist.
+Code and tests may link to ARCH ids with StrictDoc markers like requirement ids, and the trace gate (tools/trace/trace.ts)
+checks that they exist.
 <<<
 
 [[SECTION]]
@@ -236,19 +236,22 @@ TITLE: How the documents fit together
 [TEXT]
 STATEMENT: >>>
 Four documents describe leadfair, and the tests in the code prove it. Each link in the chain below is a relation that
-StrictDoc shows on both pages, or an id that a test carries in its name.
+StrictDoc shows on both pages: a relation between two documents, or a File relation from a marker in the code.
 
 - A **user story** (stories.sdoc) says who needs what and why. Its **acceptance criteria** say when the story is done.
-  Each criterion has a test level and lists the tests that cite it.
+  Each criterion has a test level and lists the tests that are linked to it.
 - A **requirement** (requirements.sdoc) says what the system must do, with one acceptance criterion and a verification
   method. Its text may name the stories it serves (US ids). There is no formal relation from a story to a requirement.
 - The **architecture** (architecture.sdoc) says how the system is built: one system, its containers, their components
   and their units. Each built requirement is allocated to one or more **units** (relation Allocated).
-- A **test case** (tests.sdoc) is a registered check that verifies one or more requirements. A unit names the test cases
-  that prove its requirements (relation Verified by).
-- **Tests** in the code carry the ids they prove in their names: a criterion as US-229/AC2, a test case as TST-047, a
-  requirement as REQ-F-102. The trace gate (tools/trace/trace.ts) and the story gate (tools/trace/stories-gate.ts) check
-  that every cited id exists and that the criteria of the current round have passing tests.
+- A **test case** (tests.sdoc) is a registered check that verifies one or more requirements, and the acceptance
+  criteria it checks (both as Parent relations). So a criterion shows its test cases, and a test case its criteria. A
+  unit names the test cases that prove its requirements (relation Verified by).
+- **Tests** in the code are linked with StrictDoc markers around the test, for example
+  ``@relation(US-229-AC2, TST-047, REQ-F-102, scope=range_start)`` and the same with ``scope=range_end``. Code is linked
+  the same way, or with ``scope=file`` for a whole file. The trace gate (tools/trace/trace.ts) and the story gate
+  (tools/trace/stories-gate.ts) check that every linked id exists, that a marker naming a test case and a criterion
+  matches a relation here, and that the criteria of the current round have passing tests.
 
 .. raw:: html
 
@@ -263,6 +266,7 @@ StrictDoc shows on both pages, or an id that a test carries in its name.
      SY["System"]:::other
      TC["Test case<br>tests.sdoc"]:::other
      TS["Test in the code"]:::ext
+     SC["Code"]:::ext
      ST -->|"has"| AC
      RQ -.->|"names in its text"| ST
      RQ -->|"allocated to"| UN
@@ -270,9 +274,11 @@ StrictDoc shows on both pages, or an id that a test carries in its name.
      CP -->|"part of"| CT
      CT -->|"part of"| SY
      TC -->|"verifies"| RQ
+     TC -->|"checks"| AC
      UN -->|"verified by"| TC
-     TS -->|"cites"| AC
-     TS -->|"cites"| TC
+     TS -->|"marker"| AC
+     TS -->|"marker"| TC
+     SC -->|"marker"| RQ
      classDef focus fill:#FFF0B0,stroke:#86680A,stroke-width:3px,color:#000000
      classDef other fill:#F5F7F9,stroke:#56616C,color:#000000
      classDef ext fill:#FFFFFF,stroke:#56616C,stroke-dasharray:4 3,color:#000000
@@ -4153,7 +4159,7 @@ CONSUMERS: >>>
 - ARCH-DATA-PRIV: the webhook trail and /v1 export files
 <<<
 TESTS: >>>
-- ARCH-CON-ADMIN: tests/console/office.spec.ts :: US-421/AC2 replay from the console
+- ARCH-CON-ADMIN: tests/console/office.spec.ts :: replay from the console
 - ARCH-DATA-PRIV: tests/e2e/offline-webhook-erasure.int.test.ts
 <<<
 RELATIONS:
@@ -7040,7 +7046,7 @@ CONSUMERS: >>>
 - ARCH-JOB-TEAMS: the egress guard and the Workflows host allowlist
 <<<
 TESTS: >>>
-- ARCH-API-BADGE: tests/setup/setup.int.test.ts :: US-116/AC3 pretix: a sample badge resolves to fields
+- ARCH-API-BADGE: tests/setup/setup.int.test.ts :: pretix: a sample badge resolves to fields
 - ARCH-API-PUB: tests/webhooks/webhooks.int.test.ts :: subscription URLs: https only, public addresses only
 - ARCH-API-PUB: tests/webhooks/webhooks.int.test.ts :: delivery re-checks DNS
 - ARCH-API-PUB: tests/webhooks/api-webhook-hardening.int.test.ts

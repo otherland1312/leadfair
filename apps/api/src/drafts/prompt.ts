@@ -1,7 +1,8 @@
-// Prompt followup-draft-v2 (task followup.draft, packages/llm-gateway/src/tasks.ts). US-346.
+// @relation(US-346, REQ-NF-067, scope=file)
+// Prompt followup-draft-v2 (task followup.draft, packages/llm-gateway/src/tasks.ts).
 // v2: the record is split into "facts" (staff-authored: team notes, promises, answers chosen by staff,
 // intention, staff) and "visitor" (card fields and free-text answers: names, company, topics only).
-// Prompt-injection defence in depth, as in packages/extraction (REQ-NF-067):
+// Prompt-injection defence in depth, as in packages/extraction:
 //   1. structure: no tools, schema-constrained output, the record sits only in the user turn inside <record> as JSON,
 //      the system prompt says it is data; delimiter look-alikes (repeatedly, so nested tags cannot rebuild one) and
 //      control characters are removed from every value; e-mail addresses (except the workspace's own) and phone

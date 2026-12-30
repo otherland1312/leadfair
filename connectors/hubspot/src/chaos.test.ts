@@ -1,7 +1,8 @@
-// TST-031 REQ-F-062 idempotency chaos against the HubSpot simulator: every write path gets 503s,
+// @relation(TST-031, REQ-F-062, scope=file)
+// Idempotency chaos against the HubSpot simulator: every write path gets 503s,
 // connection resets, 429s and responses lost after the write was applied; the search index never
 // catches up during the run. Each lead is retried until it syncs. Expect 0 duplicate records.
-// CHAOS_RUNS (default 2000; TST-031 asks for 10,000) sets the number of leads.
+// CHAOS_RUNS (default 2000; the test case asks for 10,000) sets the number of leads.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MappingDoc } from "@leadfair/domain";
@@ -19,7 +20,8 @@ function prng(seed: number) {
   };
 }
 
-test(`TST-031 REQ-F-062 HubSpot: ${RUNS} leads, 3 forced failures per lead plus random cuts and lost responses -> 0 duplicates`, async (t) => {
+// @relation(TST-031, REQ-F-062, scope=range_start)
+test(`HubSpot: ${RUNS} leads, 3 forced failures per lead plus random cuts and lost responses -> 0 duplicates`, async (t) => {
   const sim = new HubSpotSimulator({ externalIdProperty: true });
   sim.indexLagMs = 3_600_000;
   const rnd = prng(42);
@@ -76,3 +78,4 @@ test(`TST-031 REQ-F-062 HubSpot: ${RUNS} leads, 3 forced failures per lead plus 
   assert.ok(stats.lost > RUNS / 2, `faults were injected: ${JSON.stringify(stats)}`);
   t.diagnostic(JSON.stringify({ runs: RUNS, attempts: attemptsTotal, faults: stats, requests: sim.log.length }));
 });
+// @relation(TST-031, REQ-F-062, scope=range_end)

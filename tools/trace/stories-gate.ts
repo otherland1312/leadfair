@@ -9,11 +9,13 @@
 // still work as branch and release.
 // Device evidence: CI has no Android emulator, so Maestro JUnit from emulator or device-lab runs is committed as
 // requirements/evidence/<name>-device.xml (e2e-device) or <name>-device-lab.xml (device-lab) and read on every run.
-// Tags: test names carry `US-208/AC2` (node:test names, Playwright titles, Maestro flow `name:`) for the criterion
-// US-208-AC2 of stories.sdoc. A bare `US-208` is reporting only. The rendered requirement pages list the tagged tests
-// under each criterion (criteria-tests.ts).
+// Links: StrictDoc markers in the test sources: a range (scope=range_start ... scope=range_end) with the UID
+// US-208-AC2 around a test or a describe block, or a file marker (scope=file). See tools/trace/markers.ts. A JUnit
+// case proves the criteria of the markers around its declaration, found by its file and name; the ids in a test name
+// count for nothing. A marker with a bare story US-208 is reporting only. The rendered requirement pages list the
+// linked tests under each criterion (criteria-tests.ts).
 // Rules:
-//   G1 a test cites a US id or AC number not in stories.json                                   -> fail (always)
+//   G1 a marker in a test source names a US id or AC number not in stories.json                -> fail (always)
 //   G2 a now-story's gating AC (unit/int/e2e-web/e2e-device) has no passing tagged case at its level or higher
 //      -> fail unless the AC is on the committed baseline allow-list (branch mode); release mode ignores the baseline
 //   G3 a tagged case of a now-story fails or is skipped                                        -> fail (always)
@@ -38,6 +40,7 @@ import {
   type Story,
 } from "./stories-sync.ts";
 import { validateUsability, type UsabilityFile, type UsabilityRecord } from "./usability.ts";
+import { allUids, caseUids, declarations, fileLinks, linkedFile, linkedFiles, type LinkedFile } from "./markers.ts";
 
 export type Mode = "branch" | "release" | "report";
 export interface Case {
@@ -45,6 +48,12 @@ export interface Case {
   level: Level;
   status: "pass" | "fail" | "skip";
   file?: string;
+  /** the enclosing suite names and the own name, for finding the test's declaration (markers.ts caseUids) */
+  path?: string[];
+  /** Playwright: the test file, relative to the test folder */
+  classname?: string;
+  /** the StrictDoc UIDs the case proves (markers.ts caseUids); a case without them proves nothing */
+  uids?: string[];
 }
 export interface Baseline {
   $comment?: string;
@@ -99,10 +108,16 @@ export function satisfies(got: Level, need: Level): boolean {
   return ok[need].includes(got);
 }
 
-const TAG = /\bUS-(\d{3}[a-z]?)(?:\/AC(\d+))?\b/g;
-export function tagsIn(s: string): { story: string; ac: number | null }[] {
-  return [...s.matchAll(TAG)].map((m) => ({ story: `US-${m[1]}`, ac: m[2] ? Number(m[2]) : null }));
+/** A story or criterion UID as a tag: US-208 -> story US-208, US-208-AC2 -> story US-208, AC 2. Else null. */
+export function storyTag(uid: string): { story: string; ac: number | null } | null {
+  const m = /^(US-\d{3}[a-z]?)(?:-AC(\d+))?$/.exec(uid);
+  return m ? { story: m[1]!, ac: m[2] ? Number(m[2]) : null } : null;
 }
+export const tagsOf = (uids: Iterable<string>) =>
+  [...uids].flatMap((u) => {
+    const t = storyTag(u);
+    return t ? [t] : [];
+  });
 
 const decode = (s: string) =>
   s
@@ -147,8 +162,10 @@ export function junitCases(xml: string, level?: Level): Case[] {
       }
       const file = attr(attrs, "file");
       const st = (attr(attrs, "status") ?? "").toUpperCase(); // Maestro: SUCCESS / ERROR / FAILED / SKIPPED
+      const title = attr(attrs, "name") ?? "";
       const c: Case = {
-        name: [...suites, attr(attrs, "name") ?? ""].join(" > "),
+        name: [...suites, title].join(" > "),
+        path: [...suites, ...title.split(" › ")],
         level: level ?? levelFromFile(file),
         status:
           attr(attrs, "failure") !== undefined || st === "ERROR" || st === "FAILED" || st === "FAILURE"
@@ -158,6 +175,8 @@ export function junitCases(xml: string, level?: Level): Case[] {
               : "pass",
       };
       if (file) c.file = file;
+      const cls = attr(attrs, "classname");
+      if (cls) c.classname = cls;
       if (selfClose) out.push(c);
       else cur = c;
       continue;
@@ -187,27 +206,25 @@ export function testSources(root: string): string[] {
   return out;
 }
 
-export function staticTags(root: string): StaticTag[] {
-  return testSources(root).flatMap((rel) =>
-    tagsIn(readFileSync(join(root, rel), "utf8")).map((t) => ({ file: rel, ...t })),
-  );
+/** The story and criterion UIDs that the markers of each test source name. */
+export function staticTags(root: string, files?: LinkedFile[]): StaticTag[] {
+  const lf = files ?? testSources(root).map((rel) => linkedFile(root, rel));
+  return lf.flatMap((f) => tagsOf(allUids(f.links)).map((t) => ({ file: f.file, ...t })));
 }
 
-/** Maestro flows: JUnit names a case after the flow `name:`, so every US tag in `tags:` must also be in `name:` and vice versa. */
+/** Maestro flows: a flow with story markers needs a `name:` (the JUnit case is found by its file or its name), and
+ *  the ids live in the marker, not in `name:` or `tags:`. Sub-flows (_name.yaml, _harness/) are exempt from name:. */
 export function flowTagErrors(rel: string, text: string): string[] {
-  const head = text.split(/^---\s*$/m)[0] ?? "";
-  const name = /^name:\s*(.*)$/m.exec(head)?.[1] ?? "";
-  const tagBlock = /^tags:\s*\n((?:\s+-\s*.*\n?)*)/m.exec(head)?.[1] ?? "";
-  const key = (t: { story: string; ac: number | null }) => (t.ac === null ? t.story : `${t.story}/AC${t.ac}`);
-  const inName = new Set(tagsIn(name).map(key));
-  const inTags = new Set(tagsIn(tagBlock).map(key));
   const e: string[] = [];
-  for (const t of inTags)
-    if (!inName.has(t)) e.push(`(G1) ${rel}: tag ${t} is missing from the flow name (Maestro JUnit reports the name)`);
-  for (const t of inName) if (!inTags.has(t)) e.push(`(G1) ${rel}: ${t} is in the flow name but not in tags:`);
-  const body = text.slice(head.length);
-  for (const t of tagsIn(body))
-    if (!inName.has(key(t))) e.push(`(G1) ${rel}: ${key(t)} cited in the flow body only (put it in name: and tags:)`);
+  const helper = rel.split("/").some((p) => p.startsWith("_")); // a sub-flow (runFlow) makes no JUnit case
+  if (!helper && tagsOf(allUids(fileLinks(text))).length && !declarations(rel, text).length)
+    e.push(`(G1) ${rel}: a flow with a story marker needs a name:`);
+  const head = text.split(/^---\s*$/m)[0] ?? "";
+  for (const l of head.split("\n"))
+    if (/^(name:|\s+-\s)/.test(l) && /\bUS-\d{3}[a-z]?(?:\/AC\d+)?(?![\w-])/.test(l))
+      e.push(
+        `(G1) ${rel}: "${l.trim()}": a story id in name: or tags: links nothing, use a "# @relation(..., scope=file)" marker`,
+      );
   return e;
 }
 
@@ -266,7 +283,6 @@ export function storyGate(inp: GateInput): GateResult {
       unknown.add(`${where}: ${t.story} has no AC${t.ac}`);
   };
   for (const t of inp.tags) checkTag(t.file, t);
-  for (const c of inp.cases) for (const t of tagsIn(c.name)) checkTag(`junit "${c.name.slice(0, 80)}"`, t);
   for (const u of unknown) errors.push(`(G1) ${u}`);
 
   // Evidence per AC key
@@ -274,7 +290,7 @@ export function storyGate(inp: GateInput): GateResult {
   const fail = new Map<string, Case[]>();
   const nonNow = new Set<string>();
   for (const c of inp.cases) {
-    for (const t of tagsIn(c.name)) {
+    for (const t of tagsOf(c.uids ?? [])) {
       const s = stories[t.story];
       if (!s) continue;
       if (!isNow(s))
@@ -558,6 +574,11 @@ if (import.meta.main) {
       seen.push(`evidence/${n}=${level}`);
     }
   }
+  // the UIDs each case proves: the markers around its declaration (markers.ts)
+  const linked = linkedFiles(root);
+  for (const c of cases) c.uids = [...caseUids(c, linked)];
+  const srcSet = new Set(testSources(root));
+  const sources = linked.filter((f) => srcSet.has(f.file));
   const baseRef = opt("--base-ref");
   const baseFile = (p: string) => (baseRef ? gitShow(root, baseRef, p) : undefined);
   const bs = baseFile("requirements/stories.json");
@@ -571,7 +592,7 @@ if (import.meta.main) {
         ? null
         : rd<Baseline | null>("requirements/stories-baseline.json", null),
     cases,
-    tags: staticTags(root),
+    tags: staticTags(root, sources),
     flowErrors: flowLint(root),
     mode,
     base: baseRef

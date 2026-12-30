@@ -1,4 +1,5 @@
-// US-209/AC2 phone side: which card scans the list offers as "Same person as …? Link". Pure model;
+// @relation(US-209-AC2, scope=file)
+// Phone side: which card scans the list offers as "Same person as …? Link". Pure model;
 // the int test (tests/conversation/same-person-suggestion.int.test.ts) proves the server link reaches the phone.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -26,7 +27,8 @@ const row = (id: string, o: Partial<SamePersonRow>): SamePersonRow => ({
 });
 const mine = (r: SamePersonRow) => r.captured_by === "jonas";
 
-test("US-209/AC2 unit: a card scan the server linked to my earlier conversation is suggested with that visitor's name", () => {
+// @relation(US-209-AC2, scope=range_start)
+test("unit: a card scan the server linked to my earlier conversation is suggested with that visitor's name", () => {
   const rows = [
     row("a", { first_name: "Anna", last_name: "Becker" }),
     row("card", { source: "card", captured_at: "2027-04-21T09:00:00.000Z" }),
@@ -36,8 +38,10 @@ test("US-209/AC2 unit: a card scan the server linked to my earlier conversation 
   ]);
   assert.equal(samePersonKey("card"), "samep:card");
 });
+// @relation(US-209-AC2, scope=range_end)
 
-test("US-209/AC2 unit: never for a decided card, a colleague's conversation, another event, another person, a deleted row, a non-card or within the same-capture window", () => {
+// @relation(US-209-AC2, scope=range_start)
+test("unit: never for a decided card, a colleague's conversation, another event, another person, a deleted row, a non-card or within the same-capture window", () => {
   const card = row("card", { source: "card", captured_at: "2027-04-21T09:00:00.000Z" });
   const none = (rows: SamePersonRow[], decided = new Set<string>()) =>
     assert.deepEqual(samePersonSuggestions(rows, { eventId: EV, mine, decided }), []);
@@ -50,8 +54,10 @@ test("US-209/AC2 unit: never for a decided card, a colleague's conversation, ano
   none([row("a", { captured_at: "2027-04-21T08:59:00.000Z" }), card]);
   none([row("a", { person_id: null }), { ...card, person_id: null }]);
 });
+// @relation(US-209-AC2, scope=range_end)
 
-test("US-209/AC2 unit: the latest earlier conversation is the one offered; newest cards first", () => {
+// @relation(US-209-AC2, scope=range_start)
+test("unit: the latest earlier conversation is the one offered; newest cards first", () => {
   const rows = [
     row("old", { captured_at: "2027-04-19T10:00:00.000Z", first_name: "Anna" }),
     row("newer", { captured_at: "2027-04-20T10:00:00.000Z", first_name: "Anna", last_name: "B." }),
@@ -67,10 +73,12 @@ test("US-209/AC2 unit: the latest earlier conversation is the one offered; newes
     ],
   );
 });
+// @relation(US-209-AC2, scope=range_end)
 
 // ---------------------------------------------------------------- desk mode
 
-test("US-212 / US-209 unit: desk mode opens no return-visit picker; my earlier conversation makes the capture 'known' (booth mode keeps the picker)", () => {
+// @relation(US-212, US-209, scope=range_start)
+test("unit: desk mode opens no return-visit picker; my earlier conversation makes the capture 'known' (booth mode keeps the picker)", () => {
   const ref = (id: string, o: Partial<ConversationRef> = {}): ConversationRef => ({
     id,
     ownerUserId: null,
@@ -97,8 +105,10 @@ test("US-212 / US-209 unit: desk mode opens no return-visit picker; my earlier c
   assert.equal(returnDecision([ref("b", { mine: false })], { freshId: "fresh", nowMs: now, desk: true }).kind, "none");
   assert.equal(knownKey("fresh"), "known:fresh");
 });
+// @relation(US-212, US-209, scope=range_end)
 
-test("US-212 / US-209 unit: the list offers a desk match ('Same person as …? Link') before any sync, once, never when decided, deleted or not captured by me", () => {
+// @relation(US-212, US-209, scope=range_start)
+test("unit: the list offers a desk match ('Same person as …? Link') before any sync, once, never when decided, deleted or not captured by me", () => {
   const a = row("a", { first_name: "Anna", last_name: "Becker", person_id: null });
   const desk = row("desk", { source: "card", captured_at: "2027-04-21T09:00:00.000Z", person_id: null });
   const known = new Map([["desk", "a"]]);
@@ -130,3 +140,4 @@ test("US-212 / US-209 unit: the list offers a desk match ('Same person as …? L
     1,
   );
 });
+// @relation(US-212, US-209, scope=range_end)

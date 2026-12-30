@@ -1,6 +1,7 @@
+// @relation(US-242, scope=file)
 // After a backend change the phone's session got 401 on every sync, every 5 s, and the app
 // showed nothing. Now a 401 on the sync token, an upload or any API call of the signed-in person ends the session
-// once (the app shows "Signed out — sign in again" and holds the unsent leads for that person, US-242 semantics),
+// once (the app shows "Signed out — sign in again" and holds the unsent leads for that person, semantics),
 // and other token failures back off instead of a fixed 5 s loop.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -38,14 +39,17 @@ async function setup(o: { fetch: (path: string) => Promise<R>; upload?: () => Pr
   return { conn, lost, slept, db };
 }
 
-test("US-242 a 401 on the sync token ends the session once (no silent 5 s retry loop)", async () => {
+// @relation(US-242, scope=range_start)
+test("a 401 on the sync token ends the session once (no silent 5 s retry loop)", async () => {
   const { conn, lost } = await setup({ fetch: async () => reply(401, { error: "unauthorized" }) });
   assert.equal(await conn.fetchCredentials(), null, "no credentials: PowerSync stops asking with this session");
   assert.ok(lost.length >= 1, "the session is reported lost");
   assert.equal(await conn.fetchCredentials(), null);
 });
+// @relation(US-242, scope=range_end)
 
-test("US-242 a 401 on an upload ends the session instead of retrying it", async () => {
+// @relation(US-242, scope=range_start)
+test("a 401 on an upload ends the session instead of retrying it", async () => {
   const { conn, lost } = await setup({
     fetch: async () => reply(200, {}),
     upload: async () =>
@@ -54,8 +58,10 @@ test("US-242 a 401 on an upload ends the session instead of retrying it", async 
   await conn.uploadData();
   assert.deepEqual(lost, ["connector"]);
 });
+// @relation(US-242, scope=range_end)
 
-test("US-242 a 401 on any API call of the signed-in person reports the session lost", async () => {
+// @relation(US-242, scope=range_start)
+test("a 401 on any API call of the signed-in person reports the session lost", async () => {
   const lost: number[] = [];
   const api = sessionApi("http://x", "lfs_dead", {
     fetch: async () => reply(401, { error: "unauthorized" }),
@@ -67,6 +73,7 @@ test("US-242 a 401 on any API call of the signed-in person reports the session l
   await assert.rejects(pub.post("/api/auth/link/redeem", {}));
   assert.deepEqual(lost, [1], "a call without a session never signs anybody out");
 });
+// @relation(US-242, scope=range_end)
 
 test("sync-token failures back off (server errors and no answer); without any network PowerSync's own retry stays", async () => {
   let n = 0;
@@ -91,7 +98,8 @@ test("sync-token failures back off (server errors and no answer); without any ne
   assert.ok(credentialDelay(20, new HttpError(503, "x")) <= 60_000, "capped at a minute");
 });
 
-test("US-122/AC5 when the network comes back, a running token backoff ends at once (no minute-long wait after airplane mode)", async () => {
+// @relation(US-122-AC5, scope=range_start)
+test("when the network comes back, a running token backoff ends at once (no minute-long wait after airplane mode)", async () => {
   const db = new SqliteLocalDb();
   const device = await openDevice(db, { clock, random });
   const api = sessionApi("http://x", "lfs_ok", {
@@ -114,3 +122,4 @@ test("US-122/AC5 when the network comes back, a running token backoff ends at on
     assert.ok(Date.now() - t0 < 1500, `attempt ${i}: woken after ${Date.now() - t0} ms`);
   }
 });
+// @relation(US-122-AC5, scope=range_end)

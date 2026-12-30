@@ -1,4 +1,5 @@
-// Teams Workflows webhook URLs (US-261/AC2): the allow-list of hosts a customer's flow URL may point at, and
+// @relation(US-261-AC2, scope=file)
+// Teams Workflows webhook URLs: the allow-list of hosts a customer's flow URL may point at, and
 // the shape check that runs when the URL is stored and again before every post (on top of the SSRF rules of
 // egressFetch: https on 443, public addresses only, pinned connection, no redirects).
 // Microsoft serves "When a Teams webhook request is received" flows from Logic Apps hosts

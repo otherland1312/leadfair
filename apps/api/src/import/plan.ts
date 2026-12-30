@@ -1,4 +1,5 @@
-// Organiser import: dry-run and apply (US-316/AC1, AC2). One rule set for both, so the preview says
+// @relation(US-316-AC1, scope=file)
+// Organiser import: dry-run and apply (AC2). One rule set for both, so the preview says
 // exactly what the import does. Matching uses the person rules in the database, not a copy of them:
 // the keys come from `_lc_person_keys` (role / shared addresses such as info@ are never
 // keys, badge keys are per event, blocked addresses are gone from person_key) and a key links only when
@@ -368,8 +369,10 @@ export interface Summary {
   filled: number;
   /** matched rows that matched by e-mail only (check them) */
   matchedByEmail: number;
-  /** created conversations without answers to the required questions (imported as minimum leads, US-211) */
+  // @relation(US-211, scope=range_start)
+  /** created conversations without answers to the required questions (imported as minimum leads) */
   withoutAnswers: number;
+  // @relation(US-211, scope=range_end)
   /** scanned badges whose names contradict the export (a conversation of its own + a review suggestion) */
   nameConflicts: number;
 }
@@ -450,10 +453,12 @@ export async function applyImport(
   const undoUntil = new Date(Date.now() + importRuntime.undoWindowMs);
   const now = new Date().toISOString();
   const capturedBy = `Organiser export · ${a.organiser}`.slice(0, 200);
-  // minimum lead (US-211): created conversations are complete without answers and marked as
+  // @relation(US-211, scope=range_start)
+  // minimum lead: created conversations are complete without answers and marked as
   // organiser export (import_row.lead_id, isOrganiserImport()); the sync precheck (jobs/pipeline.ts) must let
   // them through
   const answersMissing = !validate(a.ev.questionnaire, {}).canComplete;
+  // @relation(US-211, scope=range_end)
   const leadOfRow = new Map<number, string>();
   for (const p of plan) {
     const v = values.get(p.n)!;

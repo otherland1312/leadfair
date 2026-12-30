@@ -1,4 +1,5 @@
-// Frozen sync contract (docs/sync-contract.md, REQ-NF-046) on a PowerSync instance started
+// @relation(REQ-NF-046, scope=file)
+// Frozen sync contract (docs/sync-contract.md) on a PowerSync instance started
 // from zero against the dev database's sync database: the snapshot and the live stream deliver the new
 // tables (team_conversations, note_entries, consent_texts) and the conversation columns of leads, with
 // exactly the contract columns; a colleague's phone gets the team view, never the full row; a deleted
@@ -73,7 +74,8 @@ after(async () => {
   await h?.stop();
 });
 
-describe("TST-073 REQ-NF-046 fresh PowerSync instance delivers the frozen contract", () => {
+// @relation(TST-073, REQ-NF-046, scope=range_start)
+describe("fresh PowerSync instance delivers the frozen contract", () => {
   test("snapshot: the owner's phone gets the full conversation with the new columns; the colleague's the team view and the note; both the texts", async (t) => {
     if (why) return t.skip(why);
     const own = await eventually(async () => {
@@ -129,3 +131,4 @@ describe("TST-073 REQ-NF-046 fresh PowerSync instance delivers the frozen contra
     });
   });
 });
+// @relation(TST-073, REQ-NF-046, scope=range_end)

@@ -1,4 +1,5 @@
-// Conversation device-test fixture (US-208, US-209, US-210a, US-216): a fresh event with a topic question flagged
+// @relation(US-208, US-209, US-210a, US-216, scope=file)
+// Conversation device-test fixture: a fresh event with a topic question flagged
 // `intention`, two booth logins (the phone: booth@demo.test; the colleague: jonas.weber@demo.test) and the
 // colleague's conversations captured on a SECOND, simulated phone (the real capture-core: LeadRepo + NoteRepo
 // + Uploader over HTTP to the API: a seeded second device). The phone's own
@@ -154,7 +155,8 @@ for (const [contact, topic] of [
 }
 await mine.uploader.drain();
 
-// US-209/AC2 (flow us209-samep, SAMEP=1): a card scan of Jonas Krause from another phone of mine, today. Its fields
+// @relation(US-209-AC2, scope=range_start)
+// Flow us209-samep, SAMEP=1: a card scan of Jonas Krause from another phone of mine, today. Its fields
 // stand for what the AI read on the server after the scan; the server links it to my yesterday's conversation
 // (same e-mail, compatible names: one person), so the list on the emulator offers "Same person as …? Link".
 if (process.env.SAMEP === "1") {
@@ -171,6 +173,7 @@ if (process.env.SAMEP === "1") {
   await other.uploader.drain();
   ids["samep-card"] = id;
 }
+// @relation(US-209-AC2, scope=range_end)
 
 console.log(`EVENT=${event.name}`);
 console.log(`EVENT_ID=${event.id}`);

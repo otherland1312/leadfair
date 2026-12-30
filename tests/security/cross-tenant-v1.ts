@@ -1,4 +1,5 @@
-// TST-070 REQ-NF-043 for the open platform (/v1, webhooks): fixture rows in every new table and an isolation
+// @relation(TST-070, REQ-NF-043, scope=file)
+// For the open platform (/v1, webhooks): fixture rows in every new table and an isolation
 // probe for every /v1 route (and the OAuth metadata route). Imported by cross-tenant.int.test.ts,
 // whose route-inventory check fails when a route has no probe.
 import assert from "node:assert/strict";

@@ -111,7 +111,10 @@ async function main() {
       author:
         "written separately from the extraction pipeline; two card generators that share no template code " +
         "(part A: eval/src/heldout/set-a.ts, cards h01-h20; part B: eval/src/heldout/set-b.ts, cards v01-v30); labels per eval/LABELLING.md",
+      // the text names the requirement for its readers
+      // @relation(skip, scope=range_start)
       source: "synthetic, rendered from hand-written fictional identities (REQ-NF-066 source b)",
+      // @relation(skip, scope=range_end)
       legal_basis: LEGAL_BASIS,
       phone_sources: phoneSources(
         cards.flatMap((c) => [c.gt.expected.phone, c.gt.expected.mobile]).filter((x): x is string => !!x),

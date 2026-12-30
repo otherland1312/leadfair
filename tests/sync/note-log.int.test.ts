@@ -1,4 +1,5 @@
-// US-210a: the note log of a conversation on the server. Append-only entries with author and
+// @relation(US-210a, scope=file)
+// The note log of a conversation on the server. Append-only entries with author and
 // time; colleagues of the event team append, authors edit / delete only their own; concurrent offline
 // entries from several phones all survive in time order (ADR-003 exception: no per-field LWW on notes);
 // the legacy lead.notes field is mirrored into one entry. Chaos: N devices x M entries, shuffled,
@@ -46,8 +47,10 @@ before(async () => {
 });
 after(async () => h?.stop());
 
-describe("US-210a note log", () => {
-  test("US-210a/AC2 a colleague's note is a new entry with her name and time; Jonas's entries are unchanged", async () => {
+// @relation(US-210a, scope=range_start)
+describe("note log", () => {
+  // @relation(US-210a-AC2, scope=range_start)
+  test("a colleague's note is a new entry with her name and time; Jonas's entries are unchanged", async () => {
     const before = await entries(conv);
     const dM = new NoteDevice();
     const m = dM.note(conv, "Mia: wants a demo");
@@ -69,8 +72,10 @@ describe("US-210a note log", () => {
       .rows[0];
     assert.deepEqual([v.notes, v.version], [null, 1]);
   });
+  // @relation(US-210a-AC2, scope=range_end)
 
-  test("US-210a/AC3 two phones add entries offline at the same time: after sync both exist, in time order, on every replay order", async () => {
+  // @relation(US-210a-AC3, scope=range_start)
+  test("two phones add entries offline at the same time: after sync both exist, in time order, on every replay order", async () => {
     const d1 = new NoteDevice();
     const d2 = new NoteDevice();
     const a = d1.note(conv, "offline A");
@@ -93,8 +98,10 @@ describe("US-210a note log", () => {
       "ordered by creation HLC",
     );
   });
+  // @relation(US-210a-AC3, scope=range_end)
 
-  test("US-210a/AC3 chaos: 5 devices x 12 entries, shuffled batches with duplicates -> every entry exactly once, deterministic order", async () => {
+  // @relation(US-210a-AC3, scope=range_start)
+  test("chaos: 5 devices x 12 entries, shuffled batches with duplicates -> every entry exactly once, deterministic order", async () => {
     const devs = Array.from({ length: 5 }, () => new NoteDevice());
     const tokens = [jonas.token, mia.token, jonas.token, mia.token, ws.ownerToken];
     const made = devs.map((d, i) => Array.from({ length: 12 }, (_, k) => d.note(conv, `chaos ${i}.${k}`)));
@@ -130,8 +137,10 @@ describe("US-210a note log", () => {
       "the stored order is the creation-HLC order",
     );
   });
+  // @relation(US-210a-AC3, scope=range_end)
 
-  test("US-210a/AC4 (server) only the author edits or deletes; an edit is marked, a delete scrubs the text and is final", async () => {
+  // @relation(US-210a-AC4, scope=range_start)
+  test("server only the author edits or deletes; an edit is marked, a delete scrubs the text and is final", async () => {
     const dM = new NoteDevice();
     const n = dM.note(conv, "Mia draft");
     await dM.send(h, mia.token, [n]);
@@ -169,8 +178,10 @@ describe("US-210a note log", () => {
       ["forbidden"],
     );
   });
+  // @relation(US-210a-AC4, scope=range_end)
 
-  test("US-210a/AC6 booth staff, expert and event manager of the event append; reviewer and read-only only read; other events refused", async () => {
+  // @relation(US-210a-AC6, scope=range_start)
+  test("booth staff, expert and event manager of the event append; reviewer and read-only only read; other events refused", async () => {
     const cases: [string, string[] | null, boolean][] = [
       ["booth_staff", [ws.eventId], true],
       ["expert", [ws.eventId], true],
@@ -197,6 +208,7 @@ describe("US-210a note log", () => {
       if (read.status === 200) assert.ok(read.json.notes.some((x: any) => x.lead_id === conv));
     }
   });
+  // @relation(US-210a-AC6, scope=range_end)
 
   test("a note naming an unknown or erased conversation is refused and kept on the phone (sync issue)", async () => {
     const d = new NoteDevice();
@@ -225,7 +237,8 @@ describe("US-210a note log", () => {
     assert.equal((await entries(c.id)).length, 0);
   });
 
-  test("US-210a/AC4 the capturer deletes the legacy entry through the log: lead.notes is cleared and no later write brings the text back", async () => {
+  // @relation(US-210a-AC4, scope=range_start)
+  test("the capturer deletes the legacy entry through the log: lead.notes is cleared and no later write brings the text back", async () => {
     const d = new NoteDevice();
     const c = d.create(ws.eventId, { contact: { lastName: "LegacyDel" } });
     await d.send(h, jonas.token, [c, d.edit(c.id, { notes: "private mobile +49 170 1234" })]);
@@ -243,6 +256,7 @@ describe("US-210a note log", () => {
     assert.ok(row.deleted_at);
     assert.equal(row.body, "", "the tombstone keeps no text");
   });
+  // @relation(US-210a-AC4, scope=range_end)
 
   test("an edit of the legacy entry through the log is written to lead.notes (one text, no second source)", async () => {
     const d = new NoteDevice();
@@ -307,7 +321,8 @@ describe("US-210a note log", () => {
     assert.ok(+created > Date.now() - 15 * 86_400_000);
   });
 
-  test("US-210a/AC3 parallel uploads (separate transactions): many authors append while one author edits and deletes on two phones; all converge", async () => {
+  // @relation(US-210a-AC3, scope=range_start)
+  test("parallel uploads (separate transactions): many authors append while one author edits and deletes on two phones; all converge", async () => {
     const authors = [jonas, mia, jonas, mia];
     const devs = authors.map(() => new NoteDevice());
     const mine = devs[0]!.note(conv, "contested");
@@ -334,4 +349,6 @@ describe("US-210a note log", () => {
     const contested = stored.find((x) => x.id === mine.id)!;
     assert.ok(contested.deleted_at && contested.body === "", "delete wins over a concurrent edit: final either way");
   });
+  // @relation(US-210a-AC3, scope=range_end)
 });
+// @relation(US-210a, scope=range_end)

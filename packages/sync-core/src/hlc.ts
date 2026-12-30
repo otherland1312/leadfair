@@ -1,4 +1,5 @@
-// Hybrid logical clock (SPEC-05, ADR-003, REQ-NF-047). An HLC is (wall_ms, counter, node).
+// @relation(REQ-NF-047, scope=file)
+// Hybrid logical clock (SPEC-05, ADR-003). An HLC is (wall_ms, counter, node).
 // Encoded as a fixed-width string so that string order = HLC order:
 //   "<wall ms, 15 digits>.<counter, 6 digits>.<node id>"
 // The node id breaks ties deterministically, so every replica picks the same winner.
@@ -153,10 +154,12 @@ export class HlcSource {
   }
 }
 
-// ---------------------------------------------------------------- clock skew (REQ-NF-047)
+// ---------------------------------------------------------------- clock skew
 
+// @relation(REQ-NF-047, scope=range_start)
 /** Skew tolerated on the wire before the server asks the device to re-stamp. */
-export const MAX_FUTURE_SKEW_MS = 6 * 60_000; // the REQ-NF-047 budget (+-5 min) plus measurement slack
+export const MAX_FUTURE_SKEW_MS = 6 * 60_000; // the budget (+-5 min) plus measurement slack
+// @relation(REQ-NF-047, scope=range_end)
 /** Below this, a measured offset is treated as noise and not applied. */
 export const OFFSET_NOISE_MS = 2_000;
 

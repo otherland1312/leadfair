@@ -151,7 +151,8 @@ export function useConversationHeader(
   }, [id, lead, team, questionnaire, fallback, me, tr]);
 }
 
-/** The Team tab's sections for the active event (US-216). */
+// @relation(US-216, scope=range_start)
+/** The Team tab's sections for the active event. */
 export function useTeamSections(eventId: string | null, query: string) {
   const me = useMe();
   const { lang } = useI18n();
@@ -171,8 +172,10 @@ export function useTeamSections(eventId: string | null, query: string) {
       return undefined;
     }
   }, [lang]);
-  // D28 / US-216/AC5: the member strip above the list (API members, cached for offline; per-person counts only with US-356)
+  // @relation(US-216-AC5, US-356, scope=range_start)
+  // D28: the member strip above the list (API members, cached for offline; per-person counts only)
   const s = useSession();
+  // @relation(US-216-AC5, US-356, scope=range_end)
   const [team, setTeam] = useState<TeamMembers>({ members: [], perPerson: false });
   useEffect(() => {
     if (!s.local || !eventId) return;
@@ -185,14 +188,17 @@ export function useTeamSections(eventId: string | null, query: string) {
   }, [s.local, s.apiBase, eventId]);
   // avatars drawn with me=true resolve my own photo through this identity
   useEffect(() => setMe(me), [me]);
-  // the group headers' counts follow the same US-356 rule as the strip (D28)
+  // @relation(US-356, scope=range_start)
+  // the group headers' counts follow the same rule as the strip (D28)
   const sections = useMemo(
     () => teamSections(rows, { me, query, noteCounts, perPerson: team.perPerson, ...(collator ? { collator } : {}) }),
     [rows, me, query, noteCounts, collator, team.perPerson],
   );
+  // @relation(US-356, scope=range_end)
   const strip = useMemo(
     () => teamStrip(team.members, rows, { me, perPerson: team.perPerson, ...(collator ? { collator } : {}) }),
     [team, rows, me, collator],
   );
   return { sections, total: rows.length, strip };
 }
+// @relation(US-216, scope=range_end)

@@ -1,10 +1,10 @@
-# PENDING (device-lab, run by hand on the reference phone): US-203b AC1 timing part.
+# @relation(US-203b-AC1, scope=file)
+# PENDING (device-lab, run by hand on the reference phone): timing part.
 # Airplane mode, 20 printed cards held in front of the real camera; the run script reads the INS lines
 # (capture.shutter -> ocr.done) from logcat: name visible <= 1.5 s p95. Not run in CI (emulator only).
 appId: app.leadfair.capture
-name: "US-203b/AC1 device-lab: offline name <= 1.5 s p95 on the reference phone"
+name: "device-lab: offline name <= 1.5 s p95 on the reference phone"
 tags:
-  - US-203b/AC1
   - device-lab
   - pending
 ---

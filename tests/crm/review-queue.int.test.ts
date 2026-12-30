@@ -1,7 +1,8 @@
+// @relation(TST-038, REQ-F-071, REQ-F-061, REQ-F-063, scope=file)
 // Human review queue (SPEC-15) for duplicate suggestions (SPEC-11, ADR-011): a review-band match
 // stops the CRM push before any write; approve / merge / reject resume it; every decision is
 // audited. Local (cross-event) duplicates are merged locally, never in the CRM.
-// TST-038 REQ-F-071 (duplicate-suggestion part; low-confidence fields are tested with extraction); REQ-F-061 REQ-F-063.
+// duplicate-suggestion part; low-confidence fields are tested with extraction.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -33,7 +34,8 @@ const openItem = (token: string, leadId: string, type = "dedupe_crm") =>
     ((await h.call("GET", `/api/review-items?type=${type}`, { token })).json as any[]).find((i) => i.leadId === leadId),
   );
 
-test("TST-038 REQ-F-071 REQ-F-061 a possible CRM duplicate reaches the queue with an explained score and blocks the write; approve links it", async () => {
+// @relation(TST-038, REQ-F-071, REQ-F-061, REQ-F-063, REQ-NF-003, scope=range_start)
+test("a possible CRM duplicate reaches the queue with an explained score and blocks the write; approve links it", async () => {
   const ws = await h.workspace("Revco");
   const { sim } = await h.connectHubSpot(ws, { externalIdProperty: true });
   const existing = await seed(sim, {
@@ -75,7 +77,7 @@ test("TST-038 REQ-F-071 REQ-F-061 a possible CRM duplicate reaches the queue wit
   });
   assert.equal(s.crmId, existing);
   const c = sim.list("contacts")[0]!;
-  assert.equal(c.properties.company, "Alte Firma AG", "REQ-F-063 not overwritten");
+  assert.equal(c.properties.company, "Alte Firma AG", "not overwritten");
   assert.equal(c.properties.jobtitle, "Einkauf", "empty field filled");
   assert.equal(sim.notesOf(existing).length, 1);
   const audit = (await h.call("GET", `/api/audit?entity=review_item&entityId=${item.id}`, { token: ws.ownerToken }))
@@ -89,7 +91,7 @@ test("TST-038 REQ-F-071 REQ-F-061 a possible CRM duplicate reaches the queue wit
   ).rows[0];
   assert.ok(
     new Date(lat.ready_at).getTime() > t0 + 0 && lat.synced_at >= lat.ready_at,
-    "REQ-NF-003 clock restarted at the decision",
+    "clock restarted at the decision",
   );
   assert.equal(
     (
@@ -102,8 +104,10 @@ test("TST-038 REQ-F-071 REQ-F-061 a possible CRM duplicate reaches the queue wit
     "decided items stay decided",
   );
 });
+// @relation(TST-038, REQ-F-071, REQ-F-061, REQ-F-063, REQ-NF-003, scope=range_end)
 
-test("REQ-F-061 reject creates a new record; merge links and overwrites only the chosen fields", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("reject creates a new record; merge links and overwrites only the chosen fields", async () => {
   const ws = await h.workspace("Revco2");
   const { sim } = await h.connectHubSpot(ws, { externalIdProperty: true });
   const a = await seed(sim, {
@@ -164,8 +168,10 @@ test("REQ-F-061 reject creates a new record; merge links and overwrites only the
     ["create", "merge"],
   );
 });
+// @relation(REQ-F-061, scope=range_end)
 
-test("REQ-F-061 local duplicates across events: the review item merges the two contacts locally (audited)", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("local duplicates across events: the review item merges the two contacts locally (audited)", async () => {
   const ws = await h.workspace("Localco");
   const l1 = h.lead(ws.eventId, {
     contact: { firstName: "Ute", lastName: "Doppelt", email: "ute@localco.test", company: "Localco GmbH" },
@@ -215,6 +221,7 @@ test("REQ-F-061 local duplicates across events: the review item merges the two c
   await h.until(async () => (await syncOf(ws.deviceKey, l2.id)).status === "synced");
   assert.equal(h.fakeCrm(ws.tenantId).contacts.size, 1);
 });
+// @relation(REQ-F-061, scope=range_end)
 
 test("SPEC-15 the queue honours roles and event scopes", async () => {
   const ws = await h.workspace("Scopeco");

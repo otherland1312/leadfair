@@ -1,18 +1,19 @@
+// @relation(REQ-NF-047, REQ-F-039, REQ-F-022, REQ-F-023, US-208, US-209, US-117, US-416, scope=file)
 // Offline sync, devices and badge routes. Registered from app.ts with the app's own helpers
 // (auth principal, policy gate, body parsing), so every route follows the same rules as the other API routes.
-//   GET  /api/sync/token                 PowerSync token + server time (clock offset, REQ-NF-047)
+//   GET  /api/sync/token                 PowerSync token + server time (clock offset)
 //   POST /api/sync/mutations             write path, batch <= 500, idempotent per mutation (SPEC-05)
 //   GET  /api/devices                    devices of the workspace (admin)
-//   POST /api/devices/:id/wipe           remote wipe on next connect (REQ-F-039)
+//   POST /api/devices/:id/wipe           remote wipe on next connect
 //   GET  /api/events/:id/badge-provider  badge provider config of an event (SPEC-13)
-//   PUT  /api/events/:id/badge-provider  set it ("no code", REQ-F-022); re-queues unresolved scans
-//   GET  /api/badge-scans                badge lookups and their state (REQ-F-023)
+//   PUT  /api/events/:id/badge-provider  set it ("no code"); re-queues unresolved scans
+//   GET  /api/badge-scans                badge lookups and their state
 //   POST /api/badge-scans/:id/resolve    retry one lookup now (no rescan)
 // Conversations, note log and team view (docs/sync-contract.md):
-//   POST /api/sync/person-lookup         online duplicate hint: conversations of a person at this event (US-208, US-209)
+//   POST /api/sync/person-lookup         online duplicate hint: conversations of a person at this event
 //   GET  /api/sync/team                  the team view of an event, as RLS + policy allow it (the device gets it by sync)
-//   GET  /api/sync/consent-texts         published consent / notice texts (the device gets them by sync, US-117)
-//   GET  /api/sync/capabilities          the caller's actions (console access check, US-416)
+//   GET  /api/sync/consent-texts         published consent / notice texts (the device gets them by sync)
+//   GET  /api/sync/capabilities          the caller's actions (console access check)
 import { z } from "zod";
 import type { Db, Tx } from "@leadfair/db";
 import type { JobRunner } from "@leadfair/jobs";
@@ -67,9 +68,11 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
   app.get("/api/sync/token", async (c) => {
     const p = need(c, "event.read");
     const device = c.req.query("device");
-    // the token is always issued to one registered device of this login (REQ-F-039)
+    // @relation(REQ-F-039, scope=range_start)
+    // The token is always issued to one registered device of this login
     if (!device || !DeviceId.safeParse(device).success || device === "server")
       fail(400, "device id required (?device=)");
+    // @relation(REQ-F-039, scope=range_end)
     const check = await db.command(ctxOf(c, p), async (tx) => {
       const r = (
         await tx.q("select principal, wipe_requested_at, wiped_at from device where tenant_id = $1 and id = $2", [
@@ -87,8 +90,10 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
       }
       return checkDevice(tx, p, device!);
     });
-    // REQ-F-039: the app empties its local store when it sees 410.
+    // @relation(REQ-F-039, scope=range_start)
+    // The app empties its local store when it sees 410.
     if (!check.ok) fail(check.status, check.error, check.status === 410 ? { wipe: true } : {});
+    // @relation(REQ-F-039, scope=range_end)
     const cfg = syncTokenConfig();
     if (!cfg) fail(503, "sync service not configured (POWERSYNC_JWT_SECRET)");
     const t = await issueSyncToken(cfg!, p, await visibleEventIds(p), device!);
@@ -121,7 +126,7 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
           applied: res.applied.length,
           rejected: res.rejected.map((r) => r.code),
         });
-      // the PowerSync write checkpoint the phone asks for next must already contain these rows
+      // The PowerSync write checkpoint the phone asks for next must already contain these rows
       if (res.applied.length) await waitForSyncFeed(db, p.tenantId).catch(() => "none");
       return c.json(res);
     },
@@ -150,7 +155,7 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
     const keys = b.keys;
     if (!repo.isUuid(eventId)) fail(400, "event id required");
     need(c, "event.read", { eventId });
-    // the event team sees every conversation of the person here; capture-only logins (device keys) their own
+    // The event team sees every conversation of the person here; capture-only logins (device keys) their own
     const team = can(p, "team.read", { eventId }).allow;
     if (!team && !can(p, "lead.capture", { eventId }).allow) fail(403, "forbidden", { action: "team.read" });
     const wait = throttle(p, "lookup");
@@ -215,21 +220,24 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
         [p.tenantId, eventId],
       ),
     );
-    // US-247: the event team's help requests (what the team_help bucket carries)
+    // @relation(US-247, scope=range_start)
+    // The event team's help requests (what the team_help bucket carries)
     const help = await db.read(p.tenantId, (q) =>
       q.query(
         "select id, tenant_id, event_id, lead_id, requester_user_id, requester_label, topic, to_jsonb(targets) as targets, created_at, expires_at, answered_by_user_id, answered_by_label, answered_at from help_request where tenant_id = $1 and event_id = $2 order by created_at desc limit 500",
         [p.tenantId, eventId],
       ),
     );
+    // @relation(US-247, scope=range_end)
     return c.json({ conversations: r.rows, notes: notes.rows, help: help.rows });
   });
 
-  // US-216/AC5: the Team tab's member strip. The event team = members whose role works at
+  // @relation(US-216-AC5, US-356, scope=range_start)
+  // The Team tab's member strip. The event team = members whose role works at
   // the booth (booth staff, expert, event manager) and whose scopes include this event (null = every event): id,
   // display name, the login label the team view already carries as owner_label (so the phone can match), role.
   // Not a sync table (contract unchanged): the phone caches the answer. `perPerson` = the workspace's works-council
-  // switch (US-356): only then may the phone show per-person counts.
+  // switch: only then may the phone show per-person counts.
   app.get("/api/sync/team-members", async (c) => {
     const p = need(c, "team.read");
     const eventId = c.req.query("event") ?? "";
@@ -243,16 +251,19 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
          order by coalesce(u.display_name, u.email) limit 200`,
         [p.tenantId, eventId],
       );
-      // US-248: the member's own phone number (only what they set themselves) and the workspace's contact buttons
-      // US-125: each member's photo (signed short-lived URL + sha for the phone's offline cache) or null
+      // @relation(US-248, US-125, scope=range_start)
+      // The member's own phone number (only what they set themselves) and the workspace's contact buttons
+      // each member's photo (signed short-lived URL + sha for the phone's offline cache) or null
       const photos = await photoRefs(
         q,
         hashSecret,
         p.tenantId,
         r.rows.map((m) => m.user_id),
       );
+      // @relation(US-248, US-125, scope=range_end)
       return {
-        // US-248 AC5: the Teams address for the Teams chat / call links (null = no Teams button)
+        // @relation(US-248-AC5, scope=range_start)
+        // The Teams address for the Teams chat / call links (null = no Teams button)
         members: r.rows.map((m) => ({
           userId: m.user_id,
           displayName: m.display_name ?? null,
@@ -262,12 +273,14 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
           teamsAddress: m.teams_address ?? null,
           photo: photos.get(m.user_id) ?? null,
         })),
+        // @relation(US-248-AC5, scope=range_end)
         perPerson: await perPersonEnabled(q, p.tenantId),
         contactButtons: await contactButtons(q, p.tenantId),
       };
     });
     return c.json(out);
   });
+  // @relation(US-216-AC5, US-356, scope=range_end)
 
   app.get("/api/sync/consent-texts", async (c) => {
     const p = need(c, "consent_text.read");
@@ -285,7 +298,8 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
     return c.json({ role: p.role, actions: actionsOf(p), teamEvents: teamViewEvents(p, await visibleEventIds(p)) });
   });
 
-  // ---------- devices (REQ-F-039) ----------
+  // @relation(REQ-F-039, scope=range_start)
+  // ---------- devices ----------
   app.get("/api/devices", async (c) => {
     const p = need(c, "member.manage");
     const r = await db.read(p.tenantId, (q) =>
@@ -306,6 +320,7 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
       })),
     );
   });
+  // @relation(REQ-F-039, scope=range_end)
 
   app.post("/api/devices/:id/wipe", async (c) => {
     const p = need(c, "lead.capture");

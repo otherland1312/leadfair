@@ -1,4 +1,5 @@
-// US-111: create an event with name, dates, venue, booth and languages, or copy
+// @relation(US-111, scope=file)
+// Create an event with name, dates, venue, booth and languages, or copy
 // last year's with questionnaire, badge settings and staff, from the setup wizard's event step.
 import { expect, test } from "@playwright/test";
 import { call, signIn, uid, watchConsole, workspace } from "./helpers.ts";
@@ -11,7 +12,8 @@ async function newEventForm(page: import("@playwright/test").Page) {
   await expect(page.getByLabel("Event name")).toHaveValue("");
 }
 
-test("US-111/AC2 a new event is created with name, dates, venue, booth and languages", async ({ page, request }) => {
+// @relation(US-111-AC2, scope=range_start)
+test("a new event is created with name, dates, venue, booth and languages", async ({ page, request }) => {
   const problems = watchConsole(page);
   const ws = await workspace(request);
   await signIn(page, ws.ownerEmail);
@@ -34,8 +36,10 @@ test("US-111/AC2 a new event is created with name, dates, venue, booth and langu
   expect([...sum.languages].sort()).toEqual(["de", "en"]);
   expect(problems).toEqual([]);
 });
+// @relation(US-111-AC2, scope=range_end)
 
-test("US-111/AC1 copying last year's event gives the new one the same questionnaire, badge settings and staff, a new id and new dates", async ({
+// @relation(US-111-AC1, scope=range_start)
+test("copying last year's event gives the new one the same questionnaire, badge settings and staff, a new id and new dates", async ({
   page,
   request,
 }) => {
@@ -81,3 +85,4 @@ test("US-111/AC1 copying last year's event gives the new one the same questionna
   const members = (await call(request, "GET", "/api/members", { token: ws.token })).json as any[];
   expect(members.find((x) => x.email === staff)?.eventScopes).toEqual(expect.arrayContaining([ws.eventId, b.id]));
 });
+// @relation(US-111-AC1, scope=range_end)

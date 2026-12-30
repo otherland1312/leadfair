@@ -73,7 +73,8 @@ const names = async (ws: Ws) =>
   ).rows.map((r) => r.n);
 
 describe("drain cut-off", () => {
-  test("US-242 after 'Sign out anyway' the queue drains; a capture made after the sign-out is refused and stays on the phone", async () => {
+  // @relation(US-242, scope=range_start)
+  test("after 'Sign out anyway' the queue drains; a capture made after the sign-out is refused and stays on the phone", async () => {
     const ws = await h.workspace("Cutkept");
     const s = await member(ws, "kept");
     assert.equal(
@@ -91,8 +92,10 @@ describe("drain cut-off", () => {
     assert.deepEqual(await names(ws), ["Before"]);
     assert.equal(r?.applied, 1);
   });
+  // @relation(US-242, scope=range_end)
 
-  test("US-413 a removed member's phone drains what it held; nothing captured after the removal is accepted", async () => {
+  // @relation(US-413, scope=range_start)
+  test("a removed member's phone drains what it held; nothing captured after the removal is accepted", async () => {
     const ws = await h.workspace("Cutremoved");
     const s = await member(ws, "rm");
     assert.equal((await h.call("DELETE", `/api/members/${s.uid}`, { token: ws.ownerToken })).status, 200);
@@ -108,6 +111,7 @@ describe("drain cut-off", () => {
     ]);
     assert.deepEqual(await names(ws), ["Held"]);
   });
+  // @relation(US-413, scope=range_end)
 
   test("an active member is never cut off", async () => {
     const ws = await h.workspace("Cutactive");

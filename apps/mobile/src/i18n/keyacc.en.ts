@@ -1,4 +1,5 @@
-// Namespace "keyacc" (US-210, US-229, existing customer and key-account alert). Key prefix: keyacc. Add keys here and in keyacc.de.ts only.
+// @relation(US-210, US-229, scope=range_start)
+// Namespace "keyacc" (existing customer and key-account alert). Key prefix: keyacc. Add keys here and in keyacc.de.ts only.
 export const keyaccEn = {
   "keyacc.label": "Customer",
   "keyacc.label.owner": "Customer · owner: {owner}",
@@ -30,3 +31,4 @@ export const keyaccEn = {
   "keyacc.cache.off": "Customer recognition is off for this workspace.",
   "keyacc.cache.failed": "Could not update the customer list. Try again when online.",
 } as const;
+// @relation(US-210, US-229, scope=range_end)

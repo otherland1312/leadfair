@@ -1,4 +1,5 @@
-// Mock push provider (US-249/AC2): the dev + CI default. Records every request; results can be scripted per
+// @relation(US-249-AC2, scope=file)
+// Mock push provider: the dev + CI default. Records every request; results can be scripted per
 // call (an Error is thrown), tokens marked invalid answer like FCM UNREGISTERED. Nothing leaves the process.
 import type { PushMessage, PushProvider, PushResult } from "./provider.ts";
 

@@ -1,6 +1,7 @@
-// Webhooks (US-421/AC2, REQ-F-081): the workspace's subscriptions and their delivery log, with "Replay" for a
+// @relation(US-421-AC2, REQ-F-081, REQ-F-080, scope=file)
+// Webhooks: the workspace's subscriptions and their delivery log, with "Replay" for a
 // delivery that succeeded or gave up. The page calls the public API (/v1/webhooks…) with the console session,
-// so the UI and the OpenAPI document cannot drift apart (REQ-F-080 parity: the same operations, the same
+// so the UI and the OpenAPI document cannot drift apart (parity: the same operations, the same
 // permission webhook.read / webhook.manage).
 import { useEffect, useState } from "react";
 import { useI18n, type Key } from "../i18n/index.tsx";

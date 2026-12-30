@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { EnvKms } from "./secrets.ts";
 
-test("REQ-F-002 tenant data keys: wrapped per tenant, tamper-evident, bound to the KMS key", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("tenant data keys: wrapped per tenant, tamper-evident, bound to the KMS key", async () => {
   const kms = new EnvKms(randomBytes(32));
   const a = await kms.generateDataKey({ tenantId: "a" });
   assert.deepEqual(await kms.decrypt(a.wrapped, { tenantId: "a" }), a.plaintext);
@@ -18,3 +19,4 @@ test("REQ-F-002 tenant data keys: wrapped per tenant, tamper-evident, bound to t
   );
   assert.throws(() => new EnvKms(randomBytes(16)), /32 bytes/);
 });
+// @relation(REQ-F-002, scope=range_end)

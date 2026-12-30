@@ -1,3 +1,4 @@
+// @relation(US-201, US-202, US-212, US-214, scope=file)
 package app.leadfair.cardcapture
 
 import android.annotation.SuppressLint
@@ -159,7 +160,7 @@ class QuadOverlay(context: Context) : View(context) {
 }
 
 /**
- * The capture camera (US-201, US-202, US-212 desk mode, US-214): back camera or fixture frames,
+ * The capture camera (desk mode): back camera or fixture frames,
  * quad tracking + auto-capture in card modes, code reading, idle detection. All analysis state is
  * confined to the frame source's thread (shutter and mode changes are posted there);
  * image work runs on background executors; JS only receives small events.

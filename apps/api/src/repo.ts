@@ -101,8 +101,10 @@ export interface LeadRow {
   traceId: string;
   contentHash: string;
   capturedByPrincipal: string;
-  /** server receive time of the first PUT (queue latency of the backfill, REQ-NF-004) */
+  // @relation(REQ-NF-004, scope=range_start)
+  /** server receive time of the first PUT (queue latency of the backfill) */
   receivedAt?: string;
+  // @relation(REQ-NF-004, scope=range_end)
   extractionAttempts?: number;
   /** row version (bumped by every content write; the version check after a CRM push) */
   version?: number;
@@ -319,7 +321,8 @@ export async function getTenant(q: Queryable, tenantId: string) {
 
 export { isUuid };
 
-// ---------- extraction runs (SPEC-08, REQ-NF-060): provenance + confidence per field, no values ----------
+// @relation(REQ-NF-060, scope=range_start)
+// ---------- extraction runs (SPEC-08): provenance + confidence per field, no values ----------
 export interface ExtractionRunInput {
   id: string;
   leadId?: string;
@@ -330,6 +333,7 @@ export interface ExtractionRunInput {
   hashKey: string;
   createdBy?: string;
 }
+// @relation(REQ-NF-060, scope=range_end)
 
 /** Per-tenant key for input and value hashes: HMAC(server secret, tenant id). */
 export const tenantHashKey = (secret: string, tenantId: string) =>

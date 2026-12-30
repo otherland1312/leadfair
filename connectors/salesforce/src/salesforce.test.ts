@@ -1,5 +1,5 @@
-// Salesforce connector unit tests against the simulator: REQ-F-002 REQ-F-003 REQ-F-061 REQ-F-062
-// REQ-F-063; TST-004 (default mapping presets).
+// @relation(REQ-F-002, REQ-F-003, REQ-F-061, REQ-F-062, REQ-F-063, TST-004, scope=file)
+// Salesforce connector unit tests against the simulator: default mapping presets.
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -43,7 +43,8 @@ const lead = (n: number, over: Partial<CanonicalLead["contact"]> = {}) =>
 const strip = (t: typeof SALESFORCE_LEAD_TEMPLATE) =>
   MappingDoc.parse({ ...t, objects: t.objects.map((o) => ({ ...o, externalIdField: undefined })) });
 
-test("TST-004 REQ-F-003 both Salesforce presets map every standard contact field and pass the dry-run", async () => {
+// @relation(TST-004, REQ-F-003, scope=range_start)
+test("both Salesforce presets map every standard contact field and pass the dry-run", async () => {
   const { connector } = setup();
   const schema = await connector.describe(["Lead", "Contact", "Account", "Task"]);
   for (const t of [SALESFORCE_LEAD_TEMPLATE, SALESFORCE_CONTACT_TEMPLATE]) {
@@ -60,6 +61,7 @@ test("TST-004 REQ-F-003 both Salesforce presets map every standard contact field
   assert.ok(compatibleTargets("picklist", leadFields).includes("Rating"));
   assert.ok(!compatibleTargets("string", leadFields).includes("OwnerId"), "references are not mapping targets");
 });
+// @relation(TST-004, REQ-F-003, scope=range_end)
 
 test("describe: required = not nillable, createable, no default; booleans and defaulted fields are not required", async () => {
   const { connector } = setup();
@@ -83,7 +85,8 @@ test("SOQL literals are escaped; the simulator parses what the connector emits",
   assert.equal(q.where({ Id: "1", Email: "A@B.example", IsConverted: true }), false);
 });
 
-test("REQ-F-060 Lead mode: one Composite request creates the Lead and the Task", async () => {
+// @relation(REQ-F-060, scope=range_start)
+test("Lead mode: one Composite request creates the Lead and the Task", async () => {
   const { sim, connector } = setup();
   const l = lead(1);
   const r = await syncLead(
@@ -101,8 +104,10 @@ test("REQ-F-060 Lead mode: one Composite request creates the Lead and the Task",
   assert.equal(task!.Status, "Completed");
   assert.match(String(task!.Description), /Marketing email consent: yes/);
 });
+// @relation(REQ-F-060, scope=range_end)
 
-test("REQ-F-060 Contact + Account mode: Account, Contact with AccountId, Task with WhoId and WhatId", async () => {
+// @relation(REQ-F-060, scope=range_start)
+test("Contact + Account mode: Account, Contact with AccountId, Task with WhoId and WhatId", async () => {
   const { sim, connector } = setup();
   const l = lead(2);
   const r = await syncLead(
@@ -116,8 +121,10 @@ test("REQ-F-060 Contact + Account mode: Account, Contact with AccountId, Task wi
   assert.equal(con!.AccountId, acc!.Id);
   assert.deepEqual([task!.WhoId, task!.WhatId], [con!.Id, acc!.Id]);
 });
+// @relation(REQ-F-060, scope=range_end)
 
-test("REQ-F-063 an existing Contact without Account gets the AccountId filled, its Title kept", async () => {
+// @relation(REQ-F-063, scope=range_start)
+test("an existing Contact without Account gets the AccountId filled, its Title kept", async () => {
   const { sim, connector } = setup();
   const l = lead(3);
   await connector.create("Contact", { LastName: l.contact.lastName!, Email: l.contact.email!, Title: "Keep Me" });
@@ -131,8 +138,10 @@ test("REQ-F-063 an existing Contact without Account gets the AccountId filled, i
   assert.equal(con!.AccountId, sim.list("Account")[0]!.Id);
   assert.equal(sim.list("Contact").length, 1);
 });
+// @relation(REQ-F-063, scope=range_end)
 
-test("REQ-F-062 without the external-id field, a lost Composite response is recovered by matching and the Task marker", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("without the external-id field, a lost Composite response is recovered by matching and the Task marker", async () => {
   const { sim, connector } = setup(false);
   const mapping = strip(SALESFORCE_CONTACT_TEMPLATE);
   let lose = true;
@@ -152,8 +161,10 @@ test("REQ-F-062 without the external-id field, a lost Composite response is reco
     "the Task from the lost attempt was found by its marker",
   );
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-061 a human 'not a duplicate' decision bypasses an alert-only duplicate rule", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("a human 'not a duplicate' decision bypasses an alert-only duplicate rule", async () => {
   const { sim, connector } = setup();
   sim.duplicateRules.Lead = "alert";
   const l = lead(5);
@@ -174,6 +185,7 @@ test("REQ-F-061 a human 'not a duplicate' decision bypasses an alert-only duplic
   assert.equal(r2.status, "synced");
   assert.equal(sim.list("Lead").length, 2);
 });
+// @relation(REQ-F-061, scope=range_end)
 
 test("errors: REQUEST_LIMIT_EXCEEDED is a rate limit, UNABLE_TO_LOCK_ROW is retryable, validation is not", () => {
   const lim = sfError("x", 403, [{ errorCode: "REQUEST_LIMIT_EXCEEDED", message: "TotalRequests Limit exceeded." }]);

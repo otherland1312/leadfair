@@ -1,4 +1,5 @@
-// UI-vs-OpenAPI parity (REQ-F-080, US-421/AC3): every write action of the console has a
+// @relation(REQ-F-080, US-421-AC3, scope=file)
+// UI-vs-OpenAPI parity: every write action of the console has a
 // /v1 operation. Each operation below is the console's own `/api` route behind the public-API front door:
 //   - the body is validated against the SAME Zod schema the console route uses (exported next to the route),
 //     so the OpenAPI document shows the real request shape and the two can never drift;
@@ -308,7 +309,8 @@ export const consoleBridges = (): Bridge[] => [
     action: "followup.send",
     params: P.lead,
   },
-  // US-346: AI follow-up drafts (the owner sends them from their own mailbox; leadfair sends nothing)
+  // @relation(US-346, scope=range_start)
+  // AI follow-up drafts (the owner sends them from their own mailbox; leadfair sends nothing)
   {
     method: "post",
     path: "/v1/leads/{leadId}/drafts",
@@ -322,6 +324,7 @@ export const consoleBridges = (): Bridge[] => [
     params: P.lead,
     body: DraftBody,
   },
+  // @relation(US-346, scope=range_end)
   {
     method: "post",
     path: "/v1/leads/{leadId}/drafts/{draftId}/sent",
@@ -533,7 +536,8 @@ export const consoleBridges = (): Bridge[] => [
     params: P.user,
     body: MemberHandoverBody,
   },
-  // the key-account rule of an event (US-229/AC2); keyaccount.manage is a person's permission, no API-key scope
+  // @relation(US-229-AC2, scope=range_start)
+  // the key-account rule of an event; keyaccount.manage is a person's permission, no API-key scope
   {
     method: "put",
     path: "/v1/key-accounts/rule",
@@ -547,6 +551,7 @@ export const consoleBridges = (): Bridge[] => [
     query: z.object({ event: Id }).strict(),
     body: KeyAccountRuleInput,
   },
+  // @relation(US-229-AC2, scope=range_end)
   {
     method: "put",
     path: "/v1/workspace/contact-buttons",
@@ -557,7 +562,8 @@ export const consoleBridges = (): Bridge[] => [
     action: "member.manage",
     body: ContactButtonsBody,
   },
-  // US-125: profile photos (PNG in; stored as a 256 px JPEG without metadata)
+  // @relation(US-125, scope=range_start)
+  // Profile photos (PNG in; stored as a 256 px JPEG without metadata)
   {
     method: "put",
     path: "/v1/me/photo",
@@ -571,6 +577,7 @@ export const consoleBridges = (): Bridge[] => [
     body: PhotoBody,
     maxBody: BODY_LIMIT_PHOTO,
   },
+  // @relation(US-125, scope=range_end)
   {
     method: "delete",
     path: "/v1/me/photo",
@@ -851,7 +858,8 @@ export const consoleBridges = (): Bridge[] => [
     action: "privacy.manage",
     body: RetentionRules,
   },
-  // ---------- customer branding (US-124)
+  // @relation(US-124, scope=range_start)
+  // ---------- customer branding
   {
     method: "post",
     path: "/v1/branding/logo",
@@ -865,6 +873,7 @@ export const consoleBridges = (): Bridge[] => [
     body: BrandLogoBody,
     maxBody: BODY_LIMIT_LOGO,
   },
+  // @relation(US-124, scope=range_end)
   {
     method: "delete",
     path: "/v1/branding/logo",

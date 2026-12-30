@@ -1,8 +1,9 @@
+// @relation(US-219-AC2, scope=file)
 // A row of the booth list (lead-list-item.md): the cropped card thumbnail (1.6) or
 // initials, the name (provisional on-device name in italics with "?"), company · time or "needs
 // 2 answers", the sync pill in the one vocabulary (incl. the calm "CRM paused"), the contact-type icon as a small
 // neutral symbol (XG-TR-5), and the rating as a small quiet badge beside it (nothing when unrated); tapping the badge
-// opens the list's compact A/B/C picker (D27, US-219/AC2: desk mode, the evening). Delete: swipe left reveals a Delete button; the
+// opens the list's compact A/B/C picker (D27: desk mode, the evening). Delete: swipe left reveals a Delete button; the
 // visible "⋯" button is its twin, and screen readers get a "Delete" action.
 // Composed from DS parts (PressableBase, SyncStatus) because the DS LeadListItem has no thumbnail or
 // paused state yet.
@@ -34,8 +35,10 @@ export interface LeadRowProps {
   rating: string | null;
   /** D29: the event's rating setting (the badge shows its labels; switched off = no badge) */
   ratingScale?: RatingConfig;
-  /** the badge opens the rating picker (D27, US-219/AC2); absent for a lead that is not on the phone as a row (parked) */
+  // @relation(US-219-AC2, scope=range_start)
+  /** the badge opens the rating picker (D27); absent for a lead that is not on the phone as a row (parked) */
   onRatePress?: () => void;
+  // @relation(US-219-AC2, scope=range_end)
   contactType: string | null;
   /** a desk capture matched to my earlier conversation, not decided yet (the list header offers the match) */
   known?: boolean;

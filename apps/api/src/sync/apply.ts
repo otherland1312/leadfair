@@ -1,3 +1,4 @@
+// @relation(US-208, scope=file)
 // Write path of the offline sync (SPEC-05 "Apply"): one transaction per batch, inside Db.command
 // (tenant-scoped, RLS forced). The ordering and merge rules live in @leadfair/sync-core
 // `applyBatchCore` (shared with the chaos harness); this file supplies the Postgres store:
@@ -11,8 +12,8 @@
 // devices are refused.
 // Conversation columns (rating, contact type, visitor language, capturing device), the note log
 // (entity "note_entry": team members append, authors edit / delete their own) and the same-capture
-// rule of US-208 (a second source of the same person from the same phone and login within 2 minutes is
-// attached to the first conversation; the server never merges two conversations otherwise).
+// rule of a second source of the same person from the same phone and login within 2 minutes is
+// attached to the first conversation; the server never merges two conversations otherwise.
 import { canonical, sha256hex, type Tx } from "@leadfair/db";
 import type { Lead } from "@leadfair/domain";
 import type { JobRunner } from "@leadfair/jobs";
@@ -111,7 +112,7 @@ export async function applyBatch(
   const t = tx.ctx.tenantId;
   const dev = await checkDevice(tx, p, batch.device_id, batch.app_version);
   if (!dev.ok) return dev;
-  // the concurrent-device meter (lead insert trigger) counts this device, not the login
+  // The concurrent-device meter (lead insert trigger) counts this device, not the login
   await tx.q("select set_config('lc.device_id', $1, true)", [batch.device_id]);
   const events = new Map<string, EventRow | null>();
   const eventOf = async (id: string) => {
@@ -262,9 +263,11 @@ export async function applyBatch(
           ...(out.dropped.length ? { dropped: out.dropped.map((x) => `${x.path}:${x.code}`) } : {}),
         });
       }
-      // US-208 same capture: only at the first capture, only when it is clearly the same visitor
+      // @relation(US-208, scope=range_start)
+      // Same capture: only at the first capture, only when it is clearly the same visitor
       const same =
         out.created && !lead.deletedAt ? await attachSameCapture({ jobs: d.jobs, tx, leadId: m.id, eventOf }) : null;
+      // @relation(US-208, scope=range_end)
       if (same?.attachedTo) {
         return {
           mutation_id: m.mutation_id,
@@ -300,8 +303,9 @@ export async function applyBatch(
       // an edit to a lead that already reached the CRM is pushed again, never silently kept local
       const editedAfterSync =
         !completedNow && existing !== null && prior?.status === "synced" && out.changed.length > 0;
+      // @relation(US-206-AC2, scope=range_start)
       // an edit to a lead the CRM refused (error queue) is tried again: the device may have fixed it; so is an
-      // edit of a CSV-only conversation (US-206/AC2: the visitor's e-mail added later makes it a person)
+      // edit of a CSV-only conversation (the visitor's e-mail added later makes it a person)
       const editedAfterError =
         !completedNow &&
         !editedAfterSync &&
@@ -315,6 +319,7 @@ export async function applyBatch(
             [t, m.id],
           )
         ).rowCount === 1;
+      // @relation(US-206-AC2, scope=range_end)
       const changedContact = out.changed.filter((x) => x.startsWith("contact.")).map((x) => x.slice(8));
       if (!lead.deletedAt && !badgePending && editedAfterSync) {
         await requeueAfterEdit(d.jobs, tx, dl, leadTrace, changedContact);
@@ -330,12 +335,14 @@ export async function applyBatch(
         (await tx.q("select 1 from lead where tenant_id = $1 and id = $2 and status = 'needs_review'", [t, m.id]))
           .rowCount === 1
       ) {
-        // US-222/AC2: the booth confirmed fields of a held lead on the phone: the hold is computed again
+        // @relation(US-222-AC2, scope=range_start)
+        // The booth confirmed fields of a held lead on the phone: the hold is computed again
         // without them (the review item disappears when no reason is left)
         await tx.q(
           "update lead set status = 'captured', review_reasons = '{}', updated_at = now() where tenant_id = $1 and id = $2",
           [t, m.id],
         );
+        // @relation(US-222-AC2, scope=range_end)
         await enqueueSync(d.jobs, tx, dl, leadTrace);
       }
       return {
@@ -373,10 +380,14 @@ export async function applyBatch(
   };
 
   store.notes = noteStore(tx, p, batch.device_id, erased);
-  // US-241: the phone's queued hand-over (sync contract 1.6 §4)
+  // @relation(US-241, scope=range_start)
+  // The phone's queued hand-over (sync contract 1.6 §4)
   store.handovers = handoverStore(tx, p, batch.device_id);
-  // US-247: "Need help at the booth" and "On my way"
+  // @relation(US-241, scope=range_end)
+  // @relation(US-247, scope=range_start)
+  // "Need help at the booth" and "On my way"
   store.simple = helpStores(tx, p, batch.device_id);
+  // @relation(US-247, scope=range_end)
   // booth signals (hand-over, mention, help) and the account match, in the mutation's transaction
   installSignalHooks(store, tx, d.jobs, p);
 
@@ -391,8 +402,9 @@ export async function applyBatch(
   return { ...res, server_time: Date.now(), hlc: serverNow() };
 }
 
-// ---------------------------------------------------------------- the note log (US-210a)
+// ---------------------------------------------------------------- the note log
 
+// @relation(US-210a, scope=range_start)
 function toNoteRecord(row: Record<string, unknown>): ServerNoteRecord {
   return {
     note: {
@@ -411,6 +423,7 @@ function toNoteRecord(row: Record<string, unknown>): ServerNoteRecord {
     conflicts: 0,
   };
 }
+// @relation(US-210a, scope=range_end)
 
 function noteStore(tx: Tx, p: Principal, deviceId: string, erasedLeads: Set<string>): NoteStore {
   const t = tx.ctx.tenantId;
@@ -428,11 +441,13 @@ function noteStore(tx: Tx, p: Principal, deviceId: string, erasedLeads: Set<stri
       if (!isUuid(leadId)) return { code: "invalid", reason: "leadId must be a uuid", retryable: false };
       const cols = "id, event_id, captured_by_principal, deleted_at, erased_at, attached_to, status";
       let c = (await tx.q(`select ${cols} from lead where tenant_id = $1 and id = $2`, [t, leadId])).rows[0];
-      // US-208 same capture: notes written on the attached second scan go to the first conversation
+      // @relation(US-208, scope=range_start)
+      // Same capture: notes written on the attached second scan go to the first conversation
       if (c?.attached_to && !c.erased_at) {
         c = (await tx.q(`select ${cols} from lead where tenant_id = $1 and id = $2`, [t, c.attached_to])).rows[0];
         if (c) redirect.set(leadId, c.id);
       }
+      // @relation(US-208, scope=range_end)
       if (!c) return { code: "unknown_lead", reason: "this workspace has no such conversation", retryable: false };
       if (c.erased_at || erasedLeads.has(leadId))
         return { code: "erased", reason: "the conversation was erased; the phone drops its copy", retryable: false };
@@ -463,6 +478,7 @@ function noteStore(tx: Tx, p: Principal, deviceId: string, erasedLeads: Set<stri
       }
       // a backdated entry cannot jump to the top of the log: the order key is at most the offline window old
       const hlc = out.created && decodeHlc(n.hlc).wall < Date.now() - NOTE_BACKDATE_MS ? serverNow() : n.hlc;
+      // @relation(US-246, scope=range_start)
       const r = await tx.q(
         `insert into note_entry (tenant_id, id, lead_id, author_principal, author_user_id, author_label, body, created_at, hlc, field_hlc, deleted_at, version, visibility, mentions)
          values ($1, $2, $3, $4, $5, $6, $7, greatest(least($8::timestamptz, now()), now() - $14 * interval '1 millisecond'), $9, $10, $11, $12, $13, _lc_team_mentions($1, $3, $16::uuid[]))
@@ -470,7 +486,7 @@ function noteStore(tx: Tx, p: Principal, deviceId: string, erasedLeads: Set<stri
            visibility = excluded.visibility, edited_at = case when $15 then now() else note_entry.edited_at end, version = excluded.version, updated_at = now(),
            mentions = case when excluded.deleted_at is not null then '{}' else excluded.mentions end
          where note_entry.author_principal = excluded.author_principal and note_entry.deleted_at is null`,
-        // US-246: mentions = event team members only (_lc_team_mentions); a deleted entry mentions nobody
+        // Mentions = event team members only (_lc_team_mentions); a deleted entry mentions nobody
         [
           t,
           m.id,
@@ -490,6 +506,7 @@ function noteStore(tx: Tx, p: Principal, deviceId: string, erasedLeads: Set<stri
           n.mentions ?? [],
         ],
       );
+      // @relation(US-246, scope=range_end)
       if (!r.rowCount) throw new Error("note entry not writable (author or deletion changed concurrently)");
       // the legacy entry and lead.notes stay one text: a log edit writes the field, a log delete clears it for good
       if (legacy.has(m.id) && (out.edited || out.deleted)) {
@@ -528,8 +545,9 @@ function noteStore(tx: Tx, p: Principal, deviceId: string, erasedLeads: Set<stri
   };
 }
 
-// ---------------------------------------------------------------- same capture (US-208)
+// ---------------------------------------------------------------- same capture
 
+// @relation(US-208, scope=range_start)
 /**
  * A conversation just created on this phone by this login is attached to one captured on the same phone
  * by the same login, of another source, at most SAME_CAPTURE_WINDOW_MS earlier, only when it is clearly
@@ -625,7 +643,7 @@ async function attachSameCapture(o: {
      where tenant_id = $1 and id = $2`,
     [t, leadId, into, hlc],
   );
-  // the first conversation changed: score again, and to the CRM again when it was completed
+  // The first conversation changed: score again, and to the CRM again when it was completed
   if (Object.keys(stamps).length) {
     const row = (await tx.q("select * from lead where tenant_id = $1 and id = $2", [t, into])).rows[0];
     const ev = await o.eventOf(row.event_id);
@@ -654,3 +672,4 @@ async function attachSameCapture(o: {
   await tx.audit("lead.attached", "lead", leadId, { into, rule: "same_capture", fields: Object.keys(stamps).sort() });
   return { attachedTo: into };
 }
+// @relation(US-208, scope=range_end)

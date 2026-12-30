@@ -1,8 +1,9 @@
+// @relation(US-229, US-248-AC4, US-248-AC5, scope=file)
 // Key-account owner for the Teams card: a CRM owner who is not a leadfair member has no
 // recipient id on the signal; the Teams channel asks this resolver (its `KeyAccountOwnerResolver` seam,
 // teams/delivery.ts, wired as `registerTeamsJobs({ …, ownerResolver: keyAccountOwnerResolver(db) })`).
-// Name and e-mail come from the 24 h owner cache only (US-229 privacy). Teams address: an owner who is a member
-// of this workspace (lead_account.owner_user_id) gets their effective Teams address (US-248 AC4/AC5: own or admin-set,
+// Name and e-mail come from the 24 h owner cache only (privacy). Teams address: an owner who is a member
+// of this workspace (lead_account.owner_user_id) gets their effective Teams address (own or admin-set,
 // else the sign-in e-mail; none when switched off); an outside owner gets their CRM e-mail (the default).
 import type { Db } from "@leadfair/db";
 import { OWNER_CACHE_MS, type Signal } from "@leadfair/domain";

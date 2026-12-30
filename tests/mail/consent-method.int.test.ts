@@ -39,7 +39,8 @@ async function publish(ws: Ws, language: "de" | "en") {
   return r.json.id as string;
 }
 
-describe("consent method and text version (REQ-F-100 US-230 US-117)", () => {
+// @relation(REQ-F-100, US-230, US-117, scope=range_start)
+describe("consent method and text version", () => {
   test("the domain schema keeps method and textVersionId and refuses unknown methods", () => {
     const id = "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b";
     const c = Consent.parse({
@@ -62,7 +63,8 @@ describe("consent method and text version (REQ-F-100 US-230 US-117)", () => {
     );
   });
 
-  test("US-230/AC2 web PUT: a spoken consent is stored as spoken with the German text version shown", async () => {
+  // @relation(US-230-AC2, scope=range_start)
+  test("web PUT: a spoken consent is stored as spoken with the German text version shown", async () => {
     const ws = await h.workspace("Cmethod");
     const de = await publish(ws, "de");
     const l = h.lead(ws.eventId, {
@@ -75,8 +77,10 @@ describe("consent method and text version (REQ-F-100 US-230 US-117)", () => {
     assert.deepEqual([x.method, x.text_version_id, x.notice_version, x.language], ["spoken", de, "v3", "de"]);
     assert.match(x.recorded_by, /^apikey:/, "the recorder is the authenticated uploader");
   });
+  // @relation(US-230-AC2, scope=range_end)
 
-  test("US-117 sync upload: the visitor-screen method and the text version arrive through POST /api/sync/mutations", async () => {
+  // @relation(US-117, scope=range_start)
+  test("sync upload: the visitor-screen method and the text version arrive through POST /api/sync/mutations", async () => {
     const ws = await h.workspace("Cmethodsync");
     const en = await publish(ws, "en");
     const token = ws.ownerToken;
@@ -94,4 +98,6 @@ describe("consent method and text version (REQ-F-100 US-230 US-117)", () => {
     const v = (await h.owner.query("select consent from sync.lead_v where id = $1", [create.id])).rows[0];
     assert.deepEqual([v.consent.method, v.consent.textVersionId], ["visitor_screen", en]);
   });
+  // @relation(US-117, scope=range_end)
 });
+// @relation(REQ-F-100, US-230, US-117, scope=range_end)

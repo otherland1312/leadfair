@@ -1,4 +1,5 @@
-// US-209/AC2: "Same person as Anna Becker? Link" in the lead list, for a card scan whose
+// @relation(US-209-AC2, scope=file)
+// "Same person as Anna Becker? Link" in the lead list, for a card scan whose
 // fields arrived after the scan. The match is the server's person link (the card got the same `person_id` as my
 // earlier conversation on sync: same non-role e-mail, compatible names; reversible on the server). "Link" is the
 // picker's "Continue" for a card: the scan stays its own conversation (card photo + AI fields never move),

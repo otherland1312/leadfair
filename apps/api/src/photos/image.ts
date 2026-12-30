@@ -1,4 +1,5 @@
-// Member photo pipeline (US-125): the phone and the console send a PNG (they crop and convert on the device:
+// @relation(US-125, scope=file)
+// Member photo pipeline: the phone and the console send a PNG (they crop and convert on the device:
 // expo-image-manipulator / canvas). The server decodes it with the bounded PNG decoder of the logo pipeline,
 // crops it to the centre square, flattens transparency on white, scales it down to at most 256 px (area average) and
 // re-encodes it as a baseline JPEG. Only pixels pass: EXIF, GPS, XMP, text chunks and colour profiles of the source

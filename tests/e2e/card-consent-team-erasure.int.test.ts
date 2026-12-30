@@ -1,15 +1,16 @@
+// @relation(US-202, US-203, US-208, US-219, US-230, US-117, US-235, US-235-AC2, US-210a, US-216, REQ-F-102, US-401, scope=file)
 // One visitor across card capture, persons and conversations (person, conversation, owner,
 // rating, note log, team view) and consent (spoken consent -> double opt-in -> marketing permission, DSAR,
 // erasure). Both phones are the real capture-core (CaptureFlow, LeadRepo, NoteRepo, Uploader) on
 // node:sqlite; their downloads are the sync rules evaluated on the sync database as PowerSync's source
 // role. The card is the English fixture fx-01.jpg (its labelled fields are the on-device OCR result), stored
 // encrypted by a test double of CardStore (AES-256-GCM files in a temp dir).
-//   card -> person + conversation, owner = the capturing login, rating A        (US-202 US-203 US-208 US-219)
-//   spoken consent with the published text version -> one DOI mail in Mailpit  (US-230 US-117 US-235)
-//   confirm -> lead_marketing_permission() = true                               (US-235/AC2)
-//   a colleague appends a note on the team view; both phones and the team route see it (US-210a US-216)
+//   card -> person + conversation, owner = the capturing login, rating A
+//   spoken consent with the published text version -> one DOI mail in Mailpit
+//   confirm -> lead_marketing_permission() = true
+//   a colleague appends a note on the team view; both phones and the team route see it
 //   DSAR export holds it all; erasure removes it from the main DB, the sync DB, both phones and the
-//   card files on the phone (REQ-F-102 US-401)
+//   card files on the phone
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from "node:crypto";
@@ -171,7 +172,8 @@ const sync = async (...phones: SimApp[]) => {
 };
 
 describe("card -> person + conversation -> spoken consent + DOI -> team note -> DSAR -> erasure everywhere", () => {
-  test("US-202 US-203 US-208 US-219 the fixture card becomes a person and a conversation with an owner and a rating", async () => {
+  // @relation(US-202, US-203, US-208, US-219, scope=range_start)
+  test("the fixture card becomes a person and a conversation with an owner and a rating", async () => {
     const ref = cards.store(jpeg);
     assert.equal(cards.plaintextLeak(jpeg.subarray(100, 164)), false, "the card file is encrypted at rest");
     leadId = await flow.cardCaptured({ eventId: ws.eventId, capturedBy: "Jonas", uri: ref, cropped: true });
@@ -214,8 +216,10 @@ describe("card -> person + conversation -> spoken consent + DOI -> team note -> 
       "the server's fields reached the phone",
     );
   });
+  // @relation(US-202, US-203, US-208, US-219, scope=range_end)
 
-  test("US-230 US-117 US-235 a spoken consent with the shown text version sends one DOI mail (Mailpit); confirming sets the marketing permission", async () => {
+  // @relation(US-230, US-117, US-235, scope=range_start)
+  test("a spoken consent with the shown text version sends one DOI mail (Mailpit); confirming sets the marketing permission", async () => {
     await sync(phoneA);
     const texts = await phoneA.db.getAll<{ id: string; language: string; version: string }>(
       "select id, language, version from consent_texts where purpose = 'marketing_email'",
@@ -274,8 +278,10 @@ describe("card -> person + conversation -> spoken consent + DOI -> team note -> 
       "permission after the click",
     );
   });
+  // @relation(US-230, US-117, US-235, scope=range_end)
 
-  test("US-210a US-216 a colleague appends a note on the team view; it reaches the capturer's phone and the team route", async () => {
+  // @relation(US-210a, US-216, scope=range_start)
+  test("a colleague appends a note on the team view; it reaches the capturer's phone and the team route", async () => {
     await sync(phoneB);
     const team = await phoneB.db.getAll<{ id: string; person_name: string; company: string; owner_label: string }>(
       "select id, person_name, company, owner_label from team_conversations",
@@ -306,8 +312,10 @@ describe("card -> person + conversation -> spoken consent + DOI -> team note -> 
       ),
     );
   });
+  // @relation(US-210a, US-216, scope=range_end)
 
-  test("REQ-F-102 the Art. 15 export holds the person, the conversation, the note, the consent with its DOI evidence and the DOI mail", async () => {
+  // @relation(REQ-F-102, scope=range_start)
+  test("the Art. 15 export holds the person, the conversation, the note, the consent with its DOI evidence and the DOI mail", async () => {
     const exp = await h.call("POST", "/api/privacy/dsar", {
       token: ws.ownerToken,
       body: {
@@ -339,8 +347,10 @@ describe("card -> person + conversation -> spoken consent + DOI -> team note -> 
     );
     assert.ok(exp.text.includes(label.lastName) && exp.text.includes(email));
   });
+  // @relation(REQ-F-102, scope=range_end)
 
-  test("US-401 REQ-F-102 erasure removes the visitor from the main DB, the sync DB, both phones and the card files on the phone", async () => {
+  // @relation(US-401, REQ-F-102, scope=range_start)
+  test("erasure removes the visitor from the main DB, the sync DB, both phones and the card files on the phone", async () => {
     const before = await one("select person_id from lead where id = $1", [leadId]);
     const r = await h.call("POST", "/api/privacy/dsar", {
       token: ws.ownerToken,
@@ -456,4 +466,5 @@ describe("card -> person + conversation -> spoken consent + DOI -> team note -> 
     assert.deepEqual(cards.files(), [], "no card file left on the phone");
     assert.equal(await flow.meta(leadId), null, "no capture bookkeeping left");
   });
+  // @relation(US-401, REQ-F-102, scope=range_end)
 });

@@ -159,87 +159,86 @@ export function runContractSuite(p: ContractProfile) {
     });
   };
 
+  // @relation(TST-002, REQ-F-002, scope=range_start)
   // -------------------------------------------------------------- the cases
-  contractCase(
-    "TST-002 REQ-F-002 schema discovery: objects, fields, types, picklists and required fields within 30 s",
-    {},
-    async (c) => {
-      const t0 = Date.now();
-      const objects = [...new Set([...c.mapping.objects.map((o) => o.object), c.mapping.activity.object])];
-      const s = await c.connector.describe(objects);
-      assert.ok(Date.now() - t0 < 30_000, "REQ-F-002: discovery within 30 s");
-      for (const o of c.mapping.objects) {
-        const so = s.objects.find((x) => x.name === o.object);
-        assert.ok(so, `${o.object} described`);
-        assert.ok(so.fields.length >= 5, `${o.object}: fields listed`);
-        for (const f of o.fields)
-          assert.ok(
-            so.fields.some((x) => x.name === f.target),
-            `template target ${o.object}.${f.target} exists in the CRM`,
-          );
+  contractCase("schema discovery: objects, fields, types, picklists and required fields within 30 s", {}, async (c) => {
+    const t0 = Date.now();
+    const objects = [...new Set([...c.mapping.objects.map((o) => o.object), c.mapping.activity.object])];
+    const s = await c.connector.describe(objects);
+    // @relation(REQ-F-002, scope=range_start)
+    assert.ok(Date.now() - t0 < 30_000, "discovery within 30 s");
+    // @relation(REQ-F-002, scope=range_end)
+    for (const o of c.mapping.objects) {
+      const so = s.objects.find((x) => x.name === o.object);
+      assert.ok(so, `${o.object} described`);
+      assert.ok(so.fields.length >= 5, `${o.object}: fields listed`);
+      for (const f of o.fields)
         assert.ok(
-          so.fields.some(
-            (f) => f.type === "email" || f.name.toLowerCase().includes("email") || o.role === "organization",
-          ),
-          "typed fields",
+          so.fields.some((x) => x.name === f.target),
+          `template target ${o.object}.${f.target} exists in the CRM`,
         );
-      }
       assert.ok(
-        s.objects.some((o) => o.fields.some((f) => (f.picklist?.length ?? 0) > 0)),
-        "picklist values are listed",
-      );
-    },
-  );
-
-  contractCase(
-    "TST-005 REQ-F-004 dry-run lists every invalid mapping per field: type, picklist, required",
-    {},
-    async (c) => {
-      const person = c.mapping.objects.find((o) => o.role === "person")!;
-      const s = await c.connector.describe(c.mapping.objects.map((o) => o.object));
-      const so = s.objects.find((o) => o.name === person.object)!;
-      const numberField = so.fields.find((f) => f.type === "number" && f.createable);
-      const picklist = so.fields.find(
-        (f) => f.type === "picklist" && f.createable && (f.picklist?.length ?? 0) > 0 && f.restricted !== false,
-      );
-      const required = so.fields.filter((f) => f.required && f.createable).map((f) => f.name);
-      const broken = MappingDoc.parse({
-        ...c.mapping,
-        objects: c.mapping.objects.map((o) =>
-          o.role !== "person"
-            ? o
-            : {
-                ...o,
-                fields: [
-                  ...o.fields.filter((f) => !required.includes(f.target)),
-                  ...(numberField ? [{ target: numberField.name, source: "contact.email" }] : []),
-                  ...(picklist ? [{ target: picklist.name, source: "const", value: "not-a-picklist-value-xyz" }] : []),
-                  { target: "Does_Not_Exist_Field_xyz", source: "contact.city" },
-                ],
-              },
+        so.fields.some(
+          (f) => f.type === "email" || f.name.toLowerCase().includes("email") || o.role === "organization",
         ),
-      });
-      const r = dryRun(broken, s);
-      assert.equal(r.ok, false, "publishing is blocked");
-      const codes = (code: string) => r.issues.filter((i) => i.code === code).map((i) => i.field);
-      if (numberField) assert.deepEqual(codes("type_mismatch"), [numberField.name]);
-      if (picklist) assert.deepEqual(codes("picklist_value"), [picklist.name]);
-      assert.deepEqual(codes("unknown_field"), ["Does_Not_Exist_Field_xyz"]);
-      assert.deepEqual(
-        codes("required_unmapped").sort(),
-        [...required].sort(),
-        "every required CRM field that is not mapped",
+        "typed fields",
       );
-      assert.equal(
-        dryRun(c.mapping, s).ok,
-        true,
-        `the default template passes: ${JSON.stringify(dryRun(c.mapping, s).issues)}`,
-      );
-    },
-  );
+    }
+    assert.ok(
+      s.objects.some((o) => o.fields.some((f) => (f.picklist?.length ?? 0) > 0)),
+      "picklist values are listed",
+    );
+  });
+  // @relation(TST-002, REQ-F-002, scope=range_end)
 
+  // @relation(TST-005, REQ-F-004, scope=range_start)
+  contractCase("dry-run lists every invalid mapping per field: type, picklist, required", {}, async (c) => {
+    const person = c.mapping.objects.find((o) => o.role === "person")!;
+    const s = await c.connector.describe(c.mapping.objects.map((o) => o.object));
+    const so = s.objects.find((o) => o.name === person.object)!;
+    const numberField = so.fields.find((f) => f.type === "number" && f.createable);
+    const picklist = so.fields.find(
+      (f) => f.type === "picklist" && f.createable && (f.picklist?.length ?? 0) > 0 && f.restricted !== false,
+    );
+    const required = so.fields.filter((f) => f.required && f.createable).map((f) => f.name);
+    const broken = MappingDoc.parse({
+      ...c.mapping,
+      objects: c.mapping.objects.map((o) =>
+        o.role !== "person"
+          ? o
+          : {
+              ...o,
+              fields: [
+                ...o.fields.filter((f) => !required.includes(f.target)),
+                ...(numberField ? [{ target: numberField.name, source: "contact.email" }] : []),
+                ...(picklist ? [{ target: picklist.name, source: "const", value: "not-a-picklist-value-xyz" }] : []),
+                { target: "Does_Not_Exist_Field_xyz", source: "contact.city" },
+              ],
+            },
+      ),
+    });
+    const r = dryRun(broken, s);
+    assert.equal(r.ok, false, "publishing is blocked");
+    const codes = (code: string) => r.issues.filter((i) => i.code === code).map((i) => i.field);
+    if (numberField) assert.deepEqual(codes("type_mismatch"), [numberField.name]);
+    if (picklist) assert.deepEqual(codes("picklist_value"), [picklist.name]);
+    assert.deepEqual(codes("unknown_field"), ["Does_Not_Exist_Field_xyz"]);
+    assert.deepEqual(
+      codes("required_unmapped").sort(),
+      [...required].sort(),
+      "every required CRM field that is not mapped",
+    );
+    assert.equal(
+      dryRun(c.mapping, s).ok,
+      true,
+      `the default template passes: ${JSON.stringify(dryRun(c.mapping, s).issues)}`,
+    );
+  });
+  // @relation(TST-005, REQ-F-004, scope=range_end)
+
+  // @relation(REQ-F-060, scope=range_start)
   contractCase(
-    "REQ-F-060 push writes person, organization and an activity with the questionnaire summary and consent",
+    "push writes person, organization and an activity with the questionnaire summary and consent",
     {},
     async (c) => {
       const lead = c.lead(1);
@@ -268,76 +267,74 @@ export function runContractSuite(p: ContractProfile) {
       assert.equal(again?.id, r.activity!.ref.id, "activity is findable by its marker (idempotent retry)");
     },
   );
+  // @relation(REQ-F-060, scope=range_end)
 
-  contractCase(
-    "TST-032 REQ-F-062 a lost create response is not repeated: the retry finds and links the record",
-    {},
-    async (c) => {
-      const lead = c.lead(2);
-      const journal = new MemoryJournal();
-      const flaky = c.loseResponse(c.connector.createGraph ? "createGraph" : "create");
-      await assert.rejects(
-        syncLead(
-          { connector: flaky, journal, mapping: c.mapping, now: () => new Date(c.env.now) },
-          { key: lead.id, lead },
-        ),
-        (e: unknown) => e instanceof ConnectorError && e.ambiguous,
-      );
-      const r = await c.sync({ key: lead.id, lead }, journal);
-      assert.equal(r.status, "synced");
-      if (r.status !== "synced") return;
-      c.track(r.person.ref);
-      if (r.organization) c.track(r.organization.ref);
-      const om = c.mapping.objects.find((o) => o.role === "person")!;
-      const emailField = om.fields.find((f) => f.source === "contact.email")!.target;
-      const hits = await c.connector.search(
-        om.object,
-        { email: lead.contact.email },
-        { fields: [emailField], matchFields: { email: emailField } },
-      );
-      assert.equal(hits.length, 1, "exactly one record for the lead after the retry");
-      const replay = await c.sync({ key: lead.id, lead }, journal);
-      assert.equal(replay.status === "synced" && replay.replayed, true, "a third run is a pure replay");
-    },
-  );
+  // @relation(TST-032, REQ-F-062, scope=range_start)
+  contractCase("a lost create response is not repeated: the retry finds and links the record", {}, async (c) => {
+    const lead = c.lead(2);
+    const journal = new MemoryJournal();
+    const flaky = c.loseResponse(c.connector.createGraph ? "createGraph" : "create");
+    await assert.rejects(
+      syncLead(
+        { connector: flaky, journal, mapping: c.mapping, now: () => new Date(c.env.now) },
+        { key: lead.id, lead },
+      ),
+      (e: unknown) => e instanceof ConnectorError && e.ambiguous,
+    );
+    const r = await c.sync({ key: lead.id, lead }, journal);
+    assert.equal(r.status, "synced");
+    if (r.status !== "synced") return;
+    c.track(r.person.ref);
+    if (r.organization) c.track(r.organization.ref);
+    const om = c.mapping.objects.find((o) => o.role === "person")!;
+    const emailField = om.fields.find((f) => f.source === "contact.email")!.target;
+    const hits = await c.connector.search(
+      om.object,
+      { email: lead.contact.email },
+      { fields: [emailField], matchFields: { email: emailField } },
+    );
+    assert.equal(hits.length, 1, "exactly one record for the lead after the retry");
+    const replay = await c.sync({ key: lead.id, lead }, journal);
+    assert.equal(replay.status === "synced" && replay.replayed, true, "a third run is a pure replay");
+  });
+  // @relation(TST-032, REQ-F-062, scope=range_end)
 
-  contractCase(
-    "TST-033 REQ-F-063 complement only: non-empty CRM fields stay unchanged, empty ones are filled",
-    {},
-    async (c) => {
-      const om = c.mapping.objects.find((o) => o.role === "person")!;
-      const t = (src: string) => om.fields.find((f) => f.source === src)!.target;
-      const lead = c.lead(3, { jobTitle: "Incoming Title", phone: "+49 511 1234567" });
-      const existing = await seedRecord(c, om, {
-        "contact.email": lead.contact.email!,
-        "contact.lastName": lead.contact.lastName!,
-        "contact.company": lead.contact.company!,
-        "contact.jobTitle": "Original Title",
-      });
-      const r = await c.sync({ key: lead.id, lead });
-      assert.equal(r.status, "synced");
-      if (r.status !== "synced") return;
-      if (r.organization?.action === "created") c.track(r.organization.ref);
-      assert.equal(r.person.ref.id, existing.id, "linked, not created");
-      const rec = (await c.connector.get(om.object, existing.id, [
-        t("contact.jobTitle"),
-        t("contact.phone"),
-        t("contact.firstName"),
-      ]))!;
-      assert.equal(rec.fields[t("contact.jobTitle")], "Original Title", "non-empty field unchanged");
-      assert.ok(
-        String(rec.fields[t("contact.phone")] ?? "")
-          .replace(/\D/g, "")
-          .endsWith("5111234567"),
-        "empty phone filled",
-      );
-      assert.equal(rec.fields[t("contact.firstName")], lead.contact.firstName, "empty first name filled");
-      assert.ok(!r.person.patched.includes(t("contact.jobTitle")));
-    },
-  );
+  // @relation(TST-033, REQ-F-063, scope=range_start)
+  contractCase("complement only: non-empty CRM fields stay unchanged, empty ones are filled", {}, async (c) => {
+    const om = c.mapping.objects.find((o) => o.role === "person")!;
+    const t = (src: string) => om.fields.find((f) => f.source === src)!.target;
+    const lead = c.lead(3, { jobTitle: "Incoming Title", phone: "+49 511 1234567" });
+    const existing = await seedRecord(c, om, {
+      "contact.email": lead.contact.email!,
+      "contact.lastName": lead.contact.lastName!,
+      "contact.company": lead.contact.company!,
+      "contact.jobTitle": "Original Title",
+    });
+    const r = await c.sync({ key: lead.id, lead });
+    assert.equal(r.status, "synced");
+    if (r.status !== "synced") return;
+    if (r.organization?.action === "created") c.track(r.organization.ref);
+    assert.equal(r.person.ref.id, existing.id, "linked, not created");
+    const rec = (await c.connector.get(om.object, existing.id, [
+      t("contact.jobTitle"),
+      t("contact.phone"),
+      t("contact.firstName"),
+    ]))!;
+    assert.equal(rec.fields[t("contact.jobTitle")], "Original Title", "non-empty field unchanged");
+    assert.ok(
+      String(rec.fields[t("contact.phone")] ?? "")
+        .replace(/\D/g, "")
+        .endsWith("5111234567"),
+      "empty phone filled",
+    );
+    assert.equal(rec.fields[t("contact.firstName")], lead.contact.firstName, "empty first name filled");
+    assert.ok(!r.person.patched.includes(t("contact.jobTitle")));
+  });
+  // @relation(TST-033, REQ-F-063, scope=range_end)
 
+  // @relation(REQ-F-061, scope=range_start)
   contractCase(
-    "REQ-F-061 scored matching: same name at another company without e-mail goes to review, no write",
+    "scored matching: same name at another company without e-mail goes to review, no write",
     {},
     async (c) => {
       const om = c.mapping.objects.find((o) => o.role === "person")!;
@@ -361,8 +358,10 @@ export function runContractSuite(p: ContractProfile) {
       );
     },
   );
+  // @relation(REQ-F-061, scope=range_end)
 
-  contractCase("REQ-F-064 a CRM validation error is not retryable and carries the CRM error text", {}, async (c) => {
+  // @relation(REQ-F-064, scope=range_start)
+  contractCase("a CRM validation error is not retryable and carries the CRM error text", {}, async (c) => {
     const lead = c.lead(5, { email: "not-an-email" });
     await assert.rejects(c.sync({ key: lead.id, lead }), (e: unknown) => {
       assert.ok(e instanceof ConnectorError, String(e));
@@ -372,6 +371,7 @@ export function runContractSuite(p: ContractProfile) {
       return true;
     });
   });
+  // @relation(REQ-F-064, scope=range_end)
 
   contractCase(
     "rate limits: 429 is retryable with its wait time; the limit headers are read",
@@ -399,8 +399,9 @@ export function runContractSuite(p: ContractProfile) {
     },
   );
 
+  // @relation(TST-002, REQ-F-002, scope=range_start)
   contractCase(
-    "TST-002 REQ-F-002 OAuth: an expired access token is refreshed once and the call repeated",
+    "OAuth: an expired access token is refreshed once and the call repeated",
     { fixtureOnly: true },
     async (c) => {
       assert.ok(c.oauth, "connected through OAuth");
@@ -410,6 +411,7 @@ export function runContractSuite(p: ContractProfile) {
       assert.equal(s.objects.length, 1, "call succeeded after the refresh");
     },
   );
+  // @relation(TST-002, REQ-F-002, scope=range_end)
 
   contractCase("batch: one e-mail lookup and one create call for many leads", {}, async (c) => {
     const b = c.connector.batch;
@@ -447,7 +449,8 @@ export function runContractSuite(p: ContractProfile) {
 
   p.extra?.(contractCase);
 
-  // Visible pending marker for the nightly sandbox run (TST-002/TST-032/TST-033 live part).
+  // @relation(TST-002, TST-032, TST-033, scope=range_start)
+  // Visible pending marker for the nightly sandbox run (live part).
   if (mode !== "live") {
     test(
       `${p.name} contract: live sandbox run`,
@@ -459,6 +462,7 @@ export function runContractSuite(p: ContractProfile) {
       () => {},
     );
   }
+  // @relation(TST-002, TST-032, TST-033, scope=range_end)
 }
 
 /** Create a record directly (not through the sync): mapped sources from `values`, constants for the rest. */

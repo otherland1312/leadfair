@@ -1,4 +1,5 @@
-// US-346 independent verifier pass, prompt followup-verify-v2, task
+// @relation(US-346, scope=file)
+// Independent verifier pass, prompt followup-verify-v2, task
 // followup.verify (packages/llm-gateway/src/tasks.ts): a second model call with its own prompt, which does not see
 // the writer's prompt or its declared claims. It lists every factual claim, offer, number, date, link and person of
 // the kept text, each with the words of the allowed facts that state it (or null). The model only extracts; the

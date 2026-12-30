@@ -1,4 +1,5 @@
-// US-125 console: the person sets their own profile photo (choose, square preview, save; the sidebar shows it;
+// @relation(US-125, scope=file)
+// console: the person sets their own profile photo (choose, square preview, save; the sidebar shows it;
 // remove: initials again); an admin sets a member's photo only after ticking "the person agreed", removes it, and
 // imports one from the connected directory for a member without a photo; the member then sees who set it.
 import { expect, test } from "@playwright/test";
@@ -17,7 +18,8 @@ const photo = (rgb: [number, number, number]) => {
   return encodePng({ width: w, height: h, rgba });
 };
 
-test("US-125/AC1 US-125/AC3 own photo in the profile; an admin sets one with the person's agreement, removes it, imports one; the member sees who set it", async ({
+// @relation(US-125-AC1, US-125-AC3, scope=range_start)
+test("own photo in the profile; an admin sets one with the person's agreement, removes it, imports one; the member sees who set it", async ({
   page,
   request,
   browser,
@@ -102,3 +104,4 @@ test("US-125/AC1 US-125/AC3 own photo in the profile; an admin sets one with the
   await expect(page.getByTestId(`member-avatar-${reviewerId}`).locator("img")).toBeVisible();
   expect(problems).toEqual([]);
 });
+// @relation(US-125-AC1, US-125-AC3, scope=range_end)

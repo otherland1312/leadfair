@@ -1,4 +1,5 @@
-// People by name, never by device key or e-mail (US-301/AC2).
+// @relation(US-301-AC2, scope=file)
+// People by name, never by device key or e-mail.
 // Pure helpers, shared by the grid, the lead page and the tests.
 
 /** "jonas.weber@kessler.example" -> "Jonas Weber" (only used when a member has no display name) */

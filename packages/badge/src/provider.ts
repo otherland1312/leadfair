@@ -1,6 +1,7 @@
+// @relation(REQ-F-023, scope=file)
 // BadgeProvider seam (SPEC-13). One adapter per registration system; the server resolves badge ids
 // through the provider configured for the event. Devices never hold provider credentials: they
-// queue the raw id offline, and the server resolves it on sync (REQ-F-023).
+// queue the raw id offline, and the server resolves it on sync.
 import { z } from "zod";
 import { CONTACT_FIELD_KEYS, type ContactFields } from "@leadfair/domain";
 

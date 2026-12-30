@@ -1,4 +1,5 @@
-// TST-070 part for Teams (US-261 Teams channels, US-248 AC4 Teams addresses): a channel, a queued card and a Teams
+// @relation(TST-070, US-261, US-248-AC4, scope=file)
+// Part for Teams (Teams channels, Teams addresses): a channel, a queued card and a Teams
 // address per tenant (so the RLS sweep of teams_channel / teams_post is not vacuous) and a cross-tenant probe per
 // route: A's credentials never list, change, rotate, test or delete B's channel, nor read or set B's addresses.
 import assert from "node:assert/strict";

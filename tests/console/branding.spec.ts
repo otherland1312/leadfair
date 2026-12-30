@@ -1,4 +1,5 @@
-// US-124 console: the admin uploads the workspace logo (SVG light + PNG dark variant) and an accent colour; the
+// @relation(US-124, scope=file)
+// console: the admin uploads the workspace logo (SVG light + PNG dark variant) and an accent colour; the
 // preview shows the phone header, the visitor consent screen, the console and a mail; the sidebar then shows the
 // customer logo with a small "via leadfair"; a sign-in step after the workspace is known (the no-console gate of a
 // booth login) shows it too. Without a logo the leadfair lockup stays.
@@ -16,7 +17,8 @@ const darkPng = () => {
   return encodePng({ width: w, height: h, rgba });
 };
 
-test("US-124/AC1 upload a logo (SVG + dark PNG) and an accent colour; the preview shows app header, consent screen, console and mail", async ({
+// @relation(US-124-AC1, scope=range_start)
+test("upload a logo (SVG + dark PNG) and an accent colour; the preview shows app header, consent screen, console and mail", async ({
   page,
   request,
 }) => {
@@ -78,8 +80,10 @@ test("US-124/AC1 upload a logo (SVG + dark PNG) and an accent colour; the previe
   await expect(page.getByTestId("brand-error")).toContainText("too light for the light themes");
   expect(problems).toEqual([]);
 });
+// @relation(US-124-AC1, scope=range_end)
 
-test("US-124/AC3 the sidebar and a sign-in step after the workspace is known show the customer logo with a small 'via leadfair'", async ({
+// @relation(US-124-AC3, scope=range_start)
+test("the sidebar and a sign-in step after the workspace is known show the customer logo with a small 'via leadfair'", async ({
   page,
   request,
   browser,
@@ -119,3 +123,4 @@ test("US-124/AC3 the sidebar and a sign-in step after the workspace is known sho
   await ctx.close();
   void login;
 });
+// @relation(US-124-AC3, scope=range_end)

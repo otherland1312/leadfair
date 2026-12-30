@@ -1,4 +1,5 @@
-// US-219: the manual rating is optional and defined per event. The setting (on/off, preset
+// @relation(US-219, scope=file)
+// The manual rating is optional and defined per event. The setting (on/off, preset
 // Hot / Warm / Cold = default, A / B / C, or 2-5 custom levels) is validated by the API, stored with its levels
 // (migration 0797), projected to the phones (sync contract 1.4: events.rating), resolved the same way in SQL and in
 // TS (legacy A / B / C by position), and read by the grid (filter, "top level first"), the CRM push (the level's
@@ -32,13 +33,15 @@ const patch = (ws: Ws, body: unknown, eventId = ws.eventId) =>
 const stored = async (ws: Ws, eventId = ws.eventId) =>
   (await h.db.read(ws.tenantId, (q) => q.query("select rating from event where id = $1", [eventId]))).rows[0].rating;
 
-describe("US-219/AC6 the event's rating setting", () => {
+// @relation(US-219-AC6, scope=range_start)
+describe("the event's rating setting", () => {
   let ws: Ws;
   before(async () => {
     ws = await h.workspace("RatingSet");
   });
 
-  test("US-219/AC6 a new event has the default: on, Hot / Warm / Cold with the Salesforce values", async () => {
+  // @relation(US-219-AC6, scope=range_start)
+  test("a new event has the default: on, Hot / Warm / Cold with the Salesforce values", async () => {
     const r = await stored(ws);
     assert.equal(r.enabled, true);
     assert.equal(r.scale, "hot_warm_cold");
@@ -59,8 +62,10 @@ describe("US-219/AC6 the event's rating setting", () => {
       "the event list carries the scale too",
     );
   });
+  // @relation(US-219-AC6, scope=range_end)
 
-  test("US-219/AC6 presets are stored with their levels; a custom scale keeps its order, labels and CRM values; off is kept", async () => {
+  // @relation(US-219-AC6, scope=range_start)
+  test("presets are stored with their levels; a custom scale keeps its order, labels and CRM values; off is kept", async () => {
     let r = await patch(ws, { rating: { enabled: true, scale: "abc" } });
     assert.equal(r.status, 200, r.text);
     assert.deepEqual(
@@ -90,8 +95,10 @@ describe("US-219/AC6 the event's rating setting", () => {
     ).rows[0];
     assert.deepEqual(audit.diff.rating, { enabled: false, scale: "custom", levels: 4 });
   });
+  // @relation(US-219-AC6, scope=range_end)
 
-  test("US-219/AC6 validation: 2-5 levels, unique keys, labels and CRM value required, no unknown fields", async () => {
+  // @relation(US-219-AC6, scope=range_start)
+  test("validation: 2-5 levels, unique keys, labels and CRM value required, no unknown fields", async () => {
     const lv = (key: string) => ({ key, label_de: key, label_en: key, crm_value: key });
     const bad = [
       { enabled: true, scale: "custom" },
@@ -112,8 +119,10 @@ describe("US-219/AC6 the event's rating setting", () => {
     assert.equal((await patch(ws, { rating: {} })).status, 200);
     assert.equal((await stored(ws)).scale, "hot_warm_cold");
   });
+  // @relation(US-219-AC6, scope=range_end)
 
-  test("US-421/AC3 /v1 parity: PATCH /v1/events/{eventId} takes the same rating setting", async () => {
+  // @relation(US-421-AC3, scope=range_start)
+  test("/v1 parity: PATCH /v1/events/{eventId} takes the same rating setting", async () => {
     const r = await h.call("PATCH", `/v1/events/${ws.eventId}`, {
       token: ws.ownerToken,
       body: { rating: { enabled: true, scale: "abc" } },
@@ -128,8 +137,10 @@ describe("US-219/AC6 the event's rating setting", () => {
     assert.equal(bad.headers.get("content-type"), "application/problem+json");
     assert.equal((await patch(ws, { rating: {} })).status, 200);
   });
+  // @relation(US-421-AC3, scope=range_end)
 
-  test("US-111/AC1 a clone keeps the rating setting", async () => {
+  // @relation(US-111-AC1, scope=range_start)
+  test("a clone keeps the rating setting", async () => {
     assert.equal((await patch(ws, { rating: CUSTOM })).status, 200);
     const c = await h.call("POST", `/api/events/${ws.eventId}/clone`, {
       token: ws.ownerToken,
@@ -139,6 +150,7 @@ describe("US-219/AC6 the event's rating setting", () => {
     assert.deepEqual(await stored(ws, c.json.id), CUSTOM);
     assert.equal((await patch(ws, { rating: {} })).status, 200);
   });
+  // @relation(US-111-AC1, scope=range_end)
 
   test("sync contract 1.4: the setting reaches the phones in events.rating (projection and sync database)", async () => {
     assert.equal((await patch(ws, { rating: CUSTOM })).status, 200);
@@ -155,8 +167,10 @@ describe("US-219/AC6 the event's rating setting", () => {
     assert.equal((await patch(ws, { rating: {} })).status, 200);
   });
 });
+// @relation(US-219-AC6, scope=range_end)
 
-describe("US-219/AC9 resolution, grid, CRM and exports read the event's scale", () => {
+// @relation(US-219-AC9, scope=range_start)
+describe("resolution, grid, CRM and exports read the event's scale", () => {
   test("SQL lc_rating_index / lc_rating_level and the TS ratingIndex agree (keys, legacy letters by position, off, unknown)", async () => {
     const cfgs = [
       ratingConfigOf(null),
@@ -181,7 +195,8 @@ describe("US-219/AC9 resolution, grid, CRM and exports read the event's scale", 
     }
   });
 
-  test("US-219/AC9 US-301/AC1 the CRM field and the exports get the level's CRM value; the grid filters by level and puts the top level first", async () => {
+  // @relation(US-219-AC9, US-301-AC1, scope=range_start)
+  test("the CRM field and the exports get the level's CRM value; the grid filters by level and puts the top level first", async () => {
     const ws = await h.workspace("RatingCrm");
     assert.equal((await patch(ws, { rating: CUSTOM })).status, 200);
     const legacy = await conversation(h, ws, {
@@ -277,8 +292,10 @@ describe("US-219/AC9 resolution, grid, CRM and exports read the event's scale", 
     const offCsv = (await h.call("GET", `/api/leads.csv?event=${ws.eventId}`, { token: ws.ownerToken })).text;
     assert.ok(!offCsv.includes('"Hot"'), "exports carry no rating while it is switched off");
   });
+  // @relation(US-219-AC9, US-301-AC1, scope=range_end)
 
-  test("US-219/AC9 the default scale: a stored B is Warm in the CRM; HubSpot / fake picklists know both presets", async () => {
+  // @relation(US-219-AC9, scope=range_start)
+  test("the default scale: a stored B is Warm in the CRM; HubSpot / fake picklists know both presets", async () => {
     const ws = await h.workspace("RatingDefault");
     const b = await conversation(h, ws, {
       contact: { firstName: "Bea", lastName: "Bee", email: "bea@bee.test", company: "Bee AG" },
@@ -292,4 +309,6 @@ describe("US-219/AC9 resolution, grid, CRM and exports read the event's scale", 
     const fake = h.fakeCrm(ws.tenantId);
     assert.deepEqual([...fake.contacts.values()].map((c) => c.rating).sort(), ["Warm", "Warm"]);
   });
+  // @relation(US-219-AC9, scope=range_end)
 });
+// @relation(US-219-AC9, scope=range_end)

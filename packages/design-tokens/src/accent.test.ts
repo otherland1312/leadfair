@@ -1,4 +1,5 @@
-// US-124/AC5: the customer accent gate. Unit level: the pairs it checks are exactly the accent rows of
+// @relation(US-124-AC5, scope=file)
+// The customer accent gate. Unit level: the pairs it checks are exactly the accent rows of
 // contrast-pairs.json, the levels equal the build's, and a colour is applied per theme only where every pair passes.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -6,7 +7,8 @@ import { ACCENT_CONTRAST_THEME_MIN, ACCENT_MIN, ACCENT_PAIRS, accentFor, accentG
 import { CONTRAST_THEME_MIN, MIN, loadJson } from "./lib.ts";
 import { tokens } from "../dist/tokens.ts";
 
-test("US-124/AC5: ACCENT_PAIRS are the accent rows of contrast-pairs.json, with the build's levels", () => {
+// @relation(US-124-AC5, scope=range_start)
+test("ACCENT_PAIRS are the accent rows of contrast-pairs.json, with the build's levels", () => {
   const { pairs } = loadJson("contrast-pairs.json") as { pairs: { fg: string; bg: string; level: string }[] };
   const roles = new Set(["accent", "visitor-accent", "on-accent"]);
   const fromJson = pairs
@@ -17,8 +19,10 @@ test("US-124/AC5: ACCENT_PAIRS are the accent rows of contrast-pairs.json, with 
   assert.deepEqual(ACCENT_MIN, MIN);
   assert.deepEqual(ACCENT_CONTRAST_THEME_MIN, CONTRAST_THEME_MIN);
 });
+// @relation(US-124-AC5, scope=range_end)
 
-test("US-124/AC5: the theme's own accent passes its own gate in every theme (the gate is no stricter than the build)", () => {
+// @relation(US-124-AC5, scope=range_start)
+test("the theme's own accent passes its own gate in every theme (the gate is no stricter than the build)", () => {
   for (const m of Object.keys(tokens.color) as (keyof typeof tokens.color)[]) {
     const own = (tokens.color[m] as Record<string, string>).accent!;
     const vis = (tokens.color[m] as Record<string, string>).visitorAccent!;
@@ -26,8 +30,10 @@ test("US-124/AC5: the theme's own accent passes its own gate in every theme (the
     assert.equal(accentFor(m, own).ok, true, `${m}: own accent ${own}`);
   }
 });
+// @relation(US-124-AC5, scope=range_end)
 
-test("US-124/AC5: a colour that fails a pair is not applied there, and the failure names the pair and the ratio", () => {
+// @relation(US-124-AC5, scope=range_start)
+test("a colour that fails a pair is not applied there, and the failure names the pair and the ratio", () => {
   // dark navy: on the camera frame (black) far below 3:1
   const g = accentGate("#1A2547");
   for (const [m, r] of Object.entries(g)) {
@@ -45,3 +51,4 @@ test("US-124/AC5: a colour that fails a pair is not applied there, and the failu
   // not a colour: never applied, no failures to show
   assert.deepEqual(accentFor("light", "red"), { ok: false, colors: null, failures: [] });
 });
+// @relation(US-124-AC5, scope=range_end)

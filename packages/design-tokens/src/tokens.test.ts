@@ -4,25 +4,30 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { checkContrast, contrast, loadTokens, themeParity, PKG } from "./lib.ts";
 
-test("REQ-NF-022: every component text/background pair meets WCAG AA in light and dark", () => {
+// @relation(REQ-NF-022, scope=range_start)
+test("every component text/background pair meets WCAG AA in light and dark", () => {
   const failed = checkContrast().filter((r) => !r.pass);
   assert.deepEqual(
     failed.map((r) => `[${r.theme}] ${r.fg} on ${r.bg} = ${r.ratio.toFixed(2)} (min ${r.min})`),
     [],
   );
 });
+// @relation(REQ-NF-022, scope=range_end)
 
-test("REQ-NF-022: contrast maths matches WCAG reference values", () => {
+// @relation(REQ-NF-022, scope=range_start)
+test("contrast maths matches WCAG reference values", () => {
   assert.equal(contrast("#000000", "#FFFFFF").toFixed(2), "21.00");
   assert.equal(contrast("#767676", "#FFFFFF").toFixed(2), "4.54");
   assert.equal(contrast("#FFFFFF", "#FFFFFF"), 1);
 });
+// @relation(REQ-NF-022, scope=range_end)
 
 test("light and dark themes define the same colour roles", () => {
   assert.deepEqual(themeParity(), []);
 });
 
-test("REQ-NF-021: touch targets suit booth use (min >= 48, hero >= 72)", () => {
+// @relation(REQ-NF-021, scope=range_start)
+test("touch targets suit booth use (min >= 48, hero >= 72)", () => {
   const t = Object.fromEntries(
     loadTokens()
       .filter((x) => x.path[0] === "touch")
@@ -30,6 +35,7 @@ test("REQ-NF-021: touch targets suit booth use (min >= 48, hero >= 72)", () => {
   );
   assert.ok(t.min! >= 48 && t.booth! >= t.min! && t.hero! >= 72, JSON.stringify(t));
 });
+// @relation(REQ-NF-021, scope=range_end)
 
 test("dist outputs and preview.html are rebuilt from tokens.json (single source)", () => {
   execFileSync(process.execPath, ["--experimental-strip-types", join(PKG, "src/build.ts"), "--check"], {

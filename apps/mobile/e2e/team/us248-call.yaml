@@ -1,12 +1,11 @@
-# US-248/AC1 + AC2: the Team tab strip offers Call for a colleague with a phone number in their own profile
+# @relation(US-248-AC1, US-248-AC2, scope=file)
+# + AC2: the Team tab strip offers Call for a colleague with a phone number in their own profile
 # (WhatsApp only when installed: not on this emulator; Teams since D36 always, as https links); from a conversation, a call opens the dialer and, back
 # in the app, "Note about the call with Jonas Weber?" saves a note "Call with … · time · approx. n min"; promises
 # in it are proposed as tasks and created only on "Add task" (checked through the API).
 appId: app.leadfair.capture
-name: "US-248/AC1 US-248/AC2 Call from the team strip (WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'"
+name: "Call from the team strip (WhatsApp only if installed); back from a call started on a conversation, a call note sheet saves 'call with X, start, approx. duration'"
 tags:
-  - US-248/AC1
-  - US-248/AC2
   - e2e-device
 ---
 - runFlow: _login.yaml

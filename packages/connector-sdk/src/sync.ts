@@ -1,7 +1,8 @@
-// Lead push (SPEC-12 push workflow, REQ-F-060..064): plan, then execute.
+// @relation(REQ-F-060, REQ-F-062, scope=file)
+// Lead push (SPEC-12 push workflow..064): plan, then execute.
 //   plan:    map -> required check -> search + score (SPEC-11) per object -> link | create | review
 //   execute: organization -> person (linked to it) -> activity (questionnaire summary + consent)
-// Idempotency (REQ-F-062): every write is a journal step `<key>:<role>`. A step is begun before the
+// Idempotency: every write is a journal step `<key>:<role>`. A step is begun before the
 // CRM write and committed after it. A begun-but-uncommitted step (crash, timeout, lost response) is
 // never blindly repeated: the next attempt searches first (external id, then match keys, activity
 // marker) and links what the lost attempt created.

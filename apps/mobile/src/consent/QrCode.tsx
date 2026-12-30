@@ -1,4 +1,5 @@
-// QR code view (US-233 AC1). Dark modules on a light quiet zone in every theme (scanners expect dark on
+// @relation(US-233-AC1, scope=file)
+// QR code view. Dark modules on a light quiet zone in every theme (scanners expect dark on
 // light): the two fixed visitor roles, identical in light, dark and high contrast.
 import { useMemo } from "react";
 import { View } from "react-native";

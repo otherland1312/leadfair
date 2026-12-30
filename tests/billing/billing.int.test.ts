@@ -1,7 +1,7 @@
-// Billing (SPEC-22, ADR-017): event pass checkout -> signed webhook -> usable pass (TST-043,
-// REQ-F-091), webhook signature + idempotency + tampering, the CRM licence gate with the trial
+// @relation(TST-043, REQ-F-091, TST-044, REQ-F-092, scope=file)
+// Billing (SPEC-22, ADR-017): event pass checkout -> signed webhook -> usable pass, webhook signature + idempotency + tampering, the CRM licence gate with the trial
 // allowance and the backfill after purchase (leads are never lost), seat pool reassignment
-// (TST-044, REQ-F-092), invoices, portal, subscription changes, refunds, permissions.
+// , invoices, portal, subscription changes, refunds, permissions.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -75,7 +75,9 @@ async function buyPass(ws: Ws, plan = "event_m") {
   return co.json as { licenceId: string; sessionId: string };
 }
 
-describe("TST-043 REQ-F-091 event pass: checkout -> webhook -> usable, expires at end + grace", () => {
+// @relation(TST-043, REQ-F-091, scope=range_start)
+describe("event pass: checkout -> webhook -> usable, expires at end + grace", () => {
+  // @relation(REQ-F-091, scope=range_start)
   test("a paid checkout makes the pass usable at once; the pass ends 14 days after the event's last day", async () => {
     const ws = await datedWorkspace("PassCo");
     const { licenceId, sessionId } = await buyPass(ws);
@@ -85,7 +87,7 @@ describe("TST-043 REQ-F-091 event pass: checkout -> webhook -> usable, expires a
     const r = await deliver(stripe.event("checkout.session.completed", stripe.paid(sessionId)));
     assert.deepEqual([r.status, r.json.outcome], [200, "activated"]);
     const ent = (await h.call("GET", `/api/entitlements?event=${ws.eventId}`, { token: ws.deviceKey })).json;
-    assert.equal(Date.now() - t0 < 5 * 60_000, true, "usable within 5 minutes (REQ-F-091)");
+    assert.equal(Date.now() - t0 < 5 * 60_000, true, "usable within 5 minutes");
     assert.deepEqual(
       [ent.licensed, ent.via, ent.licenceId, ent.staffLimit, ent.deviceLimit],
       [true, "event_pass", licenceId, 15, 15],
@@ -115,6 +117,7 @@ describe("TST-043 REQ-F-091 event pass: checkout -> webhook -> usable, expires a
       "one active pass per event",
     );
   });
+  // @relation(REQ-F-091, scope=range_end)
 
   test("webhooks are idempotent per event id and order tolerant", async () => {
     const ws = await datedWorkspace("IdemCo");
@@ -225,6 +228,7 @@ describe("TST-043 REQ-F-091 event pass: checkout -> webhook -> usable, expires a
     );
   });
 });
+// @relation(TST-043, REQ-F-091, scope=range_end)
 
 describe("ADR-017 entitlements: capture is never lost; the CRM push waits for a pass after the trial", () => {
   test("trial allowance, waiting leads stay exportable, the purchase backfills them to the CRM", async () => {
@@ -329,7 +333,8 @@ describe("ADR-017 entitlements: capture is never lost; the CRM push waits for a 
   });
 });
 
-describe("TST-044 REQ-F-092 seat pool: reassignment is immediate and unlimited", () => {
+// @relation(TST-044, REQ-F-092, scope=range_start)
+describe("seat pool: reassignment is immediate and unlimited", () => {
   test("full pool: moving the seat from A to B lets B in and keeps A out, back and forth", async () => {
     const ws = await h.workspace("SeatCo");
     const co = await h.call("POST", "/api/billing/checkout", {
@@ -390,6 +395,7 @@ describe("TST-044 REQ-F-092 seat pool: reassignment is immediate and unlimited",
     assert.equal((await syncTokenFor(h, B!)).status, 200, "no usable pool: no seat check (capture never blocked)");
   });
 });
+// @relation(TST-044, REQ-F-092, scope=range_end)
 
 describe("SPEC-22 invoices, portal, refunds, permissions, unconfigured billing", () => {
   test("invoice webhooks and the refresh store Stripe-hosted links only; portal link; refund closes the pass", async () => {

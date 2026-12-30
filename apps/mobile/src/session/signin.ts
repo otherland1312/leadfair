@@ -1,5 +1,6 @@
+// @relation(US-122, scope=file)
 // Sign-in outcomes the login screen can name (never a raw stack), and the redeem call for the three kinds of
-// sign-in token: an invite link, the event's join QR (+ the person's name) or an e-mail link (US-122).
+// sign-in token: an invite link, the event's join QR (+ the person's name) or an e-mail link.
 import { HttpError } from "@leadfair/capture-core";
 import { Unreachable, errorBody, type SessionApi } from "./client.ts";
 

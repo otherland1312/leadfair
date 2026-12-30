@@ -51,7 +51,8 @@ const req = (over: Partial<LLMRequest> = {}): LLMRequest => ({
   ...over,
 });
 
-test("TST-068 REQ-NF-041 residency guard: an EU tenant never reaches a non-EU route", async () => {
+// @relation(TST-068, REQ-NF-041, scope=range_start)
+test("residency guard: an EU tenant never reaches a non-EU route", async () => {
   const direct = new FakeProvider("anthropic-direct", "global");
   await assert.rejects(new Gateway([direct]).complete(req()), ResidencyError);
   assert.equal(direct.calls, 0, "no call was made");
@@ -61,8 +62,10 @@ test("TST-068 REQ-NF-041 residency guard: an EU tenant never reaches a non-EU ro
     "unknown tenant = strictest rule",
   );
 });
+// @relation(TST-068, REQ-NF-041, scope=range_end)
 
-test("TST-068 REQ-NF-041 EU route preferred; dev override is explicit and refused in production", async () => {
+// @relation(TST-068, REQ-NF-041, scope=range_start)
+test("EU route preferred; dev override is explicit and refused in production", async () => {
   const direct = new FakeProvider("anthropic-direct", "global");
   const eu = new FakeProvider("bedrock-eu", "eu");
   const r = await new Gateway([direct, eu]).complete(req());
@@ -83,6 +86,7 @@ test("TST-068 REQ-NF-041 EU route preferred; dev override is explicit and refuse
     process.env.NODE_ENV = prev;
   }
 });
+// @relation(TST-068, REQ-NF-041, scope=range_end)
 
 test("gateway reports every call for cost accounting (llm_call)", async () => {
   const seen: unknown[] = [];
@@ -118,7 +122,8 @@ test("replay key ignores tenant and key order, covers inputs", () => {
   assert.notEqual(requestHash(req()), requestHash(req({ model: "claude-sonnet-5-5" })));
 });
 
-test("TST-068 REQ-NF-041 Bedrock EU route is tagged EU and preferred over the direct route", () => {
+// @relation(TST-068, REQ-NF-041, scope=range_start)
+test("Bedrock EU route is tagged EU and preferred over the direct route", () => {
   const b = new BedrockEuProvider();
   assert.equal(b.region, "eu");
   assert.equal(
@@ -126,8 +131,10 @@ test("TST-068 REQ-NF-041 Bedrock EU route is tagged EU and preferred over the di
     "bedrock-eu-central-1",
   );
 });
+// @relation(TST-068, REQ-NF-041, scope=range_end)
 
-test("REQ-NF-031 failed calls are reported with zero cost; successful calls carry list-price cost", async () => {
+// @relation(REQ-NF-031, scope=range_start)
+test("failed calls are reported with zero cost; successful calls carry list-price cost", async () => {
   const seen: CallRecord[] = [];
   const failing: LLMProvider = {
     route: "eu",
@@ -143,6 +150,7 @@ test("REQ-NF-031 failed calls are reported with zero cost; successful calls carr
   await new Gateway([new FakeProvider("eu", "eu")], { onCall: (r) => void seen.push(r) }).complete(req());
   assert.ok(Math.abs(seen[1]!.costUsd! - (10 * 0.1 + 5 * 0.5) / 1e6) < 1e-12);
 });
+// @relation(REQ-NF-031, scope=range_end)
 
 test("replay key covers thinking mode but not deadlines or caching hints", () => {
   assert.notEqual(requestHash(req()), requestHash(req({ thinking: "off" })));

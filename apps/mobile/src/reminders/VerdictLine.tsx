@@ -1,4 +1,5 @@
-// The end-of-day verdict (US-331): one sentence + one icon, pinned at the top of the Leads list and in
+// @relation(US-331, scope=file)
+// The end-of-day verdict: one sentence + one icon, pinned at the top of the Leads list and in
 // Settings. The counters it replaced sit under a folded "Details". The colour role is the sync state's
 // (paused = calm status-paused, never danger). Open work offers "Show" (opens Unfinished). Offline, the
 // sentence is the banner's: there is no second text that could cover or contradict it.

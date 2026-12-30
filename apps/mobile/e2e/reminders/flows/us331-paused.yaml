@@ -1,11 +1,10 @@
+# @relation(US-331-AC1, US-331-AC2, scope=file)
 # Settings tells the truth within seconds of going offline (one network source and
 # one debounce for list and Settings), and a real CRM outage (the demo CRM switched off through the dev API; backend
 # with CRM_INCIDENT_THRESHOLD_MS=3000) gives the calm "CRM is paused" verdict, then "in the CRM" when it is back.
 appId: app.leadfair.capture
-name: "US-331/AC1 US-331/AC2 Settings says offline within seconds, a CRM outage reads 'CRM is paused', then in the CRM"
+name: "Settings says offline within seconds, a CRM outage reads 'CRM is paused', then in the CRM"
 tags:
-  - US-331/AC1
-  - US-331/AC2
   - e2e-device
 ---
 - runFlow: _list.yaml

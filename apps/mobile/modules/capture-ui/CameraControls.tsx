@@ -237,6 +237,7 @@ export function CaptureDock(p: {
       <Text style={{ ...font(t, "md", "semibold"), color: c.onCamera }}>{text}</Text>
     </PressableBase>
   );
+  // @relation(US-206-AC1, scope=range_start)
   return (
     <View onLayout={(e) => p.onLayout(e.nativeEvent.layout.height)} style={{ padding: t.space[4], gap: t.space[3] }}>
       {/* mode switch in thumb reach, 56 dp; badges and QR codes share one "Code" mode */}
@@ -335,10 +336,11 @@ export function CaptureDock(p: {
         style={{ flexDirection: "row", justifyContent: "space-between", gap: t.space[2], paddingBottom: t.space[4] }}
       >
         {textButton("scan-typein", tr("scan.cap.typein"), () => router.push("/lead/new"))}
-        {/* US-206/AC1: a conversation without a scan, from the camera */}
+        {/* a conversation without a scan, from the camera */}
         {textButton("scan-noscan", tr("scan.cap.noscan"), () => router.push("/lead/new?mode=noscan"))}
         {textButton("scan-photos", tr("scan.cap.photos"), () => router.push("/import"))}
       </View>
     </View>
   );
+  // @relation(US-206-AC1, scope=range_end)
 }

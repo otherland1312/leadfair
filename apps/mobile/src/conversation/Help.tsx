@@ -1,4 +1,5 @@
-// US-247 "Need help at the booth": one tap + optional topic, to everyone on duty (default) or chosen colleagues
+// @relation(US-247, scope=file)
+// "Need help at the booth": one tap + optional topic, to everyone on duty (default) or chosen colleagues
 // (the event team strip, several). Queued like every write (offline: "not sent yet" until the upload took it).
 // The receiving side (notification, "On my way", the sender's "Jonas is on the way") lives in TeamHost.
 import { useEffect, useMemo, useState } from "react";

@@ -1,17 +1,26 @@
-// Account recognition and key-account alerts (US-210, US-229) and the phone's push registration (US-249):
+// @relation(US-210, US-229, US-249, scope=file)
+// Account recognition and key-account alerts and the phone's push registration:
 // the REST shapes shared by the API, the console and the phone.
 import { z } from "zod";
 
-/** Minimum ER score (connector-sdk scoreOrg) for "Customer · owner: …"; below it the phone shows no label (US-210/AC4). */
+// @relation(US-210-AC4, scope=range_start)
+/** Minimum ER score (connector-sdk scoreOrg) for "Customer · owner: …"; below it the phone shows no label. */
 export const ACCOUNT_MATCH_THRESHOLD = 0.7;
-/** The phone's offline cache holds at least this many top accounts (US-210/AC2, AC6). */
+// @relation(US-210-AC4, scope=range_end)
+// @relation(US-210-AC2, scope=range_start)
+/** The phone's offline cache holds at least this many top accounts (AC6). */
 export const TOP_ACCOUNTS_MIN = 200;
+// @relation(US-210-AC2, scope=range_end)
 export const TOP_ACCOUNTS_MAX = 500;
-/** Owner cache lifetime (US-210/AC5, US-229 privacy). */
+// @relation(US-210-AC5, US-229, scope=range_start)
+/** Owner cache lifetime (privacy). */
 export const OWNER_CACHE_MS = 24 * 3_600_000;
+// @relation(US-210-AC5, US-229, scope=range_end)
 
-/** Why recognition is off (console line "Customer recognition off: …", US-210/AC7). */
+// @relation(US-210-AC7, scope=range_start)
+/** Why recognition is off (console line "Customer recognition off: …"). */
 export const AccountOffReason = z.enum(["crm_not_connected", "scope_missing", "crm_down"]);
+// @relation(US-210-AC7, scope=range_end)
 export type AccountOffReason = z.infer<typeof AccountOffReason>;
 
 /** GET /api/accounts/match: the label for a company / e-mail domain, or nothing. */
@@ -29,7 +38,8 @@ export const AccountLabel = z.object({
 });
 export type AccountLabel = z.infer<typeof AccountLabel>;
 
-/** GET /api/accounts/lead/:leadId: the conversation's label plus the key-account alert line (US-229/AC4). */
+// @relation(US-229-AC4, scope=range_start)
+/** GET /api/accounts/lead/:leadId: the conversation's label plus the key-account alert line. */
 export const LeadAccountView = AccountLabel.extend({
   /**
    * The capturer's line: "Jonas Weber knows (push)" = "notified", "Petra Schulz was e-mailed" = "emailed",
@@ -52,14 +62,17 @@ export const LeadAccountView = AccountLabel.extend({
   /** The key-account signal (the owner's "I'm coming" goes to POST /api/signals/:id/coming) */
   signalId: z.string().nullable().default(null),
 });
+// @relation(US-229-AC4, scope=range_end)
 export type LeadAccountView = z.infer<typeof LeadAccountView>;
 
-/** One row of the phone's offline top-account cache (company name, domain, owner display name only; US-210/AC6). */
+// @relation(US-210-AC6, scope=range_start)
+/** One row of the phone's offline top-account cache (company name, domain, owner display name only). */
 export const TopAccount = z.object({
   name: z.string(),
   domain: z.string().nullable(),
   ownerName: z.string().nullable(),
 });
+// @relation(US-210-AC6, scope=range_end)
 
 /** A CRM field the key-account rule can use (from the connector's field metadata), never a typed API name */
 export const AccountField = z.object({
@@ -81,7 +94,8 @@ export const TopAccounts = z.object({
 });
 export type TopAccounts = z.infer<typeof TopAccounts>;
 
-/** PUT /api/key-accounts/rule?event= (console, event manager; US-229/AC2). */
+// @relation(US-229-AC2, scope=range_start)
+/** PUT /api/key-accounts/rule?event= (console, event manager). */
 export const KeyAccountRuleInput = z
   .object({
     mode: z.enum(["owned", "field", "list"]),
@@ -102,17 +116,21 @@ export const KeyAccountRuleInput = z
     if (v.mode === "list" && !v.list.length)
       ctx.addIssue({ code: "custom", path: ["list"], message: "upload at least one account" });
   });
+// @relation(US-229-AC2, scope=range_end)
 export type KeyAccountRuleInput = z.input<typeof KeyAccountRuleInput>;
 
-/** Notification switches (US-249/AC7): one per kind, all on by default. */
+// @relation(US-249-AC7, scope=range_start)
+/** Notification switches: one per kind, all on by default. */
 export const PUSH_KINDS = ["handover", "mention", "help", "key_account"] as const;
+// @relation(US-249-AC7, scope=range_end)
 export type PushKind = (typeof PUSH_KINDS)[number];
 export const PushPrefs = z
   .object({ handover: z.boolean(), mention: z.boolean(), help: z.boolean(), key_account: z.boolean() })
   .strict();
 export type PushPrefs = z.infer<typeof PushPrefs>;
 
-/** POST /api/push/token (US-249/AC1): the phone registers its token for its device session. */
+// @relation(US-249-AC1, scope=range_start)
+/** POST /api/push/token: the phone registers its token for its device session. */
 export const PushTokenInput = z
   .object({
     deviceId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
@@ -126,9 +144,11 @@ export const PushTokenInput = z
     language: z.enum(["de", "en"]).default("de"),
   })
   .strict();
+// @relation(US-249-AC1, scope=range_end)
 export type PushTokenInput = z.input<typeof PushTokenInput>;
 
-/** The data a push carries (string values only, FCM data map); tapping opens `url`. Pointer only (US-249/AC3). */
+// @relation(US-249-AC3, scope=range_start)
+/** The data a push carries (string values only, FCM data map); tapping opens `url`. Pointer only. */
 export interface PushData {
   kind: "handover" | "mention" | "help" | "key_account";
   signalId: string;
@@ -138,3 +158,4 @@ export interface PushData {
   collapseKey: string;
   url: string;
 }
+// @relation(US-249-AC3, scope=range_end)

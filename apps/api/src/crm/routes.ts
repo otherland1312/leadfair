@@ -1,6 +1,7 @@
-// CRM out API: integrations + OAuth (REQ-F-002), schema discovery and the mapping API with
-// templates, dry-run and activation (REQ-F-003/004), the human review queue (SPEC-15), the sync
-// error queue (REQ-F-064), and XLSX / vCard exports (REQ-F-066). The admin UI comes later.
+// @relation(REQ-F-002, REQ-F-003, REQ-F-004, REQ-F-064, REQ-F-066, scope=file)
+// CRM out API: integrations + OAuth, schema discovery and the mapping API with
+// templates, dry-run and activation, the human review queue (SPEC-15), the sync
+// error queue, and XLSX / vCard exports. The admin UI comes later.
 // Credentials never leave the server: responses carry integration metadata only.
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
@@ -161,7 +162,8 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     throw e;
   };
 
-  /** Shared tail of every connect: discovery, default mapping (REQ-F-003), status, backfill. */
+  // @relation(REQ-F-003, scope=range_start)
+  /** Shared tail of every connect: discovery, default mapping, status, backfill. */
   async function activate(c: Ctx, p: Principal, integrationId: string, mode?: string) {
     const i = (await db.read(p.tenantId, (q) => getIntegration(q, p.tenantId, integrationId)))!;
     const connector = crm.connector(p.tenantId, i.row);
@@ -229,8 +231,10 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
           { tenantId: p.tenantId, traceId: c.get("traceId") as string },
           { jobKey: `backfill:${p.tenantId}`, queue: `backfill:${p.tenantId}` },
         );
-      // US-337: a reconnect ends an open outage incident; its paused leads are sent now
+      // @relation(US-337, scope=range_start)
+      // A reconnect ends an open outage incident; its paused leads are sent now
       if (check.ok) await onHealthy(tx, jobs, integrationId);
+      // @relation(US-337, scope=range_end)
       return { version };
     });
     const fresh = (await db.read(p.tenantId, (q) => getIntegration(q, p.tenantId, integrationId)))!;
@@ -241,6 +245,7 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
       ...(ensured ? { externalIdProperty: ensured } : {}),
     };
   }
+  // @relation(REQ-F-003, scope=range_end)
 
   // ---------------------------------------------------------------- integrations
   app.get("/api/integrations", async (c) => {
@@ -459,7 +464,8 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     return c.json({ id: i.row.id, status: "disconnected" });
   });
 
-  // REQ-F-002 acceptance: field list loads, a test record is written and read back (then removed).
+  // @relation(REQ-F-002, scope=range_start)
+  // acceptance: field list loads, a test record is written and read back (then removed).
   app.post("/api/integrations/:id/test", async (c) => {
     const { p, i } = await integrationOf(c, "integration.manage");
     if (i.row.status !== "active") fail(409, "integration is not active");
@@ -502,6 +508,7 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
       return crmFail(e);
     }
   });
+  // @relation(REQ-F-002, scope=range_end)
 
   app.get("/api/integrations/:id/schema", async (c) => {
     const { p, i } = await integrationOf(c, "integration.read");
@@ -605,7 +612,8 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     return c.json({ version: m.version, status: m.status, doc: m.doc });
   });
 
-  // REQ-F-004 dry-run: per-field issues + the exact payloads for a sample (or a given) lead
+  // @relation(REQ-F-004, scope=range_start)
+  // dry-run: per-field issues + the exact payloads for a sample (or a given) lead
   app.post("/api/integrations/:id/mappings/:version/preview", async (c) => {
     const m = await mappingVersion(c, "integration.manage");
     const b = await body(c, z.object({ leadId: z.uuid().optional(), refresh: z.boolean().optional() }));
@@ -621,6 +629,7 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     const s = await schemaFor(m.p.tenantId, m.i.row, objectsOf(m.doc), b.refresh).catch(crmFail);
     return c.json(dryRun(m.doc, s, sample, await dryCtx(m.p.tenantId)));
   });
+  // @relation(REQ-F-004, scope=range_end)
 
   app.post("/api/integrations/:id/mappings/:version/activate", async (c) => {
     const m = await mappingVersion(c, "integration.manage");
@@ -819,8 +828,10 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
           "update lead_sync set status = 'pending', reason = null where tenant_id = $1 and lead_id = $2 and target = 'crm' and status = 'review'",
           [p.tenantId, leadId],
         );
-        // REQ-NF-003: with review on, the clock starts at the decision
+        // @relation(REQ-NF-003, scope=range_start)
+        // With review on, the clock starts at the decision
         if (row) await enqueueSync(jobs, tx, row.lead, row.traceId, { restartClock: true });
+        // @relation(REQ-NF-003, scope=range_end)
       } else {
         if (b.decision === "reject") {
           for (const x of cands) {
@@ -849,7 +860,8 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     return c.json(out);
   });
 
-  // ---------------------------------------------------------------- sync error queue (REQ-F-064)
+  // @relation(REQ-F-064, scope=range_start)
+  // ---------------------------------------------------------------- sync error queue
   app.get("/api/sync-errors", async (c) => {
     const p = need(c, "sync.read");
     const eventId = c.req.query("event");
@@ -887,6 +899,7 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
       })),
     );
   });
+  // @relation(REQ-F-064, scope=range_end)
 
   // retry, optionally after editing the contact fields the CRM rejected
   app.post("/api/sync-errors/:leadId/retry", async (c) => {
@@ -961,7 +974,8 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     return c.json({ queued: n }, 202);
   });
 
-  // ---------------------------------------------------------------- CRM changed since (US-205b)
+  // @relation(US-205b, scope=range_start)
+  // ---------------------------------------------------------------- CRM changed since
   async function decideCrmChanged(c: Ctx, p: Principal, r: any, decision: string, reason?: string) {
     const use = decision === "approve" || decision === "use_correction";
     // overwriting a CRM value is the CRM admin's call; keeping it may be decided by sync roles
@@ -1007,9 +1021,12 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
       };
     });
   }
+  // @relation(US-205b, scope=range_end)
 
-  // ---------------------------------------------------------------- error suggestions (US-332 AC1)
+  // @relation(US-332-AC1, scope=range_start)
+  // ---------------------------------------------------------------- error suggestions
   const PICKLIST_CODES = new Set(["INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST", "INVALID_OPTION", "bad_picklist"]);
+  // @relation(US-332-AC1, scope=range_end)
   /** sent value + closest valid picklist value per rejected lead, from the cached CRM schema */
   async function suggestionsFor(tenantId: string, rows: any[]) {
     const out = new Map<
@@ -1046,8 +1063,9 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     return out;
   }
 
+  // @relation(US-332, scope=range_start)
   /**
-   * "Use and send" (US-332): the chosen value replaces the rejected one for this lead, optionally for
+   * "Use and send": the chosen value replaces the rejected one for this lead, optionally for
    * every other lead in the queue with the same problem ("apply to N more"). Each is pushed again
    * through the journal, so nothing is written twice.
    */
@@ -1100,8 +1118,10 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     });
     return c.json(out);
   });
+  // @relation(US-332, scope=range_end)
 
-  // ---------------------------------------------------------------- outage incidents (US-337)
+  // @relation(US-337, scope=range_start)
+  // ---------------------------------------------------------------- outage incidents
   app.get("/api/crm/incidents", async (c) => {
     const p = need(c, "sync.read");
     const all = c.req.query("status") === "all";
@@ -1134,8 +1154,10 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
       }),
     );
   });
+  // @relation(US-337, scope=range_end)
 
-  // ---------------------------------------------------------------- CRM card of a lead (US-334, US-336)
+  // @relation(US-334, US-336, scope=range_start)
+  // ---------------------------------------------------------------- CRM card of a lead
   app.get("/api/leads/:id/crm", async (c) => {
     const p = need(c, "lead.read");
     const id = c.req.param("id")!;
@@ -1195,10 +1217,12 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
       ),
     });
   });
+  // @relation(US-334, US-336, scope=range_end)
 
   registerRoutingRoutes(app, { db, jobs }, h);
 
-  // ---------------------------------------------------------------- exports (REQ-F-066)
+  // @relation(REQ-F-066, scope=range_start)
+  // ---------------------------------------------------------------- exports
   async function exportData(c: Ctx) {
     const p = need(c, "lead.export");
     d.exportLimit?.(c, p); // per principal / tenant export rate limit
@@ -1231,10 +1255,12 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     if (eventId && !events.has(eventId)) fail(404, "not found");
     return { p, eventId, leads, events };
   }
+  // @relation(REQ-F-066, scope=range_end)
   const audited = (c: Ctx, p: Principal, eventId: string | undefined, format: string, count: number) =>
     db.command(ctxOf(c, p), (tx: Tx) => tx.audit("lead.exported", "lead", eventId ?? "*", { format, count }));
 
-  // REQ-F-066: exports on every plan, from the same rows: CSV, XLSX and vCard
+  // @relation(REQ-F-066, scope=range_start)
+  // Exports on every plan, from the same rows: CSV, XLSX and vCard
   app.get("/api/leads.csv", async (c) => {
     const x = await exportData(c);
     const csv = toCsv(exportTable(x.leads, x.events));
@@ -1243,6 +1269,7 @@ export function registerCrmRoutes(app: App, d: CrmRouteDeps, h: RouteHelpers) {
     c.header("content-disposition", `attachment; filename="leads.csv"`);
     return c.body(`\ufeff${csv}`);
   });
+  // @relation(REQ-F-066, scope=range_end)
 
   app.get("/api/leads.xlsx", async (c) => {
     const x = await exportData(c);
@@ -1280,8 +1307,10 @@ export const OAuthCompleteBody = z.object({ state: z.string().min(20).max(200), 
 export const MappingDraftBody = z.union([z.object({ template: z.string().max(40) }), z.object({ doc: MappingDoc })]);
 /** POST /api/review-items/:id/decision */
 export const ReviewItemDecisionBody = z.object({
-  /** crm_changed (US-205b): use_correction (= approve) or keep_crm (= reject) */
+  // @relation(US-205b, scope=range_start)
+  /** crm_changed: use_correction (= approve) or keep_crm (= reject) */
   decision: z.enum(["approve", "merge", "reject", "use_correction", "keep_crm"]),
+  // @relation(US-205b, scope=range_end)
   /** which candidate (default: the best); remote record id or local contact id */
   candidateId: z.string().min(1).max(64).optional(),
   /** merge: fields where the captured value wins (remote field names for CRM items, contact fields locally) */

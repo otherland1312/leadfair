@@ -1,4 +1,5 @@
-// Art. 14 privacy notice sheet (US-233 AC1, US-231 AC2). One sheet for both audiences: on the staff step
+// @relation(US-233-AC1, US-231-AC2, scope=file)
+// Art. 14 privacy notice sheet. One sheet for both audiences: on the staff step
 // it is turned towards the visitor (QR first), on the visitor screen it is read in place. It shows the
 // published `capture_notice` text in the visitor's language and a QR to the full privacy page: the notice's
 // declared privacy URL, else only a link the notice labels as its privacy page (m8, `privacyLink`), never

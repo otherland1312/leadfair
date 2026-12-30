@@ -1,8 +1,9 @@
-// Settings: the same end-of-day verdict sentence as the list (US-331 AC2), the reminder time
-// for unfinished leads (US-303 AC2), appearance (theme picker: System, Light, Dark, High contrast for bright
+// @relation(US-331-AC2, US-303-AC2, US-242, scope=file)
+// Settings: the same end-of-day verdict sentence as the list, the reminder time
+// for unfinished leads, appearance (theme picker: System, Light, Dark, High contrast for bright
 // halls XG-AX-4, and the stylized token sets; live switch, persisted, DS `useThemePreference`),
 // event, language, and the technical lines (last sync, changes waiting to upload, clock offset, device id)
-// folded under "Details". Sign-out goes through the session's sign-out guard (US-242; the sheet is mounted once by
+// folded under "Details". Sign-out goes through the session's sign-out guard (the sheet is mounted once by
 // SessionProvider) with "Signed in as …" next to it: nothing here signs out or
 // updates by itself during a fair (XG-EN-2).
 import { useEffect, useState } from "react";
@@ -29,7 +30,9 @@ import { verdictText } from "../../src/reminders/VerdictLine";
 import { useCaptureSound } from "../../src/captureSettings";
 import { CardCapture, type RecorderStatus } from "../../modules/card-capture";
 import { ProfilePhoto } from "../../src/photos/ProfilePhoto";
-import { OwnTeamsAddress } from "../../src/conversation/OwnTeamsAddress"; // US-248 AC4
+// @relation(US-248-AC4, scope=range_start)
+import { OwnTeamsAddress } from "../../src/conversation/OwnTeamsAddress";
+// @relation(US-248-AC4, scope=range_end)
 import { NotificationSettings } from "../../src/push/NotificationSettings";
 
 export default function Settings() {
@@ -70,6 +73,7 @@ export default function Settings() {
     </Text>
   );
   const d = v.details;
+  // @relation(US-125, US-249-AC7, US-210, US-248, US-248-AC4, US-124, scope=range_start)
   return (
     <Screen title={tr("settings.title")}>
       <ScrollView
@@ -128,7 +132,7 @@ export default function Settings() {
           ) : null}
         </View>
 
-        {/* US-125: own profile photo (optional; initials stay the fallback) */}
+        {/* own profile photo (optional; initials stay the fallback) */}
         <ProfilePhoto />
 
         <View style={{ gap: t.space[2] }}>
@@ -157,11 +161,11 @@ export default function Settings() {
           {line(tr("settings.reminder.permission"))}
         </View>
 
-        {/* D36 (US-249/AC7): the one notifications section (permission + one switch per kind; the D30 hand-over
-            block is folded in), then the offline customer list (US-210) */}
+        {/* D36: the one notifications section (permission + one switch per kind; the D30 hand-over
+            block is folded in), then the offline customer list */}
         <NotificationSettings />
 
-        {/* US-248: the member's own number (only they set it) for Call / WhatsApp from colleagues' phones */}
+        {/* the member's own number (only they set it) for Call / WhatsApp from colleagues' phones */}
         <View style={{ gap: t.space[2] }}>
           {head(tr("settings.phone"))}
           {line(tr("settings.phone.sub"))}
@@ -193,7 +197,7 @@ export default function Settings() {
           {phoneMsg === "saved" ? line(tr("settings.phone.saved"), "settings-phone-saved") : null}
         </View>
 
-        {/* D36 / US-248 AC4: the member's own Teams address */}
+        {/* D36: the member's own Teams address */}
         <OwnTeamsAddress />
 
         <View style={{ gap: t.space[2] }}>
@@ -273,7 +277,7 @@ export default function Settings() {
           </View>
         ) : null}
 
-        {/* US-124: the app wears the customer's logo; the tool says its name here, small */}
+        {/* the app wears the customer's logo; the tool says its name here, small */}
         {customer ? (
           <View
             testID="settings-via-leadfair"
@@ -299,4 +303,5 @@ export default function Settings() {
       </ScrollView>
     </Screen>
   );
+  // @relation(US-125, US-249-AC7, US-210, US-248, US-248-AC4, US-124, scope=range_end)
 }

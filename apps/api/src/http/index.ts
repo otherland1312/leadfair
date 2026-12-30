@@ -49,8 +49,10 @@ export interface CommandCtx {
 
 /** Built once in app.ts and handed to every route module. */
 export interface RouteHelpers {
-  /** policy gate (REQ-F-097); returns the principal */
+  // @relation(REQ-F-097, scope=range_start)
+  /** policy gate; returns the principal */
   need: (c: Ctx, action: Action, resource?: { eventId?: string }) => Principal;
+  // @relation(REQ-F-097, scope=range_end)
   /** parse and validate the JSON body; 400 on failure */
   body: <T extends z.ZodType>(c: Ctx, schema: T) => Promise<z.infer<T>>;
   /** the command context of a tenant-scoped write */

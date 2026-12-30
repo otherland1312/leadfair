@@ -1,4 +1,5 @@
-// The customer's logo (US-124): an image fitted into a box (contain) so wide and tall logos both keep the header's
+// @relation(US-124, scope=file)
+// The customer's logo: an image fitted into a box (contain) so wide and tall logos both keep the header's
 // height and width budget; on a dark theme without a dark variant it sits on a white plate (brand.icon-bg).
 import { Image, View } from "react-native";
 import { tokens } from "@leadfair/design-tokens";

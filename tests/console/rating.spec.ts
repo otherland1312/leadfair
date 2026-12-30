@@ -1,11 +1,13 @@
-// US-219/AC6 (e2e-web): in the event settings the event manager switches the rating on or off and picks the
+// @relation(US-219-AC6, scope=file)
+// e2e-web: in the event settings the event manager switches the rating on or off and picks the
 // scale: Hot / Warm / Cold (default), A / B / C, or custom levels (2-5, DE / EN labels, order, CRM value per level).
 // The levels read as sentences and a preview shows the phone; the grid's chips and badges follow the scale.
 import { expect, test } from "@playwright/test";
 import { axe, call, lead, putLead, shot, signIn, watchConsole, workspace } from "./helpers.ts";
 import { owner } from "./mail-helpers.ts";
 
-test("US-219/AC6 the event manager sets the rating per event: default Hot / Warm / Cold, custom levels with CRM values, off", async ({
+// @relation(US-219-AC6, scope=range_start)
+test("the event manager sets the rating per event: default Hot / Warm / Cold, custom levels with CRM values, off", async ({
   page,
   request,
 }) => {
@@ -79,3 +81,4 @@ test("US-219/AC6 the event manager sets the rating per event: default Hot / Warm
   );
   expect(problems).toEqual([]);
 });
+// @relation(US-219-AC6, scope=range_end)

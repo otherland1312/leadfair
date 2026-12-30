@@ -1,4 +1,5 @@
-// US-205: Undo after a delete works for its full 5 s online too. The tombstone is written
+// @relation(US-205, scope=file)
+// Undo after a delete works for its full 5 s online too. The tombstone is written
 // only when the undo window closes (or the app goes to the background), so an Undo never races the sync that
 // removes the row from the phone.
 import { test } from "node:test";
@@ -22,7 +23,8 @@ function fakeTimers() {
   };
 }
 
-test("US-205/AC1 the delete is committed when the 5 s undo window closes, not before", async () => {
+// @relation(US-205-AC1, scope=range_start)
+test("the delete is committed when the 5 s undo window closes, not before", async () => {
   const t = fakeTimers();
   const done: string[] = [];
   const p = new PendingDeletes(async (id) => void done.push(id), 5000, t);
@@ -34,8 +36,10 @@ test("US-205/AC1 the delete is committed when the 5 s undo window closes, not be
   assert.deepEqual(done, ["a"]);
   assert.equal(p.has("a"), false);
 });
+// @relation(US-205-AC1, scope=range_end)
 
-test("US-205/AC1 Undo within the window: nothing is written, the lead is back", () => {
+// @relation(US-205-AC1, scope=range_start)
+test("Undo within the window: nothing is written, the lead is back", () => {
   const t = fakeTimers();
   const done: string[] = [];
   const p = new PendingDeletes(async (id) => void done.push(id), 5000, t);
@@ -47,6 +51,7 @@ test("US-205/AC1 Undo within the window: nothing is written, the lead is back", 
   assert.equal(p.has("a"), false);
   assert.equal(p.undo("a"), false, "too late / unknown");
 });
+// @relation(US-205-AC1, scope=range_end)
 
 test("the app going to the background commits pending deletes at once (a kill never resurrects them silently)", () => {
   const t = fakeTimers();

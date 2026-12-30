@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Team device tests: hand-over, mentions, help requests and calls (US-241, US-246, US-247, US-248) on an emulator with
+# @relation(US-241, US-246, US-247, US-248, scope=file)
+# Team device tests: hand-over, mentions, help requests and calls on an emulator with
 # the fixture build. Per flow: a fresh event with a colleague's conversations (conversation/seed.mjs) and the event
 # team (seed-team.mjs), a cleared app, notifications allowed (the runner checks the local notifications afterwards).
 #   run.sh [flow.yaml ...]      JUnit -> results/

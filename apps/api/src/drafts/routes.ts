@@ -1,4 +1,5 @@
-// US-346 follow-up mail draft from the conversation. leadfair drafts, the owner sends from their own mailbox:
+// @relation(US-346, scope=file)
+// follow-up mail draft from the conversation. leadfair drafts, the owner sends from their own mailbox:
 // no mailbox permission (no Graph Mail.ReadWrite, no Gmail scope), nothing is ever sent by leadfair.
 //   GET  /api/leads/:id/drafts                      the conversation's drafts (newest first) + recipient + defaults
 //   POST /api/leads/:id/drafts {language?, shorter?, formal?, address?}

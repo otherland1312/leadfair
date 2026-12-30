@@ -1,4 +1,5 @@
-// Generic HTTP lookup (REQ-F-022: an admin configures a URL template and a field map, no code),
+// @relation(REQ-F-022, scope=file)
+// Generic HTTP lookup (an admin configures a URL template and a field map, no code),
 // the fake provider (SPEC-13 seam for tests and demos), and the factory that builds a provider
 // from an event's stored configuration.
 import { CONTACT_FIELD_KEYS, type ContactFields } from "@leadfair/domain";

@@ -1,4 +1,5 @@
-// Standard Webhooks signatures (SPEC-18, REQ-F-081): HMAC-SHA256 over `<id>.<timestamp>.<body>`
+// @relation(REQ-F-081, scope=file)
+// Standard Webhooks signatures (SPEC-18): HMAC-SHA256 over `<id>.<timestamp>.<body>`
 // with the base64-decoded `whsec_` secret, sent as `webhook-signature: v1,<base64>`. During a
 // secret rotation every delivery carries one signature per active secret (space separated), so a
 // receiver can switch secrets at any point inside the overlap window. Receivers reject timestamps

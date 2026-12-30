@@ -1,4 +1,5 @@
-// Map the app's lead status (capture-core, REQ-F-037) onto the shared sync vocabulary. Pure: node-tested.
+// @relation(REQ-F-037, scope=file)
+// Map the app's lead status (capture-core) onto the shared sync vocabulary. Pure: node-tested.
 import { SYNC_STATE, NEEDS_ANSWERS, type Lang, type SyncState } from "@leadfair/design-tokens/vocab";
 import { format } from "@leadfair/design-tokens/format";
 

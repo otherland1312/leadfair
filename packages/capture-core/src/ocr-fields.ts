@@ -1,7 +1,8 @@
-// On-device card text -> provisional fields (US-203b). Platform OCR (ML Kit / Apple Vision)
+// @relation(US-203b, REQ-F-036, scope=file)
+// On-device card text -> provisional fields. Platform OCR (ML Kit / Apple Vision)
 // gives lines with their box height; this parser picks name, company, e-mail, phone, website and
 // job title with plain rules. The result is marked provisional on the device and is replaced or
-// offered for correction once the server extraction answers (REQ-F-036). The server pipeline stays
+// offered for correction once the server extraction answers. The server pipeline stays
 // the authority; this only has to be good enough to greet the visitor by name in a dead hall.
 
 export interface TextLine {

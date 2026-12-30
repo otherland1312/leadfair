@@ -1,4 +1,5 @@
-// Live reads for the consent screens: the synced published texts (US-117) and the network state for a
+// @relation(US-117, scope=file)
+// Live reads for the consent screens: the synced published texts and the network state for a
 // truthful completion toast.
 import { useEffect, useMemo, useState } from "react";
 import { usePowerSync, useQuery } from "@powersync/react-native";

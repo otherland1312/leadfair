@@ -1,4 +1,5 @@
-# Signed in, event chosen, camera open (US-214: the app opens on the camera with an active event).
+# @relation(US-214, scope=file)
+# Signed in, event chosen, camera open (the app opens on the camera with an active event).
 appId: app.leadfair.capture
 ---
 - launchApp

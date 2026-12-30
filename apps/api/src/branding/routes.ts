@@ -1,4 +1,5 @@
-// Customer branding (US-124): the workspace logo (light + optional dark variant), an optional accent colour, and
+// @relation(US-124, scope=file)
+// Customer branding: the workspace logo (light + optional dark variant), an optional accent colour, and
 // a per-event override logo. The console uploads; the phone receives the effective branding through the sync
 // contract (1.5, sync.event_v.branding) and downloads the PNG once per sha; mails and public pages sent in the
 // customer's name put the logo in their header (absolute URL, alt = company name); leadfair stays a small mark.

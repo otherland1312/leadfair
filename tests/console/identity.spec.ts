@@ -1,4 +1,5 @@
-// Identity console E2E (US-110, US-121, US-411, US-413): e-mail-link sign-up with MFA, invites, the join QR, the
+// @relation(US-110, US-121, US-411, US-413, scope=file)
+// Identity console E2E: e-mail-link sign-up with MFA, invites, the join QR, the
 // readiness table, the device list with wipe, member removal. The server runs AUTH_MODE=dev with the memory mail
 // provider; the mailed link is read through the dev-only /api/dev/last-link seam.
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
@@ -20,7 +21,8 @@ async function openTeam(page: Page, email: string) {
 }
 const device = () => `d${randomBytes(7).toString("hex")}`;
 
-test("US-110/AC1 a new work e-mail signs up by link, sees the EU hosting, sets up MFA and lands on the setup checklist in <= 120 s", async ({
+// @relation(US-110-AC1, US-412, scope=range_start)
+test("a new work e-mail signs up by link, sees the EU hosting, sets up MFA and lands on the setup checklist in <= 120 s", async ({
   page,
   request,
 }) => {
@@ -36,7 +38,7 @@ test("US-110/AC1 a new work e-mail signs up by link, sees the EU hosting, sets u
   const link = await lastLink(request, email);
   expect(link).toMatch(/\/console\/#signin=lfl_/);
   await page.goto(link.replace(/^https?:\/\/[^/]+/, ""));
-  // the fragment is gone from the address bar at once; the account is named before anything happens
+  // The fragment is gone from the address bar at once; the account is named before anything happens
   await expect(page).not.toHaveURL(/signin=/);
   await expect(page.getByTestId("link-confirm")).toContainText(email);
   await page.getByRole("button", { name: "Continue" }).click();
@@ -44,7 +46,7 @@ test("US-110/AC1 a new work e-mail signs up by link, sees the EU hosting, sets u
   await expect(page.getByTestId("eu-statement")).toBeVisible();
   await page.getByLabel("Company or team name").fill(`Friday Fair ${uid()}`);
   await page.getByRole("button", { name: "Create workspace" }).click();
-  // US-412: the owner cannot skip the second factor
+  // The owner cannot skip the second factor
   const step = page.getByTestId("mfa-step");
   await expect(step).toBeVisible();
   await axe(page, "mfa-enrol");
@@ -57,8 +59,10 @@ test("US-110/AC1 a new work e-mail signs up by link, sees the EU hosting, sets u
   expect(Date.now() - t0, "first login <= 120 s").toBeLessThanOrEqual(120_000);
   expect(problems).toEqual([]);
 });
+// @relation(US-110-AC1, US-412, scope=range_end)
 
-test("US-121/AC2 the join QR of the day signs a phone in to that event; the person appears in the team list", async ({
+// @relation(US-121-AC2, scope=range_start)
+test("the join QR of the day signs a phone in to that event; the person appears in the team list", async ({
   page,
   request,
 }) => {
@@ -70,7 +74,7 @@ test("US-121/AC2 the join QR of the day signs a phone in to that event; the pers
   await expect(qr.locator("img")).toBeVisible();
   const url = (await qr.getAttribute("data-url"))!;
   expect(url).toMatch(/\/j\/lfj_/);
-  // the phone: the camera opens the landing page, the app redeems the token with a name
+  // The phone: the camera opens the landing page, the app redeems the token with a name
   const landing = await request.fetch(url);
   expect(await landing.text()).toContain("leadfair://login?join=");
   const tok = url.split("/j/")[1]!;
@@ -96,8 +100,10 @@ test("US-121/AC2 the join QR of the day signs a phone in to that event; the pers
   expect((await call(request, "GET", `/api/sync/team?event=${ws.eventId}`, { token: j.json.token })).status).toBe(200);
   await axe(page, "team-join-qr");
 });
+// @relation(US-121-AC2, scope=range_end)
 
-test("US-121/AC3 the team list shows per person: invited / signed in / last sync / unsent (no lead counts)", async ({
+// @relation(US-121-AC3, scope=range_start)
+test("the team list shows per person: invited / signed in / last sync / unsent (no lead counts)", async ({
   page,
   request,
 }) => {
@@ -138,8 +144,10 @@ test("US-121/AC3 the team list shows per person: invited / signed in / last sync
   expect(await page.getByTestId("readiness").innerText()).not.toMatch(/\bleads?\b/i);
   await axe(page, "team-readiness");
 });
+// @relation(US-121-AC3, scope=range_end)
 
-test("US-411/AC1 the console lists devices with person, last seen, app version and unsent; wipe states the count first", async ({
+// @relation(US-411-AC1, scope=range_start)
+test("the console lists devices with person, last seen, app version and unsent; wipe states the count first", async ({
   page,
   request,
 }) => {
@@ -177,8 +185,10 @@ test("US-411/AC1 the console lists devices with person, last seen, app version a
   await expect(row).toContainText("Wipe requested");
   expect((await call(request, "GET", "/api/auth/session", { token: s.json.token })).json.ending).toBe("wiped");
 });
+// @relation(US-411-AC1, scope=range_end)
 
-test("US-413/AC2 'Remove' per member, with what happens to the phone stated before", async ({ page, request }) => {
+// @relation(US-413-AC2, scope=range_start)
+test("'Remove' per member, with what happens to the phone stated before", async ({ page, request }) => {
   const ws = await workspace(request);
   const a = `temp-${uid()}@agency.example`;
   await call(request, "POST", "/api/auth/invites", {
@@ -197,3 +207,4 @@ test("US-413/AC2 'Remove' per member, with what happens to the phone stated befo
   const members = (await call(request, "GET", "/api/members", { token: ws.token })).json as { email: string }[];
   expect(members.some((m) => m.email === a)).toBe(false);
 });
+// @relation(US-413-AC2, scope=range_end)

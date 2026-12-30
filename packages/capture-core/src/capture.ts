@@ -1,4 +1,5 @@
-// Card capture flow after the shutter (US-202, US-203, US-203b, US-204, US-212; REQ-F-036).
+// @relation(US-202, US-203, US-203b, US-204, US-212, REQ-F-036, scope=file)
+// Card capture flow after the shutter.
 //
 //   shutter -> cardCaptured()   lead stored at once; the card is an opaque, encrypted native image ref
 //                               (no base64 on the capture path, no plaintext file)
@@ -264,10 +265,11 @@ export class CaptureFlow {
     await this.setMeta(leadId, { suggestions: JSON.stringify(s.filter((x) => x.field !== field)) });
   }
 
+  // @relation(REQ-F-036, scope=range_start)
   /**
    * Apply a server result. Only the user's own edits win: an empty field, or one still holding a value
    * this flow wrote from an earlier server answer, takes the server value; a value the user typed that
-   * differs becomes a suggestion (REQ-F-036). Provisional on-device values are not in the lead at all.
+   * differs becomes a suggestion. Provisional on-device values are not in the lead at all.
    */
   async applyServer(
     leadId: string,
@@ -303,6 +305,7 @@ export class CaptureFlow {
     });
     return { applied: Object.keys(patch) as SuggestableField[], suggested };
   }
+  // @relation(REQ-F-036, scope=range_end)
 
   /** Run step() again after `ms` (retries, the 5 s OCR wait); one timer at a time. */
   private kick(ms: number) {
@@ -557,16 +560,19 @@ export function badgeLabel(rawQr: string | null | undefined): string {
   return digits.length ? `···${digits.slice(-4)}` : "";
 }
 
+// @relation(US-214-AC2, scope=range_start)
 /**
- * US-214/AC2: returning to the foreground shows the screen that was active (a half-filled
+ * Returning to the foreground shows the screen that was active (a half-filled
  * lead keeps its input); the camera opens by itself only on a cold start with an active event (app/index.tsx) and
  * stays one tap away. Only a share in flight changes the screen: it goes to the import screen.
  */
 export function foregroundRoute(pendingShare: boolean): "/import" | null {
   return pendingShare ? "/import" : null;
 }
+// @relation(US-214-AC2, scope=range_end)
 
-/** US-214: choosing an event (null -> id while signed in) opens the camera. */
+// @relation(US-214, scope=range_start)
+/** Choosing an event (null -> id while signed in) opens the camera. */
 export function shouldOpenCameraOnEvent(
   prev: string | null | undefined,
   next: string | null | undefined,
@@ -574,6 +580,7 @@ export function shouldOpenCameraOnEvent(
 ): boolean {
   return ready && !prev && !!next;
 }
+// @relation(US-214, scope=range_end)
 
 /**
  * The system back (gesture or button) and the close button on the camera. Back returns to
@@ -585,10 +592,13 @@ export function cameraBack(canGoBack: boolean): { kind: "back" } | { kind: "repl
   return canGoBack ? { kind: "back" } : { kind: "replace", to: "/(tabs)" };
 }
 
-/** Last used capture mode (US-201: the camera reopens in it). Badge/QR merged into "code". */
+// @relation(US-201, scope=range_start)
+/** Last used capture mode (the camera reopens in it). Badge/QR merged into "code". */
 export type CaptureMode = "card" | "code" | "batch";
+// @relation(US-201, scope=range_end)
+// @relation(US-116, scope=range_start)
 /**
- * The mode the camera opens in for an event (US-116): the mode last used for this
+ * The mode the camera opens in for an event: the mode last used for this
  * event; else the event's camera default from its badge source ('card' for ID-only / no badge codes);
  * else the last used mode overall.
  */
@@ -613,6 +623,7 @@ export async function startMode(
   }
   return lastMode(db);
 }
+// @relation(US-116, scope=range_end)
 
 export async function lastMode(db: {
   getOptional<T>(sql: string, p?: unknown[]): Promise<T | null>;

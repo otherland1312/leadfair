@@ -1,4 +1,5 @@
-// Organiser export files (US-316): CSV (any of , ; tab, UTF-8 or Windows-1252, as Excel writes them) and
+// @relation(US-316, scope=file)
+// Organiser export files: CSV (any of , ; tab, UTF-8 or Windows-1252, as Excel writes them) and
 // XLSX (first sheet). The files are untrusted (upload parsing, XLSX bombs):
 //   - hard caps on file size, rows, columns and cell length; the caller caps the upload at 10 MB
 //   - XLSX: own zip reader, no dependency. Only the parts we need are inflated, each with a hard output

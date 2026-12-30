@@ -1,7 +1,8 @@
-// Mail and privacy console + public pages: DOI confirmation page (US-235 AC5), unsubscribe page (US-404
-// AC2), sending domain page (US-119), per-person statistics switch + works-council page (US-356 AC2/AC3),
-// debrief at 390 px and per-person rows (US-351 AC2/AC3), DE erase word (US-401 AC2), default template
-// on a fresh event (US-341 AC3). axe on every new screen.
+// @relation(US-235-AC5, US-404, US-119, US-356-AC2, US-356-AC3, US-351-AC2, US-351-AC3, US-401-AC2, US-341-AC3, scope=file)
+// Mail and privacy console + public pages: DOI confirmation page, unsubscribe page (
+// AC2), sending domain page, per-person statistics switch + works-council page,
+// debrief at 390 px and per-person rows, DE erase word, default template
+// on a fresh event. axe on every new screen.
 import { expect, test } from "@playwright/test";
 import { axe, call, lead, putLead, signIn, until, watchConsole, workspace } from "./helpers.ts";
 import { closeOwner, doiPath, mailReady, marketingRecord, owner, publishDns, unsubscribePath } from "./mail-helpers.ts";
@@ -19,7 +20,8 @@ const consent = (language: "de" | "en") => ({
   language,
 });
 
-test("US-235/AC5 the DOI confirmation page works without login, in the visitor's language, in one click", async ({
+// @relation(US-235-AC5, scope=range_start)
+test("the DOI confirmation page works without login, in the visitor's language, in one click", async ({
   page,
   request,
 }) => {
@@ -45,8 +47,10 @@ test("US-235/AC5 the DOI confirmation page works without login, in the visitor's
   await expect(page.getByRole("heading", { name: "Thank you, confirmed" })).toBeVisible();
   expect(problems).toEqual([]);
 });
+// @relation(US-235-AC5, scope=range_end)
 
-test("US-404/AC2 the withdrawal page works without login in the visitor's language", async ({ page, request }) => {
+// @relation(US-404-AC2, scope=range_start)
+test("the withdrawal page works without login in the visitor's language", async ({ page, request }) => {
   const ws = await workspace(request);
   await mailReady(request, ws);
   const l = await putLead(request, ws.deviceKey, lead(ws.eventId, { consent: consent("de") }));
@@ -59,8 +63,10 @@ test("US-404/AC2 the withdrawal page works without login in the visitor's langua
   await expect(page.getByRole("heading", { name: "Abgemeldet" })).toBeVisible();
   expect((await marketingRecord(ws.tenantId, l.id)).withdrawn_at).toBeTruthy();
 });
+// @relation(US-404-AC2, scope=range_end)
 
-test("US-119 sending domain page: records with copy buttons, Verify names the missing record, then active", async ({
+// @relation(US-119, scope=range_start)
+test("sending domain page: records with copy buttons, Verify names the missing record, then active", async ({
   page,
   request,
 }) => {
@@ -88,8 +94,10 @@ test("US-119 sending domain page: records with copy buttons, Verify names the mi
   await expect(page.getByTestId("check-dkim")).toHaveText("Found");
   expect(problems).toEqual([]);
 });
+// @relation(US-119, scope=range_end)
 
-test("US-356/AC2 US-356/AC3 US-351/AC3 an owner switches per-person numbers on (audited); the page links the works-council description", async ({
+// @relation(US-356-AC2, US-356-AC3, US-351-AC3, scope=range_start)
+test("an owner switches per-person numbers on (audited); the page links the works-council description", async ({
   page,
   request,
 }) => {
@@ -123,8 +131,10 @@ test("US-356/AC2 US-356/AC3 US-351/AC3 an owner switches per-person numbers on (
   expect(desc.status()).toBe(200);
   expect(await desc.text()).toContain("works council");
 });
+// @relation(US-356-AC2, US-356-AC3, US-351-AC3, scope=range_end)
 
-test("US-351/AC2 at 390 px the first debrief number is visible without scrolling past the navigation", async ({
+// @relation(US-351-AC2, scope=range_start)
+test("at 390 px the first debrief number is visible without scrolling past the navigation", async ({
   page,
   request,
 }) => {
@@ -145,11 +155,10 @@ test("US-351/AC2 at 390 px the first debrief number is visible without scrolling
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   await axe(page, "analytics-390");
 });
+// @relation(US-351-AC2, scope=range_end)
 
-test("US-401/AC2 the erase confirmation word follows the UI language (LÖSCHEN in German)", async ({
-  page,
-  request,
-}) => {
+// @relation(US-401-AC2, scope=range_start)
+test("the erase confirmation word follows the UI language (LÖSCHEN in German)", async ({ page, request }) => {
   const ws = await workspace(request);
   const email = `erika.${Date.now().toString(36)}@example.org`;
   const l = await putLead(
@@ -171,8 +180,10 @@ test("US-401/AC2 the erase confirmation word follows the UI language (LÖSCHEN i
   await until(async () => (await call(request, "GET", `/api/leads/${l.id}`, { token: ws.token })).status === 404);
   await page.evaluate(() => localStorage.setItem("lc.console.lang", "en"));
 });
+// @relation(US-401-AC2, scope=range_end)
 
-test("US-341/AC3 on a fresh event the lead page and the event settings agree that a template exists", async ({
+// @relation(US-341-AC3, scope=range_start)
+test("on a fresh event the lead page and the event settings agree that a template exists", async ({
   page,
   request,
 }) => {
@@ -186,8 +197,10 @@ test("US-341/AC3 on a fresh event the lead page and the event settings agree tha
   await expect(page.getByText(/default-en/).first()).toBeVisible();
   void owner;
 });
+// @relation(US-341-AC3, scope=range_end)
 
-test("US-117 the DPO sees the draft live on the phone (visitor and staff view) and confirms before publishing", async ({
+// @relation(US-117, scope=range_start)
+test("the DPO sees the draft live on the phone (visitor and staff view) and confirms before publishing", async ({
   page,
   request,
 }) => {
@@ -218,8 +231,10 @@ test("US-117 the DPO sees the draft live on the phone (visitor and staff view) a
     "Ja, Kessler darf mir Angebote per E-Mail senden. Widerruf jederzeit.",
   ]);
 });
+// @relation(US-117, scope=range_end)
 
-test("US-235 the leads grid shows the marketing state in words, not the booth flag; the DOI tab counts correctly", async ({
+// @relation(US-235, scope=range_start)
+test("the leads grid shows the marketing state in words, not the booth flag; the DOI tab counts correctly", async ({
   page,
   request,
 }) => {
@@ -247,3 +262,4 @@ test("US-235 the leads grid shows the marketing state in words, not the booth fl
   await expect(page.getByTestId("doi-sent")).toHaveText(/^1 confirmation e-mail sent/);
   await axe(page, "doi-tab");
 });
+// @relation(US-235, scope=range_end)

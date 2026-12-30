@@ -37,7 +37,8 @@ async function capturingMember(h: Harness, ws: { ownerToken: string }) {
   return h.login(email, false);
 }
 
-describe("REQ-F-090 self-hosted edition: every feature, no licence", () => {
+// @relation(REQ-F-090, scope=range_start)
+describe("self-hosted edition: every feature, no licence", () => {
   test("the console learns the edition from the public sign-in config", async () => {
     assert.equal((await self.call("GET", "/api/auth/config")).json.edition, "selfhosted");
     assert.equal((await hosted.call("GET", "/api/auth/config")).json.edition, "hosted");
@@ -114,3 +115,4 @@ describe("REQ-F-090 self-hosted edition: every feature, no licence", () => {
     assert.equal(await block(false), "domain_unverified", "the next rule applies: a verified sending domain");
   });
 });
+// @relation(REQ-F-090, scope=range_end)

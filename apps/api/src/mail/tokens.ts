@@ -31,7 +31,8 @@ export function parseUnsubscribe(
   return timingSafeEqual(want, b.subarray(32)) ? { tenantId, messageId: bytesUuid(b.subarray(16, 32)) } : null;
 }
 
-/** US-235: DOI token: tenant + consent record + DOI cycle + expiry (unix s) + HMAC; 72 chars */
+// @relation(US-235, scope=range_start)
+/** DOI token: tenant + consent record + DOI cycle + expiry (unix s) + HMAC; 72 chars */
 export const doiToken = (hashKey: string, tenantId: string, consentId: string, expires: Date, cycle: number) => {
   const tail = Buffer.alloc(6);
   tail.writeUInt16BE(cycle & 0xffff, 0);
@@ -39,6 +40,7 @@ export const doiToken = (hashKey: string, tenantId: string, consentId: string, e
   const data = Buffer.concat([uuidBytes(tenantId), uuidBytes(consentId), tail]);
   return b64(Buffer.concat([data, mac(hashKey, "doi", data)]));
 };
+// @relation(US-235, scope=range_end)
 export function parseDoi(
   tok: string,
   hashKey: (tenantId: string) => string,
@@ -97,8 +99,10 @@ export interface PageFooter {
   company?: string | null;
   contactEmail?: string | null;
   privacyUrl?: string | null;
-  /** US-124: the company's logo (<img>, same origin, alt = company name), shown as the page header */
+  // @relation(US-124, scope=range_start)
+  /** The company's logo (<img>, same origin, alt = company name), shown as the page header */
   logoHtml?: string | null;
+  // @relation(US-124, scope=range_end)
 }
 export function publicPage(lang: "de" | "en", title: string, inner: string, foot: PageFooter = {}): string {
   const parts = [

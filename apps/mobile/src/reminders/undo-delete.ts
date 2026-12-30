@@ -1,8 +1,10 @@
-// Delete with a real Undo (US-205): the row is hidden at once and the tombstone is written
+// @relation(US-205, scope=range_start)
+// Delete with a real Undo: the row is hidden at once and the tombstone is written
 // only when the undo window closes (or the app goes to the background). Online, a tombstone that reached the
 // server makes sync remove the row from the phone within about a second; deferring it keeps Undo trivial and
 // race-free for its whole window. Pure, injected timers (undo-delete.test.ts).
 type Timers = { set(fn: () => void, ms: number): unknown; clear(h: unknown): void };
+// @relation(US-205, scope=range_end)
 const realTimers: Timers = {
   set: (fn, ms) => setTimeout(fn, ms),
   clear: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),

@@ -1,4 +1,5 @@
-// US-421/AC3 REQ-F-080: the /v1 operations that stand for console routes
+// @relation(US-421-AC3, REQ-F-080, scope=file)
+// The /v1 operations that stand for console routes
 // (apps/api/src/v1/console.ts) have the console's permission, role by role:
 //   - every role (and an API key with every scope) the /v1 gate refuses, the console route refuses too
 //     (403; a 404 counts only where the owner's same request is not a 404, i.e. the resource exists);
@@ -294,9 +295,13 @@ const NARROWER: Record<string, string> = {
   "sendFollowUp booth_staff": "booth staff send for leads they captured (the fixture lead is the device key's)",
   "sendFollowUp apikey": "API keys have no followup.send",
   "previewFollowUp booth_staff": "own leads only",
+  // @relation(US-346, scope=range_start)
   "createFollowUpDraft booth_staff":
-    "US-346: the conversation's owner, its capturer or someone who may edit it (the fixture lead is the device key's), stated in the description",
-  "markFollowUpDraftSent booth_staff": "US-346: as above",
+    "the conversation's owner, its capturer or someone who may edit it (the fixture lead is the device key's), stated in the description",
+  // @relation(US-346, scope=range_end)
+  // @relation(US-346, scope=range_start)
+  "markFollowUpDraftSent booth_staff": "as above",
+  // @relation(US-346, scope=range_end)
   "putAnalyticsSetting admin": "owners only, stated in the operation's description",
   "putWorkspaceLogo event_manager":
     "the workspace logo needs a manager of all events (this one is event-scoped), stated in the description",
@@ -330,7 +335,8 @@ async function callConsole(b: ReturnType<typeof consoleBridges>[number], token: 
   });
 }
 
-describe("US-421/AC3 /v1 console operations: the happy path", () => {
+// @relation(US-421-AC3, scope=range_start)
+describe("/v1 console operations: the happy path", () => {
   test("the owner's realistic request through /v1: never refused, never a server error; most succeed", async () => {
     const st: Record<string, number> = {};
     for (const b of bridges()) {
@@ -354,8 +360,10 @@ describe("US-421/AC3 /v1 console operations: the happy path", () => {
     assert.ok(ok >= 30, `${ok} operations answered 2xx`);
   });
 });
+// @relation(US-421-AC3, scope=range_end)
 
-describe("US-421/AC3 REQ-F-080 /v1 console operations: the console's permission, role by role", () => {
+// @relation(US-421-AC3, REQ-F-080, scope=range_start)
+describe("/v1 console operations: the console's permission, role by role", () => {
   test("every bridged operation has a realistic request in this test", () => {
     for (const b of bridges()) assert.ok(request(b.operationId), b.operationId);
   });
@@ -393,8 +401,10 @@ describe("US-421/AC3 REQ-F-080 /v1 console operations: the console's permission,
     );
   });
 });
+// @relation(US-421-AC3, REQ-F-080, scope=range_end)
 
-describe("US-421/AC3 /v1 console operations behave like the console route", () => {
+// @relation(US-421-AC3, scope=range_start)
+describe("/v1 console operations behave like the console route", () => {
   test("the same change through /v1: answer, audit and problem details", async () => {
     const r = await h.call("PATCH", `/v1/events/${ws.eventId}`, { token: ws.ownerToken, body: { booth: "B-17" } });
     assert.equal(r.status, 200, r.text);
@@ -420,7 +430,8 @@ describe("US-421/AC3 /v1 console operations behave like the console route", () =
     );
   });
 
-  test("US-229/AC2 the key-account rule through /v1: the event as a query parameter, the event manager's scope, no API key", async () => {
+  // @relation(US-229-AC2, scope=range_start)
+  test("the key-account rule through /v1: the event as a query parameter, the event manager's scope, no API key", async () => {
     const put = (token: string, event: string | null, body: unknown) =>
       h.call("PUT", `/v1/key-accounts/rule${event ? `?event=${event}` : ""}`, { token, body });
     const r = await put(roles.event_manager!.token, ws.eventId, {
@@ -444,6 +455,7 @@ describe("US-421/AC3 /v1 console operations behave like the console route", () =
     assert.equal((await put(roles.apikey!.token, ws.eventId, { mode: "owned" })).status, 403, "not an API-key scope");
     assert.equal((await put(ws.ownerToken, ws.eventId, { mode: "owned", alertsEnabled: true })).status, 200);
   });
+  // @relation(US-229-AC2, scope=range_end)
 
   test("event scope: an event manager changes only the events they manage", async () => {
     assert.equal(
@@ -554,3 +566,4 @@ describe("US-421/AC3 /v1 console operations behave like the console route", () =
     assert.equal(l.status, 202, l.text);
   });
 });
+// @relation(US-421-AC3, scope=range_end)

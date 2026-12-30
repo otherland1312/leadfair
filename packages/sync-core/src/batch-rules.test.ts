@@ -1,5 +1,6 @@
+// @relation(REQ-F-037, REQ-NF-047, REQ-NF-043, scope=file)
 // Security and correctness edge cases of the sync batch rules, at the level of the
-// shared sync contract. REQ-F-037, REQ-NF-047, REQ-NF-043.
+// shared sync contract.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import fc from "fast-check";
@@ -72,7 +73,8 @@ function memStore(o: { failOn?: (m: Mutation) => boolean } = {}) {
   return { store, records };
 }
 
-describe("REQ-NF-043 duplicate paths in one mutation", () => {
+// @relation(REQ-NF-043, scope=range_start)
+describe("duplicate paths in one mutation", () => {
   test("a second eventId patch (cross-event smuggling) rejects the whole mutation", () => {
     const h = new HlcSource("d1");
     const m = create(h);
@@ -81,6 +83,7 @@ describe("REQ-NF-043 duplicate paths in one mutation", () => {
     assert.deepEqual(out.kind === "rejected" && [out.code, out.retryable], ["invalid", false]);
   });
 });
+// @relation(REQ-NF-043, scope=range_end)
 
 describe("a device creates drafts only", () => {
   test("status synced on create is dropped as an illegal transition; the lead is a draft", () => {
@@ -94,7 +97,8 @@ describe("a device creates drafts only", () => {
   });
 });
 
-describe("REQ-F-037 key order is not a conflict", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("key order is not a conflict", () => {
   test("an equal consent with a different key order (jsonb) is no lost value", () => {
     assert.equal(canonicalJson({ b: 1, a: { d: 2, c: 3 } }), canonicalJson({ a: { c: 3, d: 2 }, b: 1 }));
     const d1 = new HlcSource("d1");
@@ -126,6 +130,7 @@ describe("REQ-F-037 key order is not a conflict", () => {
     assert.equal(r.lost.length, 0);
   });
 });
+// @relation(REQ-F-037, scope=range_end)
 
 describe("question ids with dots, spaces or umlauts", () => {
   test("answers to such questions are kept, not dropped as unknown_field", () => {
@@ -142,7 +147,8 @@ describe("question ids with dots, spaces or umlauts", () => {
   });
 });
 
-describe("REQ-NF-047 rebase keeps causality", () => {
+// @relation(REQ-NF-047, scope=range_start)
+describe("rebase keeps causality", () => {
   test("after a clock jump is refused, a re-stamp never goes below stamps the server accepted or sent", () => {
     let now = 1_800_000_000_000;
     let jump = 0;
@@ -160,6 +166,7 @@ describe("REQ-NF-047 rebase keeps causality", () => {
     assert.ok(decodeHlc(v2).wall < now + 5 * 60_000, "the future wall is dropped");
   });
 });
+// @relation(REQ-NF-047, scope=range_end)
 
 describe("the batch rules (shared by API and chaos harness)", () => {
   test("edits after a skewed create are deferred with it (retryable), not refused for good", async () => {
@@ -197,6 +204,7 @@ describe("the batch rules (shared by API and chaos harness)", () => {
     );
   });
 
+  // @relation(REQ-NF-047, scope=range_start)
   test("HLCs must carry the sending device's id; the node 'server' is reserved; 6 min future budget", async () => {
     const { store } = memStore();
     const other = new HlcSource("victim");
@@ -208,8 +216,9 @@ describe("the batch rules (shared by API and chaos harness)", () => {
     assert.equal(r2.rejected[0]!.code, "invalid");
     const fut = new HlcSource("d1", { now: () => Date.now() + 7 * 60_000 });
     const r3 = await applyBatchCore(store, { device_id: "d1", mutations: [create(fut)] }, { nowMs: Date.now() });
-    assert.equal(r3.rejected[0]!.code, "clock_skew", "7 min ahead is beyond the REQ-NF-047 budget");
+    assert.equal(r3.rejected[0]!.code, "clock_skew", "7 min ahead is beyond the budget");
   });
+  // @relation(REQ-NF-047, scope=range_end)
 
   test("a poison mutation is rejected alone; the rest of the batch is applied; NUL is refused per mutation", async () => {
     const d = new HlcSource("d1");
@@ -239,7 +248,8 @@ describe("the batch rules (shared by API and chaos harness)", () => {
   });
 });
 
-describe("REQ-F-037 property over the real lead spec", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("property over the real lead spec", () => {
   test("any delivery order of two writers' lead mutations gives the same lead and clocks", () => {
     const paths = [
       "contact.lastName",
@@ -297,3 +307,4 @@ describe("REQ-F-037 property over the real lead spec", () => {
     );
   });
 });
+// @relation(REQ-F-037, scope=range_end)

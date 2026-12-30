@@ -1,4 +1,5 @@
-// SPEC-16 / REQ-NF-050 on Postgres: every command writes audit in the same transaction, the
+// @relation(REQ-NF-050, scope=file)
+// SPEC-16 / on Postgres: every command writes audit in the same transaction, the
 // chain verifies through the API, the runtime role cannot alter it, and owner-level tampering
 // (trigger disabled) is detected by the verifier.
 import { after, before, test } from "node:test";
@@ -12,7 +13,8 @@ before(async () => {
 });
 after(() => h.stop());
 
-test("TST-075 REQ-NF-050 each command writes audit in its transaction; a failed command writes none", async () => {
+// @relation(TST-075, REQ-NF-050, scope=range_start)
+test("each command writes audit in its transaction; a failed command writes none", async () => {
   const w = await h.workspace("Audit");
   const lead = h.lead(w.eventId);
   await h.call("PUT", `/api/leads/${lead.id}`, { token: w.deviceKey, body: lead });
@@ -53,8 +55,10 @@ test("TST-075 REQ-NF-050 each command writes audit in its transaction; a failed 
   const v = await h.call("GET", "/api/audit/verify", { token: w.ownerToken });
   assert.deepEqual([v.json.ok, v.json.count], [true, n]);
 });
+// @relation(TST-075, REQ-NF-050, scope=range_end)
 
-test("TST-075 REQ-NF-050 concurrent commands of one tenant keep a single unforked chain", async () => {
+// @relation(TST-075, REQ-NF-050, scope=range_start)
+test("concurrent commands of one tenant keep a single unforked chain", async () => {
   const w = await h.workspace("Concurrent");
   await Promise.all(
     Array.from({ length: 20 }, () => {
@@ -65,8 +69,10 @@ test("TST-075 REQ-NF-050 concurrent commands of one tenant keep a single unforke
   const v = await h.call("GET", "/api/audit/verify", { token: w.ownerToken });
   assert.equal(v.json.ok, true, JSON.stringify(v.json));
 });
+// @relation(TST-075, REQ-NF-050, scope=range_end)
 
-test("TST-075 REQ-NF-050 tampering in the database is detected by the verifier", async () => {
+// @relation(TST-075, REQ-NF-050, scope=range_start)
+test("tampering in the database is detected by the verifier", async () => {
   const w = await h.workspace("Tamper");
   for (let i = 0; i < 3; i++) {
     const l = h.lead(w.eventId, { completedAt: undefined });
@@ -109,3 +115,4 @@ test("TST-075 REQ-NF-050 tampering in the database is detected by the verifier",
   const r = await h.db.read(w.tenantId, (q) => verifyTenantChain(q, w.tenantId));
   assert.equal(r.ok, false);
 });
+// @relation(TST-075, REQ-NF-050, scope=range_end)

@@ -1,10 +1,11 @@
-// CRM write model (US-208b, US-205b, US-210a AC5, US-344 AC1). What the push
+// @relation(US-208b, US-205b, US-210a-AC5, US-344-AC1, scope=file)
+// CRM write model. What the push
 // sends besides the person and organization:
 //   - one activity per conversation (answers, intention, rating, contact type, owner; never lead.notes)
 //   - one CRM note per note entry (author, time; edits and deletes follow), remote ids on note_entry
 //   - one deal per person and intention, where the mapping opens deals
 //   - the routed owner as the CRM record owner (connector findOwner by the owner's e-mail)
-// and the US-205b guard: the hash of every value written per CRM record and field (crm_written), so a
+// and the guard: the hash of every value written per CRM record and field (crm_written), so a
 // later correction overwrites a field only while the CRM still holds our value; otherwise a review
 // item 'crm_changed' lets the CRM admin choose (keep CRM / use correction).
 import type { Db, Queryable, Tx } from "@leadfair/db";
@@ -173,8 +174,9 @@ export const keyedHash = (key: Buffer | string) => (v: RemoteValue | undefined) 
     .digest("hex")
     .slice(0, 32);
 
+// @relation(US-205b, scope=range_start)
 /**
- * US-205b: what was written to one CRM record, per target and by which conversation,
+ * What was written to one CRM record, per target and by which conversation,
  * and which conversation created the record (journal: `<lead>:person|organization` committed as created).
  */
 export function writtenLookup(db: Db, tenantId: string, crmKey: string): NonNullable<SyncRequest["written"]> {
@@ -208,6 +210,7 @@ export function writtenLookup(db: Db, tenantId: string, crmKey: string): NonNull
       };
     });
 }
+// @relation(US-205b, scope=range_end)
 
 /** what was written per record and field (hash only; no CRM value is kept) */
 export async function recordWritten(
@@ -244,7 +247,8 @@ export async function recordNotes(tx: Tx, crmKey: string, out: Extract<SyncOutco
 export const CONFLICT_REASON = "Your CRM admin decides: the CRM value changed since we wrote it";
 export const CORRECTION_SENT = "Correction sent";
 
-/** US-205b AC2: one open review item per lead with the fields whose CRM value changed since */
+// @relation(US-205b-AC2, scope=range_start)
+/** One open review item per lead with the fields whose CRM value changed since */
 export async function openConflictReview(
   tx: Tx,
   lead: { id: string; eventId: string },
@@ -288,3 +292,4 @@ export async function openConflictReview(
   });
   return id;
 }
+// @relation(US-205b-AC2, scope=range_end)

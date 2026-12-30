@@ -1,11 +1,9 @@
-# US-216 Team tab + US-210a note log from the team view. Jonas (second phone, seeded through the API) talked to
+# @relation(US-216, US-210a, US-216-AC4, US-210a-AC1, US-210a-AC4, scope=file)
+# Team tab + note log from the team view. Jonas (second phone, seeded through the API) talked to
 # Anna Becker (Drives, one note), Lea Sauer, Paul Vogel and Jonas Krause today.
 appId: app.leadfair.capture
-name: "US-216/AC4 US-210a/AC1 US-210a/AC4 team view by colleague with search; note log from the team view; own entries only"
+name: "team view by colleague with search; note log from the team view; own entries only"
 tags:
-  - US-216/AC4
-  - US-210a/AC1
-  - US-210a/AC4
   - e2e-device
 ---
 - runFlow: _login.yaml
@@ -36,7 +34,7 @@ tags:
     id: "team-search-clear"
 - hideKeyboard
 - assertVisible: "Anna Becker"
-# US-210a/AC1: from the team view the note log opens with the input focused (typing without a tap)
+# From the team view the note log opens with the input focused (typing without a tap)
 - tapOn: "Anna Becker"
 - extendedWaitUntil:
     visible: "Asked for servo drives.*"
@@ -50,7 +48,7 @@ tags:
     visible: "Expert joined: wants a demo unit."
     timeout: 5000
 - hideKeyboard
-# US-210a/AC4: a colleague's entry opens nothing; my own opens Edit / Delete; an edit shows "edited"
+# A colleague's entry opens nothing; my own opens Edit / Delete; an edit shows "edited"
 - tapOn: "Asked for servo drives.*"
 - assertNotVisible:
     id: "note-menu"
@@ -84,7 +82,7 @@ tags:
     notVisible: "Expert joined: wants two demo units."
     timeout: 5000
 - assertVisible: "Asked for servo drives.*"
-# a second own entry stays (it is uploaded for the CRM check below / the team)
+# A second own entry stays (it is uploaded for the CRM check below / the team)
 - tapOn:
     id: "note-composer-input"
 - inputText: "Demo unit promised for Friday."

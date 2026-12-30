@@ -1,4 +1,5 @@
-// Mapping engine (SPEC-12, REQ-F-003/004/063): canonical lead -> remote payloads, the dry-run
+// @relation(REQ-F-003, REQ-F-004, REQ-F-063, scope=file)
+// Mapping engine (SPEC-12): canonical lead -> remote payloads, the dry-run
 // against a described schema, type compatibility, and the per-field update policy.
 import { createHash } from "node:crypto";
 import type {
@@ -175,8 +176,9 @@ export function mapLead(doc: MappingDoc, l: CanonicalLead, schema?: RemoteSchema
   return out;
 }
 
+// @relation(REQ-F-063, scope=range_start)
 /**
- * REQ-F-063 complement only, per field policy:
+ * Complement only, per field policy:
  *   fill_empty: write only where the CRM value is empty     overwrite: write when different
  *   never:      create only
  * `overwrite` (from a human merge decision) forces our value for the named targets.
@@ -199,6 +201,7 @@ export function complementPatch(
   }
   return patch;
 }
+// @relation(REQ-F-063, scope=range_end)
 
 // ---------------------------------------------------------------- reverse mapping for matching
 const PERSON_SOURCES: Record<string, keyof PersonKeys> = {
@@ -244,7 +247,8 @@ export function keysOf(fields: Record<string, RemoteValue>, mf: MatchFieldMap): 
   return out as PersonKeys & OrgKeys;
 }
 
-// ---------------------------------------------------------------- dry-run (REQ-F-004)
+// @relation(REQ-F-004, scope=range_start)
+// ---------------------------------------------------------------- dry-run
 export type SourceType =
   | "string"
   | "textarea"
@@ -258,6 +262,7 @@ export type SourceType =
   | "picklist"
   | "multipicklist"
   | "owner";
+// @relation(REQ-F-004, scope=range_end)
 
 export function sourceType(
   f: Pick<FieldMap, "source" | "transforms">,
@@ -326,8 +331,10 @@ const ACCEPTS: Record<FieldType, readonly SourceType[]> = {
   other: ["string"],
 };
 
-/** TST-004: can a value of this source type be written into the remote field? */
+// @relation(TST-004, scope=range_start)
+/** Can a value of this source type be written into the remote field? */
 export const compatible = (src: SourceType, f: Pick<RemoteField, "type">) => ACCEPTS[f.type].includes(src);
+// @relation(TST-004, scope=range_end)
 
 /** Remote fields of one object a source can be mapped to (mapping UI suggestions). */
 export function compatibleTargets(src: SourceType, fields: readonly RemoteField[]) {
@@ -563,9 +570,11 @@ export function dryRun(
 export const RATINGS = ["A", "B", "C"] as const;
 export const CONTACT_TYPES = ["customer", "prospect", "competitor", "applicant", "press", "other"] as const;
 
+// @relation(REQ-F-062, scope=range_start)
 // ---------------------------------------------------------------- activity
-/** Short marker written into the activity so a retry can find it again (REQ-F-062). */
+/** Short marker written into the activity so a retry can find it again. */
 export const activityMarker = (key: string) => `lc-${createHash("sha256").update(key).digest("hex").slice(0, 12)}`;
+// @relation(REQ-F-062, scope=range_end)
 
 export function renderSubject(tpl: string, l: CanonicalLead) {
   return tpl.replace(/\{([a-zA-Z]+\.[A-Za-z0-9_-]+)\}/g, (_, p: string) => {

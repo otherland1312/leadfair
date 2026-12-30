@@ -1,9 +1,11 @@
+// @relation(US-248, scope=range_start)
 // D30 team device-test fixture, on top of the conversation seed (apps/mobile/e2e/conversation/seed.mjs: event, the
 // phone's login booth@demo.test, the colleague jonas.weber@demo.test with his conversations). Adds Jonas's own
-// phone number (US-248) and prints the ids and tokens the flows' API scripts use (a second phone simulated
+// phone number and prints the ids and tokens the flows' API scripts use (a second phone simulated
 // through the API: hand-overs, mentions, help requests and answers by Jonas).
 //   EVENT_ID=… API=… node --env-file=.env apps/mobile/e2e/team/seed-team.mjs   -> KEY=VALUE lines
 const API = process.env.API;
+// @relation(US-248, scope=range_end)
 const EVENT_ID = process.env.EVENT_ID;
 async function call(method, path, o = {}) {
   const res = await fetch(`${API}${path}`, {

@@ -1,8 +1,8 @@
+// @relation(REQ-F-021, REQ-F-035, REQ-F-037, REQ-F-061, REQ-F-063, REQ-F-071, REQ-NF-067, scope=file)
 // Sync, extraction and CRM push in one flow: an offline card lead (sync, HLC clocks) is extracted by the
 // SPEC-08 pipeline (scripted LLM), resolved against the CRM (entity resolution, simulated
 // HubSpot portal) and pushed exactly once; flagged cards are held, approved and pushed once, and a
 // later device edit is pushed again to the same CRM record (through the push step journal).
-// REQ-F-021 REQ-F-035 REQ-F-037 REQ-F-061 REQ-F-063 REQ-F-071 REQ-NF-067.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -87,7 +87,8 @@ function cardLead(d: TestDevice, eventId: string) {
 }
 
 describe("offline card lead into the CRM", () => {
-  test("REQ-F-061 REQ-F-063 an offline card is extracted once, linked to the existing CRM contact (complement-only) and pushed once; a later edit re-pushes to it", async () => {
+  // @relation(REQ-F-061, REQ-F-063, scope=range_start)
+  test("an offline card is extracted once, linked to the existing CRM contact (complement-only) and pushed once; a later edit re-pushes to it", async () => {
     llm.script = () => modelCardJson(good);
     const w = await h.workspace("TriLink");
     const { sim } = await h.connectHubSpot(w, { externalIdProperty: true });
@@ -111,7 +112,7 @@ describe("offline card lead into the CRM", () => {
     assert.equal(r.crm_id, existing, "linked to the existing CRM contact, not a new one");
     assert.equal(sim.list("contacts").length, 1, "no duplicate contact");
     const c = sim.list("contacts")[0]!;
-    assert.equal(c.properties.jobtitle, "Head of Sales", "REQ-F-063 existing CRM value is not overwritten");
+    assert.equal(c.properties.jobtitle, "Head of Sales", "existing CRM value is not overwritten");
     assert.equal(c.properties.phone, "+495117654321", "empty CRM field complemented from the card");
     assert.equal(await synced(w, m.id), 1, "pushed once");
     assert.equal(sim.notesOf(existing).length, 1, "one activity");
@@ -147,8 +148,10 @@ describe("offline card lead into the CRM", () => {
     );
     assert.equal(llm.calls <= 2, true, `no second extraction (${llm.calls} model calls)`);
   });
+  // @relation(REQ-F-061, REQ-F-063, scope=range_end)
 
-  test("REQ-NF-067 REQ-F-071 a flagged offline card is held, approved, pushed once; a later device edit updates the same CRM record", async () => {
+  // @relation(REQ-NF-067, REQ-F-071, scope=range_start)
+  test("a flagged offline card is held, approved, pushed once; a later device edit updates the same CRM record", async () => {
     llm.calls = 0;
     llm.script = () => modelCardJson({ ...good, suspicious: true });
     const w = await h.workspace("TriHold");
@@ -192,4 +195,5 @@ describe("offline card lead into the CRM", () => {
     assert.equal(sim.list("contacts").length, 1, "no duplicate");
     assert.equal(await synced(w, m.id), 2, "one push per version");
   });
+  // @relation(REQ-NF-067, REQ-F-071, scope=range_end)
 });

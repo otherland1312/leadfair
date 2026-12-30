@@ -100,7 +100,8 @@ describe("sync contract 1.2", () => {
     assert.ok(CONSENT_TEXTS_TABLE.columns.some((x) => x.name === "privacy_url"));
   });
 
-  test("US-231/AC3 each purpose is recorded with its own text version, language and time", async () => {
+  // @relation(US-231-AC3, scope=range_start)
+  test("each purpose is recorded with its own text version, language and time", async () => {
     const ws = await h.workspace("V12purpose");
     const mDe = await publish(ws, "marketing_email", "de", "m2", "Ja, Sie dürfen mir Angebote per E-Mail senden.");
     const pEn = await publish(ws, "partner_sharing", "en", "p7", "Yes, Partner Ltd may receive my details.");
@@ -140,6 +141,7 @@ describe("sync contract 1.2", () => {
     );
     assert.equal(new Date(r.partner_sharing.given_at).toISOString(), at(5), "the partner tick keeps its own time");
   });
+  // @relation(US-231-AC3, scope=range_end)
 
   test("a spoken answer stores the question read aloud (published or built-in)", async () => {
     const ws = await h.workspace("V12question");
@@ -187,7 +189,8 @@ describe("sync contract 1.2", () => {
     );
   });
 
-  test("US-232/AC1 a spoken No is evidence: refusal with method, version, language, recorder and time; the console reads 'No'", async () => {
+  // @relation(US-232-AC1, scope=range_start)
+  test("a spoken No is evidence: refusal with method, version, language, recorder and time; the console reads 'No'", async () => {
     const ws = await h.workspace("V12refuse");
     const d = new TestDevice(deviceFor(ws.ownerToken));
     const id = await upload(ws, d, {
@@ -231,6 +234,7 @@ describe("sync contract 1.2", () => {
     );
     assert.equal((await history(ws, id)).filter((x) => x.change === "refused").length, 1);
   });
+  // @relation(US-232-AC1, scope=range_end)
 
   test("given: null = shown without an answer (history only, no record, no withdrawal)", async () => {
     const ws = await h.workspace("V12noanswer");
@@ -370,7 +374,8 @@ describe("sync contract 1.2", () => {
     assert.equal(await row(later), "https://v12.example/datenschutz", "a newly published notice gets it at once");
   });
 
-  test("US-116/AC1 the synced event carries the badge-source camera default, kept current", async () => {
+  // @relation(US-116-AC1, scope=range_start)
+  test("the synced event carries the badge-source camera default, kept current", async () => {
     const ws = await h.workspace("V12camera");
     const cam = async () =>
       (
@@ -397,4 +402,5 @@ describe("sync contract 1.2", () => {
     );
     assert.equal(await cam(), "badge");
   });
+  // @relation(US-116-AC1, scope=range_end)
 });

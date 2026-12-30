@@ -1,6 +1,6 @@
+// @relation(REQ-F-003, REQ-F-004, REQ-F-060, REQ-F-061, REQ-F-062, REQ-F-063, TST-004, TST-005, scope=file)
 // Connector framework (SPEC-12): mapping transforms, field policies, dry-run, sync orchestration
 // (journal, review band, decisions, hints), HTTP retry policy and rate limiting.
-// REQ-F-003 REQ-F-004 REQ-F-060 REQ-F-061 REQ-F-062 REQ-F-063; TST-004 TST-005.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MappingDoc } from "@leadfair/domain";
@@ -39,7 +39,8 @@ test("transforms: e164, picklist map, join, bool, date, domain, default, truncat
   assert.equal(applyTransforms("abcdef", [{ op: "truncate", max: 3 }]), "abc");
 });
 
-test("TST-004 REQ-F-003 source types follow the questionnaire question types and transforms", () => {
+// @relation(TST-004, REQ-F-003, scope=range_start)
+test("source types follow the questionnaire question types and transforms", () => {
   const qs = lead(1).questions;
   assert.equal(sourceType({ source: "answers.budget", transforms: [] }, qs), "boolean");
   assert.equal(
@@ -50,8 +51,10 @@ test("TST-004 REQ-F-003 source types follow the questionnaire question types and
   assert.equal(sourceType({ source: "answers.timeline", transforms: [] }, qs), "picklist");
   assert.equal(sourceType({ source: "lead.score", transforms: [] }, qs), "number");
 });
+// @relation(TST-004, REQ-F-003, scope=range_end)
 
-test("REQ-F-063 field policies: fill_empty never overwrites, overwrite does, never is create-only", () => {
+// @relation(REQ-F-063, scope=range_start)
+test("field policies: fill_empty never overwrites, overwrite does, never is create-only", () => {
   const m = {
     fields: { a: "new", b: "new", c: "new", d: "new" },
     policies: { a: "fill_empty", b: "overwrite", c: "never", d: "fill_empty" } as const,
@@ -63,8 +66,10 @@ test("REQ-F-063 field policies: fill_empty never overwrites, overwrite does, nev
     "a human merge decision can force our value",
   );
 });
+// @relation(REQ-F-063, scope=range_end)
 
-test("TST-005 REQ-F-004 dry-run: unknown field, read-only, type mismatch, picklist, required unmapped, length; preview payloads", () => {
+// @relation(TST-005, REQ-F-004, scope=range_start)
+test("dry-run: unknown field, read-only, type mismatch, picklist, required unmapped, length; preview payloads", () => {
   const schema: RemoteSchema = {
     fetchedAt: "",
     objects: [
@@ -169,8 +174,10 @@ test("TST-005 REQ-F-004 dry-run: unknown field, read-only, type mismatch, pickli
   assert.deepEqual(by("length"), ["lastName"], "warning: the sample's last name is longer than the field");
   assert.equal(r.payloads![0]!.fields.email, lead(1).contact.email);
 });
+// @relation(TST-005, REQ-F-004, scope=range_end)
 
-test("REQ-F-060 push writes organization, person (linked) and activity; a re-run is a pure replay", async () => {
+// @relation(REQ-F-060, scope=range_start)
+test("push writes organization, person (linked) and activity; a re-run is a pure replay", async () => {
   const crm = new FakeCrm();
   const journal = new MemoryJournal();
   const l = lead(1);
@@ -186,8 +193,10 @@ test("REQ-F-060 push writes organization, person (linked) and activity; a re-run
   assert.equal(again.status === "synced" && again.replayed, true);
   assert.equal(crm.calls, calls, "a replay makes no CRM call");
 });
+// @relation(REQ-F-060, scope=range_end)
 
-test("REQ-F-062 every crash point between begin and commit is recovered without duplicates", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("every crash point between begin and commit is recovered without duplicates", async () => {
   for (const point of ["create:company", "create:contact", "createActivity:note"]) {
     for (const when of ["before", "after"] as const) {
       const crm = new FakeCrm();
@@ -202,8 +211,10 @@ test("REQ-F-062 every crash point between begin and commit is recovered without 
     }
   }
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-061 review band stops the push before any write; a human decision resumes it", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("review band stops the push before any write; a human decision resumes it", async () => {
   const crm = new FakeCrm();
   const l = lead(3);
   const existing = await crm.create("contact", {
@@ -242,8 +253,10 @@ test("REQ-F-061 review band stops the push before any write; a human decision re
   );
   assert.equal(created.status === "synced" && created.person.action, "created");
 });
+// @relation(REQ-F-061, scope=range_end)
 
-test("REQ-F-061 a known local -> remote link (hint) is used before searching; a deleted record falls back to search", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("a known local -> remote link (hint) is used before searching; a deleted record falls back to search", async () => {
   const crm = new FakeCrm();
   const l = lead(4);
   const known = await crm.create("contact", { lastName: "Whatever", email: "other@x.example" });
@@ -261,6 +274,7 @@ test("REQ-F-061 a known local -> remote link (hint) is used before searching; a 
   );
   assert.equal(r2.status === "synced" && r2.person.action, "created");
 });
+// @relation(REQ-F-061, scope=range_end)
 
 test("required person fields block the push with a mapping error; a missing company only skips the organization", async () => {
   const crm = new FakeCrm();
@@ -325,7 +339,8 @@ const client = (f: (u: string, i?: RequestInit) => Promise<Response>, tokens?: T
       ),
   });
 
-test("REQ-F-062 HTTP: a timed-out POST is never repeated (ambiguous); a timed-out GET is", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("HTTP: a timed-out POST is never repeated (ambiguous); a timed-out GET is", async () => {
   const timeout = Object.assign(new Error("timeout"), { name: "TimeoutError" });
   const post = scripted([timeout, new Response("{}")]);
   await assert.rejects(
@@ -341,8 +356,10 @@ test("REQ-F-062 HTTP: a timed-out POST is never repeated (ambiguous); a timed-ou
     (e: unknown) => e instanceof ConnectorError && e.status === 503,
   );
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-002 HTTP: a 401 refreshes the token once and repeats the call; 429 waits inline when short", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("HTTP: a 401 refreshes the token once and repeats the call; 429 waits inline when short", async () => {
   let token = "old";
   const tokens: TokenProvider = { get: async () => token, refresh: async () => (token = "new") };
   const s = scripted([
@@ -363,6 +380,7 @@ test("REQ-F-002 HTTP: a 401 refreshes the token once and repeats the call; 429 w
     "429 = not processed, so even a POST is repeated",
   );
 });
+// @relation(REQ-F-002, scope=range_end)
 
 test("rate limiter: token bucket reservations, pauses, and a refused long wait", async () => {
   assert.deepEqual(reserve({ tokens: 0, updatedAt: 0, pausedUntil: 0 }, { capacity: 10, refillPerSec: 10 }, 1, 50), {

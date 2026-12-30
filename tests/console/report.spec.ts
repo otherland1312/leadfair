@@ -1,4 +1,5 @@
-// US-352 console: the event manager's management report. The fixture event with the hand calculation
+// @relation(US-352, scope=file)
+// console: the event manager's management report. The fixture event with the hand calculation
 // (tests/reports/fixture.ts) is seeded through the capture API plus SQL; the owner enters the fair cost on the report
 // page (lines -> total = sum), the page shows the figures, and the downloaded PDF (German by default, English on
 // request) shows the same figures, the customer logo and 'via leadfair'. File lives here because the console
@@ -71,7 +72,8 @@ async function download(page: Page, testId: string) {
   return { name: d.suggestedFilename(), buf: readFileSync((await d.path())!) };
 }
 
-test("US-352/AC2 the event manager enters the fair cost on the report page: lines, total = their sum, audited; cost per lead follows", async ({
+// @relation(US-352-AC2, scope=range_start)
+test("the event manager enters the fair cost on the report page: lines, total = their sum, audited; cost per lead follows", async ({
   page,
   request,
 }) => {
@@ -115,8 +117,10 @@ test("US-352/AC2 the event manager enters the fair cost on the report page: line
   await axe(page, "report");
   expect(problems).toEqual([]);
 });
+// @relation(US-352-AC2, scope=range_end)
 
-test("US-352/AC5 US-352/AC1 the page and the PDF show the same hand-calculated figures; German PDF by default, English on request; logo + 'via leadfair'", async ({
+// @relation(US-352-AC5, US-352-AC1, scope=range_start)
+test("the page and the PDF show the same hand-calculated figures; German PDF by default, English on request; logo + 'via leadfair'", async ({
   page,
   request,
 }) => {
@@ -238,9 +242,11 @@ test("US-352/AC5 US-352/AC1 the page and the PDF show the same hand-calculated f
   });
   expect(runs(Buffer.from(await def.body()))).toContain("Messebericht");
 });
+// @relation(US-352-AC5, US-352-AC1, scope=range_end)
 
+// @relation(US-352-AC2, scope=range_start)
 // ---------------- cost form, print, comparison and access ----------------
-test("US-352/AC2 cost form: Cancel discards, a wrong line is marked and the sum says '—', 0 is refused, Remove asks first", async ({
+test("cost form: Cancel discards, a wrong line is marked and the sum says '—', 0 is refused, Remove asks first", async ({
   page,
   request,
 }) => {
@@ -302,8 +308,10 @@ test("US-352/AC2 cost form: Cancel discards, a wrong line is marked and the sum 
   await axe(page, "report-cost-form");
   expect(problems).toEqual([]);
 });
+// @relation(US-352-AC2, scope=range_end)
 
-test("US-352 Print opens the one-page PDF; the previous fair as comparison; readable file name; 390 px rows on one line", async ({
+// @relation(US-352, scope=range_start)
+test("Print opens the one-page PDF; the previous fair as comparison; readable file name; 390 px rows on one line", async ({
   page,
   request,
 }) => {
@@ -403,8 +411,10 @@ test("US-352 Print opens the one-page PDF; the previous fair as comparison; read
   );
   expect(await page.evaluate(() => document.documentElement.scrollWidth), wide.join(" | ")).toBeLessThanOrEqual(390);
 });
+// @relation(US-352, scope=range_end)
 
-test("US-352 the read-only head of sales opens the report from the navigation (team figures, no cost); a role without access gets no dead buttons", async ({
+// @relation(US-352, scope=range_start)
+test("the read-only head of sales opens the report from the navigation (team figures, no cost); a role without access gets no dead buttons", async ({
   page,
   request,
   browser,
@@ -441,3 +451,4 @@ test("US-352 the read-only head of sales opens the report from the navigation (t
   await expect(p2.getByTestId("report-print")).toHaveCount(0);
   await ctx.close();
 });
+// @relation(US-352, scope=range_end)

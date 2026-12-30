@@ -1,4 +1,5 @@
-// Sign-in (US-110, US-412): one field + "Send sign-in link"; "Hosted in the EU (Germany)" before sign-up. The mailed
+// @relation(US-110, US-412, scope=file)
+// Sign-in: one field + "Send sign-in link"; "Hosted in the EU (Germany)" before sign-up. The mailed
 // link opens /console/#signin=<token> (a fragment: never sent to a server or a log); the page strips it at once,
 // redeems it and, for owners / admins without a second factor, holds the session until TOTP is set up or entered
 // (the API refuses admin work without MFA anyway). Company login (OIDC + PKCE, Zitadel) stays; the dev login
@@ -95,7 +96,8 @@ async function withToken<T>(token: string, method: "GET" | "POST", path: string,
   return j as T;
 }
 
-/** US-412: TOTP set-up (first time) or code entry; cannot be skipped: the session is stored only after it. */
+// @relation(US-412, scope=range_start)
+/** TOTP set-up (first time) or code entry; cannot be skipped: the session is stored only after it. */
 export function MfaStep({ token, enrolled, onDone }: { token: string; enrolled: boolean; onDone: () => void }) {
   const { t } = useI18n();
   const [enrol, setEnrol] = useState<{ svg: string; secret: string; recoveryCodes: string[] } | null>(null);
@@ -172,6 +174,7 @@ export function MfaStep({ token, enrolled, onDone }: { token: string; enrolled: 
     </form>
   );
 }
+// @relation(US-412, scope=range_end)
 
 /** the token of a mailed link in the URL fragment, removed from the address bar at once */
 function takeLinkToken(): string | null {
@@ -406,8 +409,10 @@ export function Workspaces() {
     setErr(null);
     try {
       const r = await api<{ tenant: { id: string } }>("POST", "/api/tenants", { name: name.trim() });
-      // US-412: the new owner sets up the second factor before the workspace opens
+      // @relation(US-412, scope=range_start)
+      // The new owner sets up the second factor before the workspace opens
       const s = await api<{ mfa: MfaState }>("GET", "/api/auth/session").catch(() => null);
+      // @relation(US-412, scope=range_end)
       if (s && s.mfa.required && !s.mfa.satisfied && s.mfa.method === "totp")
         setMfaFor({ tenantId: r.tenant.id, enrolled: s.mfa.enrolled });
       else await open(r.tenant.id, true);

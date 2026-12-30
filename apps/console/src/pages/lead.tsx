@@ -1,8 +1,9 @@
-// Lead detail (US-334, US-312, US-405, US-315, US-301/AC2): header with person, company, rating, type and owner;
+// @relation(US-334, US-312, US-405, US-315, US-301-AC2, US-205b, REQ-F-100, REQ-NF-060, REQ-F-050, REQ-F-052, scope=file)
+// Lead detail: header with person, company, rating, type and owner;
 // contact with inline edit (save on blur, "Saved"; PATCH /v1/leads/{id}: field clocks for the phones, the CRM
-// correction follows the US-205b guard), answers, the note log, the card photo, the CRM card (deep link, "in CRM
-// after n s", history in sentences), consent + legal basis (REQ-F-100), AI provenance per value (REQ-NF-060: model,
-// provider, region, prompt version, confidence, until a person confirms it), follow-up (REQ-F-050/052), delete with
+// correction follows the guard), answers, the note log, the card photo, the CRM card (deep link, "in CRM
+// after n s", history in sentences), consent + legal basis, AI provenance per value (model,
+// provider, region, prompt version, confidence, until a person confirms it), follow-up, delete with
 // the case dialog.
 import { useEffect, useRef, useState } from "react";
 import { api, ApiError } from "../api.ts";
@@ -103,6 +104,7 @@ export function LeadDetail({ id }: { id: string }) {
         : t("leads.sharedPhoneNoName")
       : (xo.capturedBy.name ?? t("leads.teamMember"));
   const crmWord = crmName(crm.data?.crm) ?? "CRM";
+  // @relation(US-346, US-341, US-232-AC1, scope=range_start)
   return (
     <>
       {live}
@@ -217,7 +219,7 @@ export function LeadDetail({ id }: { id: string }) {
         </div>
         <div className="stack">
           {/* one follow-up card on top of the right column: one consent line, the personal mail
-              (US-346 AI draft, sent from the owner's own mailbox) and the event's template mail (US-341, sent by leadfair) */}
+              (AI draft, sent from the owner's own mailbox) and the event's template mail (sent by leadfair) */}
           <FollowUpArea
             leadId={id}
             canDraft={can("draft.create", ev)}
@@ -313,7 +315,7 @@ export function LeadDetail({ id }: { id: string }) {
             )}
           </Card>
           <Card title={t("lead.consent")}>
-            {/* US-232/AC1: "asked, refused" reads differently from "not asked" */}
+            {/* "asked, refused" reads differently from "not asked" */}
             {x.emailConsent && <p data-testid="email-consent">{t(`lead.emailConsent.${x.emailConsent}` as Key)}</p>}
             <ul className="plain">
               {x.consents.map((r: any) => (
@@ -389,20 +391,23 @@ export function LeadDetail({ id }: { id: string }) {
       />
     </>
   );
+  // @relation(US-346, US-341, US-232-AC1, scope=range_end)
 }
 
 /** "12 s" / "3 min" */
 const afterText = (ms: number) =>
   ms < 60_000 ? `${Math.max(1, Math.round(ms / 1000))} s` : `${Math.round(ms / 60_000)} min`;
 
+// @relation(US-312, scope=range_start)
 /**
- * US-312: every contact field editable; saved on blur through PATCH /v1/leads/{id} with If-Match:
+ * Every contact field editable; saved on blur through PATCH /v1/leads/{id} with If-Match:
  * saves run one after the other, each with the ETag of the previous answer; on 412 the lead is read again and the
  * field is sent again when nobody else changed THAT field (field-level merge, as on the phones); only a change of the
  * same field is a conflict. The ETag also covers the CRM state, so a background CRM sync can move it again between the
  * re-read and the resend: the merge is tried up to MERGE_TRIES times, each time with a fresh read and the same check. The inputs stay read-only until the first ETag is there (never `If-Match: *`).
  */
 const MERGE_TRIES = 3;
+// @relation(US-312, scope=range_end)
 
 function ContactEdit({
   id,

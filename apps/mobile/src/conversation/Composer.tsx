@@ -1,6 +1,6 @@
+// @relation(US-209-AC1, US-210a-AC1, scope=file)
 // Note composer of the conversation screen: the DS NoteComposer look (note-log.md: multiline field with OS
-// dictation, radius `bubble`, 56 dp round send button, haptic `feedback.note-sent`) plus what US-209/AC1 and
-// US-210a/AC1 need and the DS component does not offer yet: the input focused on
+// dictation, radius `bubble`, 56 dp round send button, haptic `feedback.note-sent`) plus what need and the DS component does not offer yet: the input focused on
 // arrival, and an edit mode for own entries ("Editing your note" + Cancel, the send button saves).
 import { useEffect, useRef, useState } from "react";
 import { Text, TextInput, View, type TextInputInstance } from "react-native";
@@ -23,8 +23,10 @@ export function Composer({
 }: {
   /** resolves true when the write succeeded: only then is the field cleared; with the mentioned ids */
   onSend: (body: string, mentions: string[]) => Promise<boolean>;
-  /** US-246: the event team for "@" (me excluded) */
+  // @relation(US-246, scope=range_start)
+  /** The event team for "@" (me excluded) */
   mentionables?: readonly Mentionable[];
+  // @relation(US-246, scope=range_end)
   autoFocus?: boolean;
   /** an own entry being edited: its text is loaded, send = save */
   editing?: { id: string; body: string } | null;
@@ -76,6 +78,7 @@ export function Composer({
       }
     });
   };
+  // @relation(US-246, scope=range_start)
   return (
     <View
       testID={testID}
@@ -105,7 +108,7 @@ export function Composer({
         </View>
       ) : null}
       {candidates.length ? (
-        // US-246: the event team while typing "@…"; a tap writes "@Name " and remembers the colleague
+        // The event team while typing "@…"; a tap writes "@Name " and remembers the colleague
         <View
           testID={`${testID}-mentions`}
           accessibilityRole="menu"
@@ -198,4 +201,5 @@ export function Composer({
       ) : null}
     </View>
   );
+  // @relation(US-246, scope=range_end)
 }

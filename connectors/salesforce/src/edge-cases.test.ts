@@ -1,4 +1,5 @@
-// Edge cases of the Salesforce connector: REQ-F-062 REQ-F-063 REQ-F-061 REQ-F-002.
+// @relation(REQ-F-062, REQ-F-063, REQ-F-061, REQ-F-002, scope=file)
+// Edge cases of the Salesforce connector:
 // Create never overwrites; duplicate-safe create without an external id;
 // Task marker never truncated; person first; batch duplicates; instance and login hosts.
 import { test } from "node:test";
@@ -32,7 +33,8 @@ function setup(ext: boolean) {
 const noExt = (t: typeof SALESFORCE_LEAD_TEMPLATE) =>
   MappingDoc.parse({ ...t, objects: t.objects.map((o) => ({ ...o, externalIdField: undefined })) });
 
-test("REQ-F-063 a record that already carries our external id is complemented, never overwritten", async () => {
+// @relation(REQ-F-063, scope=range_start)
+test("a record that already carries our external id is complemented, never overwritten", async () => {
   const { sim, connector } = setup(true);
   const l = canonicalLead("aa11bb22", NOW, 1);
   const C = "11111111-1111-4111-8111-111111111111";
@@ -60,8 +62,10 @@ test("REQ-F-063 a record that already carries our external id is complemented, n
     "no upsert-by-external-id",
   );
 });
+// @relation(REQ-F-063, scope=range_end)
 
-test("REQ-F-062 the unique external-id field rejects a second create; the record is linked", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("the unique external-id field rejects a second create; the record is linked", async () => {
   const { sim, connector } = setup(true);
   const first = await connector.create(
     "Lead",
@@ -74,8 +78,10 @@ test("REQ-F-062 the unique external-id field rejects a second create; the record
   );
   assert.equal(sim.list("Lead").length, 1, "external ids are case-insensitive in Salesforce");
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-062 Lead mode without external id: last name + company only, lost create -> no duplicate", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("Lead mode without external id: last name + company only, lost create -> no duplicate", async () => {
   const { sim, connector } = setup(false);
   let lose = true;
   sim.chaos = (op) =>
@@ -93,8 +99,10 @@ test("REQ-F-062 Lead mode without external id: last name + company only, lost cr
   assert.equal(r.status, "synced");
   assert.deepEqual([sim.list("Lead").length, sim.list("Task").length], [1, 1]);
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-062 a long event name never cuts the Task marker off; a lost Task is found again", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("a long event name never cuts the Task marker off; a lost Task is found again", async () => {
   const { sim, connector } = setup(true);
   const l = canonicalLead("ab12cd34", NOW, 4);
   l.event.name = "X".repeat(240);
@@ -117,8 +125,10 @@ test("REQ-F-062 a long event name never cuts the Task marker off; a lost Task is
   assert.match(String(sim.list("Task")[0]!.Subject), /\[lc-[0-9a-f]{12}\]$/);
   assert.ok(String(sim.list("Task")[0]!.Subject).length <= 255);
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-061 a known Contact keeps its Account: no orphan Account is created for a vaguer company name", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("a known Contact keeps its Account: no orphan Account is created for a vaguer company name", async () => {
   const { sim, connector } = setup(true);
   const acc = await connector.create("Account", { Name: "Robert Bosch GmbH" });
   const l = canonicalLead("b0b0b0b0", NOW, 5, { company: "Bosch", website: undefined });
@@ -137,8 +147,10 @@ test("REQ-F-061 a known Contact keeps its Account: no orphan Account is created 
   assert.equal(r.status === "synced" && r.organization?.ref.id, acc.id);
   assert.equal(sim.list("Task")[0]!.WhatId, acc.id);
 });
+// @relation(REQ-F-061, scope=range_end)
 
-test("REQ-F-061 a duplicate rule inside an sObject Collections batch goes the single-record way (review), not the error queue", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("a duplicate rule inside an sObject Collections batch goes the single-record way (review), not the error queue", async () => {
   const { sim, connector } = setup(true);
   sim.duplicateRules.Lead = "block";
   await connector.create("Lead", { LastName: "Other", Company: "Elsewhere", Phone: "+495117777777" });
@@ -152,8 +164,10 @@ test("REQ-F-061 a duplicate rule inside an sObject Collections batch goes the si
   assert.ok("outcome" in byKey[a.id]! && byKey[a.id]!.outcome.status === "review", JSON.stringify(byKey[a.id]));
   assert.ok("outcome" in byKey[b.id]! && byKey[b.id]!.outcome.status === "synced");
 });
+// @relation(REQ-F-061, scope=range_end)
 
-test("REQ-F-061 a duplicate rule on update (complement) leads to review, not a terminal error", async () => {
+// @relation(REQ-F-061, scope=range_start)
+test("a duplicate rule on update (complement) leads to review, not a terminal error", async () => {
   const { sim, connector } = setup(true);
   sim.duplicateRules.Contact = "block";
   const l = canonicalLead("d1d1d1d1", NOW, 8, { phone: "+49 511 5555555" });
@@ -170,8 +184,10 @@ test("REQ-F-061 a duplicate rule on update (complement) leads to review, not a t
   );
   assert.equal(r.status, "review", JSON.stringify(r));
 });
+// @relation(REQ-F-061, scope=range_end)
 
-test("REQ-F-002 only Salesforce login and My Domain hosts over HTTPS are accepted", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("only Salesforce login and My Domain hosts over HTTPS are accepted", async () => {
   for (const ok of [
     "https://login.salesforce.com",
     "https://test.salesforce.com",
@@ -227,6 +243,7 @@ test("REQ-F-002 only Salesforce login and My Domain hosts over HTTPS are accepte
   });
   await assert.rejects(c.get("Lead", "00Q000000000001AAA", ["Id"]), /Salesforce host/);
 });
+// @relation(REQ-F-002, scope=range_end)
 
 test("a blank company or name adds no LIKE condition that matches every record", async () => {
   const sim = new SalesforceSimulator();

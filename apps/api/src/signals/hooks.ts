@@ -1,12 +1,13 @@
+// @relation(US-241-AC4, US-246-AC3, US-247-AC3, US-249-AC5, US-210, scope=file)
 // The emit hook of the sync write path: installed once by sync/apply.ts on the batch's stores,
 // so every signal is written in the transaction (and savepoint) of the mutation that caused it:
-//   hand-over (US-241/AC4)  owner changed to B by someone else -> handover signal to B; source = conversation +
+//   hand-over  owner changed to B by someone else -> handover signal to B; source = conversation +
 //                           hand-over time (`<leadId>.<ms>`), the key the phone's live-sync notification uses too
-//   mention (US-246/AC3)    a note entry newly mentions member M (event team only, _lc_team_mentions) -> one mention
+//   mention    a note entry newly mentions member M (event team only, _lc_team_mentions) -> one mention
 //                           signal per (entry, M); an edit never notifies a mention twice (dedupe key)
-//   help (US-247/AC3)       a new help request -> help signal to the chosen colleagues or everyone on duty, expiring
-//                           with the request (15 min); the push channel checks "answered" before sending (US-249/AC5)
-//   account (US-210, 229)   a conversation captured or with a changed company / e-mail / website -> account.match job
+//   help       a new help request -> help signal to the chosen colleagues or everyone on duty, expiring
+//                           with the request (15 min); the push channel checks "answered" before sending
+//   account (229)   a conversation captured or with a changed company / e-mail / website -> account.match job
 // Flood guard: one open help request per requester and event is signalled (a second one while the first is
 // open is stored but not signalled); per sync batch at most BATCH_SIGNAL_CAP signals; per person and kind at most
 // ACTOR_SIGNAL_CAP signals a minute (hand-over ping-pong, mention storms). The push channel caps per recipient too.

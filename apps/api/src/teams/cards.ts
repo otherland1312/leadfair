@@ -1,4 +1,5 @@
-// Teams Adaptive Cards for a Workflows flow (US-261). Pure: the delivery resolves the values from live rows
+// @relation(US-261, scope=file)
+// Teams Adaptive Cards for a Workflows flow. Pure: the delivery resolves the values from live rows
 // (pointer only) and this module turns them into the request body the flow trigger "When a Teams webhook request is
 // received" expects: {type: "message", attachments: [{contentType: "application/vnd.microsoft.card.adaptive",
 // content: <AdaptiveCard 1.4>}]}.
@@ -72,8 +73,10 @@ export interface DigestCard {
   help: number;
   handovers: number;
   keyAccounts: number;
-  /** only when the workspace enabled per-person counts (US-356); first names */
+  // @relation(US-356, scope=range_start)
+  /** only when the workspace enabled per-person counts; first names */
   perPerson: { name: string; n: number }[] | null;
+  // @relation(US-356, scope=range_end)
   url: string | null;
 }
 export interface TestCard {
@@ -217,9 +220,11 @@ export function noLink(s: string): string {
   return s.replace(/:\/\//g, ":⁄⁄").replace(/\b(?:[\p{L}\p{N}-]+\.)+[\p{L}]{2,}\b/gu, (h) => h.replace(/\./g, "․"));
 }
 
-/** A Teams chat deep link to a colleague (US-248 AC6 format); only from a validated Teams address. */
+// @relation(US-248-AC6, scope=range_start)
+/** A Teams chat deep link to a colleague (format); only from a validated Teams address. */
 export const teamsChatLink = (address: string) =>
   `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(address)}`;
+// @relation(US-248-AC6, scope=range_end)
 
 /** "2026-12-01" -> "Tue 1 Dec" / "Di., 1. Dez." */
 export function dayLabel(day: string, lang: CardLang): string {

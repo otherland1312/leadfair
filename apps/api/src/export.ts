@@ -1,4 +1,5 @@
-// REQ-F-066 export on all plans: CSV, Excel (XLSX) and vCard, from one row model. Every report of
+// @relation(REQ-F-066, scope=file)
+// Export on all plans: CSV, Excel (XLSX) and vCard, from one row model. Every report of
 // the selection with all contact fields, score, consent, notes, every questionnaire answer and the
 // CRM sync state. No dependency: the XLSX writer is a minimal SpreadsheetML package (zip below).
 import { crc32, deflateRawSync } from "node:zlib";
@@ -11,20 +12,22 @@ export interface ExportLead {
   lead: Lead;
   eventId: string;
   sync: SyncState;
-  /** the derived marketing permission (lead_marketing_permission); absent = no permission */
+  /** The derived marketing permission (lead_marketing_permission); absent = no permission */
   marketingPermission?: boolean;
-  /** the capturer as shown, null while per-person statistics are off */
+  /** The capturer as shown, null while per-person statistics are off */
   capturedByShown?: string | null;
-  /** US-335, US-218/AC3: the conversation columns and the shared note log */
+  // @relation(US-335, US-218-AC3, scope=range_start)
+  /** The conversation columns and the shared note log */
   conversation?: ExportConversation;
+  // @relation(US-335, US-218-AC3, scope=range_end)
 }
 export interface ExportConversation {
-  /** the level's CRM value on the event's scale (null: unrated, switched off, unknown key) */
+  /** The level's CRM value on the event's scale (null: unrated, switched off, unknown key) */
   rating: string | null;
   /** unset = prospect */
   contactType: string;
   intention: string | null;
-  /** the owner's display name, never an id */
+  /** The owner's display name, never an id */
   owner: string | null;
   /** note entries, oldest first: "author · time: text" */
   notes: string[];
@@ -146,8 +149,10 @@ export function exportTable(leads: readonly ExportLead[], events: ReadonlyMap<st
       ...questions.map((q) => answerText((ev ? effectiveAnswers(ev.questionnaire, l.lead.answers) : {})[q.id])),
       l.sync.status,
       l.sync.status === "synced" ? l.sync.crmId : null,
-      // US-335: appended, so existing column positions stay
+      // @relation(US-335, scope=range_start)
+      // appended, so existing column positions stay
       l.conversation?.rating ?? null,
+      // @relation(US-335, scope=range_end)
       l.conversation?.contactType ?? null,
       l.conversation?.intention ?? null,
       l.conversation?.owner ?? null,

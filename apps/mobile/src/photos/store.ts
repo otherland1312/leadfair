@@ -1,4 +1,5 @@
-// The phone's member photo directory (US-125): which photo each colleague has (from the cached team-members
+// @relation(US-125, scope=file)
+// The phone's member photo directory: which photo each colleague has (from the cached team-members
 // answer and the own profile), the downloaded files per sha (offline cache in the app's storage), and a hook for
 // <MemberAvatar>. Module-level so every avatar on every screen (team strip, pickers, conversation headers, the
 // hand-over and mention entries of build/handover) resolves the same photo without threading props.

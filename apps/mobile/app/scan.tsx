@@ -1,5 +1,6 @@
-// Capture camera (flow a; US-201, US-202, US-203, US-203b, US-204, US-212 desk
-// mode, US-214, US-133). The native view (modules/card-capture) finds the card's edges, checks that the
+// @relation(US-201, US-202, US-203, US-203b, US-204, US-212, US-214, US-133, scope=file)
+// Capture camera (flow a; desk
+// mode). The native view (modules/card-capture) finds the card's edges, checks that the
 // quad carries printed text, captures by itself when the card holds still and sharp, straightens it,
 // stores it encrypted and reads its text on the phone; codes are read in Code mode, and in Card mode a
 // badge's code wins over the card path. Every capture is a stored lead at once (offline); the toast
@@ -52,14 +53,16 @@ import { takeImportedCount } from "../modules/capture-ui/pending";
 
 const LOW_STORAGE_BYTES = 50 * 1024 * 1024;
 
+// @relation(US-219-AC3, US-218-AC1, scope=range_start)
 /**
  * The capture toast (src/components/Toast.tsx) is laid over the camera by ToastHost on reserved space above the
  * dock. `id` = the lead id for a capture, so the confirmed name updates the toast in place and keeps its deadline;
  * `lead` binds the hint slot to that lead (a held toast keeps its own lead's slots). No rating and no contact type
- * on the toast (US-219/AC3, US-218/AC1): name, Undo and the colleague label only; both are set at the end of the
+ * on the toast: name, Undo and the colleague label only; both are set at the end of the
  * conversation (the type also from the lead), the rating also in the list.
  */
 type ScanToast = ToastModel & { id: string; lead?: string };
+// @relation(US-219-AC3, US-218-AC1, scope=range_end)
 
 export default function Scan() {
   const { repo, eventId, label, device } = useCore();
@@ -122,12 +125,14 @@ export default function Scan() {
     }, [tr]),
   );
 
-  // last used mode for this event (US-201: the camera reopens in it), else the event's camera default (US-116);
+  // @relation(US-201, US-116, scope=range_start)
+  // last used mode for this event (the camera reopens in it), else the event's camera default;
   // a fixture run may force one
   useEffect(() => {
     if (fixture.forcedMode) return setModeState(fixture.forcedMode);
     void startMode(device.db, eventId).then((m) => setModeState((cur) => cur ?? m));
   }, [device.db, fixture.forcedMode, eventId]);
+  // @relation(US-201, US-116, scope=range_end)
   const resume = useCallback(() => {
     setIdle(false);
     setActive(true);
@@ -182,7 +187,8 @@ export default function Scan() {
     [doUndo, tr],
   );
 
-  // US-208, US-209: colleague hint in the toast's hint slot, return-visit picker, never blocking
+  // @relation(US-208, US-209, scope=range_start)
+  // Colleague hint in the toast's hint slot, return-visit picker, never blocking
   const conv = useScanConversations({
     repo,
     eventId,
@@ -205,6 +211,7 @@ export default function Scan() {
     provisionalEmail: async (leadId) => (flow ? ((await flow.provisionalFields(leadId)).email ?? null) : null),
     desk: (leadId) => deskIds.current.has(leadId),
   });
+  // @relation(US-208, US-209, scope=range_end)
   const convRef = useRef(conv);
   convRef.current = conv;
   knownRef.current = conv.known;
@@ -314,7 +321,8 @@ export default function Scan() {
       ins("capture.shutter", { key, path: "code" }, e.nativeEvent.t);
       // the person lookup starts now, before the lead is stored (the label shows within 1.5 s)
       convRef.current.prefetch(e.nativeEvent.payload, "badge");
-      // every code is handled (no busy gate), so a queue of badges at 3/s loses none (US-201 AC5)
+      // @relation(US-201-AC5, scope=range_start)
+      // every code is handled (no busy gate), so a queue of badges at 3/s loses none
       void qs
         .code(e.nativeEvent.payload, "badge")
         .then((o) => o && onOutcome(o, key, fromCard, e.nativeEvent.payload))
@@ -322,6 +330,7 @@ export default function Scan() {
           haptic("error");
           setToast({ kind: "error", id: key, title: tr("lead.savefailed", { reason: err.message }) });
         });
+      // @relation(US-201-AC5, scope=range_end)
     },
     [mode, qs, onOutcome, tr],
   );
@@ -372,7 +381,9 @@ export default function Scan() {
         return;
       }
       if (r.name) undo.relabel(leadId, r.name, r.company ?? "");
-      convRef.current.captured(leadId); // the on-device e-mail may name a known person (US-209/AC2)
+      // @relation(US-209-AC2, scope=range_start)
+      convRef.current.captured(leadId); // the on-device e-mail may name a known person
+      // @relation(US-209-AC2, scope=range_end)
       setToast((cur) => {
         if (!cur || cur.id !== leadId) return cur;
         if (!r.name) return cur;
@@ -523,8 +534,10 @@ export default function Scan() {
     if (!allowed) return void requestPerm();
     resume();
     if (mode === "code") {
-      // never a success style for the code shutter (US-201 AC6)
+      // @relation(US-201-AC6, scope=range_start)
+      // never a success style for the code shutter
       setToast({ kind: "info", id: `bs-${Date.now()}`, title: tr("scan.cap.hint.code") });
+      // @relation(US-201-AC6, scope=range_end)
       return;
     }
     void camera.current?.shutter();
@@ -547,12 +560,14 @@ export default function Scan() {
       return () => sub.remove();
     }, [close]),
   );
-  // US-211/AC1: "Done" opens the list with today's unfinished conversations docked above
+  // @relation(US-211-AC1, scope=range_start)
+  // "Done" opens the list with today's unfinished conversations docked above
   // the tab bar (the list ignores it when nothing is unfinished)
   const done = () => {
     requestUnfinished("docked");
     router.navigate("/(tabs)");
   };
+  // @relation(US-211-AC1, scope=range_end)
   const openStack = () => {
     resume();
     refreshStack();

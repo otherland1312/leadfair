@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Conversation device tests (US-208, US-209, US-210a, US-216): colleague hints, return visits, the team view, on an
+# @relation(US-208, US-209, US-210a, US-216, US-209-AC2, scope=file)
+# Conversation device tests: colleague hints, return visits, the team view, on an
 # emulator with the fixture build. Every flow starts from a fresh event with a colleague's conversations (made through
 # the API, as a second phone would) and a cleared app, so flows never see each other's captures.
 #   run.sh [flow ...]     default: the flows below in order; JUnit -> results/
@@ -14,7 +15,7 @@ flows=("$@")
 status=0
 for f in "${flows[@]}"; do
   name=$(basename "$f" .yaml)
-  SAMEP=0; [ "$name" = us209-samep ] && SAMEP=1   # US-209/AC2: the linked card scan only for its own flow
+  SAMEP=0; [ "$name" = us209-samep ] && SAMEP=1   # the linked card scan only for its own flow
   SEED=$(cd "$ROOT" && SAMEP=$SAMEP API=$API node --env-file-if-exists=.env "$HERE/seed.mjs")
   EVENT=$(echo "$SEED" | sed -n 's/^EVENT=//p')
   echo "$name: $EVENT"

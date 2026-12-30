@@ -1,4 +1,5 @@
-// Conversation model on the phone (D20/D21/D22; US-208, US-209, US-210a, US-216). Pure, node-tested
+// @relation(US-208, US-209, US-210a, US-216, scope=file)
+// Conversation model on the phone (D20/D21/D22). Pure, node-tested
 // (model.test.ts): person keys of a capture, the colleague hint, the return-visit picker, the team view
 // list and the note log rows. Screens and hooks in this folder only render what these functions decide.
 import { readPhoto, type AvatarPhoto } from "@leadfair/design-tokens/avatar";
@@ -44,7 +45,7 @@ export interface ConversationRef {
   /** null = "no topic yet" */
   intention: string | null;
   mine: boolean;
-  /** the earlier conversation's visitor name, so a row can be checked against the person in front of me */
+  /** The earlier conversation's visitor name, so a row can be checked against the person in front of me */
   personName?: string | null;
   /** a row of this phone's own `leads` (only those can be the same capture) */
   onPhone?: boolean;
@@ -203,7 +204,7 @@ const CAMEL: Record<ContactCol, string> = {
 export type KeepReason = "card" | "consent" | "notes" | "answers" | "rating" | "type" | "fields";
 
 export type MovePlan =
-  /** the fresh capture adds nothing the target lacks (or only empty fields of MY target): fill them, then discard it */
+  /** The fresh capture adds nothing the target lacks (or only empty fields of MY target): fill them, then discard it */
   | { kind: "move"; contact: Record<string, string>; rating: string | null; contactType: string | null }
   /** something on it would be lost: it stays its own conversation (the server links it to the same person) */
   | { kind: "keep"; reasons: KeepReason[] };
@@ -307,11 +308,12 @@ export function isToday(iso: string | null | undefined, now = new Date()): boole
   return !Number.isNaN(d.getTime()) && sameDay(d, now);
 }
 
-// ---------------------------------------------------------------- US-208 hint
+// ---------------------------------------------------------------- hint
 
+// @relation(US-208, scope=range_start)
 export interface Hint {
   conversationId: string;
-  /** the colleague's short name for the label and the action */
+  /** The colleague's short name for the label and the action */
   name: string;
   time: string;
   /** null = "no topic yet" (the caller words it) */
@@ -320,6 +322,7 @@ export interface Hint {
   capturedAt?: string;
   personName?: string | null;
 }
+// @relation(US-208, scope=range_end)
 
 /**
  * The colleague hint for a fresh capture: the latest live conversation of this person at this event that
@@ -382,16 +385,18 @@ export function verifiedRefs(
   });
 }
 
-// ---------------------------------------------------------------- US-209 picker
+// ---------------------------------------------------------------- picker
 
+// @relation(US-209, US-208-AC7, scope=range_start)
 export type ReturnDecision =
-  /** the same visitor again within the same-capture window: no question (an accidental rescan, or US-208/AC7) */
+  /** The same visitor again within the same-capture window: no question (an accidental rescan) */
   | { kind: "same_capture"; leadId: string }
   /** an own earlier conversation: the picker opens ("Continue" / "New conversation") */
   | { kind: "picker"; latestMine: ConversationRef; rows: ConversationRef[] }
   /** desk mode: no picker; the capture is marked "known" and the list offers the match */
   | { kind: "known"; latestMine: ConversationRef }
   | { kind: "none" };
+// @relation(US-209, US-208-AC7, scope=range_end)
 
 /**
  * What a scan of a known person does (D20): never a merge. Own earlier conversation within
@@ -440,8 +445,9 @@ export function dedupe(convs: readonly ConversationRef[]): ConversationRef[] {
 const newestFirst = (a: ConversationRef, b: ConversationRef) =>
   a.capturedAt < b.capturedAt ? 1 : a.capturedAt > b.capturedAt ? -1 : a.id < b.id ? 1 : -1;
 
-// ---------------------------------------------------------------- US-209/AC2 list suggestion
+// ---------------------------------------------------------------- list suggestion
 
+// @relation(US-209-AC2, scope=range_start)
 export interface SamePersonRow {
   id: string;
   event_id: string;
@@ -453,9 +459,10 @@ export interface SamePersonRow {
   first_name: string | null;
   last_name: string | null;
 }
+// @relation(US-209-AC2, scope=range_end)
 
 export interface SamePersonSuggestion {
-  /** the card capture whose fields arrived after the scan */
+  /** The card capture whose fields arrived after the scan */
   leadId: string;
   /** my latest earlier conversation with the same person at this event */
   otherId: string;
@@ -472,11 +479,12 @@ export const samePersonKey = (leadId: string) => `samep:${leadId}`;
  */
 export const knownKey = (leadId: string) => `known:${leadId}`;
 
+// @relation(US-209-AC2, US-208-AC7, scope=range_start)
 /**
- * US-209/AC2: a card scan has no fields before the AI reads it, so no picker could open at the booth.
+ * A card scan has no fields before the AI reads it, so no picker could open at the booth.
  * The server links it on sync (person link: same non-role e-mail + compatible names, `person_id`); the list then
  * suggests "Same person as Anna Becker? Link". Only my own conversations at this event, only an earlier one
- * outside the same-capture window (within it the server attaches the card itself, US-208/AC7), one suggestion
+ * outside the same-capture window (within it the server attaches the card itself), one suggestion
  * per card, never one already decided. Pure: rows are the phone's `leads`.
  */
 export function samePersonSuggestions(
@@ -521,9 +529,11 @@ export function samePersonSuggestions(
     return ta < tb ? 1 : -1;
   });
 }
+// @relation(US-209-AC2, US-208-AC7, scope=range_end)
 
-// ---------------------------------------------------------------- US-216 team view
+// ---------------------------------------------------------------- team view
 
+// @relation(US-216, scope=range_start)
 export interface TeamRowData {
   id: string;
   person_name: string | null;
@@ -533,14 +543,17 @@ export interface TeamRowData {
   intention: string | null;
   captured_at: string;
 }
+// @relation(US-216, scope=range_end)
 
 export interface TeamSection {
   key: string;
   ownerLabel: string;
   mine: boolean;
   rows: (TeamRowData & { notes: number })[];
-  /** "n conversations" in the group header: a per-person number, so null unless the workspace's US-356 switch is on (D28) */
+  // @relation(US-356, scope=range_start)
+  /** "n conversations" in the group header: a per-person number, so null unless the workspace's switch is on (D28) */
   count: number | null;
+  // @relation(US-356, scope=range_end)
 }
 
 export interface Me {
@@ -572,10 +585,11 @@ export function matchesSearch(r: Pick<TeamRowData, "person_name" | "company">, q
   return words.every((w) => hay.includes(w));
 }
 
+// @relation(US-216-AC3, US-356, scope=range_start)
 /**
- * The Team tab (US-216/AC3): today's conversations of the event team grouped by colleague (newest first in
+ * The Team tab: today's conversations of the event team grouped by colleague (newest first in
  * each group; colleagues by name, my own group last). A search covers every day of the event.
- * `perPerson` (US-356 works-council switch, default off): only then a group carries its count, like the member strip (D28).
+ * `perPerson` (works-council switch, default off): only then a group carries its count, like the member strip (D28).
  */
 export function teamSections(
   rows: readonly TeamRowData[],
@@ -606,38 +620,46 @@ export function teamSections(
   }
   return out.sort((a, b) => (a.mine !== b.mine ? (a.mine ? 1 : -1) : cmp(a.ownerLabel, b.ownerLabel)));
 }
+// @relation(US-216-AC3, US-356, scope=range_end)
 
-// ---------------------------------------------------------------- D28 / US-216/AC5 member strip
+// ---------------------------------------------------------------- D28 / member strip
 
+// @relation(US-216-AC5, scope=range_start)
 export interface TeamMember {
   userId: string;
   displayName: string | null;
-  /** the login label (e-mail) the team view carries as owner_label */
+  /** The login label (e-mail) the team view carries as owner_label */
   label: string;
   role: string;
-  /** US-248: the member's own phone number (E.164), only when they set it */
+  // @relation(US-248, scope=range_start)
+  /** The member's own phone number (E.164), only when they set it */
   phone?: string | null;
+  // @relation(US-248, scope=range_end)
   /** signed photo URL + sha (null/absent: initials) */
   photo?: AvatarPhoto | null;
 }
+// @relation(US-216-AC5, scope=range_end)
 
 export interface StripEntry {
-  /** the Team list's group key it filters to (teamSections: "me", the owner's user id, or "label:<owner_label>") */
+  /** The Team list's group key it filters to (teamSections: "me", the owner's user id, or "label:<owner_label>") */
   key: string;
   name: string;
   role: string | null;
   me: boolean;
-  /** today's conversations; only when the workspace switched per-person numbers on (US-356), else null */
+  // @relation(US-356, scope=range_start)
+  /** today's conversations; only when the workspace switched per-person numbers on, else null */
   count: number | null;
-  /** the member's user id (null for an owner known only by label) and photo (null: initials) */
+  // @relation(US-356, scope=range_end)
+  /** The member's user id (null for an owner known only by label) and photo (null: initials) */
   userId?: string | null;
   photo?: AvatarPhoto | null;
 }
 
+// @relation(US-216-AC5, US-356, scope=range_start)
 /**
- * The Team tab's member strip (D28, US-216/AC5): the event team's members (API, cached) plus anyone who owns one of
+ * The Team tab's member strip (D28): the event team's members (API, cached) plus anyone who owns one of
  * today's conversations without being in that list (e.g. a manager or a removed member), me first, then by name.
- * Per-person counts only with the works-council switch (US-356); otherwise none at all.
+ * Per-person counts only with the works-council switch; otherwise none at all.
  */
 export function teamStrip(
   members: readonly TeamMember[],
@@ -682,9 +704,11 @@ export function teamStrip(
     .map((e) => ({ ...e, count: o.perPerson ? (counts.get(e.key) ?? 0) : null }))
     .sort((a, b) => (a.me !== b.me ? (a.me ? -1 : 1) : cmp(a.name, b.name)));
 }
+// @relation(US-216-AC5, US-356, scope=range_end)
 
-// ---------------------------------------------------------------- US-210a note log
+// ---------------------------------------------------------------- note log
 
+// @relation(US-210a, scope=range_start)
 export interface NoteRowLike {
   id: string;
   tenant_id: string | null;
@@ -697,10 +721,11 @@ export interface NoteRowLike {
   edited_at: string | null;
   edit_meta: string | null;
 }
+// @relation(US-210a, scope=range_end)
 
 export interface LogEntry extends NoteEntry {
   own: boolean;
-  /** the mirrored `lead.notes` of an older app version: private to the owner until shared */
+  /** The mirrored `lead.notes` of an older app version: private to the owner until shared */
   legacy: boolean;
 }
 

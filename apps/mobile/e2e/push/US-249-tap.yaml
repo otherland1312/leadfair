@@ -1,12 +1,12 @@
-# US-249/AC6 (D36): a push tapped in the notification shade opens the conversation at the right place: the hand-over
+# @relation(US-249-AC6, scope=file)
+# D36: a push tapped in the notification shade opens the conversation at the right place: the hand-over
 # entry, the mentioned note, the help request with "On my way". The pushes are injected through the test harness
 # (a dev-build link that shows a local notification carrying a remote push's data, after the app went to the
 # background). With the app running a push is suppressed and the live-sync notification / in-app entry shows: the
 # runner checks after the flow that the foreground-injected push is not in the shade.
 appId: app.leadfair.capture
-name: "US-249/AC6 tapping a push opens the conversation at the hand-over, the mentioned note or the help request; with the app running the push is suppressed"
+name: "tapping a push opens the conversation at the hand-over, the mentioned note or the help request; with the app running the push is suppressed"
 tags:
-  - US-249/AC6
   - e2e-device
 ---
 - runFlow: _dev.yaml

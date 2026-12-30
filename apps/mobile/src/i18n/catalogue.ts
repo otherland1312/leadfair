@@ -1,4 +1,5 @@
-// Mobile UI catalogue (REQ-NF-023), split into one namespace file per area.
+// @relation(REQ-NF-023, scope=file)
+// Mobile UI catalogue, split into one namespace file per area.
 // Each area adds keys only in its own namespace (`<area>.en.ts` + `<area>.de.ts`); this file
 // only merges them. Messages use `{name}` placeholders and ICU plurals (`{n, plural, one {…} other {…}}`).
 import { format, type Params } from "@leadfair/design-tokens/format";

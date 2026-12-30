@@ -1,10 +1,9 @@
-# US-204 undo: from the toast within 5 s (lead gone, stack count drops), and from the stack within 60 s
+# @relation(US-204, US-204-AC1, US-204-AC2, scope=file)
+# undo: from the toast within 5 s (lead gone, stack count drops), and from the stack within 60 s
 # after a newer capture replaced the toast.
 appId: app.leadfair.capture
-name: "US-204/AC1 US-204/AC2 undo from the toast and from the stack, the undone row stays in place"
+name: "undo from the toast and from the stack, the undone row stays in place"
 tags:
-  - US-204/AC1
-  - US-204/AC2
   - e2e-device
 ---
 - runFlow: _camera.yaml

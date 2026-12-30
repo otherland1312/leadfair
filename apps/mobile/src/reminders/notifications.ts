@@ -1,4 +1,5 @@
-// US-303 AC2 OS notification: one local notification for today's
+// @relation(US-303-AC2, scope=file)
+// OS notification: one local notification for today's
 // reminder time while conversations still miss answers; replaced when the time or the open work changes,
 // cancelled when nothing is open or the reminder is off. The in-app toast (ReminderHost) stays the reminder
 // while the app is open. expo-notifications is loaded lazily: an installed build without the native module

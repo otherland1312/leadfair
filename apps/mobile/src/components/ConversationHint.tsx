@@ -1,4 +1,5 @@
-// Conversation hint (conversation-hint.md, US-208): "Also met Jonas · 10:14 · Drives" with a text action
+// @relation(US-208, scope=file)
+// Conversation hint (conversation-hint.md): "Also met Jonas · 10:14 · Drives" with a text action
 // "Add to Jonas's conversation". A label, not a decision (B2): never a dialog, never a default.
 // Fits the toast's fixed hint row: text up to two lines on the left, the 56 dp action on the same line on the
 // right (never wraps under it, so the row never grows). Slides in with motion.duration.base /

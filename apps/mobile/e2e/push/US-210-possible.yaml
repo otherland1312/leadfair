@@ -1,9 +1,9 @@
-# US-210/AC4 (D36): a company name alone is no anchor: the conversation asks "Possible customer: Weber
+# @relation(US-210-AC4, scope=file)
+# D36: a company name alone is no anchor: the conversation asks "Possible customer: Weber
 # Pumpen AG?" (no owner, nobody alerted); one tap "Yes, customer" makes it a customer conversation.
 appId: app.leadfair.capture
-name: "US-210/AC4 a name-only match is a question with one tap to confirm"
+name: "a name-only match is a question with one tap to confirm"
 tags:
-  - US-210/AC4
   - e2e-device
 ---
 - runFlow: _dev.yaml

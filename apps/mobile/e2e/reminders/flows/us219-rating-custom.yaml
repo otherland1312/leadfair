@@ -1,11 +1,10 @@
+# @relation(US-219-AC8, US-219-AC7, scope=file)
 # D29: the event uses a custom scale (three levels, best first). The conversation step shows its labels (no A / B / C
 # captions), the list badge shows the level's short label (the initial of a long label), the picker offers the same
 # levels; switching the rating off afterwards removes the badge from the list while the app is open.
 appId: app.leadfair.capture
-name: "US-219/AC8 US-219/AC7 a custom scale: its labels in the conversation step, the list badge and the picker; switched off, the badge goes"
+name: "a custom scale: its labels in the conversation step, the list badge and the picker; switched off, the badge goes"
 tags:
-  - US-219/AC8
-  - US-219/AC7
   - e2e-device
 ---
 - runScript:

@@ -1,4 +1,5 @@
-// TST-070 part for setup and import: fixture rows in the 0770/0771 tables for both tenants (badge_source,
+// @relation(TST-070, scope=file)
+// Part for setup and import: fixture rows in the 0770/0771 tables for both tenants (badge_source,
 // setup_notice, import_job, import_part, import_row, import_mapping) and a cross-tenant probe per new route.
 import assert from "node:assert/strict";
 import type { Harness } from "../helpers/harness.ts";

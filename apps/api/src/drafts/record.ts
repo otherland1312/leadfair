@@ -1,5 +1,6 @@
-// US-346/AC1: the record a draft is written from: note log, answers, intention, promises (confirmed tasks,
-// US-227), booth staff names, visitor language, marketing permission (UWG). Read in the caller's tenant context.
+// @relation(US-346-AC1, US-227, scope=file)
+// The record a draft is written from: note log, answers, intention, promises (confirmed tasks,
+// ), booth staff names, visitor language, marketing permission (UWG). Read in the caller's tenant context.
 import type { Queryable } from "@leadfair/db";
 import { visibleQuestions } from "@leadfair/questionnaire-engine";
 import * as repo from "../repo.ts";

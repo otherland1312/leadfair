@@ -1,4 +1,5 @@
-// DNS lookups for sending-domain verification (US-119). System resolver in production; a stub in
+// @relation(US-119, scope=file)
+// DNS lookups for sending-domain verification. System resolver in production; a stub in
 // tests and the console E2E (DNS_MODE=stub, records from DNS_STUB_FILE, a JSON map
 // {"txt": {"name": ["value"]}, "mx": {"name": ["host"]}} re-read on every lookup).
 import { resolveMx, resolveTxt } from "node:dns/promises";

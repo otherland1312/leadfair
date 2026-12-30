@@ -1,4 +1,5 @@
-// Opaque bearer tokens (US-110, US-121, US-122): `<prefix>_<id, 32 hex>_<secret, 43 base64url>`, like the
+// @relation(US-110, US-121, US-122, scope=file)
+// Opaque bearer tokens: `<prefix>_<id, 32 hex>_<secret, 43 base64url>`, like the
 // API keys of SPEC-20. Only sha256(secret) is stored; the id finds the row, the hash proves possession.
 //   lfs_  sign-in session (phone or console)
 //   lfi_  personal invite link of a member (multi-use by that person until it expires)

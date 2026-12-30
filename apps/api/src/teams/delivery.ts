@@ -1,4 +1,5 @@
-// Teams channel delivery (US-261). Cards go to the customer's Teams Workflows flow over its webhook URL.
+// @relation(US-261, US-421, scope=file)
+// Teams channel delivery. Cards go to the customer's Teams Workflows flow over its webhook URL.
 //
 //   booth_signal --(booth-signal dispatcher, channel "teams")--> TeamsSignalChannel.deliver()
 //        one teams_post per matching channel (scope workspace or the signal's event, card type switched on),
@@ -20,7 +21,7 @@
 //          other / network  retry with backoff (2 s × 3^n, cap 5 min, 8 attempts, then dead); 5 failures in a row
 //                           set the channel "broken"
 //        A successful test card (console) sets a broken channel back to "working" and resumes the queue.
-// The state machine is the webhook one (US-421: ids-only jobs, lease with fencing, backoff with jitter, dead letter;
+// The state machine is the webhook one (ids-only jobs, lease with fencing, backoff with jitter, dead letter;
 // nextDelayMs / classifyError of webhooks/deliver.ts), per channel instead of per subscription.
 import type { Db, Tx } from "@leadfair/db";
 import type { JobRunner } from "@leadfair/jobs";
@@ -104,8 +105,9 @@ export const DEFAULT_TEAMS_POLICY: TeamsPolicy = {
   retentionDays: Number(process.env.WEBHOOK_RETENTION_DAYS ?? 30) || 30,
 };
 
+// @relation(US-229, scope=range_start)
 /**
- * Key-account owner who is not a leadfair member (US-229: the CRM owner). The booth signals take it
+ * Key-account owner who is not a leadfair member (the CRM owner). The booth signals take it
  * from their 24 h owner cache;
  * until then a key-account card names the owner only when the signal's recipient is a member.
  */
@@ -113,6 +115,7 @@ export type KeyAccountOwnerResolver = (
   tenantId: string,
   signal: Pick<Signal, "id" | "sourceId" | "eventId" | "leadId">,
 ) => Promise<{ name: string; teamsAddress: string | null } | null>;
+// @relation(US-229, scope=range_end)
 
 export interface TeamsDeps {
   db: Db;
@@ -159,7 +162,8 @@ export type SendOutcome =
   | { kind: "refused"; status: number; error: string }
   | { kind: "failed"; status: number | null; error: string };
 
-/** HTTP answer of the flow -> what happens next (US-261/AC8). */
+// @relation(US-261-AC8, scope=range_start)
+/** HTTP answer of the flow -> what happens next. */
 export function classifyStatus(
   status: number,
   retryAfter: string | null,
@@ -182,6 +186,7 @@ export function classifyStatus(
   if (status >= 300 && status < 400) return { kind: "failed", status, error: "redirect_not_followed" };
   return { kind: "failed", status, error: `http_${status}` };
 }
+// @relation(US-261-AC8, scope=range_end)
 
 interface PostRow {
   id: string;
@@ -757,7 +762,8 @@ export class TeamsService {
     }
   }
 
-  /** A member's name and effective Teams address (US-248 AC4), or null when not a member of this workspace. */
+  // @relation(US-248-AC4, scope=range_start)
+  /** A member's name and effective Teams address, or null when not a member of this workspace. */
   async memberName(tenantId: string, userId: string): Promise<{ name: string; teamsAddress: string | null } | null> {
     const r = (
       await this.d.db.read(tenantId, (q) =>
@@ -772,8 +778,10 @@ export class TeamsService {
     const name = nameOf(r.display_name, r.email);
     return name ? { name, teamsAddress: r.teams ?? null } : null;
   }
+  // @relation(US-248-AC4, scope=range_end)
 
-  /** Evening summary (US-261/AC6): team totals of one event day (event time zone); per person only with US-356 on. */
+  // @relation(US-261-AC6, US-356, scope=range_start)
+  /** Evening summary: team totals of one event day (event time zone); per person only with on. */
   async digestCard(tenantId: string, eventId: string, day: string, lang: CardLang): Promise<CardInput | null> {
     return this.d.db.read(tenantId, async (q) => {
       const ev = (
@@ -844,6 +852,7 @@ export class TeamsService {
       } satisfies CardInput;
     });
   }
+  // @relation(US-261-AC6, US-356, scope=range_end)
 
   // ------------------------------------------------------------------ per-workspace tick (cron)
   /** Evening summaries due now, warning mails for broken channels, and lost drains. */
@@ -910,8 +919,9 @@ export class TeamsService {
     return { digests: r.digests, warned, swept: r.swept };
   }
 
+  // @relation(US-261-AC8, scope=range_start)
   /**
-   * One warning mail per broken channel per day to the workspace's owners and admins (US-261/AC8). The round
+   * One warning mail per broken channel per day to the workspace's owners and admins. The round
    * is claimed with its recipient list (`warn_pending`); each successful send takes one name off, a failed send stops
    * the round with an error (the job retries) and the retry mails only the ones still pending. The channel's
    * card language first, the other below; with the flow owner, the waiting cards and when they are dropped.
@@ -993,6 +1003,7 @@ export class TeamsService {
     }
     return n;
   }
+  // @relation(US-261-AC8, scope=range_end)
 }
 
 /** The warning mail: the channel's language first, the other below. No URL, no visitor data. */

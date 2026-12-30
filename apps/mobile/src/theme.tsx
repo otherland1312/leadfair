@@ -104,8 +104,9 @@ export function ThemeProvider({
 }
 
 export const useTheme = () => useContext(ThemeCtx);
+// @relation(US-124, scope=range_start)
 /**
- * US-124: colour roles replaced below this point (the customer accent, only where it passed the contrast gate
+ * Colour roles replaced below this point (the customer accent, only where it passed the contrast gate
  * for the current theme: src/branding/CustomerBrand.tsx). null leaves the theme as it is.
  */
 export function ThemeColorOverride({
@@ -119,6 +120,7 @@ export function ThemeColorOverride({
   const v = useMemo(() => (colors ? ({ ...t, color: { ...t.color, ...colors } } as Theme) : t), [t, colors]);
   return <ThemeCtx.Provider value={v}>{children}</ThemeCtx.Provider>;
 }
+// @relation(US-124, scope=range_end)
 /** Read / change the theme choice (Settings → Appearance). */
 export const useThemePreference = () => useContext(PrefCtx);
 /** Status-bar icon style for the current theme ("light" icons on dark surfaces). */

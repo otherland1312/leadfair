@@ -1,6 +1,7 @@
+// @relation(REQ-NF-046, scope=file)
 // PowerSync client token (ADR-003, SPEC-05 read path). The API is the only issuer: it decides the
 // device's buckets from the same policy that guards the REST routes, so the sync rules can never
-// grant more than RLS + policy (REQ-NF-046). Claims:
+// grant more than RLS + policy. Claims:
 //   sub   principal ref (user:<uuid> | apikey:<uuid>) = lead.captured_by_principal -> own leads
 //   tid   tenant id
 //   evs   event ids in the caller's event scope (all tenant events for owner/admin)

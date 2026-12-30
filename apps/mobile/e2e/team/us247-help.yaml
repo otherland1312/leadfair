@@ -1,10 +1,10 @@
-# US-247/AC1: "Need help" from the Team tab with a topic to everyone on duty; Jonas answers "On my way" (API)
+# @relation(US-247-AC1, scope=file)
+# "Need help" from the Team tab with a topic to everyone on duty; Jonas answers "On my way" (API)
 # and the phone shows "Jonas Weber is on the way". The other way: Jonas asks for help; the phone shows the request
 # over every screen (and a notification, checked by the runner); "On my way" closes it (checked through the API).
 appId: app.leadfair.capture
-name: "US-247/AC1 'Need help' with a topic to everyone on duty; the first 'On my way' is shown to the sender; a colleague's request offers 'On my way'"
+name: "'Need help' with a topic to everyone on duty; the first 'On my way' is shown to the sender; a colleague's request offers 'On my way'"
 tags:
-  - US-247/AC1
   - e2e-device
 ---
 - runFlow: _login.yaml

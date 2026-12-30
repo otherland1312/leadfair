@@ -1,13 +1,11 @@
+# @relation(US-242, US-122-AC5, US-331-AC3, scope=file)
 # Signed out by the server: the server no longer knows the phone's session (401 on the sync token).
 # The app says "Signed out — sign in again" with the unsent count, keeps the lead on the phone, holds it for A
 # (another person signing in never sends it: "Not sent yet — A must sign in again"), and A's next sign-in, by an
-# e-mail link opened in the host form leadfair://l/<token>, uploads it as A (US-242 semantics). No 5 s loop.
+# e-mail link opened in the host form leadfair://l/<token>, uploads it as A (semantics). No 5 s loop.
 appId: app.leadfair.capture
-name: "US-122/AC5 US-331/AC3 US-242 signed out by the server: clear prompt, lead held for its author and named as not sent (never refused) in list and Settings, uploads as the author after the next sign-in (leadfair://l/ link)"
+name: "signed out by the server: clear prompt, lead held for its author and named as not sent (never refused) in list and Settings, uploads as the author after the next sign-in (leadfair://l/ link)"
 tags:
-  - US-122/AC5
-  - US-331/AC3
-  - US-242
   - e2e-device
 ---
 - launchApp

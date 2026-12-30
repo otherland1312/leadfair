@@ -4,8 +4,10 @@ import type { RateLimitPolicy } from "@leadfair/connector-sdk";
 import { SF_EXTERNAL_ID } from "./hosts.ts";
 
 export const LEADSOURCE = { target: "LeadSource", source: "const", value: "Trade Show", policy: "never" } as const;
-/** US-114/AC2: the routed owner; complement only, so an existing record keeps its owner */
+// @relation(US-114-AC2, scope=range_start)
+/** The routed owner; complement only, so an existing record keeps its owner */
 export const OWNER = { target: "OwnerId", source: "lead.ownerCrmId" } as const;
+// @relation(US-114-AC2, scope=range_end)
 /**
  * Conversation fields as custom fields: an admin creates them; the app adds them to the default
  * mapping when the described schema has them (the Task always carries every conversation's values).
@@ -27,7 +29,8 @@ export const SALESFORCE_CONVERSATION_FIELDS: Record<
   ],
 };
 
-/** REQ-F-003 default mapping, Lead mode (the usual target for trade-show leads). */
+// @relation(REQ-F-003, scope=range_start)
+/** Default mapping, Lead mode (the usual target for trade-show leads). */
 export const SALESFORCE_LEAD_TEMPLATE: MappingDocInput = {
   schemaVersion: 1,
   crm: "salesforce",
@@ -85,8 +88,10 @@ export const SALESFORCE_LEAD_TEMPLATE: MappingDocInput = {
   ],
   activity: { enabled: true, object: "Task", subject: "Trade show lead: {event.name}" },
 };
+// @relation(REQ-F-003, scope=range_end)
 
-/** REQ-F-003 default mapping, Contact + Account mode. */
+// @relation(REQ-F-003, scope=range_start)
+/** Default mapping, Contact + Account mode. */
 export const SALESFORCE_CONTACT_TEMPLATE: MappingDocInput = {
   schemaVersion: 1,
   crm: "salesforce",
@@ -137,6 +142,7 @@ export const SALESFORCE_CONTACT_TEMPLATE: MappingDocInput = {
     ],
   },
 };
+// @relation(REQ-F-003, scope=range_end)
 export const SALESFORCE_TEMPLATES: Record<string, MappingDocInput> = {
   lead: SALESFORCE_LEAD_TEMPLATE,
   contact_account: SALESFORCE_CONTACT_TEMPLATE,
@@ -148,8 +154,10 @@ export const SALESFORCE_TEMPLATES: Record<string, MappingDocInput> = {
  * daily quota is enforced from Sforce-Limit-Info.
  */
 export const SALESFORCE_LIMITS: RateLimitPolicy = {
-  // above the REQ-NF-012 burst (100 scans/s x 3 calls): never the bottleneck, only a brake on loops
+  // @relation(REQ-NF-012, scope=range_start)
+  // above the burst (100 scans/s x 3 calls): never the bottleneck, only a brake on loops
   buckets: { default: { capacity: 600, refillPerSec: 300 } },
+  // @relation(REQ-NF-012, scope=range_end)
   daily: 100_000,
   maxInlineWaitMs: 5_000,
   notes: "daily allocation read from Sforce-Limit-Info; pause at 98 % use",

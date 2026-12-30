@@ -1,4 +1,5 @@
-// Baseline JPEG encoder for member photos (US-125): 8-bit YCbCr 4:4:4, the Annex K quantisation tables scaled
+// @relation(US-125, scope=file)
+// Baseline JPEG encoder for member photos: 8-bit YCbCr 4:4:4, the Annex K quantisation tables scaled
 // by a quality factor, the Annex K Huffman tables. No dependency. It writes only SOI, a JFIF APP0, DQT, SOF0, DHT,
 // SOS and EOI: whatever metadata the source image carried (EXIF, GPS, XMP, ICC, comments) cannot reach the output,
 // because the encoder only ever sees pixels.

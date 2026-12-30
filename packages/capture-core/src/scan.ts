@@ -1,4 +1,5 @@
-// Quick-scan loop logic (flow a, REQ-F-024): every scan becomes a stored lead at once, offline;
+// @relation(REQ-F-024, scope=file)
+// Quick-scan loop logic (flow a): every scan becomes a stored lead at once, offline;
 // questions come later. The camera screen only renders the outcome and plays its haptic.
 import { decodeBadge, displayName, type BadgePattern } from "@leadfair/badge-decode";
 import type { LeadRepo } from "./repo.ts";
@@ -68,12 +69,15 @@ export class QuickScan {
         haptic: "capture",
       };
     }
-    // Badge id or URL: stored raw; the server resolves it through the event's provider (REQ-F-023).
+    // @relation(REQ-F-023, scope=range_start)
+    // Badge id or URL: stored raw; the server resolves it through the event's provider.
     const leadId = await this.repo.create({ eventId: this.eventId, source, capturedBy: this.capturedBy, rawQr: raw });
+    // @relation(REQ-F-023, scope=range_end)
     return { kind: "badge_queued", leadId, haptic: "capture" };
   }
 
-  /** A card photo (data URL). Extraction runs on the server when online (REQ-F-021 MVP scope). */
+  // @relation(REQ-F-021, scope=range_start)
+  /** A card photo (data URL). Extraction runs on the server when online (MVP scope). */
   async card(imageDataUrl: string | null): Promise<ScanOutcome> {
     if (!imageDataUrl || !/^data:image\/(jpeg|png|webp);base64,./.test(imageDataUrl)) return this.unreadable();
     this.failures = 0;
@@ -85,6 +89,7 @@ export class QuickScan {
     });
     return { kind: "card_saved", leadId, haptic: "capture" };
   }
+  // @relation(REQ-F-021, scope=range_end)
 
   /** Undo from the toast: a real delete (tombstone), not a hide. */
   async undo(leadId: string): Promise<void> {

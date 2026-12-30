@@ -1,8 +1,9 @@
+// @relation(US-205b, scope=file)
 // Console office: nav counts, the office grid, the lead page extras (capturer by
 // name, rating / type / intention / owner, note log, card image, AI provenance per field), review
 // "Low confidence" with the card, "Same person?" combined per pair, and the console delete with its case.
 // Authorisation is the policy gate of every route (need), event scopes and own-leads-only for booth roles.
-// Writes that exist elsewhere are reused, not copied: inline edit = PATCH /v1/leads/{id} (US-205b guard,
+// Writes that exist elsewhere are reused, not copied: inline edit = PATCH /v1/leads/{id} (guard,
 // field clocks for the phones); review decisions = POST /api/leads/:id/review and /api/review-items/:id/decision;
 // owner = POST /api/leads/:id/owner; CRM error fixes = POST /api/sync-errors/:leadId/fix.
 import { z } from "zod";
@@ -98,7 +99,8 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
     return c.json(out);
   });
 
-  // ---------------------------------------------------------------- grid (US-301)
+  // @relation(US-301, scope=range_start)
+  // ---------------------------------------------------------------- grid
   app.get("/api/office/leads", async (c) => {
     need(c, "console.access");
     const p = need(c, "lead.read");
@@ -108,8 +110,10 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
     if (f.event && !inEventScope(p, f.event)) return c.json({ total: 0, items: [], perPerson: false });
     return c.json(await db.read(p.tenantId, (q) => gridRows(q, p, f)));
   });
+  // @relation(US-301, scope=range_end)
 
-  // ---------------------------------------------------------------- delete (US-315; before /:id)
+  // @relation(US-315, scope=range_start)
+  // ---------------------------------------------------------------- delete (before /:id)
   /** the case per conversation before the confirm (read only) */
   app.get("/api/office/leads/delete-preview", async (c) => {
     need(c, "event.update"); // deleting is the event manager's / CRM admin's, not the reviewer's
@@ -134,6 +138,7 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
       canDeleteCrm: can(p, "integration.manage").allow,
     });
   });
+  // @relation(US-315, scope=range_end)
 
   app.post("/api/office/leads/delete", async (c) => {
     need(c, "event.update"); // deleting is the event manager's (mayDelete below)
@@ -158,7 +163,8 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
     return c.json({ deleted: out.length, items: out });
   });
 
-  // ---------------------------------------------------------------- lead page extras (US-301/AC2, US-405, US-315)
+  // @relation(US-301-AC2, US-405, US-315, scope=range_start)
+  // ---------------------------------------------------------------- lead page extras
   app.get("/api/office/leads/:id", async (c) => {
     const { p, row } = await readable(c);
     const hashKey = repo.tenantHashKey(d.hashSecret, p.tenantId);
@@ -196,7 +202,8 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
     });
     const { l, ev, notes, run, approvedAt, dcase } = out;
     const contact = row.lead.contact as Record<string, string | undefined>;
-    // REQ-NF-060: every AI-filled value with its 5 provenance fields, marked until a person confirms it
+    // @relation(REQ-NF-060, scope=range_start)
+    // Every AI-filled value with its 5 provenance fields, marked until a person confirms it
     const ai = run
       ? Object.entries(run.fields as Record<string, any>)
           .filter(([f]) => typeof contact[f] === "string" && contact[f] !== "")
@@ -219,11 +226,12 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
             };
           })
       : [];
+    // @relation(REQ-NF-060, scope=range_end)
     const scoreConfigured = Boolean(ev?.questionnaire.scoreRules?.length);
     return c.json({
       id: row.lead.id,
       rating: l.rating ?? null,
-      // the level on the event's scale (null: unrated, rating switched off, unknown key) and the scale itself
+      // The level on the event's scale (null: unrated, rating switched off, unknown key) and the scale itself
       ratingLevel: resolveLevel(ratingConfigOf(ev?.rating), l.rating),
       ratingScale: scaleOut(ratingConfigOf(ev?.rating)),
       contactType: l.contact_type ?? "prospect",
@@ -233,10 +241,14 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
           ? { userId: l.owner_user_id, name: l.owner_label ?? null, source: l.owner_source }
           : null,
       needsOwner: l.owner_source === "unrouted",
-      // US-301/AC2: the person's name, never a device key or e-mail (the lead page always shows it)
+      // @relation(US-301-AC2, scope=range_start)
+      // The person's name, never a device key or e-mail (the lead page always shows it)
       capturedBy: capturedByName(l),
-      // US-219/AC5: the computed score is a hint beside the rating, only when the event configures one
+      // @relation(US-301-AC2, scope=range_end)
+      // @relation(US-219-AC5, scope=range_start)
+      // The computed score is a hint beside the rating, only when the event configures one
       score: scoreConfigured ? (l.score ?? null) : null,
+      // @relation(US-219-AC5, scope=range_end)
       hasCard: Boolean(l.has_card),
       notes: notes.map((n: any) => ({
         id: n.id,
@@ -257,6 +269,7 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
       },
     });
   });
+  // @relation(US-301-AC2, US-405, US-315, scope=range_end)
 
   // the card image as a data URL (the console's CSP allows data: images, never blob: or remote)
   app.get("/api/office/leads/:id/card", async (c) => {
@@ -268,7 +281,8 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
     return c.json({ dataUrl: img });
   });
 
-  // ---------------------------------------------------------------- Review: low confidence (US-302)
+  // @relation(US-302, scope=range_start)
+  // ---------------------------------------------------------------- Review: low confidence
   app.get("/api/office/review/low-confidence", async (c) => {
     const p = need(c, "review.read");
     const eventId = c.req.query("event") ?? null;
@@ -288,8 +302,10 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
       )
     ).rows;
     return c.json({
-      // REQ-NF-061: the rule in force, shown on the page. No tenant rule auto-applies AI values today.
+      // @relation(REQ-NF-061, scope=range_start)
+      // The rule in force, shown on the page. No tenant rule auto-applies AI values today.
       rule: { autoApply: false },
+      // @relation(REQ-NF-061, scope=range_end)
       items: rows.map((r) => {
         const contact = (r.contact ?? {}) as Record<string, string | undefined>;
         const fields = Object.entries((r.run?.fields ?? {}) as Record<string, any>)
@@ -324,8 +340,10 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
       }),
     });
   });
+  // @relation(US-302, scope=range_end)
 
-  // ---------------------------------------------------------------- Review: same person? (US-311)
+  // @relation(US-311, scope=range_start)
+  // ---------------------------------------------------------------- Review: same person?
   async function suggestionsFor(c: Ctx) {
     const p = need(c, "review.read");
     const eventId = c.req.query("event") ?? null;
@@ -348,6 +366,7 @@ export function registerOfficeRoutes(app: App, d: OfficeDeps, h: RouteHelpers) {
     );
     return { p, list };
   }
+  // @relation(US-311, scope=range_end)
 
   app.get("/api/office/review/same-person", async (c) => {
     const { p, list } = await suggestionsFor(c);

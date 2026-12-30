@@ -1,4 +1,5 @@
-// Identity, invite, session, devices (US-110, US-121, US-122, US-123, US-242, US-411, US-412, US-413).
+// @relation(US-110, US-121, US-122, US-123, US-242, US-411, US-412, US-413, scope=file)
+// Identity, invite, session, devices.
 // Real app + Postgres; mails land in the memory provider. Tags: US-xxx/ACn (story gate) + security cases.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -87,8 +88,10 @@ async function linkSession(email: string) {
   return r.json as { token: string; mfa: { required: boolean; enrolled: boolean; satisfied: boolean } };
 }
 
-describe("US-110 sign-up by e-mail link, no manual step", () => {
-  test("US-110/AC2 a new work e-mail gets a link, signs in, creates an EU workspace as owner; no ticket or manual step", async () => {
+// @relation(US-110, scope=range_start)
+describe("sign-up by e-mail link, no manual step", () => {
+  // @relation(US-110-AC2, US-412, scope=range_start)
+  test("a new work e-mail gets a link, signs in, creates an EU workspace as owner; no ticket or manual step", async () => {
     const email = addr("manager");
     const s = await linkSession(email);
     const me = await h.call("GET", "/api/me", { token: s.token });
@@ -99,10 +102,11 @@ describe("US-110 sign-up by e-mail link, no manual step", () => {
     assert.equal(t.status, 201, t.text);
     assert.equal(t.json.tenant.residency, "eu");
     assert.equal(t.json.role, "owner");
-    // the owner now needs a second factor before admin work (US-412)
+    // the owner now needs a second factor before admin work
     const st = await h.call("GET", "/api/auth/session", { token: s.token });
     assert.deepEqual(st.json.mfa, { required: true, enrolled: false, satisfied: false, method: "totp" });
   });
+  // @relation(US-110-AC2, US-412, scope=range_end)
 
   test("link: one use, 15 minutes, same answer for every address (no enumeration)", async () => {
     const email = addr("x");
@@ -123,9 +127,12 @@ describe("US-110 sign-up by e-mail link, no manual step", () => {
     assert.equal(mailTo(capped).length, 5);
   });
 });
+// @relation(US-110, scope=range_end)
 
-describe("US-412 MFA for owners and admins", () => {
-  test("US-412/AC1 an admin without MFA must enrol before admin work; the code works once", async () => {
+// @relation(US-412, scope=range_start)
+describe("MFA for owners and admins", () => {
+  // @relation(US-412-AC1, scope=range_start)
+  test("an admin without MFA must enrol before admin work; the code works once", async () => {
     const ws = await h.workspace("Mfa");
     const email = addr("admin");
     assert.equal((await invite(ws, [email], { role: "admin", eventId: null })).status, 201);
@@ -159,10 +166,14 @@ describe("US-412 MFA for owners and admins", () => {
     // a confirmed factor cannot be replaced by whoever holds a fresh link
     assert.equal((await h.call("POST", "/api/auth/mfa/enrol", { token: s2.token })).json.error, "mfa_already_enrolled");
   });
+  // @relation(US-412-AC1, scope=range_end)
 });
+// @relation(US-412, scope=range_end)
 
-describe("US-121 invite the booth team", () => {
-  test("US-121/AC1 12 addresses: each gets one mail in its language with the app-store and sign-in links", async () => {
+// @relation(US-121, scope=range_start)
+describe("invite the booth team", () => {
+  // @relation(US-121-AC1, US-123, scope=range_start)
+  test("12 addresses: each gets one mail in its language with the app-store and sign-in links", async () => {
     const ws = await h.workspace("Invite");
     const list = Array.from({ length: 12 }, (_, i) => ({
       email: addr(`p${i}`),
@@ -183,12 +194,14 @@ describe("US-121 invite the booth team", () => {
       assert.match(m.text, /apps\.apple\.com/);
       assert.match(m.text, /https:\/\/app\.leadfair\.test\/i\/lfi_/);
     }
-    // they are members of that event, with temporary access (US-123 default: event end + 2 days)
+    // they are members of that event, with temporary access (default: event end + 2 days)
     const team = await h.call("GET", `/api/auth/readiness?event=${ws.eventId}`, { token: ws.ownerToken });
     assert.equal(team.json.filter((x: any) => x.role === "booth_staff" && x.invitedAt && !x.signedInAt).length, 12);
   });
+  // @relation(US-121-AC1, US-123, scope=range_end)
 
-  test("US-121/AC3 readiness: invited, signed in, last sync, unsent per person (no lead counts)", async () => {
+  // @relation(US-121-AC3, scope=range_start)
+  test("readiness: invited, signed in, last sync, unsent per person (no lead counts)", async () => {
     const ws = await h.workspace("Ready");
     const a = addr("ready");
     await invite(ws, [a]);
@@ -212,6 +225,7 @@ describe("US-121 invite the booth team", () => {
       [],
     );
   });
+  // @relation(US-121-AC3, scope=range_end)
 
   test("security: booth staff cannot invite; an event manager invites the event team of their own events only", async () => {
     const ws = await h.workspace("InvAuthz");
@@ -233,9 +247,12 @@ describe("US-121 invite the booth team", () => {
     assert.equal(m.role, "event_manager");
   });
 });
+// @relation(US-121, scope=range_end)
 
-describe("US-122 temporary staff sign in without IT help", () => {
-  test("US-122/AC1 (server) the invite link alone signs in on the right event: no password, server address or key", async () => {
+// @relation(US-122, scope=range_start)
+describe("temporary staff sign in without IT help", () => {
+  // @relation(US-122-AC1, scope=range_start)
+  test("server the invite link alone signs in on the right event: no password, server address or key", async () => {
     const ws = await h.workspace("Hostess");
     const a = addr("hostess");
     await invite(ws, [a]);
@@ -250,8 +267,10 @@ describe("US-122 temporary staff sign in without IT help", () => {
       "the session reaches the sync token route",
     );
   });
+  // @relation(US-122-AC1, scope=range_end)
 
-  test("US-122/AC3 lost phone: the same invite works on another phone and names the old phone's unsent leads", async () => {
+  // @relation(US-122-AC3, scope=range_start)
+  test("lost phone: the same invite works on another phone and names the old phone's unsent leads", async () => {
     const ws = await h.workspace("Lost");
     const a = addr("lost");
     await invite(ws, [a]);
@@ -262,6 +281,7 @@ describe("US-122 temporary staff sign in without IT help", () => {
     assert.equal(second.previous.pending, 4);
     assert.equal(second.previous.devices.length, 1);
   });
+  // @relation(US-122-AC3, scope=range_end)
 
   test("security: a forged, revoked or used-up invite is refused; a resend replaces the old link", async () => {
     const ws = await h.workspace("InvSec");
@@ -292,7 +312,8 @@ describe("US-122 temporary staff sign in without IT help", () => {
     assert.deepEqual([over.status, over.json.error], [410, "invite_used_up"]);
   });
 
-  test("US-121/AC2 (server) join QR of the day: name only, booth staff on that event, access ends with the fair; revocable", async () => {
+  // @relation(US-121-AC2, scope=range_start)
+  test("server join QR of the day: name only, booth staff on that event, access ends with the fair; revocable", async () => {
     const ws = await h.workspace("JoinQr");
     await setEventEnd(ws, dayFromNow(3));
     const q = await h.call("POST", "/api/auth/join-codes", {
@@ -340,10 +361,14 @@ describe("US-122 temporary staff sign in without IT help", () => {
       "join_expired",
     );
   });
+  // @relation(US-121-AC2, scope=range_end)
 });
+// @relation(US-122, scope=range_end)
 
-describe("US-242 shift change on a shared booth phone", () => {
-  test("US-242/AC3 no forced sign-out in the event window: the phone session runs past event end + 2 days (clock advanced)", async () => {
+// @relation(US-242, scope=range_start)
+describe("shift change on a shared booth phone", () => {
+  // @relation(US-242-AC3, scope=range_start)
+  test("no forced sign-out in the event window: the phone session runs past event end + 2 days (clock advanced)", async () => {
     const ws = await h.workspace("Window");
     const end = dayFromNow(20);
     await setEventEnd(ws, end);
@@ -360,8 +385,10 @@ describe("US-242 shift change on a shared booth phone", () => {
     const r = await h.call("POST", "/api/auth/session/refresh", { token: s.token });
     assert.ok(Date.parse(r.json.expiresAt) >= row.expiresAt.getTime());
   });
+  // @relation(US-242-AC3, scope=range_end)
 
-  test("US-242/AC2 after a second person signs in, the first person's unsent leads upload as the first person", async () => {
+  // @relation(US-242-AC2, scope=range_start)
+  test("after a second person signs in, the first person's unsent leads upload as the first person", async () => {
     const ws = await h.workspace("Shift");
     const [a, b] = [addr("early"), addr("late")];
     await invite(ws, [a, b]);
@@ -443,6 +470,7 @@ describe("US-242 shift change on a shared booth phone", () => {
     assert.equal(vault.size, 0, "and its token is gone from the keystore");
     db.close();
   });
+  // @relation(US-242-AC2, scope=range_end)
 
   test("sign-out revokes the session; keepForUpload keeps it for the queue", async () => {
     const ws = await h.workspace("SignOut");
@@ -458,8 +486,10 @@ describe("US-242 shift change on a shared booth phone", () => {
     assert.equal((await h.call("GET", "/api/auth/session", { token: s1.token })).status, 401);
   });
 });
+// @relation(US-242, scope=range_end)
 
-describe("US-413 / US-123 access ends: upload first, then sign out", () => {
+// @relation(US-413, US-123, scope=range_start)
+describe("access ends: upload first, then sign out", () => {
   async function uploadOne(ws: Ws, s: { token: string; device: string }, name: string) {
     const db = new SqliteLocalDb();
     await db.execute("INSERT INTO local_kv (id, value) VALUES ('device_id', ?)", [s.device]);
@@ -478,7 +508,8 @@ describe("US-413 / US-123 access ends: upload first, then sign out", () => {
     return r;
   }
 
-  test("US-413/AC1 a removed member's phone uploads its unsent leads, then signs out on the next sync", async () => {
+  // @relation(US-413-AC1, scope=range_start)
+  test("a removed member's phone uploads its unsent leads, then signs out on the next sync", async () => {
     const ws = await h.workspace("Remove");
     const a = addr("removed");
     await invite(ws, [a]);
@@ -512,8 +543,10 @@ describe("US-413 / US-123 access ends: upload first, then sign out", () => {
     );
     assert.equal((await h.call("GET", "/api/auth/session", { token: s.token })).json.ending, "removed");
   });
+  // @relation(US-413-AC1, scope=range_end)
 
-  test("US-123/AC1 temporary access past its end: the next sync uploads pending leads, then the app is told to sign out", async () => {
+  // @relation(US-123-AC1, scope=range_start)
+  test("temporary access past its end: the next sync uploads pending leads, then the app is told to sign out", async () => {
     const ws = await h.workspace("Expire");
     const a = addr("temp");
     await invite(ws, [a]);
@@ -531,10 +564,14 @@ describe("US-413 / US-123 access ends: upload first, then sign out", () => {
     assert.equal((await uploadOne(ws, s, "Late"))?.applied, 1);
     assert.equal((await h.call("GET", "/api/leads", { token: s.token })).status, 403);
   });
+  // @relation(US-123-AC1, scope=range_end)
 });
+// @relation(US-413, US-123, scope=range_end)
 
-describe("US-411 lost phone: device list and wipe", () => {
-  test("US-411/AC2 (server) after a wipe the phone's session is told 'wiped' and can do nothing else", async () => {
+// @relation(US-411, scope=range_start)
+describe("lost phone: device list and wipe", () => {
+  // @relation(US-411-AC2, scope=range_start)
+  test("server after a wipe the phone's session is told 'wiped' and can do nothing else", async () => {
     const ws = await h.workspace("Wipe");
     const a = addr("wipe");
     await invite(ws, [a]);
@@ -552,7 +589,7 @@ describe("US-411 lost phone: device list and wipe", () => {
     const after = (await h.call("GET", "/api/devices/overview", { token: ws.ownerToken })).json.find(
       (x: any) => x.id === s.device,
     );
-    assert.ok(after.wipedAt, "US-411/AC2 the device list reports the wipe as done");
+    assert.ok(after.wipedAt, "the device list reports the wipe as done");
     assert.equal((await h.call("GET", "/api/leads", { token: s.token })).status, 403);
     assert.equal(
       (
@@ -567,8 +604,10 @@ describe("US-411 lost phone: device list and wipe", () => {
     const other = await redeemInvite(a);
     assert.equal((await h.call("GET", "/api/auth/session", { token: other.token })).json.ending, null);
   });
+  // @relation(US-411-AC2, scope=range_end)
 
-  test("US-411/AC1 the device list works with phones signed in by invite AND device keys in one workspace", async () => {
+  // @relation(US-411-AC1, scope=range_start)
+  test("the device list works with phones signed in by invite AND device keys in one workspace", async () => {
     const ws = await h.workspace("DevMix");
     const a = addr("mix");
     await invite(ws, [a]);
@@ -591,6 +630,7 @@ describe("US-411 lost phone: device list and wipe", () => {
       JSON.stringify(kinds),
     );
   });
+  // @relation(US-411-AC1, scope=range_end)
 
   test("security: the device list is owner/admin only; a phone reports only its own device", async () => {
     const ws = await h.workspace("DevAuthz");
@@ -606,6 +646,7 @@ describe("US-411 lost phone: device list and wipe", () => {
     assert.equal((await h.call("GET", "/api/devices/overview", { token: sa.token })).status, 403);
   });
 });
+// @relation(US-411, scope=range_end)
 
 describe("landing pages", () => {
   test("invite / join / link pages open the app by its scheme, never cached, framed or indexed", async () => {

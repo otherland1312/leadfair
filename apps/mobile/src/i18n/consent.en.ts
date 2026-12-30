@@ -1,6 +1,7 @@
+// @relation(US-117, scope=range_start)
 // Namespace "consent". Key prefixes: consent. Add keys here and in consent.de.ts only.
 // Staff strings of the consent step, in the staff UI language. The consent wording itself is never here:
-// it is the DPO-published text (US-117, src/consent/texts.ts).
+// it is the DPO-published text (src/consent/texts.ts).
 export const consentEn = {
   "consent.title": "Consent",
   "consent.ask": "Ask the visitor:",
@@ -36,3 +37,4 @@ export const consentEn = {
   "consent.done.offline": "Lead complete. Saved on this phone, sent when online.",
   "consent.noconsent": "No consent: follow-up e-mails stay off.",
 } as const;
+// @relation(US-117, scope=range_end)

@@ -1,8 +1,9 @@
+// @relation(US-219-AC1, scope=file)
 // Rating segment (rating-segment.md, XG-TR-5): one segment per level, 56 dp, one tap, change any time. Neutral:
 // unselected = outline, selected = `rating-selected` fill for every level (no traffic lights).
 // D29: the levels come from the event's rating setting (Hot / Warm / Cold by default, A / B / C, or 2-5 custom levels,
 // best first); `value` is the stored rating (a level key, or a legacy A / B / C that maps by position).
-// `captions` (D24, US-219/AC1): on the A / B / C scale a short neutral word under each letter ("follow up now" /
+// `captions` (D24): on the A / B / C scale a short neutral word under each letter ("follow up now" /
 // "follow up" / "info only"), small and quiet (XG-SP-2, XG-TR-5); word labels need no caption.
 import { Text, View } from "react-native";
 import { DEFAULT_RATING_CONFIG, RATING_A11Y, type RatingConfig } from "@leadfair/design-tokens/vocab";

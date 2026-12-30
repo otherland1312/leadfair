@@ -1,4 +1,5 @@
-// Conversation model (US-208, US-209, US-210a, US-216): pure decisions behind the hint label, the
+// @relation(US-208, US-209, US-210a, US-216, scope=file)
+// Conversation model: pure decisions behind the hint label, the
 // return-visit picker, the team view and the note log. Node test runner.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -51,7 +52,8 @@ test("md5 and uuidOf equal node's md5 and the migration's _lc_uuid_of layout", (
   assert.match(legacyNoteId("T", "L"), /^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 });
 
-test("US-208 model: the lookup keys are the server's person keys: badge (badge source only) and non-role e-mail", () => {
+// @relation(US-208, scope=range_start)
+test("model: the lookup keys are the server's person keys: badge (badge source only) and non-role e-mail", () => {
   assert.deepEqual(captureKeys({ eventId: EVENT, source: "badge", rawQr: " LC-1001 " }), [
     sha256Hex(`badge:${EVENT}:LC-1001`),
   ]);
@@ -66,8 +68,10 @@ test("US-208 model: the lookup keys are the server's person keys: badge (badge s
   );
   assert.deepEqual(captureKeys({ eventId: EVENT, source: "manual" }), []);
 });
+// @relation(US-208, scope=range_end)
 
-test('US-208/AC6 topic = answer to the question flagged `intention`, else null ("no topic yet")', () => {
+// @relation(US-208-AC6, scope=range_start)
+test('topic = answer to the question flagged `intention`, else null ("no topic yet")', () => {
   const q = {
     questions: [
       { id: "interest", type: "multi" },
@@ -91,8 +95,10 @@ test('US-208/AC6 topic = answer to the question flagged `intention`, else null (
   );
   assert.equal(intentionOf(q, { topic: "Drives" }), "Drives");
 });
+// @relation(US-208-AC6, scope=range_end)
 
-test("US-208 model: the hint names the colleague, time and topic of the latest colleague conversation; never mine or the fresh one", () => {
+// @relation(US-208, scope=range_start)
+test("model: the hint names the colleague, time and topic of the latest colleague conversation; never mine or the fresh one", () => {
   const convs = [
     ref("a", "2027-04-21T08:14:00.000Z", { intention: "Drives" }),
     ref("b", "2027-04-21T07:00:00.000Z", { ownerLabel: "Mia Wolf" }),
@@ -114,8 +120,10 @@ test("US-208 model: the hint names the colleague, time and topic of the latest c
   assert.equal(shortName("  "), null);
   assert.match(whenLabel("2027-04-19T08:14:00.000Z", "en", NOW), /\S+ \d{2}:\d{2}/, "another day carries the weekday");
 });
+// @relation(US-208, scope=range_end)
 
-test("US-208 model: the lookup gives up after the 1.5 s budget, offline, signed out or on errors: null, no label", async () => {
+// @relation(US-208, scope=range_start)
+test("model: the lookup gives up after the 1.5 s budget, offline, signed out or on errors: null, no label", async () => {
   assert.equal(LOOKUP_BUDGET_MS, 1500);
   const answer = {
     personId: "0190a0a0-0000-7000-8000-0000000000p1".replace("p", "a"),
@@ -163,8 +171,10 @@ test("US-208 model: the lookup gives up after the 1.5 s budget, offline, signed 
   );
   assert.equal(await lookupPerson(deps, EVENT, []), null, "no keys, no call");
 });
+// @relation(US-208, scope=range_end)
 
-test("US-209 model: return visit: an older own conversation opens the picker (own + colleagues', newest first); within 2 min it is the same capture", () => {
+// @relation(US-209, scope=range_start)
+test("model: return visit: an older own conversation opens the picker (own + colleagues', newest first); within 2 min it is the same capture", () => {
   const nowMs = NOW.getTime();
   const old = ref("mine-tue", "2027-04-19T08:14:00.000Z", { mine: true, intention: "Drives", ownerLabel: "Me" });
   const jonas = ref("jonas-wed", "2027-04-20T13:02:00.000Z", { intention: "Service" });
@@ -183,6 +193,7 @@ test("US-209 model: return visit: an older own conversation opens the picker (ow
   assert.equal(returnDecision([jonas], { nowMs }).kind, "none", "a colleague's conversation is only the hint label");
   assert.equal(dedupe([ref("x", "t", { mine: true }), ref("x", "t", { intention: "Drives" })])[0]?.mine, true);
 });
+// @relation(US-209, scope=range_end)
 
 const row = (
   id: string,
@@ -201,7 +212,8 @@ const row = (
   ...o,
 });
 
-test("US-216 model: the team view lists today's conversations grouped by colleague, mine last; search by name or company over all days", () => {
+// @relation(US-216, scope=range_start)
+test("model: the team view lists today's conversations grouped by colleague, mine last; search by name or company over all days", () => {
   const me = { userId: "u-me", label: "Nora" };
   const rows = [
     row("1", "u-j", "Jonas Weber", "2027-04-21T09:00:00.000Z"),
@@ -242,8 +254,10 @@ test("US-216 model: the team view lists today's conversations grouped by colleag
   assert.ok(matchesSearch({ person_name: "Anna Becker", company: null }, "becker anna"));
   assert.ok(!matchesSearch({ person_name: "Anna Becker", company: null }, "becker mia"));
 });
+// @relation(US-216, scope=range_end)
 
-test('US-216/AC5 US-356 model: the Team group headers\' "n conversations" are per-person numbers, shown only with the works-council switch (D28)', () => {
+// @relation(US-216-AC5, US-356, scope=range_start)
+test('model: the Team group headers\' "n conversations" are per-person numbers, shown only with the works-council switch (D28)', () => {
   const me = { userId: "u-me", label: "Nora" };
   const rows = [
     row("1", "u-j", "Jonas Weber", "2027-04-21T09:00:00.000Z"),
@@ -269,6 +283,7 @@ test('US-216/AC5 US-356 model: the Team group headers\' "n conversations" are pe
     ],
   );
 });
+// @relation(US-216-AC5, US-356, scope=range_end)
 
 const note = (id: string, o: Partial<NoteRowLike> = {}): NoteRowLike => ({
   id,
@@ -284,7 +299,8 @@ const note = (id: string, o: Partial<NoteRowLike> = {}): NoteRowLike => ({
   ...o,
 });
 
-test("US-210a model: own entries are the author's only; edited entries keep their marker; legacy entries are private until shared", () => {
+// @relation(US-210a, scope=range_start)
+test("model: own entries are the author's only; edited entries keep their marker; legacy entries are private until shared", () => {
   const me = { userId: "u-me", label: "Nora" };
   assert.ok(isOwnEntry({ author_user_id: "u-me", author_label: "x", edit_meta: null }, me));
   assert.ok(
@@ -332,6 +348,7 @@ test("US-210a model: own entries are the author's only; edited entries keep thei
     ],
   );
 });
+// @relation(US-210a, scope=range_end)
 
 test("the user id comes from the sync token's subject; device keys have none", () => {
   const enc = (o: unknown) => Buffer.from(JSON.stringify(o)).toString("base64url");
@@ -372,7 +389,8 @@ const lead = (o: Partial<FreshLead> = {}): FreshLead => ({
   ...o,
 });
 
-test("US-209 namesCompatible equals migration 0700 _lc_names_compatible", () => {
+// @relation(US-209, scope=range_start)
+test("namesCompatible equals migration 0700 _lc_names_compatible", () => {
   // cases written from the SQL: last names must not contradict; first names equal, or one an initial of the other
   const cases: [string | null, string | null, string | null, string | null, boolean][] = [
     ["Anna", "Becker", "Anna", "Becker", true],
@@ -390,8 +408,10 @@ test("US-209 namesCompatible equals migration 0700 _lc_names_compatible", () => 
   for (const [f1, l1, f2, l2, want] of cases)
     assert.equal(namesCompatible(f1, l1, f2, l2), want, `${f1} ${l1} ~ ${f2} ${l2}`);
 });
+// @relation(US-209, scope=range_end)
 
-test("US-209 US-208 the local match is the server's clearly-the-same-visitor rule: role addresses never, names must agree, badge per event", () => {
+// @relation(US-209, US-208, scope=range_start)
+test("the local match is the server's clearly-the-same-visitor rule: role addresses never, names must agree, badge per event", () => {
   const max = lead({ source: "qr", email: "info@acme.example", first_name: "Max", last_name: "Muster" });
   const erika = lead({ source: "qr", email: "info@acme.example", first_name: "Erika", last_name: "Beispiel" });
   assert.equal(clearlySameVisitor(erika, max, EVENT), false, "a role address is no person key");
@@ -447,8 +467,10 @@ test("US-209 US-208 the local match is the server's clearly-the-same-visitor rul
     [["lina", "Lina Hahn"]],
   );
 });
+// @relation(US-209, US-208, scope=range_end)
 
-test("US-208 US-209 nothing captured vanishes: a fresh capture moves only when it adds nothing that would be lost", () => {
+// @relation(US-208, US-209, scope=range_start)
+test("nothing captured vanishes: a fresh capture moves only when it adds nothing that would be lost", () => {
   const mine = lead({ id: "t", first_name: "Anna", last_name: "Becker", email: "anna@x.example", rating: "B" });
   // complement-only into my conversation: empty fields fill, then the fresh one goes
   assert.deepEqual(
@@ -495,6 +517,7 @@ test("US-208 US-209 nothing captured vanishes: a fresh capture moves only when i
   );
   assert.deepEqual(col({ first_name: "Anna", phone: "+49" }), { kind: "keep", reasons: ["fields"] });
 });
+// @relation(US-208, US-209, scope=range_end)
 
 test("names: never an initial or a title alone; role mailboxes and device keys are no person", () => {
   assert.equal(personLabel("m.schulz@demo.test"), "M. Schulz");
@@ -524,7 +547,8 @@ test("the same capture is only my capture on this phone", () => {
 });
 
 import { isConversationId, knownConversation, rememberConversation } from "./fallback.ts";
-test("US-210a links carry no header text: ids are validated, the fallback comes only from memory", () => {
+// @relation(US-210a, scope=range_start)
+test("links carry no header text: ids are validated, the fallback comes only from memory", () => {
   assert.ok(isConversationId("01a22366-fab2-7557-8898-88a2cfef9b06"));
   for (const bad of ["team", "x' OR 1=1", "", undefined, ["a"], "01a22366-fab2-7557-8898-88a2cfef9b06/../x"])
     assert.equal(isConversationId(bad), false);
@@ -537,8 +561,10 @@ test("US-210a links carry no header text: ids are validated, the fallback comes 
   });
   assert.equal(knownConversation("01a22366-fab2-7557-8898-88a2cfef9b06")?.personName, "Lea Sauer");
 });
+// @relation(US-210a, scope=range_end)
 
-test("US-208/AC2 a lookup row the phone cannot see is kept only when the server checked the names", async () => {
+// @relation(US-208-AC2, scope=range_start)
+test("a lookup row the phone cannot see is kept only when the server checked the names", async () => {
   const { verifiedRefs } = await import("./model.ts");
   const fresh = { first_name: "Noah", last_name: "Lang" };
   const unseen = ref("c1", "2027-04-21T10:00:00.000Z", { nameChecked: true });
@@ -562,8 +588,10 @@ test("US-208/AC2 a lookup row the phone cannot see is kept only when the server 
     "a server 'no' wins",
   );
 });
+// @relation(US-208-AC2, scope=range_end)
 
-test("US-216/AC5 US-356 D28 the Team tab's member strip: event team members (name, role) me first, owners of today's conversations added; tap keys match the list groups; counts only with the works-council switch", () => {
+// @relation(US-216-AC5, US-356, scope=range_start)
+test("D28 the Team tab's member strip: event team members (name, role) me first, owners of today's conversations added; tap keys match the list groups; counts only with the works-council switch", () => {
   const now = new Date("2027-04-20T15:00:00");
   const me = { userId: "u-me", label: "nora@demo.test" };
   const members = [
@@ -599,7 +627,7 @@ test("US-216/AC5 US-356 D28 the Team tab's member strip: event team members (nam
   );
   assert.ok(
     off.every((e) => e.count === null),
-    "US-356: no per-person numbers unless switched on",
+    "no per-person numbers unless switched on",
   );
   // the keys are teamSections' group keys, so a tap filters the list to that colleague
   const groups = teamSections(rows, { me, query: "", noteCounts: new Map(), now }).map((g) => g.key);
@@ -619,3 +647,4 @@ test("US-216/AC5 US-356 D28 the Team tab's member strip: event team members (nam
     ],
   );
 });
+// @relation(US-216-AC5, US-356, scope=range_end)

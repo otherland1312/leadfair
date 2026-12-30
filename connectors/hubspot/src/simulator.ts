@@ -95,8 +95,10 @@ const STANDARD: Record<string, Prop[]> = {
     p("hubspot_owner_id", "enumeration", "select"),
     p("hs_object_id", "number", "number", { readOnly: true }),
     p("createdate", "datetime", "date", { readOnly: true }),
-    // US-210: last activity (calculated by HubSpot; writable here so tests can seed it) and last change
+    // @relation(US-210, scope=range_start)
+    // Last activity (calculated by HubSpot; writable here so tests can seed it) and last change
     p("notes_last_updated", "datetime", "date"),
+    // @relation(US-210, scope=range_end)
     p("hs_lastmodifieddate", "datetime", "date", { readOnly: true }),
     p("type", "enumeration", "select", {
       options: opt("PROSPECT", "PARTNER", "RESELLER", "VENDOR", "OTHER", "KEY_ACCOUNT"),
@@ -447,7 +449,8 @@ export class HubSpotSimulator extends SimulatorBase {
       if (seg.length === 4 && r.method === "POST") return this.createOne(type, r.body);
       if (seg[4] === "search" && r.method === "POST") return { ...this.search(type, r.body), noExtraHeaders: true };
       if (seg[4] === "batch") return this.batch(type, seg[5]!, r.body);
-      // GDPR delete (REQ-F-102): permanent, contacts only; the record and its history are gone
+      // @relation(REQ-F-102, scope=range_start)
+      // GDPR delete: permanent, contacts only; the record and its history are gone
       if (seg[4] === "gdpr-delete" && r.method === "POST" && type === "contacts" && seg.length === 5) {
         const o = this.find(
           type,
@@ -459,6 +462,7 @@ export class HubSpotSimulator extends SimulatorBase {
         this.gdprDeleted.push(o.id);
         return { status: 204 };
       }
+      // @relation(REQ-F-102, scope=range_end)
       if (seg.length === 5) {
         const o = this.find(type, seg[4]!, r.query.get("idProperty") ?? undefined);
         if (r.method === "GET")

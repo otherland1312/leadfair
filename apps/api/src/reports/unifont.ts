@@ -1,4 +1,5 @@
-// US-352: the embedded fallback font of the report PDF. Text runs that
+// @relation(US-352, scope=file)
+// The embedded fallback font of the report PDF. Text runs that
 // WinAnsi cannot hold (Polish, Czech, Turkish, Romanian names ...) are set in LeadfairReportSans, a Latin subset of
 // Liberation Sans (metric-compatible with Helvetica, fonts/README.md), embedded as a CIDFontType2 with Identity-H
 // encoding (two bytes per glyph id) and a ToUnicode map. This module reads just what the PDF needs from the TrueType

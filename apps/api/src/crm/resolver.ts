@@ -98,7 +98,8 @@ export function templateFor(kind: string, mode?: string, registry?: ConnectorReg
   return MappingDoc.parse(t);
 }
 
-/** Drop external-id fields the CRM does not have (the push then relies on matching, REQ-F-062). */
+// @relation(REQ-F-062, scope=range_start)
+/** Drop external-id fields the CRM does not have (the push then relies on matching). */
 export function effectiveMapping(doc: MappingDoc, schema: RemoteSchema | null): MappingDoc {
   if (!schema) return doc;
   return {
@@ -111,9 +112,11 @@ export function effectiveMapping(doc: MappingDoc, schema: RemoteSchema | null): 
     }),
   };
 }
+// @relation(REQ-F-062, scope=range_end)
 
+// @relation(US-114-AC2, scope=range_start)
 /**
- * (US-114 AC2): the default mapping for a connected CRM. Rating, contact type and intention are
+ * : the default mapping for a connected CRM. Rating, contact type and intention are
  * added on the person when the CRM has fields for them (HubSpot: created by ensureConversationProperties;
  * Salesforce: custom fields an admin created; Lead mode always maps the standard Lead.Rating).
  */
@@ -141,8 +144,10 @@ export function defaultMapping(
   });
   return effectiveMapping(withExtra, schema);
 }
+// @relation(US-114-AC2, scope=range_end)
 
-/** US-334: deep link into the CRM UI for a record (null when the CRM has no stable record URL) */
+// @relation(US-334, scope=range_start)
+/** Deep link into the CRM UI for a record (null when the CRM has no stable record URL) */
 export function crmRecordUrl(
   crm: { kind: string; connector: CrmConnector },
   ref: RemoteRef,
@@ -153,9 +158,11 @@ export function crmRecordUrl(
   if (def?.recordUrl) return def.recordUrl(ref, instanceUrl);
   return crm.connector.recordUrl?.(ref) ?? null;
 }
+// @relation(US-334, scope=range_end)
 
+// @relation(US-235-AC2, US-404-AC1, scope=range_start)
 /**
- * Mail consent hook (US-235 AC2 / US-404 AC1): write the consent state into the CRM record. The fields
+ * Mail consent hook: write the consent state into the CRM record. The fields
  * are the active mapping's consent.* fields of the person. Marketing permission = what the mail module reports AND
  * lead_marketing_permission() of a conversation linked to this record (booth consent + confirmed DOI,
  * not withdrawn, not suppressed): a withdrawal always writes "no".
@@ -216,6 +223,7 @@ export function withConsent(
     },
   }) as CrmConnector & { updateConsent(ref: RemoteRef, c: ConsentUpdate): Promise<void> };
 }
+// @relation(US-235-AC2, US-404-AC1, scope=range_end)
 
 export const SECRET_PURPOSE = "integration.secret";
 

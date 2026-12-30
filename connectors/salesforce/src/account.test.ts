@@ -1,4 +1,5 @@
-// US-206/AC2 on the Salesforce simulator: a conversation without a person becomes a Task on the
+// @relation(US-206-AC2, scope=file)
+// On the Salesforce simulator: a conversation without a person becomes a Task on the
 // matching Account (WhatId, no WhoId), its note entries Notes on the Account; no Lead / Contact, no Account created;
 // a lost response is recovered by the Task marker (0 duplicates). Lead mode matches on Accounts too (accountLookup).
 import { test } from "node:test";
@@ -62,7 +63,8 @@ for (const [mode, template] of [
   ["contact_account", SALESFORCE_CONTACT_TEMPLATE],
   ["lead", SALESFORCE_LEAD_TEMPLATE],
 ] as const) {
-  test(`US-206/AC2 Salesforce ${mode}: Task + Note on the matching Account only; a lost Task response gives no duplicate`, async () => {
+  // @relation(US-206-AC2, scope=range_start)
+  test(`Salesforce ${mode}: Task + Note on the matching Account only; a lost Task response gives no duplicate`, async () => {
     const { sim, connector } = setup();
     const acc = await connector.create("Account", { Name: "Kessler Antriebe GmbH" });
     const mapping = MappingDoc.parse(template);
@@ -87,9 +89,11 @@ for (const [mode, template] of [
     );
     assert.deepEqual([sim.list("Account").length, sim.list("Contact").length, sim.list("Lead").length], [1, 0, 0]);
   });
+  // @relation(US-206-AC2, scope=range_end)
 }
 
-test("US-206/AC2 Salesforce: no matching Account -> unmatched (CSV-only), nothing written", async () => {
+// @relation(US-206-AC2, scope=range_start)
+test("Salesforce: no matching Account -> unmatched (CSV-only), nothing written", async () => {
   const { sim, connector } = setup();
   await connector.create("Account", { Name: "Kessler Antriebe GmbH" });
   const l = noScan("Nordwind Logistik KG");
@@ -100,3 +104,4 @@ test("US-206/AC2 Salesforce: no matching Account -> unmatched (CSV-only), nothin
   assert.equal(out.status, "unmatched");
   assert.deepEqual([sim.list("Account").length, sim.list("Task").length], [1, 0]);
 });
+// @relation(US-206-AC2, scope=range_end)

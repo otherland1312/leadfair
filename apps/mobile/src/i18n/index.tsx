@@ -1,4 +1,5 @@
-// UI language (REQ-NF-023): EN/DE catalogue (namespace files in this folder, merged in catalogue.ts),
+// @relation(REQ-NF-023, scope=file)
+// UI language: EN/DE catalogue (namespace files in this folder, merged in catalogue.ts),
 // language picked from the OS locales. Import as `../src/i18n` (resolves to this file).
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { getLocales } from "expo-localization";

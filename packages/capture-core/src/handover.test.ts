@@ -1,4 +1,5 @@
-// US-241 offline queue: a hand-over is queued with the other writes (after the capture it follows) and
+// @relation(US-241, scope=file)
+// Offline queue: a hand-over is queued with the other writes (after the capture it follows) and
 // uploaded as one `entity: "handover"` mutation (sync contract 1.6); a note gets its own entry id; nothing invalid.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +14,8 @@ import { SqliteLocalDb } from "./testing/sqlite.ts";
 const EVENT = "0193a6c0-0000-7000-8000-0000000000e1";
 const JONAS = "0193a6c0-0000-7000-8000-00000000a001";
 
-test("US-241/AC1 offline: capture, then hand over; the queue uploads both in order, the hand-over as one mutation with its note", async () => {
+// @relation(US-241-AC1, scope=range_start)
+test("offline: capture, then hand over; the queue uploads both in order, the hand-over as one mutation with its note", async () => {
   const db = new SqliteLocalDb();
   const device = await openDevice(db, {
     clock: { now: () => Date.now() },
@@ -47,3 +49,4 @@ test("US-241/AC1 offline: capture, then hand over; the queue uploads both in ord
   );
   await assert.rejects(handOver(device, { leadId: id, toUserId: "nobody", toLabel: null }), HandoverInvalid);
 });
+// @relation(US-241-AC1, scope=range_end)

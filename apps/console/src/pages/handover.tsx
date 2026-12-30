@@ -1,4 +1,5 @@
-// US-417: "Hand over all conversations to…" for a member (also one who already left): pick the colleague,
+// @relation(US-417, scope=file)
+// "Hand over all conversations to…" for a member (also one who already left): pick the colleague,
 // see the count per event (and the events the colleague cannot take, with the reason), confirm, and every open
 // conversation of that member in the chosen event (or every event you manage) gets the new owner in one step.
 // Audited, the CRM owners follow, the colleague's phones show them under "Handed to you" (one notification).

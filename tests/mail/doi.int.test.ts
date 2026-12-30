@@ -111,8 +111,10 @@ async function publishV2(ws: Ws) {
 const doiMailOf = async (to: string): Promise<MailMessage> =>
   (await h.until(() => mailsTo(to).find((m) => /confirm|bestätigen/i.test(m.subject)) ?? null))!;
 
-describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
-  test("US-230/AC2 US-117 the record stores answer, recorded by, wording version, the language of the text shown, time and method spoken", async () => {
+// @relation(REQ-F-052, REQ-F-100, REQ-F-101, scope=range_start)
+describe("double opt-in", () => {
+  // @relation(US-230-AC2, US-117, scope=range_start)
+  test("the record stores answer, recorded by, wording version, the language of the text shown, time and method spoken", async () => {
     const ws = await h.workspace("Doirec");
     const v2 = await publishV2(ws);
     // a draft conversation; the consent fields (method, textVersionId) arrive with the device's consent
@@ -123,7 +125,7 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
       h.db.command(sys(ws), (tx) =>
         tx.q("update lead set consent = $3 where tenant_id = $1 and id = $2", [ws.tenantId, l.id, JSON.stringify(c)]),
       );
-    // the device names the German v2 text it showed; a stale language field (US-117) does not win
+    // The device names the German v2 text it showed; a stale language field does not win
     await setConsent(
       boothConsent({
         textVersionId: v2.de,
@@ -163,8 +165,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     const l2 = await capture(ws, {}, { noticeVersion: "v2", language: undefined });
     assert.equal((await rec(ws, l2.id)).language, null);
   });
+  // @relation(US-230-AC2, US-117, scope=range_end)
 
-  test("US-230/AC3 US-235/AC1 US-233/AC2 one DOI mail from the verified domain in the visitor language, citing the version, with one confirm and one no-thanks link and the Art. 14 notice", async () => {
+  // @relation(US-230-AC3, US-235-AC1, US-233-AC2, scope=range_start)
+  test("one DOI mail from the verified domain in the visitor language, citing the version, with one confirm and one no-thanks link and the Art. 14 notice", async () => {
     const ws = await h.workspace("Doisend");
     const { domain, records } = await readyToSend(h, ws);
     await h.call("PUT", "/api/mail/policy", {
@@ -180,7 +184,7 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     const v2 = await publishV2(ws);
     const l = await capture(ws, {}, { textVersionId: v2.de, noticeVersion: "v2", language: "de" });
     assert.equal((await rec(ws, l.id)).doi_status, "pending");
-    // US-230/AC3: no marketing mail before the DOI click
+    // No marketing mail before the DOI click
     const pre = await h.call("POST", `/api/leads/${l.id}/follow-up`, {
       token: ws.ownerToken,
       body: { idempotencyKey: randomUUID().replace(/-/g, "") },
@@ -193,7 +197,7 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     assert.match(m.text, /\(Wortlaut vom \d+\. \S+ \d{4}, Fassung v2\)/); // no brackets inside brackets
     const links = doiLinks(m.text);
     assert.deepEqual([links.confirmCount, links.declineCount], [1, 1]);
-    // US-233 AC2: the Art. 14 notice text and the privacy link are part of the DOI mail
+    // The Art. 14 notice text and the privacy link are part of the DOI mail
     assert.match(m.text, /Datenschutzhinweis \(Art\. 14 DSGVO, Fassung n3\)/);
     assert.match(m.text, /datenschutz@kessler\.example/);
     assert.match(m.text, /https:\/\/kessler\.example\/datenschutz/);
@@ -226,7 +230,7 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
         .verify(createPublicKey({ key: Buffer.from(pub, "base64"), format: "der", type: "spki" }), tags.b, "base64"),
       "DKIM signature verifies against the published record",
     );
-    // the console view
+    // The console view
     const c = (await h.call("GET", `/api/leads/${l.id}`, { token: ws.ownerToken })).json.consents.find(
       (x: any) => x.purpose === "marketing_email",
     );
@@ -249,8 +253,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
       assert.ok(hd["List-Unsubscribe-Post"]);
     }
   });
+  // @relation(US-230-AC3, US-235-AC1, US-233-AC2, scope=range_end)
 
-  test("US-235/AC2 US-341/AC2 confirm: consent confirmed with time and IP, history evidence, CRM consent update queued, marketing sends unlock", async () => {
+  // @relation(US-235-AC2, US-341-AC2, scope=range_start)
+  test("confirm: consent confirmed with time and IP, history evidence, CRM consent update queued, marketing sends unlock", async () => {
     const ws = await h.workspace("Doiok");
     await readyToSend(h, ws);
     const l = await capture(ws);
@@ -289,7 +295,7 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
         ).rows.find((x) => x.status !== "pending") ?? null,
     );
     assert.equal(up.change, "confirmed");
-    // the fake CRM gets the field update once the lead is in the CRM; before it, the next push carries it
+    // The fake CRM gets the field update once the lead is in the CRM; before it, the next push carries it
     assert.ok(up.status === "done" ? fakeCalls.length === 1 : up.status === "not_applicable", JSON.stringify(up));
     const pv = (await h.call("POST", `/api/leads/${l.id}/follow-up/preview`, { token: ws.ownerToken })).json;
     assert.deepEqual([pv.allowed, pv.blocked], [true, null]);
@@ -301,8 +307,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     // a second confirm is harmless
     assert.match(await (await formPost(h, confirm!, { lang: "en" })).text(), /confirmed/);
   });
+  // @relation(US-235-AC2, US-341-AC2, scope=range_end)
 
-  test("US-235/AC2 a click before the send job recorded the mail still confirms for the address the mail went to", async () => {
+  // @relation(US-235-AC2, scope=range_start)
+  test("a click before the send job recorded the mail still confirms for the address the mail went to", async () => {
     const ws = await h.workspace("Doifast");
     await readyToSend(h, ws);
     let release!: () => void;
@@ -331,8 +339,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
       release();
     }
   });
+  // @relation(US-235-AC2, scope=range_end)
 
-  test("US-235/AC2 the CRM consent field is written through the connector hook when the lead is in the CRM", async () => {
+  // @relation(US-235-AC2, scope=range_start)
+  test("the CRM consent field is written through the connector hook when the lead is in the CRM", async () => {
     const ws = await h.workspace("Doicrm");
     await readyToSend(h, ws);
     const calls: any[] = [];
@@ -347,8 +357,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     assert.equal(calls[0].c.marketingEmail, true);
     assert.ok(calls[0].c.doiConfirmedAt);
   });
+  // @relation(US-235-AC2, scope=range_end)
 
-  test("US-235/AC3 no click in 14 days: at most the one configured reminder, then expired and the link stops working", async () => {
+  // @relation(US-235-AC3, scope=range_start)
+  test("no click in 14 days: at most the one configured reminder, then expired and the link stops working", async () => {
     const ws = await h.workspace("Doiexp");
     await readyToSend(h, ws);
     const l = await capture(ws, {}, { language: "de" });
@@ -366,7 +378,7 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     const toVisitor = mailsTo(l.contact.email!);
     assert.equal(toVisitor.length, 2);
     assert.match(toVisitor[1]!.subject, /^Erinnerung: Bitte bestätigen Sie/);
-    // the reminder carries the same link (same expiry)
+    // The reminder carries the same link (same expiry)
     assert.equal(doiLinks(toVisitor[1]!.text).confirm, doiLinks(m.text).confirm);
     const s = await sweepMail(deps(), ws.tenantId, new Date(sent + 15 * day));
     assert.equal(s.expired, 1);
@@ -379,7 +391,7 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     assert.equal((await rec(ws, l.id)).doi_status, "expired");
     const pv = (await h.call("POST", `/api/leads/${l.id}/follow-up/preview`, { token: ws.ownerToken })).json;
     assert.equal(pv.blocked, "doi_pending");
-    // the policy with reminders off sends none
+    // The policy with reminders off sends none
     await h.call("PUT", "/api/mail/policy", {
       token: ws.ownerToken,
       body: {
@@ -395,8 +407,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     const s2 = new Date((await h.until(async () => (await rec(ws, l2.id)).doi_sent_at ?? null)) as string).getTime();
     assert.equal((await sweepMail(deps(), ws.tenantId, new Date(s2 + 5 * day))).reminders, 0);
   });
+  // @relation(US-235-AC3, scope=range_end)
 
-  test("US-235/AC4 a badge lead without an e-mail holds the DOI ('waiting for address'); the address releases it", async () => {
+  // @relation(US-235-AC4, scope=range_start)
+  test("a badge lead without an e-mail holds the DOI ('waiting for address'); the address releases it", async () => {
     const ws = await h.workspace("Doiheld");
     await readyToSend(h, ws);
     const l = await capture(ws, {
@@ -424,8 +438,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     await doiMailOf(addr);
     assert.equal((await rec(ws, l.id)).doi_status, "pending");
   });
+  // @relation(US-235-AC4, scope=range_end)
 
-  test("US-235 day-end timing: the DOI waits until 18:00 of the capture day in the event's time zone", async () => {
+  // @relation(US-235, scope=range_start)
+  test("day-end timing: the DOI waits until 18:00 of the capture day in the event's time zone", async () => {
     const ws = await h.workspace("Doidayend");
     await readyToSend(h, ws);
     await h.call("PUT", "/api/mail/policy", {
@@ -453,8 +469,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
       assert.equal(mailsTo(l.contact.email!).length, 0);
     }
   });
+  // @relation(US-235, scope=range_end)
 
-  test("US-235 no thanks: declined, consent withdrawn, address suppressed, no further mail", async () => {
+  // @relation(US-235, scope=range_start)
+  test("no thanks: declined, consent withdrawn, address suppressed, no further mail", async () => {
     const ws = await h.workspace("Doino");
     await readyToSend(h, ws);
     const l = await capture(ws, {}, { language: "de" });
@@ -469,15 +487,17 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     assert.ok(r.withdrawn_at);
     assert.equal((await history(ws, l.id)).at(-1).change, "doi_declined");
     assert.equal((await sweepMail(deps(), ws.tenantId, new Date(Date.now() + 5 * 86_400_000))).reminders, 0);
-    // the same address in a new conversation gets no DOI (suppressed)
+    // The same address in a new conversation gets no DOI (suppressed)
     const l2 = await capture(ws, { contact: { ...l.contact } });
     await new Promise((res2) => setTimeout(res2, 500));
     const r2 = await rec(ws, l2.id);
     assert.equal(await runDoi(deps(), ws.tenantId, r2.id, "doi"), "block:suppressed");
     assert.equal(mailsTo(l.contact.email!).length, 1);
   });
+  // @relation(US-235, scope=range_end)
 
-  test("US-235 token links: altered, foreign or unknown tokens give one neutral page; GET never changes state", async () => {
+  // @relation(US-235, scope=range_start)
+  test("token links: altered, foreign or unknown tokens give one neutral page; GET never changes state", async () => {
     const ws = await h.workspace("Doitok");
     await readyToSend(h, ws);
     const l = await capture(ws);
@@ -509,8 +529,10 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     assert.match(res.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
     assert.equal((await rec(ws, l.id)).doi_status, "pending");
   });
+  // @relation(US-235, scope=range_end)
 
-  test("US-233/AC2 a visitor without marketing consent gets one notice mail after completion when the tenant enabled it; each send is logged", async () => {
+  // @relation(US-233-AC2, scope=range_start)
+  test("a visitor without marketing consent gets one notice mail after completion when the tenant enabled it; each send is logged", async () => {
     const ws = await h.workspace("Notice");
     await readyToSend(h, ws);
     const off = await capture(ws, {}, { marketingEmail: false });
@@ -561,4 +583,6 @@ describe("double opt-in (REQ-F-052 REQ-F-100 REQ-F-101)", () => {
     assert.equal(mailsTo(withConsent.contact.email!).length, 1);
     void sys;
   });
+  // @relation(US-233-AC2, scope=range_end)
 });
+// @relation(REQ-F-052, REQ-F-100, REQ-F-101, scope=range_end)

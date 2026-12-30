@@ -1,4 +1,5 @@
-// /v1 exports (REQ-F-066 through the API, SPEC-18 export.ready): asynchronous CSV / XLSX / vCard.
+// @relation(REQ-F-066, scope=file)
+// /v1 exports (through the API, SPEC-18 export.ready): asynchronous CSV / XLSX / vCard.
 // POST queues a job; the job renders the same rows as the /api downloads (export.ts), seals the file
 // with the tenant data key, stores which reports it holds (erasure drops the file), and emits
 // export.ready. The file can be fetched for 24 h, then it is purged. Only the requester (or an
@@ -285,6 +286,7 @@ export function registerExportJob(d: { db: Db; jobs: JobRunner; keyring: Keyring
         const events = new Map<string, ExportEvent>(
           (await repo.listEvents(tx.client, tenantId, r.visible_events)).map((e) => [e.id, e]),
         );
+        // @relation(US-335, scope=range_start)
         // derived marketing permission; no capturer while per-person statistics are off
         const rows = await withConversation(
           tx.client,
@@ -294,7 +296,8 @@ export function registerExportJob(d: { db: Db; jobs: JobRunner; keyring: Keyring
             tenantId,
             leads.map((l) => ({ lead: l.lead, eventId: l.eventId, sync: l.sync })),
           ),
-        ); // US-335
+        );
+        // @relation(US-335, scope=range_end)
         const buf =
           r.format === "xlsx"
             ? toXlsx(exportTable(rows, events))

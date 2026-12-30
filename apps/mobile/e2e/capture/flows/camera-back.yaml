@@ -1,10 +1,10 @@
+# @relation(US-214, scope=file)
 # The Android back on the camera never leaves the app. Back returns to
 # the previous screen; when the camera is the first screen (an event just chosen, a cold start with an active event,
 # D26) it goes to the lead list. Params: DEVICE_KEY, API.
 appId: app.leadfair.capture
-name: "US-214 system back on the camera returns to the previous screen or the lead list, never out of the app"
+name: "system back on the camera returns to the previous screen or the lead list, never out of the app"
 tags:
-  - US-214
 ---
 - runFlow: ../../_harness/login-event.yaml
 # choosing the event opened the camera as the only screen: back -> the lead list

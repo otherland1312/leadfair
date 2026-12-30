@@ -1,3 +1,4 @@
+// @relation(US-212, scope=file)
 package app.leadfair.cardcapture
 
 import android.app.Activity
@@ -176,7 +177,7 @@ class CardCaptureModule : Module() {
       }
     }
 
-    /** System picker, multi-select (US-212). Resolves with staged copies (empty when cancelled). */
+    /** System picker, multi-select. Resolves with staged copies (empty when cancelled). */
     AsyncFunction("pickImages") { promise: Promise ->
       val activity = appContext.currentActivity ?: run { promise.reject("E_NO_ACTIVITY", "no activity", null); return@AsyncFunction }
       pickPromise?.resolve(emptyList<String>()) // a stale picker from a recreated activity

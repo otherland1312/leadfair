@@ -1,4 +1,5 @@
-// US-124 device fixture: put a test logo on the demo workspace (owner@demo.test) through the API.
+// @relation(US-124, scope=file)
+// Device fixture: put a test logo on the demo workspace (owner@demo.test) through the API.
 //   node apps/mobile/e2e/branding/logo.mjs wide|tall|square|none     (API=http://localhost:8891)
 // wide = 6:1 (a long wordmark), tall = 1:2 (a stacked emblem), square; each a navy shape with a transparent margin the
 // server trims; `none` removes the logo (the leadfair logo shows again).

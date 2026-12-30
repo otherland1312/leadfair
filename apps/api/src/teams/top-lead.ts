@@ -1,4 +1,5 @@
-// US-261/AC3 top-lead rule: a conversation at the event's top rating level (rating switched off: server score
+// @relation(US-261-AC3, scope=file)
+// top-lead rule: a conversation at the event's top rating level (rating switched off: server score
 // >= TOP_SCORE) that is a sales contact (customer / prospect / not set) becomes one `top_lead` booth signal, once per
 // conversation (dedupe key top_lead:<lead id>). Producer side of the booth-signal outbox: the emit hook in
 // sync/apply.ts calls emitTopLead(tx, jobs, leadId) after a lead mutation is persisted, in the same transaction

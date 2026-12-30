@@ -1,6 +1,7 @@
-// Console office, API + DB level: the CRM view columns (US-301/AC3), the AI hold rule (US-302/AC2),
-// "same person" decisions keep every conversation (US-311/AC2), the console delete cases (US-315/AC2), exports
-// with the conversation columns on every plan (US-335/AC1, US-218/AC3), AI provenance in the API (US-405/AC2),
+// @relation(US-301-AC3, US-302-AC2, US-311-AC2, US-315-AC2, US-335-AC1, US-218-AC3, US-405-AC2, scope=file)
+// Console office, API + DB level: the CRM view columns, the AI hold rule,
+// "same person" decisions keep every conversation, the console delete cases, exports
+// with the conversation columns on every plan, AI provenance in the API,
 // the nav counts, and the grid filters.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -48,7 +49,8 @@ const leadSync = async (ws: Ws, id: string) =>
   (await sql(ws, "select status, crm_id from lead_sync where lead_id = $1", [id])).rows[0];
 
 describe("office API", () => {
-  test("US-301/AC3 rating, owner and intention reach CRM fields: the grid's columns are a CRM view", async () => {
+  // @relation(US-301-AC3, scope=range_start)
+  test("rating, owner and intention reach CRM fields: the grid's columns are a CRM view", async () => {
     const ws = await h.workspace("CrmView");
     const eventId = await intentionEvent(h, ws);
     const ownerEmail = `mia.schulz-${randomUUID().slice(0, 4)}@crmview.test`;
@@ -86,8 +88,10 @@ describe("office API", () => {
     assert.equal(c.intention, "Visit", "intention is a CRM field");
     assert.equal(c.ownerId, "crm-user-mia", "the owner is the CRM owner");
   });
+  // @relation(US-301-AC3, scope=range_end)
 
-  test("US-302/AC2 by default no AI-filled value reaches the CRM before a person confirms it; the rule in force is shown", async () => {
+  // @relation(US-302-AC2, scope=range_start)
+  test("by default no AI-filled value reaches the CRM before a person confirms it; the rule in force is shown", async () => {
     const ws = await h.workspace("Hold");
     const id = randomUUID();
     const put = await h.call("PUT", `/api/leads/${id}`, {
@@ -110,7 +114,7 @@ describe("office API", () => {
     assert.equal(jt.confidenceWord, "unsure");
     assert.equal(it.fields[0].field, "jobTitle", "the unsure field first");
     assert.equal(it.hasCard, true);
-    // the reviewer corrects the unsure value and releases the lead
+    // The reviewer corrects the unsure value and releases the lead
     const ap = await h.call("POST", `/api/leads/${id}/review`, {
       token: ws.ownerToken,
       body: { action: "approve", contact: { ...it.contact, jobTitle: "Head of Purchasing" } },
@@ -124,8 +128,10 @@ describe("office API", () => {
     ).rows.map((r) => r.action);
     assert.deepEqual(audit, ["lead.review_approved"]);
   });
+  // @relation(US-302-AC2, scope=range_end)
 
-  test("US-405/AC2 the 5 provenance fields of an AI-filled value are in the API", async () => {
+  // @relation(US-405-AC2, scope=range_start)
+  test("the 5 provenance fields of an AI-filled value are in the API", async () => {
     const ws = await h.workspace("Prov");
     const id = randomUUID();
     await h.call("PUT", `/api/leads/${id}`, {
@@ -173,8 +179,10 @@ describe("office API", () => {
     const o2 = await h.call("GET", `/api/office/leads/${id}`, { token: ws.ownerToken });
     assert.equal(o2.json.ai.find((a: any) => a.field === "lastName").confirmed, true);
   });
+  // @relation(US-405-AC2, scope=range_end)
 
-  test("US-311/AC2 whatever is chosen for a same-person suggestion, every conversation is written as its own activity", async () => {
+  // @relation(US-311-AC2, scope=range_start)
+  test("whatever is chosen for a same-person suggestion, every conversation is written as its own activity", async () => {
     const ws = await h.workspace("Same");
     const fake = () => h.fakeCrm(ws.tenantId);
     // pair 1: same name, other company, no e-mail -> a match suggestion; decided "link"
@@ -200,7 +208,7 @@ describe("office API", () => {
     const pa = list.find((s: any) => s.leadId === a2.id);
     const pb = list.find((s: any) => s.leadId === b2.id);
     assert.equal(list.filter((s: any) => s.leadId === a2.id).length, 1, "one suggestion per pair");
-    // the nav count is one per conversation waiting, although each pair has a local and a CRM item
+    // The nav count is one per conversation waiting, although each pair has a local and a CRM item
     const items = (await h.call("GET", "/api/review-items", { token: ws.ownerToken })).json as any[];
     assert.ok(items.filter((x) => x.leadId === a2.id).length >= 2, "the pair has two review items");
     assert.equal(
@@ -272,8 +280,10 @@ describe("office API", () => {
       0,
     );
   });
+  // @relation(US-311-AC2, scope=range_end)
 
-  test("US-311/AC2 US-311/AC3 a person-matching suggestion and the CRM match of the same pair are one suggestion; link keeps both conversations", async () => {
+  // @relation(US-311-AC2, US-311-AC3, scope=range_start)
+  test("a person-matching suggestion and the CRM match of the same pair are one suggestion; link keeps both conversations", async () => {
     const ws = await h.workspace("Person");
     const p1 = await conversation(h, ws, {
       contact: { firstName: "Paula", lastName: "Peters", email: "info.pp@peters-kg.test", company: "Peters KG" },
@@ -314,8 +324,10 @@ describe("office API", () => {
     for (const l of [p1, p2])
       assert.equal(h.fakeCrm(ws.tenantId).activities.filter((x) => x.marker === activityMarker(l.id)).length, 1);
   });
+  // @relation(US-311-AC2, US-311-AC3, scope=range_end)
 
-  test("US-315/AC2 console delete: the activity we wrote goes; the contact only when no other conversation and no CRM data from before refer to it; the dialog names the case", async () => {
+  // @relation(US-315-AC2, scope=range_start)
+  test("console delete: the activity we wrote goes; the contact only when no other conversation and no CRM data from before refer to it; the dialog names the case", async () => {
     const ws = await h.workspace("Del");
     const fake = () => h.fakeCrm(ws.tenantId);
     const lone = await conversation(h, ws, {
@@ -421,8 +433,10 @@ describe("office API", () => {
       (await sql(ws, "select 1 from audit_log where action = 'lead.deleted' and entity_id = $1", [lone.id])).rowCount,
     );
   });
+  // @relation(US-315-AC2, scope=range_end)
 
-  test("US-315/AC2 'keep' leaves every CRM record; booth staff and other workspaces cannot delete", async () => {
+  // @relation(US-315-AC2, scope=range_start)
+  test("'keep' leaves every CRM record; booth staff and other workspaces cannot delete", async () => {
     const ws = await h.workspace("Keep");
     const l = await conversation(h, ws, {
       contact: { firstName: "Kai", lastName: "Keep", email: "kai@keep.test", company: "Keep AG" },
@@ -455,8 +469,10 @@ describe("office API", () => {
     assert.equal(h.fakeCrm(ws.tenantId).activities.length, acts);
     assert.equal(h.fakeCrm(ws.tenantId).contacts.size, 1);
   });
+  // @relation(US-315-AC2, scope=range_end)
 
-  test("US-335/AC1 US-218/AC3 exports on the free plan carry every lead with rating, contact type, topic, owner and notes; the grid filters by type", async () => {
+  // @relation(US-335-AC1, US-218-AC3, scope=range_start)
+  test("exports on the free plan carry every lead with rating, contact type, topic, owner and notes; the grid filters by type", async () => {
     const ws = await h.workspace("Exp7b");
     const eventId = await intentionEvent(h, ws);
     const ownerEmail = `olaf.owner-${randomUUID().slice(0, 4)}@exp.test`;
@@ -513,7 +529,7 @@ describe("office API", () => {
     assert.match(v.text, /Contact type: press/);
     assert.match(v.text, /Intention: Offer/);
     assert.match(v.text, /Owner: /);
-    // US-218/AC3: the grid filters by type (unset = prospect)
+    // The grid filters by type (unset = prospect)
     const g = await h.call("GET", `/api/office/leads?event=${eventId}&type=press`, { token: ws.ownerToken });
     assert.deepEqual(
       g.json.items.map((r: any) => r.id),
@@ -535,8 +551,10 @@ describe("office API", () => {
       "'top' = the best level of the event's scale",
     );
   });
+  // @relation(US-335-AC1, US-218-AC3, scope=range_end)
 
-  test("US-315/AC2 a contact leadfair created stays 'ours' after a re-push (inline edit): the case and the CRM delete follow the first create", async () => {
+  // @relation(US-315-AC2, scope=range_start)
+  test("a contact leadfair created stays 'ours' after a re-push (inline edit): the case and the CRM delete follow the first create", async () => {
     const ws = await h.workspace("Repush");
     const l = await conversation(h, ws, {
       contact: { firstName: "Ingrid", lastName: "Krause", email: "ingrid@repush.test", company: "Krause GmbH" },
@@ -561,7 +579,7 @@ describe("office API", () => {
       )
     ).rows.map((r) => r.decision);
     assert.equal(decisions[0], "create");
-    // the scenario: neither the last action nor the latest decision says "created" any more
+    // The scenario: neither the last action nor the latest decision says "created" any more
     assert.ok(st !== "created" && decisions.at(-1) !== "create", `re-pushed (action ${st}, decisions ${decisions})`);
     const pv = await h.call("GET", `/api/office/leads/delete-preview?ids=${l.id}`, { token: ws.ownerToken });
     assert.equal(pv.json.items[0].case, "contact_ours", "leadfair created it: the first decision counts");
@@ -589,6 +607,7 @@ describe("office API", () => {
       0,
     );
   });
+  // @relation(US-315-AC2, scope=range_end)
 
   test("a reviewer cannot delete conversations; booth staff get no office API", async () => {
     const ws = await h.workspace("Roles7b");
@@ -648,7 +667,8 @@ describe("office API", () => {
     );
   });
 
-  test("US-261/AC8 nav count: paused Teams channels, the same set as the Teams page banner", async () => {
+  // @relation(US-261-AC8, scope=range_start)
+  test("nav count: paused Teams channels, the same set as the Teams page banner", async () => {
     const ws = await h.workspace("TeamsCount");
     const eventId = await intentionEvent(h, ws);
     const ch = (event: string | null, status: string) =>
@@ -678,4 +698,5 @@ describe("office API", () => {
       (await h.call("GET", "/api/teams/channels", { token: mt })).json.broken,
     );
   });
+  // @relation(US-261-AC8, scope=range_end)
 });

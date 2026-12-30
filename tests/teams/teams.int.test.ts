@@ -1,4 +1,5 @@
-// Teams channel cards (US-261) and Teams addresses (US-248 AC4/AC5) through the real app, Postgres (RLS
+// @relation(US-261, US-248-AC4, US-248-AC5, scope=file)
+// Teams channel cards and Teams addresses through the real app, Postgres (RLS
 // forced), graphile-worker, the signal dispatcher and a mock Workflows server (tests/teams/mock-workflows.ts);
 // no Microsoft call. The top-lead producer runs as the accounts sync hook calls it (emitTopLead).
 import { after, before, describe, test } from "node:test";
@@ -152,8 +153,10 @@ function pointerOnly(raws: string[]) {
     assert.ok(!all.includes(v), `no visitor value or field in a card: ${v}`);
 }
 
-describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
-  test("US-261/AC2 the flow URL is stored sealed (keyring teams.webhook), shown as its last 6 characters, rotatable and deletable; only Workflows hosts; audited without the URL", async () => {
+// @relation(US-261, scope=range_start)
+describe("Teams channel cards (Workflows webhook, pointer only)", () => {
+  // @relation(US-261-AC2, scope=range_start)
+  test("the flow URL is stored sealed (keyring teams.webhook), shown as its last 6 characters, rotatable and deletable; only Workflows hosts; audited without the URL", async () => {
     const ws = await h.workspace("TmsUrl");
     const base = { name: "Sales", eventId: null, cardTypes: ["top_lead"], language: "de" };
     const refused = async (url: string, reason: string) => {
@@ -242,8 +245,10 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     await member(ws, staff);
     assert.equal((await h.call("GET", "/api/teams/channels", { token: await h.login(staff) })).status, 403);
   });
+  // @relation(US-261-AC2, scope=range_end)
 
-  test("US-261/AC3 a top-rated conversation becomes one card within 60 s: company, rating level, captured by (first name), event, Open in leadfair; no visitor name, e-mail, phone, note, score or consent in the payload", async () => {
+  // @relation(US-261-AC3, scope=range_start)
+  test("a top-rated conversation becomes one card within 60 s: company, rating level, captured by (first name), event, Open in leadfair; no visitor name, e-mail, phone, note, score or consent in the payload", async () => {
     const ws = await h.workspace("TmsTop");
     const f = await addChannel(ws, { language: "en" });
     const capturer = `lisa.schmidt-${randomUUID().slice(0, 4)}@tmstop.test`;
@@ -302,8 +307,10 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     );
     assert.equal(await h.db.command(sys(ws), (tx) => topLeadSignal(tx, scored)), null);
   });
+  // @relation(US-261-AC3, scope=range_end)
 
-  test("US-261/AC4 need help: card within 10 s with booth and topic; hand-over: card with company, from and to (first names)", async () => {
+  // @relation(US-261-AC4, scope=range_start)
+  test("need help: card within 10 s with booth and topic; hand-over: card with company, from and to (first names)", async () => {
     const ws = await h.workspace("TmsHelp");
     assert.equal(
       (await h.call("PATCH", `/api/events/${ws.eventId}`, { token: ws.ownerToken, body: { booth: "B12" } })).status,
@@ -356,8 +363,10 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     assert.equal(wf.cards(f.id).length, 2);
     pointerOnly(wf.posts.filter((x) => x.flow === f.id).map((x) => x.raw));
   });
+  // @relation(US-261-AC4, scope=range_end)
 
-  test("US-261/AC5 key-account arrival @mentions the owner by Teams address (mention entity); without a Teams address the name is plain text", async () => {
+  // @relation(US-261-AC5, scope=range_start)
+  test("key-account arrival @mentions the owner by Teams address (mention entity); without a Teams address the name is plain text", async () => {
     const ws = await h.workspace("TmsKey");
     const f = await addChannel(ws, { cardTypes: ["key_account"] });
     const owner = await member(ws, `jw-${randomUUID().slice(0, 4)}@tmskey.test`, "event_manager", "Jonas Weber");
@@ -411,8 +420,10 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     assert.match(cardText(plain), /^Jonas Weber, your account is at the booth now/m);
     pointerOnly(wf.posts.filter((x) => x.flow === f.id).map((x) => x.raw));
   });
+  // @relation(US-261-AC5, scope=range_end)
 
-  test("US-261/AC6 evening summary at the event day's end time: team totals only; per-person counts only with the US-356 switch on", async () => {
+  // @relation(US-261-AC6, US-356, scope=range_start)
+  test("evening summary at the event day's end time: team totals only; per-person counts only with the switch on", async () => {
     const ws = await h.workspace("TmsDay");
     const tz = "Europe/Berlin";
     const parts = Object.fromEntries(
@@ -471,10 +482,10 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     assert.match(txt, /Help requests: 1/);
     assert.match(txt, /Hand-overs: 0/);
     assert.match(txt, /Key-account arrivals: 0/);
-    assert.ok(!/Per person/.test(txt), "no per-person counts without US-356");
+    assert.ok(!/Per person/.test(txt), "no per-person counts unless switched on");
     assert.equal(wf.cards(later.id).length, 0);
     pointerOnly([p!.raw]);
-    // US-356 switched on (owner, with a note): per-person counts appear in the next summary
+    // Switched on (owner, with a note): per-person counts appear in the next summary
     assert.equal(
       (
         await h.call("PUT", "/api/privacy/analytics-setting", {
@@ -487,8 +498,10 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     const card = await svc.digestCard(ws.tenantId, ws.eventId, today, "en");
     assert.ok(card && card.kind === "digest" && card.perPerson && card.perPerson.length >= 1);
   });
+  // @relation(US-261-AC6, US-356, scope=range_end)
 
-  test("US-261/AC7 delivery: retry with backoff after 5xx, Retry-After on 429, dead letter after the last attempt; cards <= 28 KB; at most N posts per window (excess queued); queued top leads merge into one 'N more top leads' card", async () => {
+  // @relation(US-261-AC7, scope=range_start)
+  test("delivery: retry with backoff after 5xx, Retry-After on 429, dead letter after the last attempt; cards <= 28 KB; at most N posts per window (excess queued); queued top leads merge into one 'N more top leads' card", async () => {
     const ws = await h.workspace("TmsDel");
     const f = await addChannel(ws, { cardTypes: ["top_lead", "help", "handover"] });
     // 503 then 429 (Retry-After 1 s) then accepted
@@ -585,8 +598,10 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
     );
     pointerOnly(wf.posts.map((x) => x.raw));
   });
+  // @relation(US-261-AC7, scope=range_end)
 
-  test("US-261/AC8 401/403/404 or 5 failures in a row: channel broken and paused, one warning mail per day to owners/admins, banner count; a successful test card sets it working and sends what waited", async () => {
+  // @relation(US-261-AC8, scope=range_start)
+  test("401/403/404 or 5 failures in a row: channel broken and paused, one warning mail per day to owners/admins, banner count; a successful test card sets it working and sends what waited", async () => {
     const ws = await h.workspace("TmsBrk");
     const admin = `admin-${randomUUID().slice(0, 4)}@tmsbrk.test`;
     await member(ws, admin, "admin");
@@ -658,10 +673,14 @@ describe("US-261 Teams channel cards (Workflows webhook, pointer only)", () => {
       [false, 403, "http_403", "broken"],
     );
   });
+  // @relation(US-261-AC8, scope=range_end)
 });
+// @relation(US-261, scope=range_end)
 
-describe("US-248 Teams addresses", () => {
-  test("US-248/AC5 GET /api/sync/team-members returns teamsAddress: the sign-in e-mail by default, the set address, or null (no Teams button)", async () => {
+// @relation(US-248, scope=range_start)
+describe("Teams addresses", () => {
+  // @relation(US-248-AC5, scope=range_start)
+  test("GET /api/sync/team-members returns teamsAddress: the sign-in e-mail by default, the set address, or null (no Teams button)", async () => {
     const ws = await h.workspace("TmsAdr");
     const a = `anna-${randomUUID().slice(0, 4)}@tmsadr.test`;
     const b = `ben-${randomUUID().slice(0, 4)}@tmsadr.test`;
@@ -688,8 +707,10 @@ describe("US-248 Teams addresses", () => {
     const by = Object.fromEntries(r.json.members.map((m: any) => [m.userId, m.teamsAddress]));
     assert.deepEqual([by[ua], by[ub], by[uc]], [a, "ben.teams@kessler.onmicrosoft.com", null]);
   });
+  // @relation(US-248-AC5, scope=range_end)
 
-  test("US-248/AC4 a member's Teams address: default sign-in e-mail; admins set or correct it, the member on the profile; validated as e-mail/UPN; audited", async () => {
+  // @relation(US-248-AC4, scope=range_start)
+  test("a member's Teams address: default sign-in e-mail; admins set or correct it, the member on the profile; validated as e-mail/UPN; audited", async () => {
     const ws = await h.workspace("TmsAdr2");
     const a = `anna-${randomUUID().slice(0, 4)}@tmsadr2.test`;
     const ua = await member(ws, a);
@@ -723,4 +744,6 @@ describe("US-248 Teams addresses", () => {
     ).json.filter((x: any) => x.action === "member.teams_address_set");
     assert.deepEqual(audit.map((x: any) => [x.diff?.mode ?? x.after?.mode ?? null]).length, 2);
   });
+  // @relation(US-248-AC4, scope=range_end)
 });
+// @relation(US-248, scope=range_end)

@@ -1,10 +1,10 @@
-# D28 / US-216/AC5: the Team tab starts with a compact strip of the event team's members (initials, display name,
+# @relation(US-216-AC5, scope=file)
+# D28: the Team tab starts with a compact strip of the event team's members (initials, display name,
 # role) above the conversation list; a tap shows that colleague's conversations today, a second tap everyone again.
 # The demo workspace has per-person numbers switched off: no counts in the strip.
 appId: app.leadfair.capture
-name: "US-216/AC5 Team tab member strip (initials, name, role) above the list; tap filters to that colleague today; no per-person counts unless switched on"
+name: "Team tab member strip (initials, name, role) above the list; tap filters to that colleague today; no per-person counts unless switched on"
 tags:
-  - US-216/AC5
   - e2e-device
 ---
 - runFlow: _login.yaml

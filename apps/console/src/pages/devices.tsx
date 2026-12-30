@@ -1,4 +1,5 @@
-// Devices (US-411, XG-TR-2/3): device, person, last seen, app version, unsent; sorted by unsent first. "Wipe"
+// @relation(US-411, scope=file)
+// Devices (XG-TR-2/3): device, person, last seen, app version, unsent; sorted by unsent first. "Wipe"
 // states the unsent count before it runs; the phone empties itself on its next connection and shows "Signed out
 // by your admin". Rendered on the Team page for owners and admins (no route of its own: app.tsx stays unchanged).
 import { useState } from "react";

@@ -1,4 +1,5 @@
-# Signed in (the card-capture login flow), event chosen, on the Leads list (the app opens on the camera, US-214).
+# @relation(US-214, scope=file)
+# Signed in (the card-capture login flow), event chosen, on the Leads list (the app opens on the camera).
 appId: app.leadfair.capture
 ---
 - launchApp

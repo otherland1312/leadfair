@@ -1,10 +1,11 @@
+// @relation(REQ-F-035, REQ-F-037, REQ-F-023, scope=file)
 // Chaos variant against the REAL write path: the API's applyBatch on Postgres with RLS,
 // graphile-worker running the badge lookup, the extraction backfill and the CRM push alongside.
 // Three phones (two of one manager, one of an event manager) run the real capture-core over a
 // faulty network (lost requests, lost responses, duplicates) and download through the real sync
 // rules. Invariants: every created lead is on the server or parked on its phone; no unexpected
 // refusal; every field holds its highest-HLC accepted device write unless only server fills
-// touched it; queues drain. REQ-F-035, REQ-F-037, REQ-F-023.
+// touched it; queues drain.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { compareHlc, type MutationBatch, type MutationResponse } from "@leadfair/sync-core";
@@ -40,7 +41,8 @@ function prng(seed: number) {
   };
 }
 
-test("REQ-F-035 REQ-F-037 chaos on the real API + Postgres + jobs: no lost lead, LWW holds, queues drain", async () => {
+// @relation(REQ-F-035, REQ-F-037, scope=range_start)
+test("chaos on the real API + Postgres + jobs: no lost lead, LWW holds, queues drain", async () => {
   const r = prng(4242);
   const W = await h.workspace("ChaosPg");
   await h.call("PUT", `/api/events/${W.eventId}/badge-provider`, {
@@ -199,3 +201,4 @@ test("REQ-F-035 REQ-F-037 chaos on the real API + Postgres + jobs: no lost lead,
   }
   for (const x of phones) x.close();
 });
+// @relation(REQ-F-035, REQ-F-037, scope=range_end)

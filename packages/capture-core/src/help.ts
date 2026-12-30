@@ -1,4 +1,5 @@
-// US-247 "Need help at the booth" on the device. Offline-safe: a request is a local row of `help_requests`
+// @relation(US-247, scope=file)
+// "Need help at the booth" on the device. Offline-safe: a request is a local row of `help_requests`
 // (shown at once with "not sent yet" while it waits in the upload queue); "On my way" is a local update of the
 // answer columns. Each write stores its mutation in `edit_meta`; the uploader sends it (sync contract 1.6 §4). The
 // server decides who answered first; the next sync shows the real answer on every phone.

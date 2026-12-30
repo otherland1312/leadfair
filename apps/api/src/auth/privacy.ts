@@ -1,4 +1,5 @@
-// Identity personal-data inventory entries (0730), merged into privacy/pii.ts (SPEC-24, REQ-F-102). All staff data:
+// @relation(REQ-F-102, scope=range_start)
+// Identity personal-data inventory entries (0730), merged into privacy/pii.ts (SPEC-24). All staff data:
 // workspace members and their sign-in records, never a visitor's.
 export const IDENTITY_PII_PLAN: Record<string, { class: "staff" | "none" | "pseudonymous"; how: string }> = {
   auth_session: {
@@ -14,3 +15,4 @@ export const IDENTITY_PII_PLAN: Record<string, { class: "staff" | "none" | "pseu
   user_mfa: { class: "staff", how: "sealed TOTP secret of an e-mail-link identity" },
   member_offboarding: { class: "staff", how: "removed member's role for the 24 h upload grace of their phones" },
 };
+// @relation(REQ-F-102, scope=range_end)

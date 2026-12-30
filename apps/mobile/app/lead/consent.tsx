@@ -1,4 +1,5 @@
-// Consent step (flow b, step 3; D18/D22 (3), US-230, US-233, US-117). The default is staff-recorded:
+// @relation(US-230, US-233, US-117, scope=file)
+// Consent step (flow b, step 3; D18/D22 (3)). The default is staff-recorded:
 // staff reads the DPO-published question in the visitor's language from a quote card and records the
 // spoken answer with one tap (method `spoken`); the double opt-in e-mail starts server-side.
 // "Show the visitor" opens the optional visitor screen (app/visitor/consent.tsx); "Privacy notice QR"
@@ -68,8 +69,10 @@ export interface ConsentStepInput {
   repo: LeadRepo;
   lead: LeadRow;
   questionnaire: Questionnaire;
-  /** kept for the lead form's call; the consent step no longer shows the score (US-223) */
+  // @relation(US-223, scope=range_start)
+  /** kept for the lead form's call; the consent step no longer shows the score */
   requiredDone?: number;
+  // @relation(US-223, scope=range_end)
   requiredTotal?: number;
   score?: number | string | null;
   state: ReturnType<typeof useConsentState>;
@@ -116,8 +119,10 @@ export function consentStep(p: ConsentStepInput): {
     p.guard(setVisitorLanguage(repo, lead.id, l));
   };
   const write = (yes: boolean) => {
-    // the stored versions + language are those of the question and text on screen at this tap (US-117)
+    // @relation(US-117, scope=range_start)
+    // the stored versions + language are those of the question and text on screen at this tap
     p.guard(repo.patchConsent(lead.id, marketingPatch(yes, "spoken", agreed, new Date(), consent, question)));
+    // @relation(US-117, scope=range_end)
     if (lead.visitor_language !== vl) p.guard(setVisitorLanguage(repo, lead.id, vl));
   };
   const record = (yes: boolean) => {

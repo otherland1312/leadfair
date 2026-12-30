@@ -60,9 +60,11 @@ export const FAKE_TEMPLATE: MappingDocInput = {
       externalIdField: "leadfairId",
       fields: [
         ...CONTACT_KEYS.map((k) => ({ target: k, source: `contact.${k}` })),
-        // US-114/AC2: rating, contact type, intention and owner are in the default mapping; on the
+        // @relation(US-114-AC2, scope=range_start)
+        // rating, contact type, intention and owner are in the default mapping; on the
         // person they complement only (the first conversation's values stay), the activity carries each one's own
         { target: "rating", source: "lead.rating" },
+        // @relation(US-114-AC2, scope=range_end)
         { target: "contactType", source: "lead.contactType" },
         { target: "intention", source: "lead.intention" },
         { target: "ownerId", source: "lead.ownerCrmId" },
@@ -84,9 +86,11 @@ export const FAKE_TEMPLATE: MappingDocInput = {
   },
 };
 
-/** an activity / note lies on the target's person, or (US-206/AC2, no person) on its organization only */
+// @relation(US-206-AC2, scope=range_start)
+/** an activity / note lies on the target's person, or (no person) on its organization only */
 const anchoredOn = (x: { contactId?: string; companyId?: string }, on: ActivityTarget) =>
   on.person ? x.contactId === on.person.id : !x.contactId && x.companyId === on.organization?.id;
+// @relation(US-206-AC2, scope=range_end)
 
 export class FakeCrm implements CrmConnector {
   readonly kind = "fake" as const;

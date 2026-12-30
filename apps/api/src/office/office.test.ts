@@ -33,7 +33,8 @@ test("capturer by name: display name, else a name from the e-mail's local part; 
     assert.ok(!String(r.name).includes("@"));
 });
 
-test("US-311/AC1 field rows and the reason: same name, different company (CRM field names normalised)", () => {
+// @relation(US-311-AC1, scope=range_start)
+test("field rows and the reason: same name, different company (CRM field names normalised)", () => {
   const left = normaliseSide({ firstName: "Rena", lastName: "Rasch", company: "Other Holding GmbH" });
   const right = normaliseSide({
     firstname: "Rena",
@@ -62,12 +63,16 @@ test("US-311/AC1 field rows and the reason: same name, different company (CRM fi
     { same: ["email"], different: ["name"] },
   );
 });
+// @relation(US-311-AC1, scope=range_end)
 
-test("US-302 confidence in words", () => {
+// @relation(US-302, scope=range_start)
+test("confidence in words", () => {
   assert.deepEqual([0.95, 0.75, 0.4, null].map(confidenceWord), ["sure", "likely", "unsure", "unknown"]);
 });
+// @relation(US-302, scope=range_end)
 
-test("US-421/AC3 parity scanner: literal methods, template paths normalised, OpenAPI braces", () => {
+// @relation(US-421-AC3, scope=range_start)
+test("parity scanner: literal methods, template paths normalised, OpenAPI braces", () => {
   assert.equal(
     normalisePath("/v1/webhooks/{webhookId}/deliveries/{deliveryId}/redeliver"),
     "/v1/webhooks/:p/deliveries/:p/redeliver",
@@ -84,3 +89,4 @@ test("US-421/AC3 parity scanner: literal methods, template paths normalised, Ope
     ["POST /api/leads/:p/review", "PATCH /v1/leads/:p"],
   );
 });
+// @relation(US-421-AC3, scope=range_end)

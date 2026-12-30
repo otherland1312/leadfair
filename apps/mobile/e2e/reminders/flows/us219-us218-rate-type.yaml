@@ -1,15 +1,12 @@
-# Rate and type (US-219 amended by D24/D27/D29, US-218 by D27): the rating is the first item of the conversation's last
+# @relation(US-219, US-218, US-219-AC1, US-219-AC2, US-218-AC1, US-223-AC2, scope=file)
+# Rate and type (amended by D24/D27/D29, by D27): the rating is the first item of the conversation's last
 # staff step, right before Complete: the event's levels (default Hot / Warm / Cold, D29), a one-line hint on first use, one tap,
 # changeable; the contact type is set right next to it (chip -> sheet) and shown on the lead (subtitle, list icon); a
 # non-sales type collapses the questionnaire to notes + Done. In the list each row shows the rating as a small quiet
 # badge (nothing when unrated); tapping it opens a compact picker with the same levels.
 appId: app.leadfair.capture
-name: "US-219/AC1 US-219/AC2 US-218/AC1 US-223/AC2 rating first before Complete with captions and first-use hint, type next to it; quiet badge + picker in the list row; type on the lead"
+name: "rating first before Complete with captions and first-use hint, type next to it; quiet badge + picker in the list row; type on the lead"
 tags:
-  - US-219/AC1
-  - US-219/AC2
-  - US-218/AC1
-  - US-223/AC2
   - e2e-device
 ---
 # D29: the event on its default rating setting (another flow may have changed it)
@@ -38,7 +35,7 @@ tags:
     id: "lead-type"
 - tapOn:
     id: "lead-next"
-# AC1: the last staff step starts with the rating, before Complete; the type sits next to it (US-218/AC1)
+# AC1: the last staff step starts with the rating, before Complete; the type sits next to it
 - extendedWaitUntil:
     visible:
       id: "lead-rating-block"
@@ -77,7 +74,7 @@ tags:
 - assertVisible:
     id: "lead-rating-hot"
     selected: false
-# the type next to the rating: chip -> sheet -> competitor (default prospect, US-218/AC1)
+# the type next to the rating: chip -> sheet -> competitor (default prospect)
 - tapOn:
     id: "lead-type"
 - extendedWaitUntil:

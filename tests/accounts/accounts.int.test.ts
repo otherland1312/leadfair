@@ -1,4 +1,5 @@
-// Recognise an existing customer (US-210) and the key-account arrival alert (US-229), end to end: the
+// @relation(US-210, US-229, scope=file)
+// Recognise an existing customer and the key-account arrival alert, end to end: the
 // sync write path enqueues account.match, the job matches the company against the demo CRM's accounts (same
 // semantics as the HubSpot / Salesforce connectors, which have their own unit tests), resolves the owner (24 h cache),
 // applies the key-account rule and emits one key_account signal per account, event and day; the push channel (mock
@@ -64,7 +65,8 @@ async function seed(ws: Ws, body: unknown) {
 const match = (ws: Ws, token: string, q: Record<string, string>) =>
   h.call("GET", `/api/accounts/match?${new URLSearchParams({ event: ws.eventId, ...q })}`, { token });
 
-describe("US-210 recognise an existing customer", () => {
+// @relation(US-210, scope=range_start)
+describe("recognise an existing customer", () => {
   let ws: Ws;
   let anna: Member;
   let jonas: Member;
@@ -112,7 +114,8 @@ describe("US-210 recognise an existing customer", () => {
     });
   });
 
-  test("US-210/AC1 online, a CRM account match shows the label (account + owner) within 3 s", async () => {
+  // @relation(US-210-AC1, scope=range_start)
+  test("online, a CRM account match shows the label (account + owner) within 3 s", async () => {
     const t0 = Date.now();
     const r = await match(ws, anna.token, { company: "Müller Hydraulik GmbH", email: "k.kunde@mueller-hydraulik.de" });
     assert.equal(r.status, 200, r.text);
@@ -125,8 +128,10 @@ describe("US-210 recognise an existing customer", () => {
       keyAccount: true,
     });
   });
+  // @relation(US-210-AC1, scope=range_end)
 
-  test("US-210/AC4 matching by e-mail domain and by normalised company name, scored with the ER scorer; below the threshold no label; free-mail domains never match by domain alone", async () => {
+  // @relation(US-210-AC4, scope=range_start)
+  test("matching by e-mail domain and by normalised company name, scored with the ER scorer; below the threshold no label; free-mail domains never match by domain alone", async () => {
     // domain alone (no company typed yet)
     assert.equal(
       (await match(ws, anna.token, { email: "einkauf@schmidt-antriebe.de" })).json.accountName,
@@ -164,8 +169,10 @@ describe("US-210 recognise an existing customer", () => {
     const other = await member(h, ws.ownerToken, "booth_staff", [hall2], "other");
     assert.equal((await match(ws, other.token, { company: "Müller Hydraulik GmbH" })).status, 403);
   });
+  // @relation(US-210-AC4, scope=range_end)
 
-  test("US-210/AC5 the owner is resolved to display name and e-mail and cached per event for 24 h", async () => {
+  // @relation(US-210-AC5, scope=range_start)
+  test("the owner is resolved to display name and e-mail and cached per event for 24 h", async () => {
     const rows = await q1(
       ws,
       "select owner_ref, display_name, email, event_id from account_owner where owner_ref = 'o-jonas'",
@@ -193,8 +200,10 @@ describe("US-210 recognise an existing customer", () => {
     await seed(ws, { owners: [{ id: "o-jonas", name: "Jonas Weber", email: jonas.email }] });
     await h.db.command(sys(ws), (tx) => tx.q("delete from account_owner where tenant_id = $1", [ws.tenantId]));
   });
+  // @relation(US-210-AC5, scope=range_end)
 
-  test("US-210/AC3 a conversation with a matched account gets the contact type customer (unless someone chose one)", async () => {
+  // @relation(US-210-AC3, scope=range_start)
+  test("a conversation with a matched account gets the contact type customer (unless someone chose one)", async () => {
     const a = dA.create(ws.eventId, {
       contact: {
         firstName: "Karl",
@@ -233,8 +242,10 @@ describe("US-210 recognise an existing customer", () => {
       ["matched", "Müller Hydraulik GmbH", "Jonas Weber"],
     );
   });
+  // @relation(US-210-AC3, scope=range_end)
 
-  test("US-210/AC6 the offline cache: at least 200 top accounts over REST (name, domain, owner display name only), valid until the event ends; the key-account rule decides the list", async () => {
+  // @relation(US-210-AC6, scope=range_start)
+  test("the offline cache: at least 200 top accounts over REST (name, domain, owner display name only), valid until the event ends; the key-account rule decides the list", async () => {
     await h.db.command(sys(ws), (tx) =>
       tx.q(
         "update event set starts_on = (now() at time zone time_zone)::date, ends_on = (now() at time zone time_zone)::date + 2 where tenant_id = $1 and id = $2",
@@ -277,8 +288,10 @@ describe("US-210 recognise an existing customer", () => {
       200,
     );
   });
+  // @relation(US-210-AC6, scope=range_end)
 
-  test("US-210/AC7 CRM down or no read scope: no label and no error on the phone; the console says why", async () => {
+  // @relation(US-210-AC7, scope=range_start)
+  test("CRM down or no read scope: no label and no error on the phone; the console says why", async () => {
     await seed(ws, { noScope: true });
     const r = await match(ws, anna.token, { company: "Müller Hydraulik GmbH" });
     assert.equal(r.status, 200);
@@ -307,15 +320,19 @@ describe("US-210 recognise an existing customer", () => {
       reason: null,
     });
   });
+  // @relation(US-210-AC7, scope=range_end)
 });
+// @relation(US-210, scope=range_end)
 
-describe("US-210/AC7 no CRM connected", () => {
+// @relation(US-210-AC7, scope=range_start)
+describe("no CRM connected", () => {
   let h2: Harness;
   before(async () => {
     h2 = await harness({ crmFallback: "none" });
   });
   after(async () => h2?.stop());
-  test("US-210/AC7 without a CRM the phone gets no label and no error; the console shows 'CRM not connected'", async () => {
+  // @relation(US-210-AC7, scope=range_start)
+  test("without a CRM the phone gets no label and no error; the console shows 'CRM not connected'", async () => {
     const ws = await h2.workspace("NoCrm");
     const r = await h2.call(
       "GET",
@@ -332,9 +349,12 @@ describe("US-210/AC7 no CRM connected", () => {
       [],
     );
   });
+  // @relation(US-210-AC7, scope=range_end)
 });
+// @relation(US-210-AC7, scope=range_end)
 
-describe("US-229 key-account arrival alert", () => {
+// @relation(US-229, scope=range_start)
+describe("key-account arrival alert", () => {
   let ws: Ws;
   let anna: Member;
   let jonas: Member;
@@ -414,7 +434,8 @@ describe("US-229 key-account arrival alert", () => {
     return l.id;
   };
 
-  test("US-229/AC1 one key-account signal per account, event and day; later captures of the same account join it; the owner capturing is no alert", async () => {
+  // @relation(US-229-AC1, scope=range_start)
+  test("one key-account signal per account, event and day; later captures of the same account join it; the owner capturing is no alert", async () => {
     const a = await capture("Müller GmbH", "v.geheim@mueller.example");
     const s = await keySignals(ws);
     assert.equal(s.length, 1);
@@ -427,8 +448,10 @@ describe("US-229 key-account arrival alert", () => {
     await capture("Selbst AG", "x@selbst.example");
     assert.equal((await keySignals(ws)).length, 1);
   });
+  // @relation(US-229-AC1, scope=range_end)
 
-  test("US-229/AC3 delivery: the member owner with a phone gets a push within 60 s; an owner outside leadfair gets three lines by e-mail within 2 min (the colleague's contact, no sign-in link)", async () => {
+  // @relation(US-229-AC3, scope=range_start)
+  test("delivery: the member owner with a phone gets a push within 60 s; an owner outside leadfair gets three lines by e-mail within 2 min (the colleague's contact, no sign-in link)", async () => {
     const s = (await keySignals(ws))[0];
     const t0 = Date.now();
     const [m] = (await h.until(async () => {
@@ -469,8 +492,10 @@ describe("US-229 key-account arrival alert", () => {
     }, 10_000);
     assert.equal((v as any).ownerName, "Petra Schulz");
   });
+  // @relation(US-229-AC3, scope=range_end)
 
-  test("US-229/AC3 US-248/AC4 the owner e-mail, the owner's card and the Teams mention use the capturer's / owner's Teams address (US-248), not the sign-in e-mail; a card waiting on a paused Teams channel reads 'teams_paused'", async () => {
+  // @relation(US-229-AC3, US-248-AC4, US-248, scope=range_start)
+  test("the owner e-mail, the owner's card and the Teams mention use the capturer's / owner's Teams address, not the sign-in e-mail; a card waiting on a paused Teams channel reads 'teams_paused'", async () => {
     const lisaTeams = "lisa.schmidt@kessler-teams.example";
     const jonasTeams = "jonas.weber@kessler-teams.example";
     for (const [m, a] of [
@@ -554,8 +579,10 @@ describe("US-229 key-account arrival alert", () => {
     for (const m of [anna, jonas])
       await h.call("PUT", `/api/teams/addresses/${uid(m)}`, { token: ws.ownerToken, body: { teamsAddress: null } });
   });
+  // @relation(US-229-AC3, US-248-AC4, US-248, scope=range_end)
 
-  test("US-229/AC2 the key-account rule: owned accounts (default), a CRM field condition or an uploaded list; the alert can be switched off per event; event managers only", async () => {
+  // @relation(US-229-AC2, scope=range_start)
+  test("the key-account rule: owned accounts (default), a CRM field condition or an uploaded list; the alert can be switched off per event; event managers only", async () => {
     assert.equal(
       (
         await h.call("PUT", `/api/key-accounts/rule?event=${ws.eventId}`, {
@@ -628,8 +655,10 @@ describe("US-229 key-account arrival alert", () => {
       200,
     );
   });
+  // @relation(US-229-AC2, scope=range_end)
 
-  test("US-229/AC5 an offline capture alerts when it syncs; one older than the event day is dropped, not sent late", async () => {
+  // @relation(US-229-AC5, scope=range_start)
+  test("an offline capture alerts when it syncs; one older than the event day is dropped, not sent late", async () => {
     await h.db.command(sys(ws), (tx) =>
       tx.q("delete from booth_signal where tenant_id = $1 and kind = 'key_account'", [ws.tenantId]),
     );
@@ -646,8 +675,10 @@ describe("US-229 key-account arrival alert", () => {
       "expires at the end of the event day",
     );
   });
+  // @relation(US-229-AC5, scope=range_end)
 
-  test("US-229/AC6 only team-level counts (alerts sent, opened) are stored and shown; nothing per person", async () => {
+  // @relation(US-229-AC6, scope=range_start)
+  test("only team-level counts (alerts sent, opened) are stored and shown; nothing per person", async () => {
     const cols = (
       await h.owner.query(
         "select column_name from information_schema.columns where table_name = 'booth_signal_open_count' order by ordinal_position",
@@ -686,8 +717,10 @@ describe("US-229 key-account arrival alert", () => {
     assert.ok(!st.text.includes(uid(jonas)) && !st.text.includes(uid(anna)));
     assert.equal((await h.call("GET", `/api/signals/stats?event=${ws.eventId}`, { token: anna.token })).status, 403);
   });
+  // @relation(US-229-AC6, scope=range_end)
 
-  test("US-229/AC7 the alert carries no consent data, rating or score and no visitor e-mail or phone", async () => {
+  // @relation(US-229-AC7, scope=range_start)
+  test("the alert carries no consent data, rating or score and no visitor e-mail or phone", async () => {
     const ids = (await keySignals(ws)).map((s) => s.id);
     const pushes = provider.sent.filter((m) => m.data.kind === "key_account");
     const mails = mail.sent.filter((m) => m.messageId.startsWith("<keyacc."));
@@ -712,8 +745,10 @@ describe("US-229 key-account arrival alert", () => {
         assert.ok(!text.includes(v), `${v} leaked`);
     }
   });
+  // @relation(US-229-AC7, scope=range_end)
 
-  test("US-229 Teams seams: the Teams card's owner resolver names a CRM owner outside leadfair from the 24 h cache; the top-lead emitter runs after each persisted capture", async () => {
+  // @relation(US-229, scope=range_start)
+  test("Teams seams: the Teams card's owner resolver names a CRM owner outside leadfair from the 24 h cache; the top-lead emitter runs after each persisted capture", async () => {
     const lead = (await q1(ws, "select la.lead_id from lead_account la where la.account_ref = 'k-petra' limit 1"))[0]
       .lead_id;
     const s = (
@@ -734,8 +769,10 @@ describe("US-229 key-account arrival alert", () => {
       registerTopLeadEmitter(undefined); // back to the wired default (emitTopLead)
     }
   });
+  // @relation(US-229, scope=range_end)
 
-  test("US-229 isolation: another workspace sees no account rows, rules or owner cache", async () => {
+  // @relation(US-229, scope=range_start)
+  test("isolation: another workspace sees no account rows, rules or owner cache", async () => {
     const other = await h.workspace("KeyAccIso");
     const n = (
       await h.db.read(other.tenantId, (q) =>
@@ -751,4 +788,6 @@ describe("US-229 key-account arrival alert", () => {
     );
     void randomUUID;
   });
+  // @relation(US-229, scope=range_end)
 });
+// @relation(US-229, scope=range_end)

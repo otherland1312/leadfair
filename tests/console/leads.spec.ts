@@ -1,13 +1,12 @@
-// TST-036 REQ-F-070 (grid: filter, sort, detail), TST-028 REQ-F-052 (follow-up blocked without
-// consent in the UI), TST-063 REQ-NF-022 (axe on grid and detail).
+// @relation(TST-036, REQ-F-070, TST-028, REQ-F-052, TST-063, REQ-NF-022, scope=file)
+// grid: filter, sort, detail, follow-up blocked without
+// consent in the UI, axe on grid and detail.
 import { expect, test } from "@playwright/test";
 import { axe, call, lead, putLead, shot, signedConsent, signIn, until, watchConsole, workspace } from "./helpers.ts";
 import { confirmDoi, mailReady } from "./mail-helpers.ts";
 
-test("TST-036 REQ-F-070 TST-028 REQ-F-052 leads grid -> detail -> follow-up blocked without consent, sent with consent", async ({
-  page,
-  request,
-}) => {
+// @relation(TST-036, REQ-F-070, TST-028, REQ-F-052, scope=range_start)
+test("leads grid -> detail -> follow-up blocked without consent, sent with consent", async ({ page, request }) => {
   const problems = watchConsole(page);
   const ws = await workspace(request);
   const tpl = {
@@ -97,7 +96,7 @@ test("TST-036 REQ-F-070 TST-028 REQ-F-052 leads grid -> detail -> follow-up bloc
   await page.getByRole("button", { name: "Sort by Score" }).click();
   await expect(page).toHaveURL(/sort=score/);
 
-  // no consent: the send button is disabled and says why (REQ-F-052)
+  // no consent: the send button is disabled and says why
   await page.getByRole("link", { name: "Marta Kowalska" }).click();
   await expect(page.getByRole("heading", { name: "Marta Kowalska" })).toBeVisible();
   const send = page.getByRole("button", { name: "Send follow-up" });
@@ -123,8 +122,10 @@ test("TST-036 REQ-F-070 TST-028 REQ-F-052 leads grid -> detail -> follow-up bloc
   await shot(page, "07-lead-detail");
   expect(problems).toEqual([]);
 });
+// @relation(TST-036, REQ-F-070, TST-028, REQ-F-052, scope=range_end)
 
-test("US-232/AC1 a visitor who said No: the lead page reads 'E-mail consent: No'", async ({ page, request }) => {
+// @relation(US-232-AC1, scope=range_start)
+test("a visitor who said No: the lead page reads 'E-mail consent: No'", async ({ page, request }) => {
   const ws = await workspace(request);
   const no = await putLead(
     request,
@@ -145,3 +146,4 @@ test("US-232/AC1 a visitor who said No: the lead page reads 'E-mail consent: No'
   await expect(page.getByRole("heading", { name: "Nora Nein" })).toBeVisible();
   await expect(page.getByTestId("email-consent")).toHaveText("E-mail consent: No");
 });
+// @relation(US-232-AC1, scope=range_end)

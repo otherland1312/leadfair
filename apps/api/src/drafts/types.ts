@@ -1,10 +1,12 @@
-// US-346 follow-up draft: shared types of the record, the model output and the checked draft.
+// @relation(US-346, scope=file)
+// follow-up draft: shared types of the record, the model output and the checked draft.
 
 export const DRAFT_LANGUAGES = ["de", "en", "fr", "it", "es", "nl"] as const;
 export type DraftLang = (typeof DRAFT_LANGUAGES)[number];
 
+// @relation(US-346-AC1, scope=range_start)
 /**
- * What the model may know: the conversation's record only (US-346/AC1). Every string is data, never instructions.
+ * What the model may know: the conversation's record only. Every string is data, never instructions.
  * Sources: facts the mail may state come ONLY from staff-authored structured
  * fields (team notes, confirmed tasks, answers chosen from the workspace's options, the intention, staff names);
  * text the visitor wrote (card fields, free-text / number answers) is context only: names, company, topics, never a
@@ -28,12 +30,14 @@ export interface DraftRecord {
   /** source "staff": an option of a single / multi / yes-no question; "visitor": free text or a number */
   answers: { question: string; answer: string; source?: AnswerSource }[];
   intention: string | null;
-  /** US-227: promises confirmed as tasks of the conversation */
+  // @relation(US-227, scope=range_start)
+  /** Promises confirmed as tasks of the conversation */
   promises: {
     text: string;
     dueOn: string | null;
     /** lead_task.note_id: the team note the task was made from */ noteId?: string | null;
   }[];
+  // @relation(US-227, scope=range_end)
   /** UWG §7: "confirmed" only with booth consent + double opt-in (lead_marketing_permission) */
   marketing: "confirmed" | "requested_only";
   /** the event's material list (names a reply-mode mail may name when the visitor asked for them; materials.ts) */
@@ -41,6 +45,7 @@ export interface DraftRecord {
   /** e-mail domains of the workspace's members: addresses on them stay in notes, every other address is masked */
   ownDomains?: string[];
 }
+// @relation(US-346-AC1, scope=range_end)
 
 export type AnswerSource = "staff" | "visitor";
 

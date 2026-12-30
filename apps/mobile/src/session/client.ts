@@ -1,4 +1,5 @@
-// Authenticated API client with a deadline per call (US-122/AC2: sign-in completes or names a reason within
+// @relation(US-122-AC2, scope=file)
+// Authenticated API client with a deadline per call (sign-in completes or names a reason within
 // 10 s; never a silent wait, XG-SM-4). A call that does not answer in time fails with `Unreachable`, which the
 // screens turn into "The server does not answer. Check Wi-Fi or try again." Same shape as src/api.ts.
 import { HttpError, type SyncApi } from "@leadfair/capture-core";
@@ -17,8 +18,10 @@ export interface SessionApi extends SyncApi {
   base: string;
   get<T>(path: string): Promise<T>;
   post<T>(path: string, body?: unknown): Promise<T>;
-  /** US-248: own profile (phone number) */
+  // @relation(US-248, scope=range_start)
+  /** Own profile (phone number) */
   put?<T>(path: string, body: unknown): Promise<T>;
+  // @relation(US-248, scope=range_end)
 }
 
 export const CALL_TIMEOUT_MS = 8_000;

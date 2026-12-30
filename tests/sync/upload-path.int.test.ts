@@ -1,6 +1,6 @@
+// @relation(REQ-F-035, REQ-F-037, REQ-F-040, REQ-F-023, REQ-NF-043, REQ-NF-047, REQ-F-039, scope=file)
 // Upload path with RLS (SPEC-05): POST /api/sync/mutations against real Postgres (RLS forced,
-// app role), real graphile-worker and the fake CRM. REQ-F-035, REQ-F-037, REQ-F-040, REQ-F-023,
-// REQ-NF-043 (tenant + event scope on every write), REQ-NF-047 (clock skew), REQ-F-039 (wipe).
+// app role), real graphile-worker and the fake CRM. tenant + event scope on every write, clock skew, wipe.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -29,7 +29,9 @@ after(async () => {
 
 const leadsOf = async (token = W.deviceKey) => (await h.call("GET", "/api/leads", { token })).json as any[];
 
-describe("REQ-F-035 REQ-F-037 write path end to end", () => {
+// @relation(REQ-F-035, REQ-F-037, scope=range_start)
+describe("write path end to end", () => {
+  // @relation(REQ-F-040, TST-024, REQ-F-044, scope=range_start)
   test("a device's offline work arrives intact; completed leads go through the CRM pipeline; status flows back", async () => {
     const app = await simApp(h, W.deviceKey, syncDb);
     app.net.online = false;
@@ -71,16 +73,17 @@ describe("REQ-F-035 REQ-F-037 write path end to end", () => {
     assert.ok(await app.download());
     const local = (await app.repo.get(id))!;
     assert.equal(local.crm_status, "synced", "In CRM status flows back through the sync rules");
-    // REQ-F-040 / TST-024: device and server compute the same score
+    // Device and server compute the same score
     assert.equal(local.score, displayScore(demoEvent.questionnaire, local, true));
     assert.equal(local.score, 70, "timeline < 3 months (40) + offer (20) + software (10)");
     assert.equal(
       local.score_version,
       (await h.call("GET", `/api/events/${W.eventId}`, { token: W.ownerToken })).json.questionnaireVersionId,
-      "REQ-F-044 rule version stored",
+      "rule version stored",
     );
     app.close();
   });
+  // @relation(REQ-F-040, TST-024, REQ-F-044, scope=range_end)
 
   test("duplicate delivery is idempotent: same batch twice -> replayed, one row, one audit entry", async () => {
     const d = new TestDevice();
@@ -108,7 +111,8 @@ describe("REQ-F-035 REQ-F-037 write path end to end", () => {
     assert.equal((await leadsOf()).filter((l) => l.id === m.id).length, 1);
   });
 
-  test("REQ-F-037 same field on two devices: later HLC wins, the earlier value is kept in conflict_log and flagged", async () => {
+  // @relation(REQ-F-037, scope=range_start)
+  test("same field on two devices: later HLC wins, the earlier value is kept in conflict_log and flagged", async () => {
     // Deterministic order (the old flake): both edits used to be stamped from the system clock, so they
     // could share one millisecond with counter 0, and the random device ids then decided the tie (HLC
     // total order: wall, counter, node). Device b's clock now runs 2 s behind: its edit is earlier by wall
@@ -132,6 +136,7 @@ describe("REQ-F-035 REQ-F-037 write path end to end", () => {
     const row = await h.db.read(W.tenantId, (q) => q.query("select conflicts from lead where id = $1", [create.id]));
     assert.equal(row.rows[0].conflicts, 1);
   });
+  // @relation(REQ-F-037, scope=range_end)
 
   test("answers merge per question across devices; server-only fields and illegal transitions are refused per patch", async () => {
     const a = new TestDevice();
@@ -148,7 +153,8 @@ describe("REQ-F-035 REQ-F-037 write path end to end", () => {
     assert.equal(lead.status, "draft");
   });
 
-  test("REQ-NF-047 an HLC far ahead of server time is refused as retryable clock_skew", async () => {
+  // @relation(REQ-NF-047, scope=range_start)
+  test("an HLC far ahead of server time is refused as retryable clock_skew", async () => {
     const d = new TestDevice();
     const future = new HlcSource(d.id, { now: () => Date.now() + 30 * 60_000 });
     const m = d.create(W.eventId);
@@ -158,6 +164,7 @@ describe("REQ-F-035 REQ-F-037 write path end to end", () => {
     assert.equal(r.json.rejected[0].retryable, true);
     assert.ok(Math.abs(r.json.server_time - Date.now()) < 5000);
   });
+  // @relation(REQ-NF-047, scope=range_end)
 
   test("unknown or malformed input: schema errors -> 400; unknown event -> permanent rejection; 413 for huge bodies", async () => {
     const d = new TestDevice();
@@ -179,8 +186,10 @@ describe("REQ-F-035 REQ-F-037 write path end to end", () => {
     assert.equal(big.status, 413);
   });
 });
+// @relation(REQ-F-035, REQ-F-037, scope=range_end)
 
-describe("REQ-NF-043 tenant and event scope on every write", () => {
+// @relation(REQ-NF-043, scope=range_start)
+describe("tenant and event scope on every write", () => {
   test("booth staff scoped to event 1 cannot write into event 2; viewers cannot write at all", async () => {
     const e2 = (
       await h.call("POST", "/api/events", {
@@ -233,9 +242,12 @@ describe("REQ-NF-043 tenant and event scope on every write", () => {
     await new Promise((r) => setTimeout(r, 4200)); // the bucket is per login: refill it for the next tests
   });
 });
+// @relation(REQ-NF-043, scope=range_end)
 
-describe("REQ-F-023 badge scans resolve on sync, failed lookups re-resolve without a rescan", () => {
-  test("TST-017 REQ-F-023 provider down -> scan stays queued; after recovery a retry fills the lead; CRM push waits for it", async () => {
+// @relation(REQ-F-023, scope=range_start)
+describe("badge scans resolve on sync, failed lookups re-resolve without a rescan", () => {
+  // @relation(TST-017, REQ-F-023, scope=range_start)
+  test("provider down -> scan stays queued; after recovery a retry fills the lead; CRM push waits for it", async () => {
     await h.call("PUT", `/api/events/${W.eventId}/badge-provider`, {
       token: W.ownerToken,
       body: { provider: { provider: "fake" } },
@@ -272,8 +284,10 @@ describe("REQ-F-023 badge scans resolve on sync, failed lookups re-resolve witho
     );
     await h.until(async () => (await leadsOf()).find((l) => l.id === m.id)?.sync.status === "synced");
   });
+  // @relation(TST-017, REQ-F-023, scope=range_end)
 
-  test("TST-017 REQ-F-023 after an outage the lookup resumes by itself (no rescan, no manual retry)", async () => {
+  // @relation(TST-017, REQ-F-023, scope=range_start)
+  test("after an outage the lookup resumes by itself (no rescan, no manual retry)", async () => {
     badgeRuntime.retryBaseMs = 150;
     try {
       await h.call("PUT", `/api/events/${W.eventId}/badge-provider`, {
@@ -303,8 +317,10 @@ describe("REQ-F-023 badge scans resolve on sync, failed lookups re-resolve witho
       delete badgeRuntime.retryBaseMs;
     }
   });
+  // @relation(TST-017, REQ-F-023, scope=range_end)
 
-  test("REQ-F-023 a value typed on the device wins over the provider (complement only); no provider -> parked until configured", async () => {
+  // @relation(REQ-F-023, scope=range_start)
+  test("a value typed on the device wins over the provider (complement only); no provider -> parked until configured", async () => {
     const e = (
       await h.call("POST", "/api/events", {
         token: W.ownerToken,
@@ -346,17 +362,22 @@ describe("REQ-F-023 badge scans resolve on sync, failed lookups re-resolve witho
         )?.status === "not_found",
     );
   });
+  // @relation(REQ-F-023, scope=range_end)
 
-  test("REQ-F-022 bad admin pattern is refused with a reason", async () => {
+  // @relation(REQ-F-022, scope=range_start)
+  test("bad admin pattern is refused with a reason", async () => {
     const r = await h.call("PUT", `/api/events/${W.eventId}/badge-provider`, {
       token: W.ownerToken,
       body: { provider: { provider: "fake" }, patterns: [{ regex: "(" }] },
     });
     assert.equal(r.status, 400);
   });
+  // @relation(REQ-F-022, scope=range_end)
 });
+// @relation(REQ-F-023, scope=range_end)
 
-describe("REQ-F-039 remote wipe", () => {
+// @relation(REQ-F-039, scope=range_start)
+describe("remote wipe", () => {
   test("a device key's phone: wipe revokes the key, so every route refuses it (token, sync, REST)", async () => {
     const key = (
       await h.call("POST", "/api/api-keys", {
@@ -432,9 +453,12 @@ describe("REQ-F-039 remote wipe", () => {
     );
   });
 });
+// @relation(REQ-F-039, scope=range_end)
 
-describe("REQ-NF-002 sync throughput (local, unshaped link)", () => {
-  test("TST-050 REQ-NF-002 500 queued leads upload in one batch; payload size and server time recorded", async () => {
+// @relation(REQ-NF-002, scope=range_start)
+describe("sync throughput (local, unshaped link)", () => {
+  // @relation(TST-050, REQ-NF-002, scope=range_start)
+  test("500 queued leads upload in one batch; payload size and server time recorded", async () => {
     const app = await simApp(h, W.ownerToken, syncDb);
     for (let i = 0; i < 500; i++)
       await app.repo.create({
@@ -456,7 +480,10 @@ describe("REQ-NF-002 sync throughput (local, unshaped link)", () => {
     const shapedEstimateS = (bytes * 8) / 10_000_000 + res.length * 0.1 + ms / 1000;
     console.log(
       JSON.stringify({
+        // the measurement record names its test case
+        // @relation(skip, scope=range_start)
         tst: "TST-050",
+        // @relation(skip, scope=range_end)
         leads: 500,
         requests: res.length,
         payloadBytes: bytes,
@@ -467,8 +494,12 @@ describe("REQ-NF-002 sync throughput (local, unshaped link)", () => {
     assert.ok(shapedEstimateS < 120, `estimated ${shapedEstimateS.toFixed(1)} s on a 10 Mbit/s, 100 ms RTT link`);
     app.close();
   });
+  // @relation(TST-050, REQ-NF-002, scope=range_end)
 });
+// @relation(REQ-NF-002, scope=range_end)
 
-test("REQ-NF-047 HLC encoding is shared by device and server", () => {
+// @relation(REQ-NF-047, scope=range_start)
+test("HLC encoding is shared by device and server", () => {
   assert.equal(encodeHlc({ wall: 1, counter: 2, node: "server" }), "000000000000001.000002.server");
 });
+// @relation(REQ-NF-047, scope=range_end)

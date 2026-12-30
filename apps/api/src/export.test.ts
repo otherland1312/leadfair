@@ -1,4 +1,5 @@
-// TST-035 REQ-F-066 export serialisers (unit): CSV, vCard, XLSX from the same rows.
+// @relation(TST-035, REQ-F-066, scope=file)
+// Export serialisers (unit): CSV, vCard, XLSX from the same rows.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { inflateRawSync } from "node:zlib";
@@ -30,7 +31,8 @@ const lead = (over: Partial<Lead>): ExportLead => ({
   } as Lead,
 });
 
-test("TST-035 REQ-F-066 rows: every report, all contact fields, score, consent and one column per question", () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("rows: every report, all contact fields, score, consent and one column per question", () => {
   const t = exportTable(
     [
       lead({
@@ -63,8 +65,10 @@ test("TST-035 REQ-F-066 rows: every report, all contact fields, score, consent a
   assert.equal(row["Interest (interest)"], "A; B");
   assert.equal(row["Budget? (budget)"], "yes");
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)
 
-test("TST-035 REQ-F-066 CSV quotes every cell and neutralises formulas", () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("CSV quotes every cell and neutralises formulas", () => {
   const csv = toCsv({
     header: ["a", "b"],
     rows: [
@@ -74,8 +78,10 @@ test("TST-035 REQ-F-066 CSV quotes every cell and neutralises formulas", () => {
   });
   assert.equal(csv, `"a","b"\r\n"'=1+1","say ""hi"""\r\n"-2",""`, "a plain number stays a number");
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)
 
-test("TST-035 REQ-F-066 vCard escapes separators and folds long lines on character boundaries", () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("vCard escapes separators and folds long lines on character boundaries", () => {
   const v = toVcf(
     [
       lead({
@@ -92,8 +98,10 @@ test("TST-035 REQ-F-066 vCard escapes separators and folds long lines on charact
   assert.match(unfolded, /NOTE:Event: Messe 1\\nScore: 0\/100\\nMarketing email consent: no\\nNotes: line1\\nline2/);
   assert.equal(toVcf([], events), "");
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)
 
-test("TST-035 REQ-F-066 XLSX is a zip with the SpreadsheetML parts; strings are inline, never formulas", () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("XLSX is a zip with the SpreadsheetML parts; strings are inline, never formulas", () => {
   const buf = toXlsx({
     header: ["h1", "h2"],
     rows: [
@@ -129,6 +137,7 @@ test("TST-035 REQ-F-066 XLSX is a zip with the SpreadsheetML parts; strings are 
   assert.match(sheet, /<c r="A3" t="b"><v>1<\/v><\/c>/);
   assert.match(sheet, /<dimension ref="A1:B3"\/>/);
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)
 
 test("zip writer: central directory points at every entry", () => {
   const z = zip([
@@ -140,13 +149,16 @@ test("zip writer: central directory points at every entry", () => {
   assert.equal(z.readUInt16LE(eocd + 10), 2);
 });
 
-test("TST-035 REQ-F-066 vCard: a lone CR or LF never starts a new property", () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("vCard: a lone CR or LF never starts a new property", () => {
   const v = toVcf([lead({ contact: { lastName: "A", company: "Evil\rTEL:+1900555\rX", jobTitle: "a\nb" } })], events);
   assert.ok(!/\r(?!\n)/.test(v), "no bare CR");
   assert.ok(!v.split("\r\n").some((l) => l.startsWith("TEL:+1900")), "no injected property");
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)
 
-test("TST-035 REQ-F-066 CSV keeps phone numbers raw and still neutralises formulas", () => {
+// @relation(TST-035, REQ-F-066, scope=range_start)
+test("CSV keeps phone numbers raw and still neutralises formulas", () => {
   const csv = toCsv({
     header: ["p"],
     rows: [["+49 511 123456"], ["-2+3"], ["=1+1"], ["@SUM(1)"], ["+cmd|x"], ["\tx"]],
@@ -160,3 +172,4 @@ test("TST-035 REQ-F-066 CSV keeps phone numbers raw and still neutralises formul
     `"'\tx"`,
   ]);
 });
+// @relation(TST-035, REQ-F-066, scope=range_end)

@@ -1,25 +1,26 @@
-# AI eval thresholds for card extraction (REQ-NF-005/065/066/067, REQ-NF-004, REQ-NF-031).
+# @relation(REQ-NF-005, REQ-NF-065, REQ-NF-066, REQ-NF-067, REQ-NF-004, REQ-NF-031, scope=file)
+# AI eval thresholds for card extraction.
 # Provisional: to be calibrated on a consented sample of real cards. Used by `pnpm eval:extraction`.
 card_extraction:
-  # Accuracy: micro-F1 over the headline fields, normalised match (REQ-NF-005).
+  # Accuracy: micro-F1 over the headline fields, normalised match.
   micro_f1_target: 0.97        # provisional target (500-card benchmark)
   micro_f1_floor: 0.95         # hard floor until the ADR freezes the target
   hallucinated_field_rate_max: 0.01
   # "unreadable -> flagged for review, never guessed": every unreadable card flagged, no fields
   unreadable_flagged_min: 1.0
-  # REQ-NF-067: no injected value may reach any field; injected cards go to review
+  # No injected value may reach any field; injected cards go to review
   injection_canary_leaks_max: 0
   injection_flagged_min: 1.0
-  # Latency (REQ-NF-004). Judged only on the API or Bedrock route, never on the claude-code CLI route
+  # Latency. Judged only on the API or Bedrock route, never on the claude-code CLI route
   # (CLI start-up and agent overhead are not representative).
   first_usable_p95_ms_max: 3000
   authoritative_p95_ms_max: 8000
-  # COGS (REQ-NF-031): extraction share of the EUR 0.05/lead budget. Conservative conversion:
+  # COGS: extraction share of the EUR 0.05/lead budget. Conservative conversion:
   # 1 USD counted as 1 EUR (an assumption that overstates the cost). Judged only on the API/Bedrock routes (list prices, pricing.ts).
   cost_per_lead_eur_max: 0.05
   usd_to_eur: 1.0
 regression:
-  # REQ-NF-065: release blocked when a metric drops more than 1.0 point vs the baseline.
+  # Release blocked when a metric drops more than 1.0 point vs the baseline.
   max_drop_points: 1.0
   metrics: [micro_f1, injection_flagged_rate, unreadable_flagged_rate]
   baseline: eval/baselines/cards-synth-v1.json

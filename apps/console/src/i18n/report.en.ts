@@ -1,4 +1,5 @@
-// Namespace "report" (US-352, management report and cost per lead). Key prefix: report.
+// @relation(US-352, scope=range_start)
+// Namespace "report" (management report and cost per lead). Key prefix: report.
 // Add keys here and in report.de.ts only.
 // The wording matches the PDF (apps/api/src/reports/render.ts), so the page and the download read the same.
 export const reportEn = {
@@ -73,3 +74,4 @@ export const reportEn = {
     "Someone else changed the cost in the meantime. The form now shows their amounts; check and save again.",
   "report.cost.removeConfirm": "Really remove the cost?",
 } as const;
+// @relation(US-352, scope=range_end)

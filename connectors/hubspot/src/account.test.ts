@@ -1,4 +1,5 @@
-// US-206/AC2 on the HubSpot simulator: a conversation without a person becomes a note associated
+// @relation(US-206-AC2, scope=file)
+// On the HubSpot simulator: a conversation without a person becomes a note associated
 // with the matching company only (no contact association), its note entries too; no contact or company created; a lost
 // response is recovered through the company's note associations (0 duplicates).
 import { test } from "node:test";
@@ -33,7 +34,8 @@ const noScan = (company: string): CanonicalLead => ({
   activityBody: "Interest: Drives",
 });
 
-test("US-206/AC2 HubSpot: note on the matching company only; entries too; a lost response gives no duplicate", async () => {
+// @relation(US-206-AC2, scope=range_start)
+test("HubSpot: note on the matching company only; entries too; a lost response gives no duplicate", async () => {
   const sim = new HubSpotSimulator({ externalIdProperty: true });
   sim.indexLagMs = 0; // the account existed long before the fair
   const connector = new HubSpotConnector({
@@ -75,3 +77,4 @@ test("US-206/AC2 HubSpot: note on the matching company only; entries too; a lost
   for (const n of onCompany)
     assert.ok(![...(sim.assoc.get(n) ?? [])].some((x) => x.startsWith("contacts:")), "no contact association");
 });
+// @relation(US-206-AC2, scope=range_end)

@@ -1,4 +1,5 @@
-// TST-031 REQ-F-062 REQ-F-063 idempotency chaos, end to end (API + graphile-worker with 8 workers +
+// @relation(TST-031, REQ-F-062, REQ-F-063, scope=file)
+// Idempotency chaos, end to end (API + graphile-worker with 8 workers +
 // Postgres journal + HubSpot connector + simulated portal), with the hard conditions on:
 //   - NO external-id property (leadfair_id missing: only e-mail and the lagging search index remain)
 //   - search index lag 1 s (records are not searchable right after creation)
@@ -37,8 +38,9 @@ before(async () => {
 });
 after(() => h?.stop());
 
+// @relation(TST-031, REQ-F-062, REQ-F-063, scope=range_start)
 test(
-  `TST-031 REQ-F-062 REQ-F-063 ${N} reports, no external id, search lag, latency, expiring leases, duplicate e-mails: 0 duplicates, 0 overwrites`,
+  `${N} reports, no external id, search lag, latency, expiring leases, duplicate e-mails: 0 duplicates, 0 overwrites`,
   { timeout: 600_000 },
   async () => {
     const ws = await h.workspace("Chaos");
@@ -177,3 +179,4 @@ test(
     );
   },
 );
+// @relation(TST-031, REQ-F-062, REQ-F-063, scope=range_end)

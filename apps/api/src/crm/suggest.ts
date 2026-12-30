@@ -1,4 +1,5 @@
-// US-332 AC1: the closest valid picklist value for a value the CRM rejected. Case, accents and
+// @relation(US-332-AC1, scope=range_start)
+// The closest valid picklist value for a value the CRM rejected. Case, accents and
 // punctuation are ignored first ("trade show" -> "Trade Show"); otherwise the smallest edit distance
 // relative to the length, and only when it is close enough to be a plausible fix.
 const norm = (s: string) =>
@@ -8,6 +9,7 @@ const norm = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+// @relation(US-332-AC1, scope=range_end)
 
 export function editDistance(a: string, b: string): number {
   const m = a.length;

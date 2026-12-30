@@ -53,8 +53,10 @@ export interface ConnectorDefinition {
   readonly kind: string;
   /** name shown in the console and in default integration names */
   readonly displayName: string;
-  /** default mapping templates by mode (REQ-F-003) */
+  // @relation(REQ-F-003, scope=range_start)
+  /** default mapping templates by mode */
   readonly templates: Readonly<Record<string, MappingDocInput>>;
+  // @relation(REQ-F-003, scope=range_end)
   readonly defaultMode: string;
   /** default rate-limit policy; the operator can override it per kind */
   readonly limits: RateLimitPolicy;

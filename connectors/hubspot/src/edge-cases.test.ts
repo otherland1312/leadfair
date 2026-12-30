@@ -1,4 +1,5 @@
-// Edge cases of the HubSpot connector: REQ-F-002 REQ-F-062 REQ-F-061.
+// @relation(REQ-F-002, REQ-F-062, REQ-F-061, scope=file)
+// Edge cases of the HubSpot connector:
 // No token in URLs or errors; duplicate-safe create without leadfair_id under search lag;
 // token bucket; >100 notes; object names; unique-property conflict shapes.
 import { test } from "node:test";
@@ -24,7 +25,8 @@ const noExt = () =>
     objects: HUBSPOT_TEMPLATE.objects.map((o) => ({ ...o, externalIdField: undefined })),
   });
 
-test("REQ-F-002 the OAuth exchange never puts a token in a URL; a failing call does not leak it into the error", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("the OAuth exchange never puts a token in a URL; a failing call does not leak it into the error", async () => {
   const sim = new HubSpotSimulator();
   const urls: string[] = [];
   const f: typeof sim.fetch = async (url, init) => {
@@ -52,8 +54,10 @@ test("REQ-F-002 the OAuth exchange never puts a token in a URL; a failing call d
     assert.ok(!JSON.stringify((err as ConnectorError).details).includes(t));
   }
 });
+// @relation(REQ-F-002, scope=range_end)
 
-test("REQ-F-002 the current bearer token is masked in any error text the CRM echoes back", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("the current bearer token is masked in any error text the CRM echoes back", async () => {
   // a fake token in HubSpot's format, joined at runtime so secret scanners do not flag the fixture
   const token = ["pat", "na1", "11111111-2222-3333-4444-555555555555"].join("-");
   const c = new HubSpotConnector({
@@ -70,8 +74,10 @@ test("REQ-F-002 the current bearer token is masked in any error text the CRM ech
     (e: unknown) => e instanceof ConnectorError && !e.message.includes(token) && e.message.includes("[redacted]"),
   );
 });
+// @relation(REQ-F-002, scope=range_end)
 
-test("REQ-F-062 without leadfair_id: a lost company create under search lag is not repeated", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("without leadfair_id: a lost company create under search lag is not repeated", async () => {
   const sim = new HubSpotSimulator({ externalIdProperty: false });
   sim.indexLagMs = 400;
   let now = Date.now();
@@ -99,6 +105,7 @@ test("REQ-F-062 without leadfair_id: a lost company create under search lag is n
   assert.equal(r.status, "synced");
   assert.equal(sim.list("companies").length, 1);
 });
+// @relation(REQ-F-062, scope=range_end)
 
 test("the HubSpot bucket admits at most 100 requests per 10 s", async () => {
   let now = 0;
@@ -127,7 +134,8 @@ test("the HubSpot bucket admits at most 100 requests per 10 s", async () => {
   assert.ok(s <= 5, `search ${s}/s`);
 });
 
-test("REQ-F-062 a contact with more than 100 notes still finds the marker", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("a contact with more than 100 notes still finds the marker", async () => {
   const sim = new HubSpotSimulator();
   const c = new HubSpotConnector({ tokens: new StaticToken(sim.registerToken("t")), fetch: sim.fetch, clock });
   const person = await c.create("contacts", { email: "many@notes.test" });
@@ -141,6 +149,7 @@ test("REQ-F-062 a contact with more than 100 notes still finds the marker", asyn
   assert.equal(await c.findActivity({ person }, "m-150x", "notes"), null);
   assert.ok(hit);
 });
+// @relation(REQ-F-062, scope=range_end)
 
 test("object names are validated before they reach a URL path", async () => {
   const c = new HubSpotConnector({ tokens: new StaticToken("t"), clock, fetch: async () => new Response("{}") });
@@ -149,7 +158,8 @@ test("object names are validated before they reach a URL path", async () => {
   assert.throws(() => MappingDoc.parse({ ...HUBSPOT_TEMPLATE, activity: { object: "../../x" } }));
 });
 
-test("REQ-F-062 a unique-property conflict answered as 400 (no Existing ID) is resolved by a consistent read", async () => {
+// @relation(REQ-F-062, scope=range_start)
+test("a unique-property conflict answered as 400 (no Existing ID) is resolved by a consistent read", async () => {
   const sim = new HubSpotSimulator({ externalIdProperty: true });
   const c = new HubSpotConnector({ tokens: new StaticToken(sim.registerToken("t")), fetch: sim.fetch, clock });
   const first = await c.create("companies", { name: "Acme" }, { externalId: { field: "leadfair_id", value: "org-1" } });
@@ -158,8 +168,10 @@ test("REQ-F-062 a unique-property conflict answered as 400 (no Existing ID) is r
     (e: unknown) => e instanceof ConnectorError && e.duplicates[0]?.id === first.id,
   );
 });
+// @relation(REQ-F-062, scope=range_end)
 
-test("REQ-F-002 search responses carry no rate-limit headers (HubSpot docs); the search bucket alone protects it", async () => {
+// @relation(REQ-F-002, scope=range_start)
+test("search responses carry no rate-limit headers (HubSpot docs); the search bucket alone protects it", async () => {
   const sim = new HubSpotSimulator();
   const t = sim.registerToken("t");
   const r = await sim.fetch("https://api.hubapi.com/crm/v3/objects/contacts/search", {
@@ -171,3 +183,4 @@ test("REQ-F-002 search responses carry no rate-limit headers (HubSpot docs); the
   const tokens: TokenProvider = new StaticToken(t);
   void tokens;
 });
+// @relation(REQ-F-002, scope=range_end)

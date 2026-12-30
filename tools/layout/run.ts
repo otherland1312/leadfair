@@ -16,7 +16,10 @@ import { crop, decodePng, encodePng, hline, outline, type Box } from "./png.ts";
 import { junit, markdown, violationLine, type FlowResult, type ScreenResult } from "./report.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
-/** Screens the tour visits (SCREEN values of its layout-check steps) and the story each one belongs to. */
+/** Screens the tour visits (SCREEN values of its layout-check steps) and the story each one belongs to. The story
+ *  is data here: the report and the JUnit case names show it. The link of the tour to these stories is the marker in
+ *  apps/mobile/e2e/layout/tour.yaml. */
+// @relation(skip, scope=range_start)
 export const SCREENS: Record<string, string> = {
   camera: "US-214",
   list: "US-211",
@@ -33,6 +36,7 @@ export const SCREENS: Record<string, string> = {
   settings: "US-331",
   "theme-picker": "US-331",
 };
+// @relation(skip, scope=range_end)
 export const THEMES = ["studio", "studio-dark", "light", "dark", "contrast", "editorial", "fair", "nocturne", "nordic"];
 export const LANGS = ["en", "de"];
 

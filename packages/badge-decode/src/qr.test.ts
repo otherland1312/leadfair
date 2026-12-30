@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseQr } from "./qr.ts";
 
-test("REQ-F-022 vCard 3.0 with folding, CELL vs WORK phone and ADR", () => {
+// @relation(REQ-F-022, scope=range_start)
+test("vCard 3.0 with folding, CELL vs WORK phone and ADR", () => {
   const v = [
     "BEGIN:VCARD",
     "VERSION:3.0",
@@ -33,8 +34,10 @@ test("REQ-F-022 vCard 3.0 with folding, CELL vs WORK phone and ADR", () => {
     country: "Germany",
   });
 });
+// @relation(REQ-F-022, scope=range_end)
 
-test("REQ-F-022 MeCard", () => {
+// @relation(REQ-F-022, scope=range_start)
+test("MeCard", () => {
   const r = parseQr("MECARD:N:Doe,John;TEL:+1234;EMAIL:john@doe.com;ORG:Doe Inc;;");
   assert.deepEqual(r.kind === "mecard" && r.fields, {
     lastName: "Doe",
@@ -44,7 +47,10 @@ test("REQ-F-022 MeCard", () => {
     company: "Doe Inc",
   });
 });
+// @relation(REQ-F-022, scope=range_end)
 
-test("REQ-F-022 unknown payload (badge ID) is kept raw for a provider adapter", () => {
+// @relation(REQ-F-022, scope=range_start)
+test("unknown payload (badge ID) is kept raw for a provider adapter", () => {
   assert.deepEqual(parseQr("HM27-0042-7781"), { kind: "unknown", raw: "HM27-0042-7781" });
 });
+// @relation(REQ-F-022, scope=range_end)

@@ -45,8 +45,9 @@ export interface SyncRequest {
   entityKeys?: Partial<Record<Role, string>>;
   /** remote fields where our value wins over a non-empty CRM value (an admin's explicit edit) */
   overwrite?: Partial<Record<Role, string[]>>;
+  // @relation(US-205b, scope=range_start)
   /**
-   * US-205b: `overwrite` targets come from corrections and are ALWAYS guarded. In
+   * `overwrite` targets come from corrections and are ALWAYS guarded. In
    * link(), for the record actually linked, a fresh read of the CRM value is compared with what was
    * written: the overwrite happens only when THIS conversation (req.key) wrote the current CRM value
    * (or created the record and no hash exists: a legacy push). Otherwise the target is a conflict (review
@@ -57,6 +58,7 @@ export interface SyncRequest {
     ref: RemoteRef,
     targets: readonly string[],
   ) => Promise<{ byTarget: Record<string, { hash: string; lead: string | null }>; createdBy: string | null }>;
+  // @relation(US-205b, scope=range_end)
   /** the hash of a written value (default writtenHash; the app passes a keyed HMAC) */
   hash?: (v: RemoteValue | undefined) => string;
   /** targets the CRM admin forced ("use correction"): overwritten without the guard */
@@ -65,8 +67,10 @@ export interface SyncRequest {
   notes?: NoteEntryRequest[];
   /** the deal of this person and intention; `key` is shared by every conversation that opens it */
   deal?: { key: string; input: DealInput };
-  /** US-332 "use and send": remote target -> the value the admin chose for this lead (e.g. a valid picklist value) */
+  // @relation(US-332, scope=range_start)
+  /** "use and send": remote target -> the value the admin chose for this lead (e.g. a valid picklist value) */
   fieldOverrides?: Record<string, RemoteValue>;
+  // @relation(US-332, scope=range_end)
 }
 
 export interface NoteEntryRequest {
@@ -85,7 +89,8 @@ export interface NoteOutcome {
   action: "created" | "updated" | "deleted" | "unchanged" | "skipped" | "removed_in_crm";
 }
 
-/** US-205b: a corrected field whose CRM value changed since we wrote it (someone edited it in the CRM). */
+// @relation(US-205b, scope=range_start)
+/** A corrected field whose CRM value changed since we wrote it (someone edited it in the CRM). */
 export interface CrmConflict {
   role: Role;
   ref: RemoteRef;
@@ -93,8 +98,10 @@ export interface CrmConflict {
   crmValue: RemoteValue;
   ours: RemoteValue;
 }
+// @relation(US-205b, scope=range_end)
 
-/** US-205b: what we wrote to a field, compared after normalisation (CRMs trim and change case). */
+// @relation(US-205b, scope=range_start)
+/** What we wrote to a field, compared after normalisation (CRMs trim and change case). */
 export const writtenHash = (v: RemoteValue | undefined) =>
   createHash("sha256")
     .update(
@@ -104,6 +111,7 @@ export const writtenHash = (v: RemoteValue | undefined) =>
     )
     .digest("hex")
     .slice(0, 32);
+// @relation(US-205b, scope=range_end)
 export const sameValue = (a: RemoteValue | undefined, b: RemoteValue | undefined) =>
   String(a ?? "")
     .trim()
@@ -129,8 +137,10 @@ export interface StepOutcome {
   patched: string[];
   replayed: boolean;
   match?: { score: number; band: Band; source: Candidate["source"]; explanation: string };
-  /** the values written in this step (US-205b: their hashes are the guard of a later correction) */
+  // @relation(US-205b, scope=range_start)
+  /** the values written in this step (their hashes are the guard of a later correction) */
   values?: RemotePayload;
+  // @relation(US-205b, scope=range_end)
   conflicts?: CrmConflict[];
 }
 

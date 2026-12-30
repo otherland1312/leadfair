@@ -1,4 +1,5 @@
-// US-112: rule model of the console builder + the shared conformance suite (phone = same engine).
+// @relation(US-112, scope=file)
+// Rule model of the console builder + the shared conformance suite (phone = same engine).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Questionnaire, type Question } from "@leadfair/domain";
@@ -18,7 +19,8 @@ import {
   visibleQuestions,
 } from "./index.ts";
 
-test("US-112/AC1 shared conformance suite: the engine passes every case (depth >= 3)", () => {
+// @relation(US-112-AC1, scope=range_start)
+test("shared conformance suite: the engine passes every case (depth >= 3)", () => {
   assert.deepEqual(runConformance({ visibleQuestions, validate }), []);
   const deep = CONFORMANCE_CASES.find((c) => c.name.startsWith("depth 3"))!;
   assert.equal(ruleDepth(deep.questionnaire, "region"), 3);
@@ -28,8 +30,10 @@ test("US-112/AC1 shared conformance suite: the engine passes every case (depth >
     assert.deepEqual(ruleProblems(c.questionnaire), [], c.name);
   }
 });
+// @relation(US-112-AC1, scope=range_end)
 
-test("US-112/AC1 conditions round-trip through the editor's dropdown values", () => {
+// @relation(US-112-AC1, scope=range_start)
+test("conditions round-trip through the editor's dropdown values", () => {
   const qs: Question[] = [
     { id: "a", label: "A", type: "single", options: ["x", "y"] },
     { id: "b", label: "B", type: "multi", options: ["m", "n"] },
@@ -46,8 +50,10 @@ test("US-112/AC1 conditions round-trip through the editor's dropdown values", ()
   );
   assert.deepEqual(ruleSources(qs, "a"), []);
 });
+// @relation(US-112-AC1, scope=range_end)
 
-test("US-112/AC1 problems the builder blocks: unknown, self, later, stale value, wrong kind", () => {
+// @relation(US-112-AC1, scope=range_start)
+test("problems the builder blocks: unknown, self, later, stale value, wrong kind", () => {
   const qs: Question[] = [
     { id: "a", label: "A", type: "single", options: ["x", "y"], showIf: [{ question: "a", equals: "x" }] },
     { id: "b", label: "B", type: "text", showIf: [{ question: "c", equals: true }] },
@@ -73,8 +79,10 @@ test("US-112/AC1 problems the builder blocks: unknown, self, later, stale value,
   // a problem-free questionnaire never cycles (every rule points up)
   assert.doesNotThrow(() => visibleQuestions({ id: "q", title: "t", questions: pruned.questions, scoreRules: [] }, {}));
 });
+// @relation(US-112-AC1, scope=range_end)
 
-test("US-112/AC2 the topic flag is a radio across single-choice questions", () => {
+// @relation(US-112-AC2, scope=range_start)
+test("the topic flag is a radio across single-choice questions", () => {
   const qs: Question[] = [
     { id: "a", label: "A", type: "single", options: ["x"], intention: true },
     { id: "b", label: "B", type: "single", options: ["y"] },
@@ -97,3 +105,4 @@ test("US-112/AC2 the topic flag is a radio across single-choice questions", () =
   );
   assert.ok(!("intention" in setIntention(qs, null)[0]!), "no stale false flags in the stored definition");
 });
+// @relation(US-112-AC2, scope=range_end)

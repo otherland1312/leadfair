@@ -1,10 +1,10 @@
+# @relation(US-212-AC1, scope=file)
 # A photo shared from Google Photos (real system share sheet, real short-lived content://
 # grant) while leadfair has been in the background for > 30 s opens the import screen, not the
 # camera, and becomes a lead.
 appId: app.leadfair.capture
-name: "US-212/AC1 share from Google Photos after > 30 s in the background"
+name: "share from Google Photos after > 30 s in the background"
 tags:
-  - US-212/AC1
   - e2e-device
 ---
 - runFlow: _camera.yaml

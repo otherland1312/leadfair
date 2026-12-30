@@ -1,4 +1,5 @@
-// US-346 personal-data inventory and Art. 15 export for follow-up drafts (SPEC-24, REQ-F-102). Merged into
+// @relation(US-346, REQ-F-102, scope=file)
+// personal-data inventory and Art. 15 export for follow-up drafts (SPEC-24). Merged into
 // apps/api/src/privacy/pii.ts (inventory) and exportSubject() (privacy/erasure.ts) by one line each. Erasure runs in
 // the database: migration 0830 deletes a conversation's drafts when eraseLead() sets lead.erased_at (and the FK
 // cascades on a hard delete).

@@ -1,4 +1,5 @@
-// US-222/AC2: a field the booth confirms on the phone is checked: the hold of the lead
+// @relation(US-222-AC2, scope=file)
+// A field the booth confirms on the phone is checked: the hold of the lead
 // loses that reason, and the review-queue item goes when nothing else waits (card-level reasons stay).
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -23,7 +24,8 @@ after(() => h?.stop());
 
 const PNG = "data:image/png;base64,iVBORw0KGgo=";
 
-test("US-222/AC2 confirming the unsure field on the phone clears the mark's review reason and the review-queue item; the lead goes to the CRM", async () => {
+// @relation(US-222-AC2, scope=range_start)
+test("confirming the unsure field on the phone clears the mark's review reason and the review-queue item; the lead goes to the CRM", async () => {
   const ws = await h.workspace("Confirm");
   const id = randomUUID();
   const put = await h.call("PUT", `/api/leads/${id}`, {
@@ -80,8 +82,10 @@ test("US-222/AC2 confirming the unsure field on the phone clears the mark's revi
     20_000,
   );
 });
+// @relation(US-222-AC2, scope=range_end)
 
-test("US-222/AC2 a card-level reason (unreadable card) is not cleared by a field confirmation", async () => {
+// @relation(US-222-AC2, scope=range_start)
+test("a card-level reason (unreadable card) is not cleared by a field confirmation", async () => {
   const { confirmedOnDevice, holdReasons } = await import("../../apps/api/src/jobs/pipeline.ts");
   const run = { trigger: "backfill" as const, needsReview: ["jobTitle"], reviewReasons: ["not_legible"] };
   const clocks: Record<string, string> = { "contact.jobTitle": "001732888888888.000000.dabc" };
@@ -95,3 +99,4 @@ test("US-222/AC2 a card-level reason (unreadable card) is not cleared by a field
     "an extraction / server write is not a confirmation",
   );
 });
+// @relation(US-222-AC2, scope=range_end)

@@ -1,7 +1,7 @@
+// @relation(US-249, US-241-AC4, US-246-AC3, US-247-AC3, scope=file)
 // Remote push end to end through the sync write path, the booth signal outbox, the dispatcher, the push
 // channel and the mock PushProvider (dev / CI default). Real Postgres (RLS forced) and graphile-worker.
-// Stories: US-249 (token lifecycle, delivery, payload, retry / invalid / dead letter, help closed), US-241/AC4,
-// US-246/AC3, US-247/AC3 (the push part of hand-over, mention and help).
+// token lifecycle, delivery, payload, retry / invalid / dead letter, help closed, the push part of hand-over, mention and help.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
@@ -113,8 +113,10 @@ async function deviceSession(ws: Ws, role = "booth_staff") {
   return { token: r.json.token as string, device, email, userId };
 }
 
-describe("US-249 remote push: token lifecycle", () => {
-  test("US-249/AC1 the phone registers its token for its device session; sign-out, remote wipe, member removal and an ended temporary access delete it", async () => {
+// @relation(US-249, scope=range_start)
+describe("remote push: token lifecycle", () => {
+  // @relation(US-249-AC1, US-411, US-413, US-123, scope=range_start)
+  test("the phone registers its token for its device session; sign-out, remote wipe, member removal and an ended temporary access delete it", async () => {
     const ws = await h.workspace("PushLife");
     // sign-out
     const a = await deviceSession(ws);
@@ -148,17 +150,17 @@ describe("US-249 remote push: token lifecycle", () => {
       0,
       "a kept upload-only session gets no pushes",
     );
-    // remote wipe (US-411)
+    // remote wipe
     const b = await deviceSession(ws);
     await register(b.token, { deviceId: b.device });
     assert.equal((await h.call("POST", `/api/devices/${b.device}/wipe`, { token: ws.ownerToken })).status, 200);
     assert.equal((await tokens(ws, "device_id = $1", [b.device])).length, 0, "wipe deletes the token");
-    // member removal (US-413)
+    // member removal
     const c = await deviceSession(ws);
     await register(c.token, { deviceId: c.device });
     assert.equal((await h.call("DELETE", `/api/members/${c.userId}`, { token: ws.ownerToken })).status, 200);
     assert.equal((await tokens(ws, "user_id = $1", [c.userId])).length, 0, "removal deletes the member's tokens");
-    // temporary staff after the event (US-123): access ended -> no push, token deleted by the sweep and at send time
+    // temporary staff after the event: access ended -> no push, token deleted by the sweep and at send time
     const t = await deviceSession(ws);
     const tr = await register(t.token, { deviceId: t.device });
     await h.db.command(sys(ws), (tx) =>
@@ -182,9 +184,12 @@ describe("US-249 remote push: token lifecycle", () => {
     });
     assert.equal((await tokens(ws, "device_id = $1", [own.device])).length, 0);
   });
+  // @relation(US-249-AC1, US-411, US-413, US-123, scope=range_end)
 });
+// @relation(US-249, scope=range_end)
 
-describe("US-249 remote push: delivery through the outbox", () => {
+// @relation(US-249, scope=range_start)
+describe("remote push: delivery through the outbox", () => {
   let ws: Ws;
   let anna: Member;
   let jonas: Member;
@@ -226,7 +231,8 @@ describe("US-249 remote push: delivery through the outbox", () => {
     conv = c.id;
   });
 
-  test("US-241/AC4 a hand-over reaches the new owner's phones as a remote push within 10 s of sync, once per device", async () => {
+  // @relation(US-241-AC4, scope=range_start)
+  test("a hand-over reaches the new owner's phones as a remote push within 10 s of sync, once per device", async () => {
     const t0 = Date.now();
     const r = await dA.send(h, anna.token, [
       handoverMutation(dA.hlc, { leadId: conv, toUserId: uid(jonas), note: "Ask about pumps" }),
@@ -264,8 +270,10 @@ describe("US-249 remote push: delivery through the outbox", () => {
     assert.equal(sentTo(jonasPush).length, 1);
     assert.equal(sentTo(jonasPush2).length, 1);
   });
+  // @relation(US-241-AC4, scope=range_end)
 
-  test("US-246/AC3 a mention arrives as a remote push, never twice for one mention (an edit does not notify again)", async () => {
+  // @relation(US-246-AC3, scope=range_start)
+  test("a mention arrives as a remote push, never twice for one mention (an edit does not notify again)", async () => {
     const id = uuidv7();
     const n = dA.note(conv, "@Mia can you come to booth 3?", { id });
     n.patches.push({ path: "mentions", value: [uid(mia)], hlc: dA.hlc.now(), base: null });
@@ -282,8 +290,10 @@ describe("US-249 remote push: delivery through the outbox", () => {
     await new Promise((r) => setTimeout(r, 800));
     assert.equal(sentTo(miaPush).length, 1, "the edit is no second mention");
   });
+  // @relation(US-246-AC3, scope=range_end)
 
-  test("US-247/AC3 a help request reaches colleagues whose app is not running as a push with 'On my way' within 5 s; everyone on duty when no one is chosen", async () => {
+  // @relation(US-247-AC3, scope=range_start)
+  test("a help request reaches colleagues whose app is not running as a push with 'On my way' within 5 s; everyone on duty when no one is chosen", async () => {
     const before = sentTo(jonasPush).length;
     const t0 = Date.now();
     const id = uuidv7();
@@ -305,8 +315,10 @@ describe("US-249 remote push: delivery through the outbox", () => {
     assert.ok(!JSON.stringify(m).includes("Hydraulics"), "no free text in the payload");
     assert.equal(provider.sent.filter((x) => x.data.signalId === m.data.signalId && x.token === jonasPush).length, 1);
   });
+  // @relation(US-247-AC3, scope=range_end)
 
-  test("US-249/AC5 a help request answered or expired before the send is not pushed", async () => {
+  // @relation(US-249-AC5, scope=range_start)
+  test("a help request answered or expired before the send is not pushed", async () => {
     const mk = async (answered: boolean) => {
       const id = randomUUID();
       await h.db.command(sys(ws), async (tx) => {
@@ -351,8 +363,10 @@ describe("US-249 remote push: delivery through the outbox", () => {
     }
     assert.equal(sentTo(jonasPush).length, n0);
   });
+  // @relation(US-249-AC5, scope=range_end)
 
-  test("US-249/AC3 the payload is minimal: kind, conversation, signal, company and first name; no visitor contact, notes, rating, score or consent", async () => {
+  // @relation(US-249-AC3, scope=range_start)
+  test("the payload is minimal: kind, conversation, signal, company and first name; no visitor contact, notes, rating, score or consent", async () => {
     const all = provider.sent.filter((m) => m.data.leadId === conv);
     assert.ok(all.length >= 3);
     for (const m of all) {
@@ -373,8 +387,10 @@ describe("US-249 remote push: delivery through the outbox", () => {
         assert.ok(!text.includes(v), `${v} must not travel to Google / Apple`);
     }
   });
+  // @relation(US-249-AC3, scope=range_end)
 
-  test("US-249/AC2 every booth kind goes through the PushProvider to each registered device of the member (key-account signal included)", async () => {
+  // @relation(US-249-AC2, scope=range_start)
+  test("every booth kind goes through the PushProvider to each registered device of the member (key-account signal included)", async () => {
     const s = await h.db.command(sys(ws), (tx) =>
       h.signals.emit(tx, {
         kind: "key_account",
@@ -398,8 +414,10 @@ describe("US-249 remote push: delivery through the outbox", () => {
     const en = ms.find((m) => m.token === jonasPush)!;
     assert.equal(`${en.title} / ${en.body}`, "Visit AG · your customer / at booth B3 now, with Anna");
   });
+  // @relation(US-249-AC2, scope=range_end)
 
-  test("US-249/AC4 retry with backoff on 5xx / 429, an invalid token is deleted, a permanent failure is a dead letter visible to operators; idempotent per (signal, device)", async () => {
+  // @relation(US-249-AC4, scope=range_start)
+  test("retry with backoff on 5xx / 429, an invalid token is deleted, a permanent failure is a dead letter visible to operators; idempotent per (signal, device)", async () => {
     // Mia: one device. 503, then 429 with Retry-After, then accepted: one signal, three attempts, one push accepted
     provider.script.push(
       { status: "retry", error: "fcm_http_503" },
@@ -488,8 +506,10 @@ describe("US-249 remote push: delivery through the outbox", () => {
     assert.ok(dl.json.devices.some((x: any) => x.signalId === s2.id && x.status === "invalid_token"));
     assert.equal((await h.call("GET", "/api/signals/dead-letters", { token: anna.token })).status, 403);
   });
+  // @relation(US-249-AC4, scope=range_end)
 
-  test("US-249 notification switches: a kind switched off is not pushed; all on by default", async () => {
+  // @relation(US-249, scope=range_start)
+  test("notification switches: a kind switched off is not pushed; all on by default", async () => {
     assert.deepEqual((await h.call("GET", "/api/push/prefs", { token: mia.token })).json, {
       handover: true,
       mention: true,
@@ -520,8 +540,10 @@ describe("US-249 remote push: delivery through the outbox", () => {
       body: { handover: true, mention: true, help: true, key_account: true },
     });
   });
+  // @relation(US-249, scope=range_end)
 
-  test("US-249 tenant isolation: another workspace cannot see tokens, prefs or signals, nor open a foreign signal", async () => {
+  // @relation(US-249, scope=range_start)
+  test("tenant isolation: another workspace cannot see tokens, prefs or signals, nor open a foreign signal", async () => {
     const other = await h.workspace("PushIso");
     const s = await signalOf(ws, "handover", conv);
     const seen = await h.db.read(
@@ -537,4 +559,6 @@ describe("US-249 remote push: delivery through the outbox", () => {
     assert.equal((await h.call("POST", `/api/signals/${s.id}/opened`, { token: other.ownerToken })).status, 404);
     assert.equal((await h.call("POST", `/api/signals/${s.id}/opened`, { token: jonas.token })).status, 200);
   });
+  // @relation(US-249, scope=range_end)
 });
+// @relation(US-249, scope=range_end)

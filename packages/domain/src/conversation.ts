@@ -3,13 +3,15 @@
 // docs/sync-contract.md; these schemas are its value types.
 import { z } from "zod";
 
+// @relation(US-219, scope=range_start)
 /**
- * One-tap gut rating of a conversation (US-219). The computed score stays beside it. The value is
+ * One-tap gut rating of a conversation. The computed score stays beside it. The value is
  * the KEY of a level of the event's rating scale (`hot`, `A`, a custom key); values stored before rating
  * scales existed are A / B / C
  * and map onto the scale by position (@leadfair/design-tokens/vocab ratingIndex, SQL lc_rating_index).
  */
 export const Rating = z.string().regex(/^[A-Za-z0-9_-]{1,32}$/);
+// @relation(US-219, scope=range_end)
 export type Rating = z.infer<typeof Rating>;
 
 /** One level of an event's rating scale, best first. */
@@ -43,12 +45,16 @@ export const RatingSetting = z
   });
 export type RatingSetting = z.infer<typeof RatingSetting>;
 
-/** Contact type (US-218). Unset (null) means "prospect". */
+// @relation(US-218, scope=range_start)
+/** Contact type. Unset (null) means "prospect". */
 export const ContactType = z.enum(["customer", "prospect", "competitor", "applicant", "press", "other"]);
+// @relation(US-218, scope=range_end)
 export type ContactType = z.infer<typeof ContactType>;
 export const DEFAULT_CONTACT_TYPE: ContactType = "prospect";
-/** Types that go to sales (lead KPIs, CRM pipeline); the others are export-only by default (US-218). */
+// @relation(US-218, scope=range_start)
+/** Types that go to sales (lead KPIs, CRM pipeline); the others are export-only by default. */
 export const SALES_CONTACT_TYPES: ReadonlySet<ContactType> = new Set(["customer", "prospect"]);
+// @relation(US-218, scope=range_end)
 
 /** BCP 47-ish language tag of the visitor (consent text, follow-up language): "de", "en", "pt-BR". */
 export const VisitorLanguage = z
@@ -56,8 +62,10 @@ export const VisitorLanguage = z
   .regex(/^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$/)
   .max(35);
 
-/** CRM state as the device sees it (lead.crm_status). `paused` = CRM outage, retried later (US-337). */
+// @relation(US-337, scope=range_start)
+/** CRM state as the device sees it (lead.crm_status). `paused` = CRM outage, retried later. */
 export const DeviceCrmStatus = z.enum(["pending", "review", "error", "synced", "paused", "csv_only"]);
+// @relation(US-337, scope=range_end)
 export type DeviceCrmStatus = z.infer<typeof DeviceCrmStatus>;
 
 /** The deduplicated visitor (server only; devices see the id). */
@@ -103,7 +111,8 @@ export const TeamConversation = z.object({
 });
 export type TeamConversation = z.infer<typeof TeamConversation>;
 
-/** GET /api/sync/person-lookup answer (US-208 duplicate hint, US-209 return visit). */
+// @relation(US-208, US-209, scope=range_start)
+/** GET /api/sync/person-lookup answer (duplicate hint, return visit). */
 export const PersonLookup = z.object({
   personId: z.uuid().nullable(),
   conversations: z.array(
@@ -122,12 +131,16 @@ export const PersonLookup = z.object({
   /** server time spent (ms); the device gives up after LOOKUP_BUDGET_MS and shows no label */
   tookMs: z.number(),
 });
+// @relation(US-208, US-209, scope=range_end)
 export type PersonLookup = z.infer<typeof PersonLookup>;
 export const LOOKUP_BUDGET_MS = 1500;
-/** "same capture" window (US-208): a second source of the same person, same phone and staff, within it attaches */
+// @relation(US-208, scope=range_start)
+/** "same capture" window: a second source of the same person, same phone and staff, within it attaches */
 export const SAME_CAPTURE_WINDOW_MS = 120_000;
+// @relation(US-208, scope=range_end)
 
-/** A published consent / notice text version as synced to the phone (US-117). */
+// @relation(US-117, scope=range_start)
+/** A published consent / notice text version as synced to the phone. */
 export const ConsentText = z.object({
   id: z.uuid(),
   // contract 1.2: `marketing_question` = the short spoken question staff read aloud
@@ -139,6 +152,7 @@ export const ConsentText = z.object({
   /** contract 1.2: the workspace's privacy page (`mail_policy.privacy_url`) on `capture_notice` rows, else null */
   privacyUrl: z.string().nullable().optional(),
 });
+// @relation(US-117, scope=range_end)
 export type ConsentText = z.infer<typeof ConsentText>;
 
 /** The newest text of a purpose + language that is valid at `now` (what the phone must show). */
@@ -153,8 +167,9 @@ export function currentConsentText<
   );
 }
 
+// @relation(US-208-AC6, scope=range_start)
 /**
- * The conversation's intention (US-208/AC6): the answer to the single-choice question flagged
+ * The conversation's intention: the answer to the single-choice question flagged
  * `intention`, else null ("no topic yet"). The server derives lead.intention with the same rule
  * (migration 0700 `_lc_intention_of`).
  */
@@ -167,3 +182,4 @@ export function intentionOf(
   const v = answers[q.id];
   return typeof v === "string" && v !== "" ? v.slice(0, 500) : null;
 }
+// @relation(US-208-AC6, scope=range_end)

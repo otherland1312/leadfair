@@ -1,4 +1,5 @@
-// US-301: the office grid. Rating, contact type, intention, owner and captured-by (name) next to the
+// @relation(US-301, scope=file)
+// The office grid. Rating, contact type, intention, owner and captured-by (name) next to the
 // CRM state; filters for rating and contact type; sort "rating, then time". The rating is read on the
 // event's scale (lc_rating_index / lc_rating_level, migration 0797): "top" = the best level of each event,
 // a level key matches every stored value that resolves to that level (legacy A / B / C by position).

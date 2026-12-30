@@ -1,4 +1,5 @@
-// Data-subject access and erasure (SPEC-24, REQ-F-102). Erasure = hard delete / scrub of every
+// @relation(REQ-F-102, scope=file)
+// Data-subject access and erasure (SPEC-24). Erasure = hard delete / scrub of every
 // personal value (inventory: pii.ts) + a lead tombstone (deleted_at, so devices drop their copy via
 // sync) + a keyed suppression hash + an audit entry without values. Records leadfair created in the
 // CRM are erased by a queued job per record (HubSpot GDPR delete, Salesforce REST DELETE); records
@@ -420,12 +421,14 @@ export async function eraseLead(
   await del("email_message", "delete from email_message where tenant_id = $1 and lead_id = $2");
   await del("crm_consent_update", "delete from crm_consent_update where tenant_id = $1 and lead_id = $2");
   await del("mail_ref", "delete from mail_ref where tenant_id = $1 and lead_id = $2");
-  // US-401 (conversation tables): the conversation's note entries are deleted here
+  // @relation(US-401, scope=range_start)
+  // Conversation tables: the conversation's note entries are deleted here
   // (counted for the audit entry); the person is NOT touched here: the tombstone below sets erased_at, and
   // the 0700 triggers unlink the conversation and recompute its person from the remaining live
   // conversations (values and keys), or delete it with its keys when none remains; 0701 deletes any
   // note entry left and 0703 removes the projections (feed -> <db>_sync). tests/sync/erasure-persons.int.test.ts
   await del("note_entry", "delete from note_entry where tenant_id = $1 and lead_id = $2");
+  // @relation(US-401, scope=range_end)
   await tx.q(
     "update lead_sync set crm_id = null, reason = null, error_detail = null, edited_fields = null where tenant_id = $1 and lead_id = $2",
     [t, leadId],

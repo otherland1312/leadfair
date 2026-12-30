@@ -1,5 +1,6 @@
+// @relation(US-301-AC2, scope=file)
 // The card image kept after the CRM push is sealed with the workspace's
-// data key. The office still shows it (US-301/AC2), the Art. 15 copy contains it, and the retention sweep and an
+// data key. The office still shows it, the Art. 15 copy contains it, and the retention sweep and an
 // erasure remove the sealed copy too.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -29,7 +30,8 @@ async function pushedCard(ws: Awaited<ReturnType<Harness["workspace"]>>, over: R
   return l;
 }
 
-test("US-301/AC2 after the push the card is sealed at rest; the lead page shows it, the Art. 15 copy contains it", async () => {
+// @relation(US-301-AC2, scope=range_start)
+test("after the push the card is sealed at rest; the lead page shows it, the Art. 15 copy contains it", async () => {
   const ws = await h.workspace("Sealed");
   const l = await pushedCard(ws);
   const row = (await sql(ws.tenantId, "select card_image, card_image_sealed from lead where id = $1", [l.id])).rows[0];
@@ -54,8 +56,10 @@ test("US-301/AC2 after the push the card is sealed at rest; the lead page shows 
   const other = await h.workspace("Other");
   await assert.rejects(h.keyring.open(other.tenantId, "lead.card_image", l.id, row.card_image_sealed));
 });
+// @relation(US-301-AC2, scope=range_end)
 
-test("US-403/AC1 US-401 the retention sweep and an erasure remove the sealed card", async () => {
+// @relation(US-403-AC1, US-401, scope=range_start)
+test("the retention sweep and an erasure remove the sealed card", async () => {
   const ws = await h.workspace("SealedGone");
   const rules = (await h.call("GET", "/api/privacy/retention", { token: ws.ownerToken })).json.rules;
   await h.call("PUT", "/api/privacy/retention", { token: ws.ownerToken, body: { ...rules, cardImagesDays: 30 } });
@@ -88,3 +92,4 @@ test("US-403/AC1 US-401 the retention sweep and an erasure remove the sealed car
   assert.ok(er.status < 300, er.text);
   await h.until(async () => (await has(keep.id)) === false, 20_000);
 });
+// @relation(US-403-AC1, US-401, scope=range_end)

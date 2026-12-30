@@ -1,4 +1,5 @@
-// US-206/AC2: a conversation without a person becomes an activity on the MATCHING account
+// @relation(US-206-AC2, scope=file)
+// A conversation without a person becomes an activity on the MATCHING account
 // (never a created one), or stays CSV-only. Unit level on the FakeCrm: match, no match, review band, a human
 // "not this account", idempotency after a lost response, note entries on the account, complement-only.
 // The int test (tests/crm/no-scan-account.int.test.ts) gates the AC through the app.
@@ -33,7 +34,8 @@ const seeded = () => {
   return crm;
 };
 
-test("US-206/AC2 unit: a conversation without a person -> one activity on the matching account, no contact, no account created", async () => {
+// @relation(US-206-AC2, scope=range_start)
+test("unit: a conversation without a person -> one activity on the matching account, no contact, no account created", async () => {
   const crm = seeded();
   const out = await syncAccount(
     { connector: crm, journal: new MemoryJournal(), mapping },
@@ -48,8 +50,10 @@ test("US-206/AC2 unit: a conversation without a person -> one activity on the ma
   assert.equal(crm.activities[0]!.contactId, undefined, "the activity lies on the account only");
   assert.match(crm.activities[0]!.body, /Interest: Drives/);
 });
+// @relation(US-206-AC2, scope=range_end)
 
-test("US-206/AC2 unit: no matching account (or no company) -> unmatched (CSV-only), nothing written", async () => {
+// @relation(US-206-AC2, scope=range_start)
+test("unit: no matching account (or no company) -> unmatched (CSV-only), nothing written", async () => {
   const crm = seeded();
   const ctx = { connector: crm, journal: new MemoryJournal(), mapping };
   const a = await syncAccount(ctx, req(noScan("Völlig Unbekannt AG")));
@@ -59,8 +63,10 @@ test("US-206/AC2 unit: no matching account (or no company) -> unmatched (CSV-onl
   assert.equal(crm.activities.length + crm.contacts.size, 0);
   assert.equal(crm.companies.size, 1, "never a created account");
 });
+// @relation(US-206-AC2, scope=range_end)
 
-test("US-206/AC2 unit: idempotent: a lost activity response and a retry give exactly one activity; a replay writes nothing", async () => {
+// @relation(US-206-AC2, scope=range_start)
+test("unit: idempotent: a lost activity response and a retry give exactly one activity; a replay writes nothing", async () => {
   const crm = seeded();
   const journal = new MemoryJournal();
   const ctx = { connector: crm, journal, mapping };
@@ -75,8 +81,10 @@ test("US-206/AC2 unit: idempotent: a lost activity response and a retry give exa
   assert.equal(replay.status === "account" && replay.replayed, true);
   assert.equal(crm.activities.length, 1);
 });
+// @relation(US-206-AC2, scope=range_end)
 
-test("US-206/AC2 unit: note entries of the conversation become notes on the account (one per entry, retried without duplicates)", async () => {
+// @relation(US-206-AC2, scope=range_start)
+test("unit: note entries of the conversation become notes on the account (one per entry, retried without duplicates)", async () => {
   const crm = seeded();
   const ctx = { connector: crm, journal: new MemoryJournal(), mapping };
   const notes = [
@@ -98,8 +106,10 @@ test("US-206/AC2 unit: note entries of the conversation become notes on the acco
   assert.equal(crm.entryNotes[0]!.companyId, "acc-1");
   assert.equal(crm.entryNotes[0]!.contactId, undefined);
 });
+// @relation(US-206-AC2, scope=range_end)
 
-test("US-206/AC2 unit: complement-only: the matched account record is linked, never written (the conversation is the activity)", async () => {
+// @relation(US-206-AC2, scope=range_start)
+test("unit: complement-only: the matched account record is linked, never written (the conversation is the activity)", async () => {
   const crm = seeded();
   const before = JSON.stringify([...crm.companies]);
   const l = noScan("Kessler Antriebe GmbH");
@@ -108,8 +118,10 @@ test("US-206/AC2 unit: complement-only: the matched account record is linked, ne
   assert.equal(JSON.stringify([...crm.companies]), before, "no field of the account changed, not even an empty one");
   assert.equal(crm.activities.length, 1);
 });
+// @relation(US-206-AC2, scope=range_end)
 
-test("US-206/AC2 unit: two possible accounts -> review; a reviewer's 'not this account' -> CSV-only; 'link' -> activity on it", async () => {
+// @relation(US-206-AC2, scope=range_start)
+test("unit: two possible accounts -> review; a reviewer's 'not this account' -> CSV-only; 'link' -> activity on it", async () => {
   const crm = new FakeCrm();
   crm.companies.set("acc-1", { name: "Kessler Antriebe GmbH" });
   crm.companies.set("acc-2", { name: "Kessler Antriebe AG" });
@@ -127,8 +139,10 @@ test("US-206/AC2 unit: two possible accounts -> review; a reviewer's 'not this a
   assert.equal(crm.activities[0]!.companyId, "acc-2");
   assert.equal(crm.companies.size, 2);
 });
+// @relation(US-206-AC2, scope=range_end)
 
-test("US-206/AC2 unit: without an organization object in the mapping the connector's account lookup is used (Salesforce Lead mode)", () => {
+// @relation(US-206-AC2, scope=range_start)
+test("unit: without an organization object in the mapping the connector's account lookup is used (Salesforce Lead mode)", () => {
   const personOnly = MappingDoc.parse({
     ...FAKE_TEMPLATE,
     mode: "lead",
@@ -143,3 +157,4 @@ test("US-206/AC2 unit: without an organization object in the mapping the connect
   assert.equal(accountObjectOf({ mapping: personOnly, connector: conn })?.object, "company");
   assert.equal(accountObjectOf({ mapping: personOnly, connector: new FakeCrm() }), null);
 });
+// @relation(US-206-AC2, scope=range_end)

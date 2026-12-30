@@ -1,10 +1,10 @@
-# US-210/AC2 (D36): the phone keeps the team's top accounts for offline use (downloaded the evening before and on
+# @relation(US-210-AC2, scope=file)
+# D36: the phone keeps the team's top accounts for offline use (downloaded the evening before and on
 # demand: Settings "Update customer list", which says how many customers are on the phone); offline, a
 # conversation whose e-mail domain is a cached account shows "Customer Petra Kunde AG · P. Schulz" from the cache.
 appId: app.leadfair.capture
-name: "US-210/AC2 offline, the cached top accounts are searched: the conversation shows 'Customer · owner'"
+name: "offline, the cached top accounts are searched: the conversation shows 'Customer · owner'"
 tags:
-  - US-210/AC2
   - e2e-device
 ---
 - runFlow: _dev.yaml

@@ -1,15 +1,16 @@
+// @relation(US-219-AC1, US-218-AC1, US-223, US-213, US-222, REQ-F-036, REQ-F-012, REQ-F-011, US-205, scope=file)
 // Lead form (flow b): Contact -> Questions -> Consent with a progress bar; every change is written to
 // the local store at once (draft is automatic, survives an app kill). The A/B/C rating with neutral captions and,
 // next to it, the contact-type chip are the first item of the last staff step, right before Complete (D24, D27;
-// US-219/AC1, US-218/AC1; never on the consent step the visitor may see, US-223), with a one-line hint on first
+// never on the consent step the visitor may see), with a one-line hint on first
 // use; a type other than "prospect" is named in the subtitle (shown on the lead). Nothing sits above the form, so
 // the card thumbnail is the first thing of the contact step (no icon top right pushing it down). Non-sales types (competitor, applicant, press, other) collapse the questionnaire to
 // notes + "Done". Contact step: the card thumbnail, the first four fields with the rest under "More
-// fields" (US-213; first name focused for a typed lead), "Please check" on unsure fields with the card shown while
-// one has focus (US-222), server suggestions and on-device reads offered, never applied over the user's own
-// typing (REQ-F-036). Questions: required answers block completion, important ones only warn
-// (REQ-F-012), conditional questions appear in place (REQ-F-011), the intention question is marked. Delete sits
-// in the "⋯" at the bottom-right of every step incl. consent, with a confirmation that states the case (US-205).
+// fields" (first name focused for a typed lead), "Please check" on unsure fields with the card shown while
+// one has focus, server suggestions and on-device reads offered, never applied over the user's own
+// typing. Questions: required answers block completion, important ones only warn
+// , conditional questions appear in place, the intention question is marked. Delete sits
+// in the "⋯" at the bottom-right of every step incl. consent, with a confirmation that states the case.
 // Step 3 lives in ./consent.tsx and is rendered here through `useConsentState` + `consentStep`.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, Text, View, type ScrollViewInstance } from "react-native";
@@ -248,8 +249,10 @@ export default function LeadForm() {
   const leave = () => router.back();
   const finishNonSales = async () => {
     flush();
-    // no questions for this contact type (US-218 AC2): complete without the questionnaire, no consent step
+    // @relation(US-218-AC2, scope=range_start)
+    // no questions for this contact type: complete without the questionnaire, no consent step
     await repo.complete(lead.id, { ...questionnaire, questions: [] });
+    // @relation(US-218-AC2, scope=range_end)
     haptic("success");
     setToast({ kind: "success", title: "" });
     setTimeout(() => router.back(), t.timing.completeReturn);
@@ -300,8 +303,10 @@ export default function LeadForm() {
       : null;
   // the name is the title; the subtitle says where you are
   const type = ((lead.contact_type as ContactType | null) ?? "prospect") as ContactType;
-  // D27 / US-218/AC1: the type is shown on the lead (a non-default type named in the subtitle; never on consent)
+  // @relation(US-218-AC1, scope=range_start)
+  // D27: the type is shown on the lead (a non-default type named in the subtitle; never on consent)
   const typeWord = type !== "prospect" && step < 2 ? CONTACT_TYPE[type].word[lang] : null;
+  // @relation(US-218-AC1, scope=range_end)
   const subtitle = [
     tr("lead.steps.only", { n: step + 1, total }),
     typeWord,
@@ -310,9 +315,10 @@ export default function LeadForm() {
     .filter(Boolean)
     .join(" · ");
 
-  // D24 / US-219/AC1: the rating is the first item before Complete (questions step, or notes + Done for non-sales),
+  // @relation(US-219-AC1, US-218-AC1, scope=range_start)
+  // D24: the rating is the first item before Complete (questions step, or notes + Done for non-sales),
   // the event's levels (D29: Hot / Warm / Cold by default; A / B / C with short neutral captions); a one-line hint on
-  // first use says what it is for. D27 / US-218/AC1: the contact type is set right next to it (same step, same moment:
+  // first use says what it is for. D27: the contact type is set right next to it (same step, same moment:
   // the end of the conversation). D29: the event switched the rating off -> no rating control, the type stays.
   const rate = (r: string) => {
     if (ratingHint) {
@@ -321,6 +327,7 @@ export default function LeadForm() {
     }
     guard(repo.setRating(lead.id, r));
   };
+  // @relation(US-219-AC1, US-218-AC1, scope=range_end)
   const typeChip = (
     <TypeChip
       testID="lead-type"
@@ -362,9 +369,11 @@ export default function LeadForm() {
 
   const field = (f: FieldDef, autoFocus = false) => {
     const h = hints[f.key];
-    // the card beside a field the app is unsure about or has a read for: compare in one glance (US-222)
+    // @relation(US-222, scope=range_start)
+    // the card beside a field the app is unsure about or has a read for: compare in one glance
     const showCard =
       focused === f.key && (h?.check || h?.provisional || h?.suggestion) && (meta?.image_uri || lead.card_image);
+    // @relation(US-222, scope=range_end)
     return (
       <View key={f.key} style={{ gap: t.space[2] }}>
         {showCard ? (
@@ -512,7 +521,8 @@ export default function LeadForm() {
     );
   };
 
-  // D21 / US-210a: the note log replaces the free-text note; one row opens
+  // @relation(US-210a, scope=range_start)
+  // D21: the note log replaces the free-text note; one row opens
   // the conversation's chat log with the input focused (lead.notes is legacy, contract §1)
   const notesField = (
     <Button
@@ -523,6 +533,7 @@ export default function LeadForm() {
       onPress={() => router.push(`/conversation/${lead.id}?focus=1`)}
     />
   );
+  // @relation(US-210a, scope=range_end)
   const moreButton = (
     <PressableBase
       testID="lead-more"
@@ -541,6 +552,7 @@ export default function LeadForm() {
     </PressableBase>
   );
 
+  // @relation(US-209-AC3, scope=range_start)
   return (
     <Screen
       title={consentUi ? consentUi.title : name}
@@ -620,7 +632,7 @@ export default function LeadForm() {
               />
             ) : null}
             {MAIN_FIELDS.map((f, i) => field(f, i === 0 && focus === "1"))}
-            {/* US-209/AC3: a typed e-mail of someone I already talked to opens the return-visit picker */}
+            {/* a typed e-mail of someone I already talked to opens the return-visit picker */}
             {lead.source === "manual" && !lead.completed_at ? (
               <KnownPersonCheck leadId={lead.id} email={draft.email ?? lead.email} />
             ) : null}
@@ -691,4 +703,5 @@ export default function LeadForm() {
       />
     </Screen>
   );
+  // @relation(US-209-AC3, scope=range_end)
 }

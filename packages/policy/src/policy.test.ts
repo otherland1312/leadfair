@@ -1,4 +1,5 @@
-// TST-045 (REQ-F-097): permission matrix, each role x each action, against an independently
+// @relation(TST-045, REQ-F-097, scope=file)
+// Permission matrix, each role x each action, against an independently
 // written expectation table (not derived from the GRANTS table it checks).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -46,16 +47,19 @@ const MATRIX: Record<Action, string> = {
   "analytics.read": "x x x . . x x .",
   "webhook.read": "x x . . . . . x",
   "webhook.manage": "x x . . . . . x",
-  // US-416, US-210a/AC6
+  // @relation(US-416, US-210a-AC6, scope=range_start)
   "team.read": "x x x x x x x .",
+  // @relation(US-416, US-210a-AC6, scope=range_end)
   "note.append": "x x x x x . . .",
   "console.access": "x x x . . x x .",
   "consent_text.read": "x x x x x x x x",
-  // US-249 push to every human member (mentions and key-account alerts reach read-only roles
-  // too; device keys have no person behind them), US-210 account label for the capturing roles, US-229/US-261
-  // rule and channel setup for managers, US-248/AC4 colleague's Teams address by admins, US-346 draft for the
-  // conversation-owning console roles (like followup.send), US-352 report and costs for owners/admins/event manager
+  // @relation(US-249, US-210, US-229, US-261, US-248-AC4, US-346, US-352, scope=range_start)
+  // Push to every human member (mentions and key-account alerts reach read-only roles
+  // too; device keys have no person behind them), account label for the capturing roles
+  // rule and channel setup for managers, colleague's Teams address by admins, draft for the
+  // conversation-owning console roles (like followup.send), report and costs for owners/admins/event manager
   "push.register": "x x x x x x x .",
+  // @relation(US-249, US-210, US-229, US-261, US-248-AC4, US-346, US-352, scope=range_end)
   "account.read": "x x x x x . . .",
   "keyaccount.manage": "x x x . . . . .",
   "teams.manage": "x x x . . . . .",
@@ -66,7 +70,8 @@ const MATRIX: Record<Action, string> = {
 };
 const ORDER: Role[] = ["owner", "admin", "event_manager", "booth_staff", "expert", "reviewer", "viewer", "integration"];
 
-test("TST-045 REQ-F-097 US-416/AC1 role x action matrix (incl. team view, note append, console access, follow-up send) matches the expected table", () => {
+// @relation(TST-045, REQ-F-097, US-416-AC1, scope=range_start)
+test("role x action matrix (incl. team view, note append, console access, follow-up send) matches the expected table", () => {
   assert.deepEqual(Object.keys(MATRIX).sort(), [...ACTIONS].sort(), "matrix covers every action");
   assert.deepEqual([...ORDER].sort(), [...ROLES].sort(), "matrix covers every role");
   for (const action of ACTIONS) {
@@ -84,8 +89,10 @@ test("TST-045 REQ-F-097 US-416/AC1 role x action matrix (incl. team view, note a
     });
   }
 });
+// @relation(TST-045, REQ-F-097, US-416-AC1, scope=range_end)
 
-test("TST-045 REQ-F-097 event scoping: scoped roles see only their events, owner/admin see all", () => {
+// @relation(TST-045, REQ-F-097, scope=range_start)
+test("event scoping: scoped roles see only their events, owner/admin see all", () => {
   for (const role of ["event_manager", "booth_staff", "reviewer", "viewer"] as const) {
     const s = { kind: "user", role, eventScopes: ["ev-a"], mfa: true } as const;
     assert.equal(can(s, "lead.read", { eventId: "ev-a" }).allow, true, role);
@@ -107,8 +114,10 @@ test("TST-045 REQ-F-097 event scoping: scoped roles see only their events, owner
   } as const;
   assert.equal(can(key, "lead.capture", { eventId: "ev-b" }).allow, false);
 });
+// @relation(TST-045, REQ-F-097, scope=range_end)
 
-test("TST-045 REQ-F-097 API keys are limited to their scopes", () => {
+// @relation(TST-045, REQ-F-097, scope=range_start)
+test("API keys are limited to their scopes", () => {
   const key = { kind: "apikey", role: "integration", eventScopes: null, mfa: false, scopes: ["lead.read"] } as const;
   assert.equal(can(key, "lead.read").allow, true);
   assert.deepEqual(can(key, "lead.capture"), { allow: false, reason: "key_scope" });
@@ -118,8 +127,10 @@ test("TST-045 REQ-F-097 API keys are limited to their scopes", () => {
     "a scope cannot widen the role",
   );
 });
+// @relation(TST-045, REQ-F-097, scope=range_end)
 
-test("TST-072 REQ-NF-045 owner and admin without MFA are denied everything", () => {
+// @relation(TST-072, REQ-NF-045, scope=range_start)
+test("owner and admin without MFA are denied everything", () => {
   for (const role of ["owner", "admin"] as const) {
     for (const a of ACTIONS)
       assert.deepEqual(can({ kind: "user", role, eventScopes: null, mfa: false }, a), {
@@ -133,8 +144,10 @@ test("TST-072 REQ-NF-045 owner and admin without MFA are denied everything", () 
     "MFA is required for admin roles only (MVP)",
   );
 });
+// @relation(TST-072, REQ-NF-045, scope=range_end)
 
-test("US-416/AC1 US-210a/AC6 note log: team roles append in their events, reviewer and read-only only read; capturers append to their own", () => {
+// @relation(US-416-AC1, US-210a-AC6, scope=range_start)
+test("note log: team roles append in their events, reviewer and read-only only read; capturers append to their own", () => {
   const conv = { eventId: "ev-a", capturedByPrincipal: "user:jonas" };
   const user = (role: Role, scopes: string[] | null = ["ev-a"]) =>
     ({ kind: "user", role, eventScopes: scopes, mfa: true }) as const;
@@ -160,8 +173,10 @@ test("US-416/AC1 US-210a/AC6 note log: team roles append in their events, review
   assert.equal(canEditNote("user:me", "user:me"), true);
   assert.equal(canEditNote("user:me", "user:jonas"), false, "authors edit only their own entries, managers included");
 });
+// @relation(US-416-AC1, US-210a-AC6, scope=range_end)
 
-test("US-414 US-216 team view events: users with team.read in scope; API keys never", () => {
+// @relation(US-414, US-216, scope=range_start)
+test("team view events: users with team.read in scope; API keys never", () => {
   assert.deepEqual(teamViewEvents({ kind: "user", role: "booth_staff", eventScopes: ["a"], mfa: false }, ["a", "b"]), [
     "a",
   ]);
@@ -183,8 +198,10 @@ test("US-414 US-216 team view events: users with team.read in scope; API keys ne
     actionsOf({ kind: "user", role: "event_manager", eventScopes: null, mfa: false }).includes("console.access"),
   );
 });
+// @relation(US-414, US-216, scope=range_end)
 
-test("US-249/AC1 US-229/AC2 US-261/AC1 US-352/AC2 booth signal and account actions: event-scoped where they touch one event; API keys can never be granted them", () => {
+// @relation(US-249-AC1, US-229-AC2, US-261-AC1, US-352-AC2, scope=range_start)
+test("booth signal and account actions: event-scoped where they touch one event; API keys can never be granted them", () => {
   const em = { kind: "user", role: "event_manager", eventScopes: ["ev-a"], mfa: false } as const;
   for (const a of [
     "account.read",
@@ -226,3 +243,4 @@ test("US-249/AC1 US-229/AC2 US-261/AC1 US-352/AC2 booth signal and account actio
     assert.deepEqual(can(key, a), { allow: false, reason: "role" }, `apikey ${a}`);
   }
 });
+// @relation(US-249-AC1, US-229-AC2, US-261-AC1, US-352-AC2, scope=range_end)

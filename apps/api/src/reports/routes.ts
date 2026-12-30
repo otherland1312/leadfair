@@ -1,4 +1,5 @@
-// US-352 management report routes. Same policy gate and event scoping as every route; costs need
+// @relation(US-352, scope=file)
+// Management report routes. Same policy gate and event scoping as every route; costs need
 // event.cost.manage (owners, admins, event managers of the event), the report needs report.read.
 //   GET /api/events/:id/report             figures as JSON (the console page)
 //   GET /api/events/:id/report.pdf?lang=   the same figures as one A4 page (German default, English on request), audited
@@ -317,8 +318,9 @@ export function registerReportRoutes(app: App, d: { db: Db; now?: () => Date }, 
       previous: out.previous,
     };
     const pdf = renderReportPdf(out.figures, out.cost, out.costVisible, meta, lang);
+    // @relation(US-356, scope=range_start)
     // the PDF names the top conversations (visitor data leaving the system): audited like an export
-    // with US-356 on, per-person rows (member names) leave the system too: the audit says so
+    // with on, per-person rows (member names) leave the system too: the audit says so
     await db.command(ctxOf(c, p), (tx) =>
       tx.audit("report.pdf", "event", id, {
         lang,
@@ -328,6 +330,7 @@ export function registerReportRoutes(app: App, d: { db: Db; now?: () => Date }, 
         perPersonRows: out.figures.perPerson?.length ?? 0,
       }),
     );
+    // @relation(US-356, scope=range_end)
     c.header("content-type", "application/pdf");
     c.header("content-disposition", `attachment; filename="${reportFileName(out.event.name, lang)}"`);
     c.header("cache-control", "no-store");

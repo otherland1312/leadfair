@@ -1,10 +1,12 @@
+// @relation(US-212, scope=range_start)
 // Expo config plugin of the card-capture module:
-// - share sheet: MainActivity accepts SEND / SEND_MULTIPLE of image/* (US-212, D15)
+// - share sheet: MainActivity accepts SEND / SEND_MULTIPLE of image/* (D15)
 // - fixture build: with LEADFAIR_EN1=1 at prebuild, the manifest flag `app.leadfair.en1` and cleartext HTTP (the
 //   emulator talks to http://10.0.2.2) are set; without it both are removed. The fixture
 //   source itself is a separate Gradle source set (-PleadfairEn1=true).
 // - Permissions the prebuild template adds but the app does not use are removed.
 const { withAndroidManifest, AndroidConfig } = require("expo/config-plugins");
+// @relation(US-212, scope=range_end)
 
 function addShareFilters(activity) {
   activity["intent-filter"] = activity["intent-filter"] || [];

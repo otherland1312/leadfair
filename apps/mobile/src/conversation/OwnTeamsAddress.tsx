@@ -1,4 +1,5 @@
-// US-248 AC4 (D36): booth staff set their own Teams address on the phone
+// @relation(US-248-AC4, scope=file)
+// D36: booth staff set their own Teams address on the phone
 // (the console refuses booth roles). Same three modes as the console profile; GET|PUT /api/teams/address/me. The server
 // accepts the sign-in e-mail or an address in a sign-in domain of the workspace, unique among members; anything else
 // answers "teams_address_needs_admin" (an admin sets it in the console) and is shown in words. Mounted in Settings.

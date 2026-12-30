@@ -1,4 +1,5 @@
-// Sign-in (US-122, XG-CL-1): no password, server address or key in the production build. The invite link,
+// @relation(US-122, scope=file)
+// Sign-in (XG-CL-1): no password, server address or key in the production build. The invite link,
 // the join QR (+ name) or an e-mail link opens this screen with its token (leadfair://login?invite=… / ?join=… /
 // ?link=…) and signs in by itself; progress replaces itself in place; every failure names its reason within 10 s.
 // Developer fields (dev login, device key, server) exist only in dev / fixture builds (EXPO_PUBLIC_DEV_SIGNIN,
@@ -50,11 +51,13 @@ export default function Login() {
     async (tenantId?: string) => {
       setPhase({ kind: "busy", event: phase.kind === "confirm" ? (phase.preview?.event ?? null) : null });
       try {
-        // a token on a phone someone is signed in on: the shift-change guard first (US-242)
+        // @relation(US-242, scope=range_start)
+        // a token on a phone someone is signed in on: the shift-change guard first
         if (s.status === "ready" && !(await s.signOut({ mode: "ask" }))) {
           router.replace("/");
           return;
         }
+        // @relation(US-242, scope=range_end)
         await s.redeem({ ...token, ...(token.join ? { name } : {}), ...(tenantId ? { tenantId } : {}) });
         haptic("success");
         router.replace("/");

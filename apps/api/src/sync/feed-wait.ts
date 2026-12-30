@@ -1,9 +1,10 @@
+// @relation(US-203-AC2, scope=file)
 // after an upload, wait (bounded) until the sync database has the change.
 // PowerSync replicates from `<db>_sync`, which the main database feeds by logical replication. When the app's
 // upload returns, the PowerSync client asks for a write checkpoint, which PowerSync takes at the sync database's
 // current WAL position. If the feed has not applied the upload yet, that checkpoint lacks the new rows and the phone
 // deletes its own just-uploaded lead until the next checkpoint (reproducible on an emulator with the feed paused:
-// the capture flow lost the lead, its OCR text and its card files; US-203/AC2). So the upload answers once
+// the capture flow lost the lead, its OCR text and its card files). So the upload answers once
 // the feed's slot has confirmed the commit, at most `maxMs` (default 3 s, SYNC_FEED_WAIT_MS); no feed slot = no wait.
 import type { Db } from "@leadfair/db";
 import { log } from "../obs/log.ts";

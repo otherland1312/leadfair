@@ -1,4 +1,5 @@
-// Namensraum "teams" (US-261, Teams-Kanalkarten und Teams-Adressen). Gleiche Schlüssel wie teams.en.ts.
+// @relation(US-261, scope=file)
+// Namensraum "teams" (Teams-Kanalkarten und Teams-Adressen). Gleiche Schlüssel wie teams.en.ts.
 import type { teamsEn } from "./teams.en.ts";
 
 export const teamsDe: Record<keyof typeof teamsEn, string> = {

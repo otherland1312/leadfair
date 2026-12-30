@@ -1,8 +1,9 @@
-// Privacy (SPEC-24, REQ-F-100/102/103): notice versions (DE/EN), retention policy + manual run,
+// @relation(REQ-F-100, REQ-F-102, REQ-F-103, US-117, US-235, US-233, US-119, US-356, US-401, scope=file)
+// Privacy (SPEC-24): notice versions (DE/EN), retention policy + manual run,
 // data-subject search -> JSON export (Art. 15) or erasure (Art. 17, typed confirmation), request log,
-// CRM erasure propagation status. Tabs (?tab=), consent texts with the phone preview (US-117),
-// confirmation e-mail state + settings (US-235, US-233), sending domain (US-119), statistics switch for
-// the works council (US-356), the erase word in the UI language (US-401).
+// CRM erasure propagation status. Tabs (?tab=), consent texts with the phone preview,
+// confirmation e-mail state + settings, sending domain, statistics switch for
+// the works council, the erase word in the UI language.
 import { useEffect, useState, type FormEvent } from "react";
 import { api, download, getSession } from "../api.ts";
 import { useI18n, type Key } from "../i18n/index.tsx";
@@ -70,12 +71,14 @@ export function Privacy() {
 function Dsar() {
   const { t, dateTime } = useI18n();
   const g = useI18n().t;
-  // US-401 AC2: the confirmation word follows the UI language (ERASE / LÖSCHEN)
+  // @relation(US-401-AC2, scope=range_start)
+  // The confirmation word follows the UI language (ERASE / LÖSCHEN)
   const word = g("pr.erase.word");
+  // @relation(US-401-AC2, scope=range_end)
   const [by, setBy] = useState<"email" | "phone" | "name">("email");
   const [value, setValue] = useState("");
   const [matches, setMatches] = useState<any[] | null>(null);
-  // the request is bound to the identifier searched for, and records how the requester was verified
+  // The request is bound to the identifier searched for, and records how the requester was verified
   const [subject, setSubject] = useState<Record<string, string> | null>(null);
   const [method, setMethod] = useState("email_reply");
   const [reference, setReference] = useState("");
@@ -418,7 +421,8 @@ const nextVersion = (v: string) => {
   return m ? `${m[1]}${Number(m[2]) + 1}` : `${v}-2`;
 };
 
-/** what the phone shows, live from the draft: the staff prompt or the visitor screen (US-230/231 layout) */
+// @relation(US-230, scope=range_start)
+/** what the phone shows, live from the draft: the staff prompt or the visitor screen (231 layout) */
 function PhonePreview({
   purpose,
   language,
@@ -481,6 +485,7 @@ function PhonePreview({
     </figure>
   );
 }
+// @relation(US-230, scope=range_end)
 
 function Notices() {
   const { t } = useI18n();
@@ -625,7 +630,8 @@ function Notices() {
   );
 }
 
-// ---------- US-235 / US-233: confirmation e-mail (double opt-in) ----------
+// @relation(US-235, US-233, scope=range_start)
+// ----------: confirmation e-mail (double opt-in) ----------
 function DoiOverview() {
   const g = useI18n().t;
   const { dateTime } = useI18n();
@@ -685,6 +691,7 @@ function DoiOverview() {
     </Card>
   );
 }
+// @relation(US-235, US-233, scope=range_end)
 
 function MailPolicy() {
   const g = useI18n().t;
@@ -774,7 +781,8 @@ function MailPolicy() {
   );
 }
 
-// ---------- US-356: statistics per person (works council) ----------
+// @relation(US-356, scope=range_start)
+// ----------: statistics per person (works council) ----------
 function Stats() {
   const g = useI18n().t;
   const { dateTime, lang } = useI18n();
@@ -855,3 +863,4 @@ function Stats() {
     </Card>
   );
 }
+// @relation(US-356, scope=range_end)

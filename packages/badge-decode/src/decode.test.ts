@@ -1,9 +1,11 @@
-// Decoder conformance set (SPEC-13): TST-015 (REQ-F-022), TST-054 (REQ-NF-006).
+// @relation(TST-015, REQ-F-022, TST-054, REQ-NF-006, scope=file)
+// Decoder conformance set (SPEC-13):
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { compilePatterns, decodeBadge, displayName, unsafePatternReason } from "./index.ts";
 
-describe("TST-015 TST-054 REQ-F-022 REQ-NF-006 decoder conformance set (100% decode)", () => {
+// @relation(TST-015, TST-054, REQ-F-022, REQ-NF-006, scope=range_start)
+describe("decoder conformance set (100% decode)", () => {
   const cases: [string, string, (d: ReturnType<typeof decodeBadge>) => void][] = [
     [
       "vCard 3.0",
@@ -68,6 +70,7 @@ describe("TST-015 TST-054 REQ-F-022 REQ-NF-006 decoder conformance set (100% dec
     assert.equal(displayName({ company: "X" }), null);
   });
 });
+// @relation(TST-015, TST-054, REQ-F-022, REQ-NF-006, scope=range_end)
 
 describe("ReDoS: admin patterns", () => {
   test("exponential and backtracking-heavy constructs are refused at save time", () => {

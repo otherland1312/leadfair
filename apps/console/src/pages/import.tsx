@@ -1,4 +1,5 @@
-// Organiser export import (US-316): drop the CSV/XLSX of the
+// @relation(US-316, scope=file)
+// Organiser export import: drop the CSV/XLSX of the
 // organiser's lead service (LeadSuccess, Scan2Lead, DMAG-type) -> column mapping (remembered per organiser,
 // preview of 5 rows) -> dry-run summary -> import -> per-row result (downloadable) -> undo within the window.
 // The file goes up in parts under the 1 MB body cap; the server parses it and never keeps the bytes.

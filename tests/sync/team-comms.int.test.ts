@@ -1,6 +1,7 @@
-// Colleague communication tied to leads: US-246 @mentions on note entries (event team only, no second notify on
-// edit: the mention set is stable), US-247 "Need help at the booth" (targets, first "On my way" wins, 15 min expiry,
-// audit, offline queue / replay), US-248 own phone number + contact buttons, call-note promises proposed and only
+// @relation(US-246, US-247, US-248, scope=file)
+// Colleague communication tied to leads: @mentions on note entries (event team only, no second notify on
+// edit: the mention set is stable), "Need help at the booth" (targets, first "On my way" wins, 15 min expiry,
+// audit, offline queue / replay), own phone number + contact buttons, call-note promises proposed and only
 // created as tasks on confirmation. Cross-tenant probes for each.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -46,8 +47,10 @@ before(async () => {
 });
 after(async () => h?.stop());
 
-describe("US-246 mention a colleague in the notes", () => {
-  test("US-246/AC2 mentions are stored as user ids, event team members only; an edit keeps them (no second notification); a delete clears them", async () => {
+// @relation(US-246, scope=range_start)
+describe("mention a colleague in the notes", () => {
+  // @relation(US-246-AC2, scope=range_start)
+  test("mentions are stored as user ids, event team members only; an edit keeps them (no second notification); a delete clears them", async () => {
     const id = uuidv7();
     const n = dA.note(conv, "@Jonas can you come to booth 3?", { id });
     n.patches.push({
@@ -82,10 +85,14 @@ describe("US-246 mention a colleague in the notes", () => {
     assert.equal((await dA.send(h, anna.token, [dA.noteDelete(id)])).json.applied.length, 1);
     assert.deepEqual(await stored(), []);
   });
+  // @relation(US-246-AC2, scope=range_end)
 });
+// @relation(US-246, scope=range_end)
 
-describe("US-247 ask the team for help at the booth", () => {
-  test("US-247/AC2 a request to chosen colleagues (event team only) is audited; the first 'On my way' wins and closes it; later answers are refused; it expires after 15 min", async () => {
+// @relation(US-247, scope=range_start)
+describe("ask the team for help at the booth", () => {
+  // @relation(US-247-AC2, scope=range_start)
+  test("a request to chosen colleagues (event team only) is audited; the first 'On my way' wins and closes it; later answers are refused; it expires after 15 min", async () => {
     const id = uuidv7();
     const req = helpRequestMutation(dA.hlc, {
       id,
@@ -163,8 +170,10 @@ describe("US-247 ask the team for help at the booth", () => {
       "closed",
     );
   });
+  // @relation(US-247-AC2, scope=range_end)
 
-  test("US-247 only the event team asks and answers; another workspace never sees or answers a request", async () => {
+  // @relation(US-247, scope=range_start)
+  test("only the event team asks and answers; another workspace never sees or answers a request", async () => {
     const id = uuidv7();
     const dK = new NoteDevice();
     assert.equal(
@@ -192,10 +201,14 @@ describe("US-247 ask the team for help at the booth", () => {
       /forbidden|unknown_event/,
     );
   });
+  // @relation(US-247, scope=range_end)
 });
+// @relation(US-247, scope=range_end)
 
-describe("US-248 call or message a colleague and note what was said", () => {
-  test("US-248 the member sets their own phone number; the strip gets it with the workspace's contact buttons (default phone + teams)", async () => {
+// @relation(US-248, scope=range_start)
+describe("call or message a colleague and note what was said", () => {
+  // @relation(US-248, scope=range_start)
+  test("the member sets their own phone number; the strip gets it with the workspace's contact buttons (default phone + teams)", async () => {
     assert.equal(
       (await h.call("PUT", "/api/me/profile", { token: jonas.token, body: { phone: "0151 123" } })).status,
       400,
@@ -229,8 +242,10 @@ describe("US-248 call or message a colleague and note what was said", () => {
     const other = await h.call("GET", `/api/sync/team-members?event=${ws.eventId}`, { token: stranger.token });
     assert.ok(!other.text.includes("+4915112345678"));
   });
+  // @relation(US-248, scope=range_end)
 
-  test("US-248/AC3 promises in a call note are proposed as tasks and created only when the user confirms one, for the conversation's owner", async () => {
+  // @relation(US-248-AC3, scope=range_start)
+  test("promises in a call note are proposed as tasks and created only when the user confirms one, for the conversation's owner", async () => {
     const text =
       "Call with Jonas, 14:05, approx. 3 min\nJonas will send the hydraulics datasheet by Friday. Visitor liked the demo.\nWe call back on 2027-04-20.";
     const r = await h.call("POST", "/api/notes/promises", { token: anna.token, body: { leadId: conv, text } });
@@ -269,4 +284,6 @@ describe("US-248 call or message a colleague and note what was said", () => {
     );
     assert.equal((await h.call("GET", `/api/leads/${conv}/tasks`, { token: stranger.token })).status, 404);
   });
+  // @relation(US-248-AC3, scope=range_end)
 });
+// @relation(US-248, scope=range_end)

@@ -20,8 +20,10 @@ export const TimestampIn = z.iso
   .meta({ format: "date-time" });
 export const LeadStatus = z.enum(["draft", "captured", "enriched", "reviewed", "synced", "discarded", "needs_review"]);
 export type LeadStatus = z.infer<typeof LeadStatus>;
-// paused: CRM outage; csv_only: a conversation without a person and no matching CRM account (US-206/AC2)
+// @relation(US-206-AC2, scope=range_start)
+// paused: CRM outage; csv_only: a conversation without a person and no matching CRM account
 export const CrmSyncStatus = z.enum(["pending", "review", "error", "synced", "paused", "csv_only"]);
+// @relation(US-206-AC2, scope=range_end)
 export type CrmSyncStatus = z.infer<typeof CrmSyncStatus>;
 export const Cursor = z
   .string()

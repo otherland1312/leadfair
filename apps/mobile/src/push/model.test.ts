@@ -1,4 +1,5 @@
-// D36: the phone's remote-push rules (US-249).
+// @relation(US-249, scope=file)
+// D36: the phone's remote-push rules.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -31,7 +32,8 @@ const base = {
   url: `/conversation/${lead}?entry=handover`,
 };
 
-test("US-249/AC6 a push's data is checked before the app routes on it: only in-app conversation / tab targets", () => {
+// @relation(US-249-AC6, scope=range_start)
+test("a push's data is checked before the app routes on it: only in-app conversation / tab targets", () => {
   assert.deepEqual(parsePushData(base), base);
   assert.equal(parsePushData({ ...base, url: "https://evil.example" }), null);
   assert.equal(parsePushData({ ...base, url: `/conversation/${lead}/../../settings` }), null);
@@ -47,8 +49,10 @@ test("US-249/AC6 a push's data is checked before the app routes on it: only in-a
   assert.ok(safeUrl("/(tabs)/team?help=0193a3c4-3333-7000-8000-000000000003"));
   assert.ok(!safeUrl("/lead/abc"));
 });
+// @relation(US-249-AC6, scope=range_end)
 
-test("US-249/AC6 with the app running the live-sync notification shows and the push is suppressed; the key-account push has no twin and shows", () => {
+// @relation(US-249-AC6, scope=range_start)
+test("with the app running the live-sync notification shows and the push is suppressed; the key-account push has no twin and shows", () => {
   for (const kind of ["handover", "mention", "help"])
     assert.equal(presentInForeground(parsePushData({ ...base, kind })!), false, kind);
   assert.equal(
@@ -56,14 +60,18 @@ test("US-249/AC6 with the app running the live-sync notification shows and the p
     true,
   );
 });
+// @relation(US-249-AC6, scope=range_end)
 
-test("US-249 the live-sync notification's identifier equals the server's collapse key (one notification per item)", () => {
+// @relation(US-249, scope=range_start)
+test("the live-sync notification's identifier equals the server's collapse key (one notification per item)", () => {
   assert.equal(handoverCollapseKey(lead, 1764600000000), base.collapseKey);
   assert.equal(mentionCollapseKey("n1"), "mention:n1");
   assert.equal(helpCollapseKey("h1"), "help:h1");
 });
+// @relation(US-249, scope=range_end)
 
-test("US-249/AC1 the phone registers its native FCM / APNs token with platform, app version and language", () => {
+// @relation(US-249-AC1, scope=range_start)
+test("the phone registers its native FCM / APNs token with platform, app version and language", () => {
   const tok = "f".repeat(40);
   assert.deepEqual(tokenBody({ type: "android", data: tok }, { deviceId: "d1", appVersion: "1.4.0", language: "en" }), {
     deviceId: "d1",
@@ -75,8 +83,10 @@ test("US-249/AC1 the phone registers its native FCM / APNs token with platform, 
   assert.equal(tokenBody({ type: "web", data: tok }, { deviceId: "d1", language: "de" }), null);
   assert.equal(tokenBody({ type: "ios", data: { x: 1 } }, { deviceId: "d1", language: "de" }), null);
 });
+// @relation(US-249-AC1, scope=range_end)
 
-test("US-249/AC6 a tap that started the app is handled once per process and never for a session that began after it (no replay after sign-in)", () => {
+// @relation(US-249-AC6, scope=range_start)
+test("a tap that started the app is handled once per process and never for a session that began after it (no replay after sign-in)", () => {
   const handled = new Set<string>();
   const r = { id: "n1:default", at: 1_000 };
   assert.equal(launchDecision(r, { handled, sessionSince: 500 }), true);
@@ -89,29 +99,37 @@ test("US-249/AC6 a tap that started the app is handled once per process and neve
   );
   assert.equal(launchDecision(null, { handled, sessionSince: 0 }), false);
 });
+// @relation(US-249-AC6, scope=range_end)
 
-test("US-249/AC7 the phone honours the switches for its own live-sync notifications too", () => {
+// @relation(US-249-AC7, scope=range_start)
+test("the phone honours the switches for its own live-sync notifications too", () => {
   const p = parsePrefs(JSON.stringify({ handover: true, mention: false, help: true, key_account: true }));
   assert.equal(isMuted(p, "mention"), true);
   assert.equal(isMuted(p, "handover"), false);
   assert.equal(isMuted(parsePrefs("{broken"), "mention"), false, "unknown = all on");
 });
+// @relation(US-249-AC7, scope=range_end)
 
-test("US-249 the phone re-registers its token at most once a day when it comes to the foreground", () => {
+// @relation(US-249, scope=range_start)
+test("the phone re-registers its token at most once a day when it comes to the foreground", () => {
   assert.equal(needsReRegister(null, 1_000), true);
   assert.equal(needsReRegister(1_000, 1_000 + 3_600_000), false);
   assert.equal(needsReRegister(1_000, 1_000 + 25 * 3_600_000), true);
 });
+// @relation(US-249, scope=range_end)
 
-test("US-249 one Android channel per kind, help loudest", () => {
+// @relation(US-249, scope=range_start)
+test("one Android channel per kind, help loudest", () => {
   assert.deepEqual(
     PUSH_CHANNELS.map((c) => c.id),
     ["help", "key_account", "handover", "mention"],
   );
   assert.ok(PUSH_CHANNELS[0]!.importance >= PUSH_CHANNELS[3]!.importance);
 });
+// @relation(US-249, scope=range_end)
 
-test("US-229 the key-account actions: Call opens the conversation's call card, I'm coming answers and opens it; urls stay in-app", () => {
+// @relation(US-229, scope=range_start)
+test("the key-account actions: Call opens the conversation's call card, I'm coming answers and opens it; urls stay in-app", () => {
   const ka = parsePushData({ ...base, kind: "key_account", url: `/conversation/${lead}?entry=account` })!;
   assert.equal(actionUrl(ka, ACTION_CALL), `/conversation/${lead}?entry=account&act=call`);
   assert.equal(actionUrl(ka, ACTION_COMING), `/conversation/${lead}?entry=account&act=coming`);
@@ -119,8 +137,10 @@ test("US-229 the key-account actions: Call opens the conversation's call card, I
   assert.ok(safeUrl(`/conversation/${lead}?entry=account&act=call`));
   assert.ok(!safeUrl(`/conversation/${lead}?entry=account&act=rm`));
 });
+// @relation(US-229, scope=range_end)
 
-test("US-249 live-sync texts are the server's: company first, the colleague's first name, never the visitor or a note", () => {
+// @relation(US-249, scope=range_start)
+test("live-sync texts are the server's: company first, the colleague's first name, never the visitor or a note", () => {
   const tr = (k: string, p?: Record<string, string | number>) => `${k}${p ? JSON.stringify(p) : ""}`;
   assert.deepEqual(localText("handover", { company: "Neumann Pumpen GmbH", name: "Jonas" }, tr), {
     title: "Neumann Pumpen GmbH",
@@ -135,3 +155,4 @@ test("US-249 live-sync texts are the server's: company first, the colleague's fi
     body: 'push.local.help{"name":"Anna"}',
   });
 });
+// @relation(US-249, scope=range_end)

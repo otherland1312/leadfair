@@ -1,4 +1,5 @@
-// US-316: organiser export parsing (CSV/XLSX, untrusted files) and the column guess.
+// @relation(US-316, scope=file)
+// Organiser export parsing (CSV/XLSX, untrusted files) and the column guess.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { deflateRawSync } from "node:zlib";
@@ -12,7 +13,8 @@ import { recordUrl, suggestion } from "../badge-setup/routes.ts";
 const LS =
   "Besucher-ID;Anrede;Vorname;Nachname;Firma;Position;E-Mail;Telefon;PLZ;Ort;Land\r\nLS-100234;Frau;Anna;Becker;Kessler Antriebe GmbH;Einkauf;anna.becker@kessler.example;+49 511 1234;30159;Hannover;DE\r\n";
 
-test("US-316/AC1 CSV as German Excel writes it: semicolons, CRLF, Windows-1252", () => {
+// @relation(US-316-AC1, scope=range_start)
+test("CSV as German Excel writes it: semicolons, CRLF, Windows-1252", () => {
   const cp1252 = Buffer.from(LS.replace("Hannover", "Mönchengladbach"), "latin1");
   const t = parseFile("csv", cp1252);
   assert.deepEqual(t.headers.slice(0, 3), ["Besucher-ID", "Anrede", "Vorname"]);
@@ -21,8 +23,10 @@ test("US-316/AC1 CSV as German Excel writes it: semicolons, CRLF, Windows-1252",
   assert.equal(detectSeparator("a\tb\n1\t2"), "\t");
   assert.equal(decodeText(Buffer.from("﻿ä", "utf8")), "ä");
 });
+// @relation(US-316-AC1, scope=range_end)
 
-test("US-316/AC1 CSV quoting, embedded separators and line breaks, a title line above the header", () => {
+// @relation(US-316-AC1, scope=range_start)
+test("CSV quoting, embedded separators and line breaks, a title line above the header", () => {
   const csv =
     'Exhibitor lead export, Hannover Messe\n"Name","Company","Badge"\n"Becker, Anna","Kessler ""Antriebe""","B-1"\n"Weber\nJonas","A;B","B-2"\n\n';
   const t = parseFile("csv", Buffer.from(csv));
@@ -32,8 +36,10 @@ test("US-316/AC1 CSV quoting, embedded separators and line breaks, a title line 
     ["Weber Jonas", "A;B", "B-2"],
   ]);
 });
+// @relation(US-316-AC1, scope=range_end)
 
-test("US-316/AC1 XLSX: shared strings, inline strings, numbers, sparse cells, first sheet", () => {
+// @relation(US-316-AC1, scope=range_start)
+test("XLSX: shared strings, inline strings, numbers, sparse cells, first sheet", () => {
   // our own writer (inline strings)
   const own = toXlsx({
     header: ["Badge ID", "First name", "Last name"],
@@ -63,8 +69,10 @@ test("US-316/AC1 XLSX: shared strings, inline strings, numbers, sparse cells, fi
   assert.deepEqual(x.headers, ["Badge", "#2", "Firma"]);
   assert.deepEqual(x.rows, [["4711", "", "Kessler & Söhne"]]);
 });
+// @relation(US-316-AC1, scope=range_end)
 
-test("US-316 S: an XLSX bomb is refused before it is unpacked in full", () => {
+// @relation(US-316, scope=range_start)
+test("S: an XLSX bomb is refused before it is unpacked in full", () => {
   const huge = Buffer.alloc(LIMITS.partBytes + 1024 * 1024, 0x20); // compresses to a few KB
   const sheet = Buffer.concat([Buffer.from("<worksheet><sheetData>"), huge, Buffer.from("</sheetData></worksheet>")]);
   const file = zip([["xl/worksheets/sheet1.xml", sheet]]);
@@ -76,8 +84,10 @@ test("US-316 S: an XLSX bomb is refused before it is unpacked in full", () => {
   // a lying zip header (tiny declared size) does not matter: the cap is on the output
   void deflateRawSync;
 });
+// @relation(US-316, scope=range_end)
 
-test("US-316 S: legacy and encrypted files, too many columns, not a table", () => {
+// @relation(US-316, scope=range_start)
+test("S: legacy and encrypted files, too many columns, not a table", () => {
   const ole = Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
   assert.throws(
     () => detectKind("leads.xlsx", ole),
@@ -101,14 +111,18 @@ test("US-316 S: legacy and encrypted files, too many columns, not a table", () =
     (e: unknown) => e instanceof ImportFileError && e.code === "bad_xlsx",
   );
 });
+// @relation(US-316, scope=range_end)
 
-test("US-316 S: control characters are removed, cells are capped", () => {
+// @relation(US-316, scope=range_start)
+test("S: control characters are removed, cells are capped", () => {
   const t = parseFile("csv", Buffer.from(`a,b\n"x\u0007y",${"z".repeat(5000)}\n`));
   assert.equal(t.rows[0]![0], "xy");
   assert.equal(t.rows[0]![1]!.length, LIMITS.cellChars);
 });
+// @relation(US-316, scope=range_end)
 
-test("US-316/AC3 the column guess for LeadSuccess / Scan2Lead / DMAG wording", () => {
+// @relation(US-316-AC3, scope=range_start)
+test("the column guess for LeadSuccess / Scan2Lead / DMAG wording", () => {
   const headers = [
     "Besucher-ID",
     "Anrede",
@@ -147,8 +161,10 @@ test("US-316/AC3 the column guess for LeadSuccess / Scan2Lead / DMAG wording", (
   assert.equal(organiserKey("Messe Düsseldorf"), "messe-dusseldorf");
   assert.deepEqual(applicableMapping({ badgeId: "Besucher-ID", email: "gone" }, headers), { badgeId: "Besucher-ID" });
 });
+// @relation(US-316-AC3, scope=range_end)
 
-test("US-316/AC1 row values: full names split, salutation dropped, bad e-mail left out, sanitised", () => {
+// @relation(US-316-AC1, scope=range_start)
+test("row values: full names split, salutation dropped, bad e-mail left out, sanitised", () => {
   const h = ["Badge", "Name", "Mail", "Web"];
   const m = { badgeId: "Badge", fullName: "Name", email: "Mail", website: "Web" } as const;
   assert.deepEqual(rowValues(h, ["LS 1", "Dr. Anna Maria Becker", "anna@x.example", "kessler.example"], m), {
@@ -167,8 +183,10 @@ test("US-316/AC1 row values: full names split, salutation dropped, bad e-mail le
     badEmail: "not-an-address",
   });
 });
+// @relation(US-316-AC1, scope=range_end)
 
-test("US-316/AC2 every reason has words", () => {
+// @relation(US-316-AC2, scope=range_start)
+test("every reason has words", () => {
   for (const r of [
     "no_identity",
     "bad_email_only",
@@ -191,8 +209,10 @@ test("US-316/AC2 every reason has words", () => {
     "The e-mail is not a valid address and was left out. Imported without answers to the required questions (organiser export).",
   );
 });
+// @relation(US-316-AC2, scope=range_end)
 
-test("US-114/AC1 every dry-run problem gets a fix in words (EN + DE); picklist gets a one-click fix", () => {
+// @relation(US-114-AC1, scope=range_start)
+test("every dry-run problem gets a fix in words (EN + DE); picklist gets a one-click fix", () => {
   const codes = [
     "unknown_object",
     "unknown_field",
@@ -252,8 +272,10 @@ test("US-114/AC1 every dry-run problem gets a fix in words (EN + DE); picklist g
   );
   assert.equal(trunc.oneClick, undefined, "no guess when the CRM list is cut");
 });
+// @relation(US-114-AC1, scope=range_end)
 
-test("US-118/AC1 the CRM deep link; US-116 sample results suggest a source and camera default", () => {
+// @relation(US-118-AC1, US-116, scope=range_start)
+test("the CRM deep link; sample results suggest a source and camera default", () => {
   assert.equal(
     recordUrl({ kind: "hubspot", account_id: "4711", instance_url: null }, "contacts", "901"),
     "https://app.hubspot.com/contacts/4711/record/0-1/901",
@@ -276,8 +298,10 @@ test("US-118/AC1 the CRM deep link; US-116 sample results suggest a source and c
     cameraDefault: "badge",
   });
 });
+// @relation(US-118-AC1, US-116, scope=range_end)
 
-test("US-316/AC3 German headers: Name next to Vorname is the surname; prefixed headers; full name + first name", async () => {
+// @relation(US-316-AC3, scope=range_start)
+test("German headers: Name next to Vorname is the surname; prefixed headers; full name + first name", async () => {
   const { guessMapping, rowValues, splitName } = await import("./columns.ts");
   assert.deepEqual(
     guessMapping(["Vorname", "Name", "Firma", "Telefon geschäftlich", "E-Mail privat", "Namenszusatz"]),
@@ -299,8 +323,10 @@ test("US-316/AC3 German headers: Name next to Vorname is the surname; prefixed h
   });
   assert.deepEqual(splitName("Dr. med. Anna Becker"), { firstName: "Anna", lastName: "Becker" });
 });
+// @relation(US-316-AC3, scope=range_end)
 
-test("US-316/AC1 Excel numbers, postcodes, scan times; formula triggers are removed on import", async () => {
+// @relation(US-316-AC1, scope=range_start)
+test("Excel numbers, postcodes, scan times; formula triggers are removed on import", async () => {
   const { numberText, numberFormats } = await import("./parse.ts");
   const { rowValues, parseScanTime } = await import("./columns.ts");
   assert.equal(numberText("1.0023400000000001E+17", { kind: "plain" }), "100234000000000000");
@@ -325,3 +351,4 @@ test("US-316/AC1 Excel numbers, postcodes, scan times; formula triggers are remo
   });
   assert.deepEqual([v.contact.company, v.contact.zip, v.badgeShortened], ['HYPERLINK("x")', "01067", true]);
 });
+// @relation(US-316-AC1, scope=range_end)

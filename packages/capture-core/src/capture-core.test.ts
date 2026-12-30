@@ -1,6 +1,7 @@
+// @relation(REQ-F-024, REQ-F-026, REQ-F-035, REQ-F-037, REQ-F-040, REQ-NF-023, scope=file)
 // Unit tests of the capture app logic against a real SQLite (node:sqlite) with PowerSync's
-// upload-queue semantics. REQ-F-024 quick scan, REQ-F-026 manual entry, REQ-F-035 offline,
-// REQ-F-037 status per lead, REQ-F-040 score on device, REQ-NF-023 i18n catalogue.
+// upload-queue semantics. quick scan, manual entry, offline,
+// status per lead, score on device, i18n catalogue.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
@@ -43,7 +44,8 @@ async function setup(path?: string): Promise<{ db: SqliteLocalDb; device: Device
   return { db, device, repo: new LeadRepo(device) };
 }
 
-describe("REQ-F-026 REQ-F-035 lead repository (offline, local SQLite)", () => {
+// @relation(REQ-F-026, REQ-F-035, scope=range_start)
+describe("lead repository (offline, local SQLite)", () => {
   test("manual entry creates a lead with source=manual, offline, and queues one upload entry", async () => {
     const { db, repo } = await setup();
     const id = await repo.create({
@@ -95,7 +97,8 @@ describe("REQ-F-026 REQ-F-035 lead repository (offline, local SQLite)", () => {
     assert.equal(new Set(hlcs).size, hlcs.length, "every stamp is unique");
   });
 
-  test("REQ-F-035 data survives an app kill: reopen the same file, lead, queue and HLC are still there", async () => {
+  // @relation(REQ-F-035, scope=range_start)
+  test("data survives an app kill: reopen the same file, lead, queue and HLC are still there", async () => {
     const dir = mkdtempSync(join(tmpdir(), "lc-"));
     try {
       const file = join(dir, "local.db");
@@ -118,8 +121,10 @@ describe("REQ-F-026 REQ-F-035 lead repository (offline, local SQLite)", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+  // @relation(REQ-F-035, scope=range_end)
 
-  test("complete() enforces required answers; hidden questions never block (REQ-F-012)", async () => {
+  // @relation(REQ-F-012, scope=range_start)
+  test("complete() enforces required answers; hidden questions never block", async () => {
     const { repo } = await setup();
     const id = await repo.create({ eventId: EVENT, source: "manual", capturedBy: "x" });
     assert.deepEqual((await repo.complete(id, Q)).missingRequired, ["interest"]);
@@ -128,8 +133,10 @@ describe("REQ-F-026 REQ-F-035 lead repository (offline, local SQLite)", () => {
     assert.equal((await repo.complete(id, Q)).canComplete, true);
     assert.ok((await repo.get(id))!.completed_at);
   });
+  // @relation(REQ-F-012, scope=range_end)
 
-  test("REQ-F-040 the device shows the same rule score the server computes", async () => {
+  // @relation(REQ-F-040, scope=range_start)
+  test("the device shows the same rule score the server computes", async () => {
     const { repo } = await setup();
     const id = await repo.create({ eventId: EVENT, source: "manual", capturedBy: "x" });
     await repo.setAnswer(id, "timeline", "< 3 months");
@@ -139,10 +146,14 @@ describe("REQ-F-026 REQ-F-035 lead repository (offline, local SQLite)", () => {
     assert.equal(displayScore(Q, row, true), 70);
     assert.equal(displayScore(Q, { ...row, score: 55 }, false), 55, "server value wins once synced");
   });
+  // @relation(REQ-F-040, scope=range_end)
 });
+// @relation(REQ-F-026, REQ-F-035, scope=range_end)
 
-describe("REQ-F-024 quick scan loop", () => {
-  test("US-201/AC3 vCard, badge id, card photo; duplicates warn; unreadable twice offers manual entry", async () => {
+// @relation(REQ-F-024, scope=range_start)
+describe("quick scan loop", () => {
+  // @relation(US-201-AC3, scope=range_start)
+  test("vCard, badge id, card photo; duplicates warn; unreadable twice offers manual entry", async () => {
     let now = 0;
     const { repo } = await setup();
     const qs = new QuickScan(repo, { eventId: EVENT, capturedBy: "jonas", now: () => now });
@@ -170,8 +181,10 @@ describe("REQ-F-024 quick scan loop", () => {
     await qs.undo((c as { leadId: string }).leadId);
     assert.equal((await repo.list(EVENT)).length, 2, "undo removes the capture");
   });
+  // @relation(US-201-AC3, scope=range_end)
 
-  test("REQ-F-024 throughput: 40 badge scans are all stored, none dropped, far above 20/min", async () => {
+  // @relation(REQ-F-024, scope=range_start)
+  test("throughput: 40 badge scans are all stored, none dropped, far above 20/min", async () => {
     let now = 0;
     const { repo } = await setup();
     const qs = new QuickScan(repo, { eventId: EVENT, capturedBy: "jonas", now: () => now });
@@ -184,9 +197,12 @@ describe("REQ-F-024 quick scan loop", () => {
     assert.equal((await repo.list(EVENT)).length, 40);
     assert.ok(perScanMs < 150, `local store cost per scan ${perScanMs.toFixed(1)} ms (budget for the 2 s loop)`);
   });
+  // @relation(REQ-F-024, scope=range_end)
 });
+// @relation(REQ-F-024, scope=range_end)
 
-describe("REQ-F-037 upload path and status per lead", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("upload path and status per lead", () => {
   test("local -> queued -> synced -> In CRM, driven by the queue and downloaded server state", async () => {
     const { db, device, repo } = await setup();
     const server = new MemoryServer({ clock, questionnaire: Q });
@@ -278,7 +294,8 @@ describe("REQ-F-037 upload path and status per lead", () => {
     );
   });
 
-  test("REQ-NF-047 the device learns its clock offset from the server and re-stamps refused future HLCs", async () => {
+  // @relation(REQ-NF-047, scope=range_start)
+  test("the device learns its clock offset from the server and re-stamps refused future HLCs", async () => {
     const { device, repo } = await setup();
     device.hlc.setOffset(20 * 60_000); // device clock 20 min ahead and not yet corrected
     const server = new MemoryServer({ clock });
@@ -290,6 +307,7 @@ describe("REQ-F-037 upload path and status per lead", () => {
     await syncClock(device, clock.now() + 4 * 60_000, clock.now(), clock.now());
     assert.equal(device.hlc.offset, 4 * 60_000);
   });
+  // @relation(REQ-NF-047, scope=range_end)
 
   test("byte budget: large card images are split across requests", async () => {
     const { db, device, repo } = await setup();
@@ -303,8 +321,10 @@ describe("REQ-F-037 upload path and status per lead", () => {
     assert.equal(server.records.size, 5);
   });
 });
+// @relation(REQ-F-037, scope=range_end)
 
-describe("REQ-F-037 list, counters and offline banner (flow c)", () => {
+// @relation(REQ-F-037, scope=range_start)
+describe("list, counters and offline banner (flow c)", () => {
   test("needs-you rows are pinned on top; counters", async () => {
     const { db, repo } = await setup();
     const a = await repo.create({ eventId: EVENT, source: "manual", capturedBy: "x" });
@@ -351,18 +371,23 @@ describe("REQ-F-037 list, counters and offline banner (flow c)", () => {
     });
   });
 });
+// @relation(REQ-F-037, scope=range_end)
 
-describe("REQ-NF-023 UI language helpers", () => {
+// @relation(REQ-NF-023, scope=range_start)
+describe("UI language helpers", () => {
   // catalogue completeness (EN/DE keys, placeholders) is tested in apps/mobile/src/i18n/i18n.test.ts
   test("OS locale pick and pseudo-locale", () => {
     assert.equal(pickLang(["fr-FR", "de-AT"]), "de");
     assert.match(pseudo("Hold {n}"), /^\[Höld \{n\}·+\]$/);
   });
 });
+// @relation(REQ-NF-023, scope=range_end)
 
-test("REQ-NF-047 HLC import sanity for the app bundle", () => {
+// @relation(REQ-NF-047, scope=range_start)
+test("HLC import sanity for the app bundle", () => {
   assert.ok(new HlcSource("d1", clock).now().endsWith(".d1"));
 });
+// @relation(REQ-NF-047, scope=range_end)
 
 test("a CRM-only error does not jump to the top of the booth list; a refused change does", () => {
   const row = (id: string, crm_status: string | null, captured_at: string) =>

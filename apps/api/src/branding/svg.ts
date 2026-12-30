@@ -1,10 +1,12 @@
-// SVG sanitiser for customer logos (US-124). Allowlist, not blocklist: the input is tokenised and rebuilt from
+// @relation(US-124, scope=range_start)
+// SVG sanitiser for customer logos. Allowlist, not blocklist: the input is tokenised and rebuilt from
 // known-safe elements and attributes only. Removed: scripts and event handlers, foreignObject, embedded or external
 // images, animation (it can rewrite attributes), links to anything but a fragment of the same file (`#id`), CSS
 // imports / external url() / escapes, processing instructions, comments. A DOCTYPE or ENTITY is refused outright
 // (entity expansion, XXE). The output is served only as an image (`<img>`, `image/svg+xml` with a sandbox CSP),
 // never inlined into a page, so this is a second wall, not the only one.
 export class SvgError extends Error {}
+// @relation(US-124, scope=range_end)
 
 export const SVG_MAX_BYTES = 512 * 1024;
 const MAX_ELEMENTS = 20_000;

@@ -1,4 +1,5 @@
-// Entity resolution (ADR-011, SPEC-11, REQ-F-061): normalise -> block -> Fellegi-Sunter score -> band.
+// @relation(REQ-F-061, scope=file)
+// Entity resolution (ADR-011, SPEC-11): normalise -> block -> Fellegi-Sunter score -> band.
 // Deterministic and explainable: every score carries its per-field contributions (log2 m/u
 // weights). The same scorer runs against local contacts and against CRM search results.
 // Weights and thresholds are placeholders until tuned on a labelled pair set.

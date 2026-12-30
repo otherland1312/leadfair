@@ -1,4 +1,5 @@
-// Mock Teams Workflows server (US-261): stands in for "When a Teams webhook request is received" flows. No
+// @relation(US-261, scope=file)
+// Mock Teams Workflows server: stands in for "When a Teams webhook request is received" flows. No
 // Microsoft call is ever made by the tests. Each flow has an id and a signature; the URL looks like a real trigger
 // URL (path /workflows/<id>/triggers/manual/paths/invoke, query sig=…) on 127.0.0.1 over http (the dev egress
 // overrides allow loopback in tests only).

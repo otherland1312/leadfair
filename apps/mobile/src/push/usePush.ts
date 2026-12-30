@@ -1,12 +1,13 @@
-// The phone side of remote push (D36, US-249), mounted once through HandoverHost:
-//   - registers the FCM / APNs token for this device session when signed in with the OS permission (US-249/AC1),
+// @relation(US-249, US-249-AC1, US-249-AC6, US-229-AC6, scope=file)
+// The phone side of remote push (D36), mounted once through HandoverHost:
+//   - registers the FCM / APNs token for this device session when signed in with the OS permission,
 //     again after the language or the permission changed, when the native token changes, and at most once a
 //     day when the app comes to the foreground, so a token the server dropped heals by itself;
 //   - creates one Android channel per kind and the action categories (help: On my way; key account:
 //     Call, I'm coming);
-//   - a tap on a push (or one injected by the test harness, US-249/AC6) opens the conversation at the right place:
+//   - a tap on a push (or one injected by the test harness) opens the conversation at the right place:
 //     the hand-over entry, the mentioned note, the help request with "On my way", the key-account owner card; it
-//     counts the open once per signal (team level only, US-229/AC6); "On my way" answers the request, "I'm coming"
+//     counts the open once per signal (team level only); "On my way" answers the request, "I'm coming"
 //     tells the capturer;
 //   - the tap that started the app is routed once per process and never after another person signed in;
 //   - every push this phone showed or opened is remembered by its collapse key, so the live sync does not post
@@ -77,8 +78,9 @@ const opened = new Set<string>();
 export const pushSeen = (collapseKey: string) => seen.has(collapseKey);
 export const rememberPush = (collapseKey: string) => void seen.add(collapseKey);
 
+// @relation(US-249-AC6, scope=range_start)
 /**
- * The test harness's injected push (US-249/AC6, dev builds only): a local notification carrying a remote push's
+ * The test harness's injected push (dev builds only): a local notification carrying a remote push's
  * data, shown after `delayS` seconds (so a flow can send the app to the background first). Opened by the link
  * `leadfair:///settings?pi=<encodeURIComponent(JSON {title, body, data, category?, delayS?})>`.
  */
@@ -97,6 +99,7 @@ export async function injectPush(title: string, body: string, data: PushData, ca
     })
     .catch(() => {});
 }
+// @relation(US-249-AC6, scope=range_end)
 
 function injectFromLink(url: string | null | undefined) {
   const m = url ? /[?&]pi=([^&#]+)/.exec(url) : null;

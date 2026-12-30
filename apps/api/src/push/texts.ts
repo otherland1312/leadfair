@@ -1,4 +1,5 @@
-// Notification texts of remote push (US-249/AC3, UX: "a sentence with the company first"), in the
+// @relation(US-249-AC3, scope=file)
+// Notification texts of remote push (UX: "a sentence with the company first"), in the
 // member's app language (de default, en). Only the company and the colleague's first name are ever filled in.
 import type { SignalKind } from "@leadfair/domain";
 

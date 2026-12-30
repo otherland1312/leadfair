@@ -1,4 +1,5 @@
-// US-261: Adaptive Card renderer, text escaping, size cap, HTTP outcome classes, egress policy from env.
+// @relation(US-261, scope=file)
+// Adaptive Card renderer, text escaping, size cap, HTTP outcome classes, egress policy from env.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cardMessage, MAX_CARD_BYTES, plain, renderCard, CardTooLarge } from "./cards.ts";
@@ -7,7 +8,8 @@ import { firstNameOf, TEAMS_ADDRESS_RE } from "./address.ts";
 
 const content = (m: any) => m.attachments[0].content;
 
-test("US-261/AC3 card text is plain: Markdown, <at> tags, template functions and control characters are neutralised; values cut to length", () => {
+// @relation(US-261-AC3, scope=range_start)
+test("card text is plain: Markdown, <at> tags, template functions and control characters are neutralised; values cut to length", () => {
   assert.equal(plain("Müller *Hydraulik* [GmbH](http://evil)"), "Müller \\*Hydraulik\\* \\[GmbH\\](http://evil)");
   assert.equal(plain("<at>CEO</at> & Co"), "‹at›CEO‹/at› & Co");
   assert.equal(plain("{{DATE(2026-01-01T00:00:00Z)}} ${x}"), "{ {DATE(2026-01-01T00:00:00Z)}} $ {x}");
@@ -17,8 +19,10 @@ test("US-261/AC3 card text is plain: Markdown, <at> tags, template functions and
   assert.equal(plain("x".repeat(300)).length, 120);
   assert.equal(plain(null), "");
 });
+// @relation(US-261-AC3, scope=range_end)
 
-test("US-261/AC3 top-lead card: Workflows message with an Adaptive Card 1.4, company, rating level, first name, event, 'Open in leadfair'", () => {
+// @relation(US-261-AC3, scope=range_start)
+test("top-lead card: Workflows message with an Adaptive Card 1.4, company, rating level, first name, event, 'Open in leadfair'", () => {
   const m: any = cardMessage(
     {
       kind: "top_lead",
@@ -51,8 +55,10 @@ test("US-261/AC3 top-lead card: Workflows message with an Adaptive Card 1.4, com
   assert.equal(content(de).body[0].text, "Top-Lead: (Firma nicht angegeben)");
   assert.equal(content(de).actions, undefined);
 });
+// @relation(US-261-AC3, scope=range_end)
 
-test("US-261/AC5 key-account card: mention entity with the Teams address; plain name without an address or with mentions off", () => {
+// @relation(US-261-AC5, scope=range_start)
+test("key-account card: mention entity with the Teams address; plain name without an address or with mentions off", () => {
   const base = {
     kind: "key_account" as const,
     company: "Key AG",
@@ -86,8 +92,10 @@ test("US-261/AC5 key-account card: mention entity with the Teams address; plain 
   const none: any = content(cardMessage({ ...base, owner: null, mention: true }, "de"));
   assert.equal(none.body[1].text, "Ihr Kunde ist jetzt am Stand B12, bei Lisa.");
 });
+// @relation(US-261-AC5, scope=range_end)
 
-test("US-261/AC7 cards <= 28 KB: a long merged card is cut (title keeps the real count), an oversize single card is refused", () => {
+// @relation(US-261-AC7, scope=range_start)
+test("cards <= 28 KB: a long merged card is cut (title keeps the real count), an oversize single card is refused", () => {
   const items = Array.from({ length: 400 }, (_, i) => ({
     company: `Company ${i} ${"x".repeat(100)}`,
     rating: "Hot",
@@ -103,8 +111,10 @@ test("US-261/AC7 cards <= 28 KB: a long merged card is cut (title keeps the real
     CardTooLarge,
   );
 });
+// @relation(US-261-AC7, scope=range_end)
 
-test("US-261/AC6 evening summary card: team totals by level; per-person block only when given", () => {
+// @relation(US-261-AC6, scope=range_start)
+test("evening summary card: team totals by level; per-person block only when given", () => {
   const c: any = content(
     cardMessage(
       {
@@ -146,8 +156,10 @@ test("US-261/AC6 evening summary card: team totals by level; per-person block on
   );
   assert.ok(JSON.stringify(p).includes("Pro Person"));
 });
+// @relation(US-261-AC6, scope=range_end)
 
-test("US-261/AC8 flow answers: 401/403/404/410 break the channel, 429 waits (Retry-After), 400/413 dead letter, 5xx and redirects retry", () => {
+// @relation(US-261-AC8, scope=range_start)
+test("flow answers: 401/403/404/410 break the channel, 429 waits (Retry-After), 400/413 dead letter, 5xx and redirects retry", () => {
   const p = DEFAULT_TEAMS_POLICY;
   assert.equal(classifyStatus(202, null, p).kind, "ok");
   for (const s of [401, 403, 404, 410])
@@ -163,8 +175,10 @@ test("US-261/AC8 flow answers: 401/403/404/410 break the channel, 429 waits (Ret
   assert.equal(p.failuresToBreak, 5);
   assert.ok(!TEAMS_SIGNAL_KINDS.includes("mention"), "mentions are personal (push), never a channel card");
 });
+// @relation(US-261-AC8, scope=range_end)
 
-test("US-261/AC2 egress from env: https 443 to Workflows hosts in production; dev overrides refused in production", () => {
+// @relation(US-261-AC2, scope=range_start)
+test("egress from env: https 443 to Workflows hosts in production; dev overrides refused in production", () => {
   assert.deepEqual(teamsEgressFromEnv({}), {
     allowHttp: false,
     allowPrivate: false,
@@ -180,8 +194,10 @@ test("US-261/AC2 egress from env: https 443 to Workflows hosts in production; de
     /production/,
   );
 });
+// @relation(US-261-AC2, scope=range_end)
 
-test("US-248/AC4 Teams address form and first names", () => {
+// @relation(US-248-AC4, scope=range_start)
+test("Teams address form and first names", () => {
   for (const ok of ["jonas@kessler.example", "jonas.weber@kessler.onmicrosoft.com", "j-w_1+x@sub.kessler.co.uk"])
     assert.ok(TEAMS_ADDRESS_RE.test(ok), ok);
   for (const bad of [
@@ -199,9 +215,11 @@ test("US-248/AC4 Teams address form and first names", () => {
   assert.equal(firstNameOf("anna-maria.x@kessler.example"), "Anna");
   assert.equal(firstNameOf(null, null), null);
 });
+// @relation(US-248-AC4, scope=range_end)
 
+// @relation(US-261-AC3, scope=range_start)
 // ---------------------------------------------------------------- links, next steps, chat buttons, dates, mentions
-test("US-261/AC3 visitor-typed company names never become links: URLs and bare host names are broken for Teams' auto-linking", () => {
+test("visitor-typed company names never become links: URLs and bare host names are broken for Teams' auto-linking", () => {
   const c: any = content(
     cardMessage(
       {
@@ -237,8 +255,10 @@ test("US-261/AC3 visitor-typed company names never become links: URLs and bare h
     "Top lead: Müller GmbH & Co. KG",
   );
 });
+// @relation(US-261-AC3, scope=range_end)
 
-test("US-261/AC3 top-lead next line says where the contact is; without the capturer (hidden) no name", () => {
+// @relation(US-261-AC3, scope=range_start)
+test("top-lead next line says where the contact is; without the capturer (hidden) no name", () => {
   const base = { kind: "top_lead" as const, company: "Müller GmbH", rating: "Hot", event: "Messe", url: null };
   assert.equal(
     content(cardMessage({ ...base, capturedBy: "Lisa" }, "en")).body.at(-1).text,
@@ -248,8 +268,10 @@ test("US-261/AC3 top-lead next line says where the contact is; without the captu
   assert.equal(hidden.body.at(-1).text, "Kontakt in leadfair öffnen und heute anrufen.");
   assert.ok(!JSON.stringify(hidden).includes("Erfasst von"), "no 'captured by' fact when hidden");
 });
+// @relation(US-261-AC3, scope=range_end)
 
-test("US-261/AC4 help card: the request time and how long it stays open, the requester's name in the next step, and a Teams chat button", () => {
+// @relation(US-261-AC4, scope=range_start)
+test("help card: the request time and how long it stays open, the requester's name in the next step, and a Teams chat button", () => {
   const c: any = content(
     cardMessage(
       {
@@ -292,8 +314,10 @@ test("US-261/AC4 help card: the request time and how long it stays open, the req
   assert.equal(en.actions, undefined, "no Teams address: no button");
   assert.equal(en.body.at(-1).text, "Go to the booth or call your colleague.");
 });
+// @relation(US-261-AC4, scope=range_end)
 
-test("US-261/AC5 key-account card: German 'Ihr Kunde', and a Teams chat button to the colleague at the booth", () => {
+// @relation(US-261-AC5, scope=range_start)
+test("key-account card: German 'Ihr Kunde', and a Teams chat button to the colleague at the booth", () => {
   const base = {
     kind: "key_account" as const,
     company: "Key AG",
@@ -315,8 +339,10 @@ test("US-261/AC5 key-account card: German 'Ihr Kunde', and a Teams chat button t
   const none: any = content(cardMessage({ ...base, owner: null }, "de"));
   assert.equal(none.body[1].text, "Ihr Kunde ist jetzt am Stand B12, bei Lisa.");
 });
+// @relation(US-261-AC5, scope=range_end)
 
-test("US-261/AC6 evening summary title with a localised date, not ISO", () => {
+// @relation(US-261-AC6, scope=range_start)
+test("evening summary title with a localised date, not ISO", () => {
   const card = (lang: "de" | "en") =>
     content(
       cardMessage(
@@ -338,8 +364,10 @@ test("US-261/AC6 evening summary title with a localised date, not ISO", () => {
   assert.equal(card("en"), "Booth summary: SPS, Tue 1 Dec");
   assert.equal(card("de"), "Standbilanz: SPS, Di., 1. Dez.");
 });
+// @relation(US-261-AC6, scope=range_end)
 
-test("US-261/AC1 the test card can carry a sample @mention of the sender, so the admin sees whether mentions resolve", () => {
+// @relation(US-261-AC1, scope=range_start)
+test("the test card can carry a sample @mention of the sender, so the admin sees whether mentions resolve", () => {
   const c: any = content(
     cardMessage(
       {
@@ -363,3 +391,4 @@ test("US-261/AC1 the test card can carry a sample @mention of the sender, so the
     ),
   );
 });
+// @relation(US-261-AC1, scope=range_end)

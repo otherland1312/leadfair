@@ -1,5 +1,6 @@
-// Works-council-safe statistics (US-356, US-351), consent texts as the single source for
-// the phone (US-117 server part), visitor deletion with the DE confirmation word (US-401).
+// @relation(US-356, US-351, US-117, US-401, scope=file)
+// Works-council-safe statistics, consent texts as the single source for
+// the phone (server part), visitor deletion with the DE confirmation word.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -18,8 +19,10 @@ const analytics = (ws: Ws, token = ws.ownerToken) =>
   h.call("GET", `/api/dashboard/analytics?event=${ws.eventId}`, { token });
 const sys = (ws: Ws) => ({ tenantId: ws.tenantId, actor: { type: "system" as const, id: "test" } });
 
-describe("US-356 / US-351 REQ-F-072 statistics at team level by default", () => {
-  test("US-356/AC1 a new workspace returns no per-person counts; only an owner switches them on, with a note, audited", async () => {
+// @relation(US-356, US-351, REQ-F-072, scope=range_start)
+describe("statistics at team level by default", () => {
+  // @relation(US-356-AC1, scope=range_start)
+  test("a new workspace returns no per-person counts; only an owner switches them on, with a note, audited", async () => {
     const ws = await h.workspace("Works");
     const l = h.lead(ws.eventId);
     await h.call("PUT", `/api/leads/${l.id}`, { token: ws.deviceKey, body: l });
@@ -67,8 +70,10 @@ describe("US-356 / US-351 REQ-F-072 statistics at team level by default", () => 
     assert.match(await de.text(), /§ 87 Abs\. 1 Nr\. 6 BetrVG/);
     assert.match(await (await h.app.request("/info/works-council?lang=en")).text(), /works council/);
   });
+  // @relation(US-356-AC1, scope=range_end)
 
-  test("US-351/AC1 a new synced conversation is in the debrief counters at once (A-leads, promises open, unassigned, in the CRM, today by type and rating)", async () => {
+  // @relation(US-351-AC1, scope=range_start)
+  test("a new synced conversation is in the debrief counters at once (A-leads, promises open, unassigned, in the CRM, today by type and rating)", async () => {
     const ws = await h.workspace("Debrief");
     const a0 = (await analytics(ws)).json;
     assert.deepEqual([a0.total, a0.aLeads, a0.promisesOpen, a0.unassigned, a0.inCrm], [0, 0, 0, 0, 0]);
@@ -103,10 +108,14 @@ describe("US-356 / US-351 REQ-F-072 statistics at team level by default", () => 
     // conversation columns (rating, contact_type, owner): read through to_jsonb, so they count once the column exists
     assert.ok(Array.isArray(a.todayByRating));
   });
+  // @relation(US-351-AC1, scope=range_end)
 });
+// @relation(US-356, US-351, REQ-F-072, scope=range_end)
 
-describe("US-117 REQ-F-100 the consent texts the phone shows", () => {
-  test("US-117 published versions per purpose x language with their id (the device stores it with the consent); defaults until published", async () => {
+// @relation(US-117, REQ-F-100, scope=range_start)
+describe("the consent texts the phone shows", () => {
+  // @relation(US-117, scope=range_start)
+  test("published versions per purpose x language with their id (the device stores it with the consent); defaults until published", async () => {
     const ws = await h.workspace("Texts");
     const t0 = (await h.call("GET", "/api/consent-texts", { token: ws.deviceKey })).json.texts;
     assert.equal(t0.length, 8, "4 purposes x 2 languages (contract 1.2 adds marketing_question)");
@@ -135,10 +144,14 @@ describe("US-117 REQ-F-100 the consent texts the phone shows", () => {
     ).rows;
     assert.deepEqual(v, [{ id: pub.json.id, version: "v2" }]);
   });
+  // @relation(US-117, scope=range_end)
 });
+// @relation(US-117, REQ-F-100, scope=range_end)
 
-describe("US-401 REQ-F-102 a visitor asks for deletion", () => {
-  test("US-401/AC1 erase with a verification reference and the confirmation (EN ERASE or DE LÖSCHEN): conversations, consent, mails gone; CRM deletion per connector logged", async () => {
+// @relation(US-401, REQ-F-102, scope=range_start)
+describe("a visitor asks for deletion", () => {
+  // @relation(US-401-AC1, scope=range_start)
+  test("erase with a verification reference and the confirmation (EN ERASE or DE LÖSCHEN): conversations, consent, mails gone; CRM deletion per connector logged", async () => {
     const ws = await h.workspace("Erase401");
     await readyToSend(h, ws);
     const email = `erika-${randomUUID().slice(0, 6)}@visitor.example`;
@@ -198,4 +211,6 @@ describe("US-401 REQ-F-102 a visitor asks for deletion", () => {
     // the address stays suppressed: no DOI for a recapture
     void sys;
   });
+  // @relation(US-401-AC1, scope=range_end)
 });
+// @relation(US-401, REQ-F-102, scope=range_end)

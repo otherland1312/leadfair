@@ -1,6 +1,7 @@
-// US-352 int: the management report against the hand-calculated fixture event (fixture.ts), cost entry
+// @relation(US-352, US-356, scope=file)
+// int: the management report against the hand-calculated fixture event (fixture.ts), cost entry
 // (lines, total, mismatch, removal, audit, who sees costs), "—" instead of a division error, an event without CRM
-// and without rating (score bands), team totals by default and per-person rows only with the US-356 switch, and the
+// and without rating (score bands), team totals by default and per-person rows only with the switch, and the
 // PDF (German default, English, logo + 'via leadfair', the same figures).
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -100,8 +101,10 @@ async function member(ws: Ws, role: string, eventScopes?: string[]) {
   return { email, token: await h.login(email) };
 }
 
-describe("US-352 management report", () => {
-  test("US-352/AC3 figures equal the hand calculation on the fixture event (types, leads, rating split, cost per lead and per top lead, quality, promises, top conversations)", async () => {
+// @relation(US-352, scope=range_start)
+describe("management report", () => {
+  // @relation(US-352-AC3, scope=range_start)
+  test("figures equal the hand calculation on the fixture event (types, leads, rating split, cost per lead and per top lead, quality, promises, top conversations)", async () => {
     const { ws } = await fixtureWorkspace("Repfix");
     const cost = await putCost(ws, FIXTURE_COST);
     assert.equal(cost.status, 200, cost.text);
@@ -134,8 +137,10 @@ describe("US-352 management report", () => {
     assert.deepEqual(f.top[0], { name: "Anna Albers", company: "Albers GmbH" });
     assert.equal(r.json.crmConnected, true);
   });
+  // @relation(US-352-AC3, scope=range_end)
 
-  test("US-352/AC3 cost per lead is '—' (null) when the count is 0 or no cost is entered; never a division error", async () => {
+  // @relation(US-352-AC3, scope=range_start)
+  test("cost per lead is '—' (null) when the count is 0 or no cost is entered; never a division error", async () => {
     const ws = await h.workspace("Repzero");
     const none = await report(ws);
     assert.equal(none.status, 200, none.text);
@@ -151,8 +156,10 @@ describe("US-352 management report", () => {
     assert.ok(text.includes("—"), "the PDF prints a dash, not NaN or Infinity");
     assert.ok(!text.some((s) => /NaN|Infinity/.test(s)), text.join("|"));
   });
+  // @relation(US-352-AC3, scope=range_end)
 
-  test("US-352/AC4 an event without CRM connection and without rating: score bands, top level = score 70-100, CRM share '—'", async () => {
+  // @relation(US-352-AC4, scope=range_start)
+  test("an event without CRM connection and without rating: score bands, top level = score 70-100, CRM share '—'", async () => {
     const rows: FixtureConversation[] = [
       { ...FIXTURE[0]!, rating: null, score: 85, crm: null },
       { ...FIXTURE[1]!, rating: null, score: 70, crm: null },
@@ -183,15 +190,17 @@ describe("US-352 management report", () => {
     assert.ok(text.includes("kein CRM verbunden"), text.join("|"));
     assert.ok(text.some((s) => s.startsWith("Leads nach Score")));
   });
+  // @relation(US-352-AC4, scope=range_end)
 
-  test("US-352/AC4 team totals only by default; per-person rows only when the US-356 switch is on (alphabetical, no ranking)", async () => {
+  // @relation(US-352-AC4, US-356, scope=range_start)
+  test("team totals only by default; per-person rows only when the switch is on (alphabetical, no ranking)", async () => {
     const { ws } = await fixtureWorkspace("Repteam");
     const off = await report(ws);
     assert.equal(off.json.perPerson, false);
     assert.equal(off.json.figures.perPerson, null);
     assert.ok(!JSON.stringify(off.json).includes("booth1"), "no capturer anywhere in the team view");
     assert.ok(pdfTextRuns((await pdf(ws)).buf).some((s) => s.startsWith("Teamzahlen.")));
-    // the owner switches per-person numbers on (audited by US-356)
+    // the owner switches per-person numbers on (audited)
     const sw = await h.call("PUT", "/api/privacy/analytics-setting", {
       token: ws.ownerToken,
       body: { perPerson: true, note: "Betriebsvereinbarung 2026-11" },
@@ -238,8 +247,10 @@ describe("US-352 management report", () => {
     );
     assert.ok(pdfTextRuns((await pdf(ws)).buf).some((s) => s.startsWith("Je Person")));
   });
+  // @relation(US-352-AC4, US-356, scope=range_end)
 
-  test("US-352/AC2 cost entry: total or lines (total = sum), mismatch refused, removal, audited; only owners, admins and the event manager see costs", async () => {
+  // @relation(US-352-AC2, scope=range_start)
+  test("cost entry: total or lines (total = sum), mismatch refused, removal, audited; only owners, admins and the event manager see costs", async () => {
     const ws = await h.workspace("Repcost");
     const total = await putCost(ws, { total: 12345.67 });
     assert.equal(total.status, 200, total.text);
@@ -315,11 +326,13 @@ describe("US-352 management report", () => {
       404,
     );
   });
+  // @relation(US-352-AC2, scope=range_end)
 
-  test("US-352/AC1 US-352/AC5 PDF: one A4 page, German by default, English on request, the hand-calculated figures, customer logo + 'via leadfair', audited", async () => {
+  // @relation(US-352-AC1, US-352-AC5, US-124, scope=range_start)
+  test("PDF: one A4 page, German by default, English on request, the hand-calculated figures, customer logo + 'via leadfair', audited", async () => {
     const { ws } = await fixtureWorkspace("Repdoc");
     await putCost(ws, FIXTURE_COST);
-    // a customer logo (US-124)
+    // a customer logo
     const img: Image = {
       width: 400,
       height: 120,
@@ -383,9 +396,11 @@ describe("US-352 management report", () => {
       perPersonRows: 0,
     });
   });
+  // @relation(US-352-AC1, US-352-AC5, US-124, scope=range_end)
 
+  // @relation(US-352, scope=range_start)
   // ---------------- edge cases ----------------
-  test("US-352 a 40,000-character visitor name: the PDF renders in well under a second, page and JSON carry at most 200 characters", async () => {
+  test("a 40,000-character visitor name: the PDF renders in well under a second, page and JSON carry at most 200 characters", async () => {
     const { ws, sql, ids } = await fixtureWorkspace("Replong", [FIXTURE[0]!]);
     // the capture paths refuse such a name now (global input limits); the report must still cope with
     // what older data or a direct write holds, so the name is stored behind the API's back
@@ -412,8 +427,10 @@ describe("US-352 management report", () => {
       `${r.figures.top[0].name.length}`,
     );
   });
+  // @relation(US-352, scope=range_end)
 
-  test("US-352/AC2 cost: sum above the maximum 422 (no 500), zero 422, a no-op removal writes no audit row, a stale version 409", async () => {
+  // @relation(US-352-AC2, scope=range_start)
+  test("cost: sum above the maximum 422 (no 500), zero 422, a no-op removal writes no audit row, a stale version 409", async () => {
     const ws = await h.workspace("Repcost2");
     const big = await putCost(ws, { lines: { standSpace: 6e7, other: 6e7 } });
     assert.deepEqual([big.status, big.json.error], [422, "cost_too_large"]);
@@ -439,8 +456,10 @@ describe("US-352 management report", () => {
     assert.deepEqual([stale.status, stale.json.error], [409, "cost_conflict"]);
     assert.equal((await report(ws)).json.cost.totalCents, 120_000, "the stale save changed nothing");
   });
+  // @relation(US-352-AC2, scope=range_end)
 
-  test("US-352/AC4 per-person rows group by member (same display name = two rows); the PDF audit says per-person rows left", async () => {
+  // @relation(US-352-AC4, scope=range_start)
+  test("per-person rows group by member (same display name = two rows); the PDF audit says per-person rows left", async () => {
     const ws = await h.workspace("Repdup");
     assert.equal(
       (
@@ -486,8 +505,10 @@ describe("US-352 management report", () => {
     ).json.filter((x: any) => x.action === "report.pdf");
     assert.deepEqual([audit[0].diff.perPerson, audit[0].diff.perPersonRows], [true, 2]);
   });
+  // @relation(US-352-AC4, scope=range_end)
 
-  test("US-352 the read-only role reads the report (team figures, no cost); 'closed' falls back to the start date, no dates = null", async () => {
+  // @relation(US-352, scope=range_start)
+  test("the read-only role reads the report (team figures, no cost); 'closed' falls back to the start date, no dates = null", async () => {
     const ws = await h.workspace("Repview");
     await putCost(ws, { total: 900 });
     const viewer = await member(ws, "viewer");
@@ -506,8 +527,10 @@ describe("US-352 management report", () => {
     assert.equal((await report(ws)).json.event.closed, null);
     assert.ok(!pdfTextRuns((await pdf(ws)).buf).some((s) => s.includes("vorläufig")));
   });
+  // @relation(US-352, scope=range_end)
 
-  test("US-352 'was it worth it': the previous closed event with a cost (cost per lead / per top lead), only events the reader may see costs of", async () => {
+  // @relation(US-352, scope=range_start)
+  test("'was it worth it': the previous closed event with a cost (cost per lead / per top lead), only events the reader may see costs of", async () => {
     const { ws, sql } = await fixtureWorkspace("Repprev");
     await putCost(ws, FIXTURE_COST);
     assert.equal((await report(ws)).json.previous, null, "no earlier event yet");
@@ -556,4 +579,6 @@ describe("US-352 management report", () => {
     const both = await member(ws, "event_manager", [ws.eventId, prevId]);
     assert.equal((await report(ws, both.token)).json.previous.name, "Fair prev");
   });
+  // @relation(US-352, scope=range_end)
 });
+// @relation(US-352, scope=range_end)

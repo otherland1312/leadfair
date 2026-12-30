@@ -1,4 +1,5 @@
-// US-241 (D30): "Hand to…" a colleague. The sheet shows the event team strip (the D28 member chips; me excluded),
+// @relation(US-241, scope=file)
+// D30: "Hand to…" a colleague. The sheet shows the event team strip (the D28 member chips; me excluded),
 // an optional note and one confirm button. The hand-over is queued like every other write (offline-safe,
 // capture-core handOver); the server applies the owner rules and writes the note as a team entry. Until the server
 // has taken it the conversation says "Handing to X · sends when online"; a refusal (the colleague cannot own it)

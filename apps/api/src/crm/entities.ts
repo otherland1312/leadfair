@@ -21,7 +21,8 @@ export interface LocalResolution {
 
 const SYSTEM = (tenantId: string) => ({ tenantId, actor: { type: "system" as const, id: "entity-resolution" } });
 
-/** fill empty fields only (REQ-F-063 applies locally too) */
+// @relation(REQ-F-063, scope=range_start)
+/** fill empty fields only (applies locally too) */
 export function complementFields(
   cur: ContactFields,
   inc: ContactFields,
@@ -35,6 +36,7 @@ export function complementFields(
   }
   return out;
 }
+// @relation(REQ-F-063, scope=range_end)
 
 function orgKeys(c: ContactFields): string[] {
   const keys: string[] = [];

@@ -1,4 +1,5 @@
-// US-124 int: customer logo upload (limits, sanitising, trimming, contrast), the public tenant-scoped file
+// @relation(US-124, scope=file)
+// int: customer logo upload (limits, sanitising, trimming, contrast), the public tenant-scoped file
 // route (cache headers, no tracking, cross-tenant probe), override precedence, the accent gate, the sync projection
 // (contract 1.5), /v1 parity, audit, and the logo in mails and pages sent in the customer's name.
 import { after, before, describe, test } from "node:test";
@@ -48,8 +49,10 @@ const projection = async (ws: Ws, eventId = ws.eventId) => {
   return r?.branding ? JSON.parse(r.branding) : null;
 };
 
-describe("customer branding (US-124)", () => {
-  test("US-124/AC1 upload: PNG trimmed, SVG sanitised with its raster, files public per tenant with immutable cache headers", async () => {
+// @relation(US-124, scope=range_start)
+describe("customer branding", () => {
+  // @relation(US-124-AC1, scope=range_start)
+  test("upload: PNG trimmed, SVG sanitised with its raster, files public per tenant with immutable cache headers", async () => {
     const ws = await h.workspace("Brandup");
     const r = await h.call("POST", "/api/branding/logo", {
       token: ws.ownerToken,
@@ -79,8 +82,10 @@ describe("customer branding (US-124)", () => {
     );
     assert.ok(audit.includes("branding.logo_set"), audit.join(","));
   });
+  // @relation(US-124-AC1, scope=range_end)
 
-  test("US-124/AC1 limits: size, type, content, SVG without raster, too small, too light for the light themes", async () => {
+  // @relation(US-124-AC1, scope=range_start)
+  test("limits: size, type, content, SVG without raster, too small, too light for the light themes", async () => {
     const ws = await h.workspace("Brandlim");
     const up = (body: unknown) => h.call("POST", "/api/branding/logo", { token: ws.ownerToken, body });
     const big = await up({
@@ -118,8 +123,10 @@ describe("customer branding (US-124)", () => {
     assert.deepEqual([mismatch.status, mismatch.json.error], [422, "logo_raster_mismatch"]);
     assert.equal((await branding(ws)).json.workspace, null, "nothing stored by a refused upload");
   });
+  // @relation(US-124-AC1, scope=range_end)
 
-  test("US-124/AC6 override precedence: event logo first, else workspace logo; removal falls back; event managers set their event only", async () => {
+  // @relation(US-124-AC6, scope=range_start)
+  test("override precedence: event logo first, else workspace logo; removal falls back; event managers set their event only", async () => {
     const ws = await h.workspace("Brandovr");
     assert.equal(await projection(ws), null, "no branding: the phone keeps the leadfair logo");
     const w = await h.call("POST", "/api/branding/logo", { token: ws.ownerToken, body: { light: png() } });
@@ -182,8 +189,10 @@ describe("customer branding (US-124)", () => {
     assert.ok((await projection(ws)).light);
     if (ev2.status === 201) assert.equal(await projection(ws, ev2Id), null);
   });
+  // @relation(US-124-AC6, scope=range_end)
 
-  test("US-124/AC5 accent colour: applied per theme only where the contrast pairs pass; the failures say why", async () => {
+  // @relation(US-124-AC5, scope=range_start)
+  test("accent colour: applied per theme only where the contrast pairs pass; the failures say why", async () => {
     const ws = await h.workspace("Brandacc");
     const bad = await h.call("PUT", "/api/branding/accent", { token: ws.ownerToken, body: { accent: "#1A2547" } });
     assert.equal(bad.status, 200, bad.text);
@@ -210,8 +219,10 @@ describe("customer branding (US-124)", () => {
     );
     assert.equal(await projection(ws), null);
   });
+  // @relation(US-124-AC5, scope=range_end)
 
-  test("US-124 tenant isolation: a file of workspace B under workspace A's id is a 404; A cannot read or change B's branding", async () => {
+  // @relation(US-124, scope=range_start)
+  test("tenant isolation: a file of workspace B under workspace A's id is a 404; A cannot read or change B's branding", async () => {
     const A = await h.workspace("Brandisoa");
     const B = await h.workspace("Brandisob");
     const b = await h.call("POST", "/api/branding/logo", {
@@ -243,8 +254,10 @@ describe("customer branding (US-124)", () => {
       403,
     );
   });
+  // @relation(US-124, scope=range_end)
 
-  test("US-124 /v1 parity: the same upload through the public API (event.update), body cap included", async () => {
+  // @relation(US-124, scope=range_start)
+  test("/v1 parity: the same upload through the public API (event.update), body cap included", async () => {
     const ws = await h.workspace("Brandv1");
     const r = await h.call("POST", "/v1/branding/logo", {
       token: ws.ownerToken,
@@ -272,8 +285,10 @@ describe("customer branding (US-124)", () => {
     });
     assert.equal(bad.status, 400);
   });
+  // @relation(US-124, scope=range_end)
 
-  test("US-124/AC4 mails and pages in the customer's name: logo header (absolute URL, alt = company), leadfair small at the end, no tracking", async () => {
+  // @relation(US-124-AC4, scope=range_start)
+  test("mails and pages in the customer's name: logo header (absolute URL, alt = company), leadfair small at the end, no tracking", async () => {
     const ws = await h.workspace("Brandmail");
     await readyToSend(h, ws);
     await h.call("PUT", "/api/mail/policy", {
@@ -342,4 +357,6 @@ describe("customer branding (US-124)", () => {
       /^<img src="https:\/\/app\.example\/brand\/c\/[0-9a-f-]{36}\/[0-9a-f]{64}\.png" width="\d+" height="\d+" alt="Brandmail"/,
     );
   });
+  // @relation(US-124-AC4, scope=range_end)
 });
+// @relation(US-124, scope=range_end)

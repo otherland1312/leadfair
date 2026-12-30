@@ -1,4 +1,5 @@
-// Console E2E (SPEC-04 test hook; TST-063 axe, NF-020 proxy). Starts its own API on E2E_PORT against
+// @relation(TST-063, scope=file)
+// Console E2E (SPEC-04 test hook; axe, NF-020 proxy). Starts its own API on E2E_PORT against
 // the recreated database <TEST_DATABASE_NAME>_e2e. Run: pnpm test:console
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";

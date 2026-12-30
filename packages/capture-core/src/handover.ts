@@ -1,4 +1,5 @@
-// US-241: hand a conversation to a colleague from the phone. Offline-safe: the hand-over is a row in the
+// @relation(US-241, scope=file)
+// Hand a conversation to a colleague from the phone. Offline-safe: the hand-over is a row in the
 // upload-only table `handovers` (never downloaded: PowerSync drops it after the upload's checkpoint); the
 // uploader sends its stored `entity: "handover"` mutation (sync contract 1.6 §4) in the same queue and order as
 // the lead writes, so a conversation captured offline is created before it is handed over. The server decides

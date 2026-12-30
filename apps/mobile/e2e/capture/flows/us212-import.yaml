@@ -1,10 +1,9 @@
-# US-212 import: 3 "shared" photos (the fixture build's files stand in for the share sheet, which Maestro
+# @relation(US-212, US-212-AC1, US-212-AC2, scope=file)
+# import: 3 "shared" photos (the fixture build's files stand in for the share sheet, which Maestro
 # cannot drive) become 3 leads with cropped cards and fields; desk mode stores 20 cards in a row.
 appId: app.leadfair.capture
-name: "US-212/AC1 US-212/AC2 import 3 photos, desk mode 20 cards (no picker)"
+name: "import 3 photos, desk mode 20 cards (no picker)"
 tags:
-  - US-212/AC1
-  - US-212/AC2
   - e2e-device
 ---
 - runFlow: _camera.yaml

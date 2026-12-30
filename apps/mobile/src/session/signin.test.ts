@@ -1,4 +1,5 @@
-// US-122: every failed sign-in names its reason on the login screen; the server's error codes map onto those reasons.
+// @relation(US-122, scope=file)
+// Every failed sign-in names its reason on the login screen; the server's error codes map onto those reasons.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { HttpError } from "@leadfair/capture-core";
@@ -7,7 +8,8 @@ import { SignInError, redeemToken, signInReason } from "./signin.ts";
 
 const http = (status: number, body: unknown) => Object.assign(new HttpError(status, "x"), { body });
 
-test("US-122 server error codes map onto the reasons the login screen names", () => {
+// @relation(US-122, scope=range_start)
+test("server error codes map onto the reasons the login screen names", () => {
   assert.equal(signInReason(http(410, { error: "invite_expired", inviter: "Lisa" })).reason, "expired");
   assert.equal(signInReason(http(410, { error: "invite_expired", inviter: "Lisa" })).inviter, "Lisa");
   assert.equal(signInReason(http(410, { error: "link_used" })).reason, "used");
@@ -20,13 +22,16 @@ test("US-122 server error codes map onto the reasons the login screen names", ()
   assert.equal(choose.reason, "chooseWorkspace");
   assert.deepEqual(choose.workspaces, [{ tenantId: "t1", name: "Demo" }]);
 });
+// @relation(US-122, scope=range_end)
 
-test("US-122 no connection and a deadline are named apart; a SignInError passes through", () => {
+// @relation(US-122, scope=range_start)
+test("no connection and a deadline are named apart; a SignInError passes through", () => {
   assert.equal(signInReason(new Unreachable("sign-in", true)).reason, "offline");
   assert.equal(signInReason(new Unreachable("sign-in", false)).reason, "timeout");
   const e = new SignInError("busy", "x");
   assert.equal(signInReason(e), e);
 });
+// @relation(US-122, scope=range_end)
 
 test("redeemToken calls the endpoint of the token kind with this phone's device id", async () => {
   const calls: [string, unknown][] = [];

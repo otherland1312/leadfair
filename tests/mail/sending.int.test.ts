@@ -1,5 +1,6 @@
-// Tenant sending domain (US-119) and the anti-abuse sending rules (US-343), withdrawal
-// (US-404), follow-up after confirmed consent (US-341), bounce/complaint handling. DNS answers come
+// @relation(US-119, US-343, US-404, US-341, scope=file)
+// Tenant sending domain and the anti-abuse sending rules, withdrawal
+// , follow-up after confirmed consent, bounce/complaint handling. DNS answers come
 // from the stub resolver (tests/helpers/mail-ready.ts).
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -66,8 +67,10 @@ const send = (ws: Ws, id: string) =>
   h.call("POST", `/api/leads/${id}/follow-up`, { token: ws.ownerToken, body: { idempotencyKey: key() } });
 const mailsTo = (to: string) => mail.sent.filter((m) => m.to === to);
 
-describe("US-119 REQ-F-051 sending domain", () => {
-  test("US-119/AC1 the records to publish are shown; Verify names the missing or wrong record, then turns the domain active", async () => {
+// @relation(US-119, REQ-F-051, scope=range_start)
+describe("sending domain", () => {
+  // @relation(US-119-AC1, scope=range_start)
+  test("the records to publish are shown; Verify names the missing or wrong record, then turns the domain active", async () => {
     const ws = await h.workspace("Domain");
     const domain = `kessler-${randomUUID().slice(0, 6)}.example`;
     const add = await h.call("POST", "/api/mail/domain", {
@@ -150,8 +153,10 @@ describe("US-119 REQ-F-051 sending domain", () => {
       400,
     );
   });
+  // @relation(US-119-AC1, scope=range_end)
 
-  test("US-119/AC2 without a verified domain DOI and follow-up sends are blocked with reason domain_unverified", async () => {
+  // @relation(US-119-AC2, scope=range_start)
+  test("without a verified domain DOI and follow-up sends are blocked with reason domain_unverified", async () => {
     const ws = await h.workspace("Nodomain");
     await setPolicy(h, ws);
     await grantPass(h, ws);
@@ -174,10 +179,14 @@ describe("US-119 REQ-F-051 sending domain", () => {
     assert.match(m.from.address, /^messe@nodomain|^messe@kessler-/);
     assert.equal((await rec(ws, l.id)).doi_block, null);
   });
+  // @relation(US-119-AC2, scope=range_end)
 });
+// @relation(US-119, REQ-F-051, scope=range_end)
 
-describe("US-343 REQ-F-052 sending stays safe for every tenant", () => {
-  test("US-343/AC2 unpaid and brand-new workspaces get 403 with a reason; no DOI leaves either", async () => {
+// @relation(US-343, REQ-F-052, scope=range_start)
+describe("sending stays safe for every tenant", () => {
+  // @relation(US-343-AC2, scope=range_start)
+  test("unpaid and brand-new workspaces get 403 with a reason; no DOI leaves either", async () => {
     const ws = await h.workspace("Unpaid");
     await setPolicy(h, ws);
     await ageWorkspace(h, ws);
@@ -198,8 +207,10 @@ describe("US-343 REQ-F-052 sending stays safe for every tenant", () => {
     assert.deepEqual([r2.status, r2.json.reason], [403, "workspace_too_new"]);
     assert.equal(mailsTo(l.contact.email).length + mailsTo(f.contact.email).length, 0);
   });
+  // @relation(US-343-AC2, scope=range_end)
 
-  test("US-343/AC1 the daily cap per tenant (all mails, DOI included) answers 429 tenant_daily_cap; a capped DOI waits", async () => {
+  // @relation(US-343-AC1, scope=range_start)
+  test("the daily cap per tenant (all mails, DOI included) answers 429 tenant_daily_cap; a capped DOI waits", async () => {
     const ws = await h.workspace("Capped");
     await readyToSend(h, ws);
     const ls = [];
@@ -216,8 +227,10 @@ describe("US-343 REQ-F-052 sending stays safe for every tenant", () => {
     assert.equal(mailsTo(late.contact.email).length, 0);
     assert.equal((await rec(ws, late.id)).doi_status, "pending");
   });
+  // @relation(US-343-AC1, scope=range_end)
 
-  test("US-343/AC3 an address on the suppression list gets no mail: no DOI, no follow-up", async () => {
+  // @relation(US-343-AC3, scope=range_start)
+  test("an address on the suppression list gets no mail: no DOI, no follow-up", async () => {
     const ws = await h.workspace("Suppr");
     await readyToSend(h, ws);
     const first = await capture(ws);
@@ -231,8 +244,10 @@ describe("US-343 REQ-F-052 sending stays safe for every tenant", () => {
     assert.equal(mailsTo(first.contact.email).length, 1, "no second DOI");
     assert.deepEqual([(await send(ws, again.id)).json.reason], ["suppressed"]);
   });
+  // @relation(US-343-AC3, scope=range_end)
 
-  test("US-343/AC4 US-404/AC1 every mail has an unsubscribe link; one click without login withdraws with time, suppresses, blocks sends and queues the CRM consent update", async () => {
+  // @relation(US-343-AC4, US-404-AC1, scope=range_start)
+  test("every mail has an unsubscribe link; one click without login withdraws with time, suppresses, blocks sends and queues the CRM consent update", async () => {
     const ws = await h.workspace("Unsub");
     await readyToSend(h, ws);
     const calls: any[] = [];
@@ -273,8 +288,10 @@ describe("US-343 REQ-F-052 sending stays safe for every tenant", () => {
     );
     assert.deepEqual(up, { change: "withdrawn", status: "done" });
   });
+  // @relation(US-343-AC4, US-404-AC1, scope=range_end)
 
-  test("US-343 a permanent bounce or a complaint suppresses the address; a complaint withdraws the consent", async () => {
+  // @relation(US-343, scope=range_start)
+  test("a permanent bounce or a complaint suppresses the address; a complaint withdraws the consent", async () => {
     const ws = await h.workspace("Bounce");
     await readyToSend(h, ws);
     const a = await capture(ws);
@@ -338,10 +355,14 @@ describe("US-343 REQ-F-052 sending stays safe for every tenant", () => {
     ).rows.map((r) => r.reason);
     assert.deepEqual(sup, ["bounced", "complained"]);
   });
+  // @relation(US-343, scope=range_end)
 });
+// @relation(US-343, REQ-F-052, scope=range_end)
 
-describe("US-341 REQ-F-050 REQ-F-052 follow-up by answer, only after confirmed consent", () => {
-  test("US-341/AC1 intention 'Drives' preselects the Drives variant in the visitor language", async () => {
+// @relation(US-341, REQ-F-050, REQ-F-052, scope=range_start)
+describe("follow-up by answer, only after confirmed consent", () => {
+  // @relation(US-341-AC1, scope=range_start)
+  test("intention 'Drives' preselects the Drives variant in the visitor language", async () => {
     const ws = await h.workspace("Pre");
     await readyToSend(h, ws);
     const template = {
@@ -390,8 +411,10 @@ describe("US-341 REQ-F-050 REQ-F-052 follow-up by answer, only after confirmed c
       "drives_en",
     );
   });
+  // @relation(US-341-AC1, scope=range_end)
 
-  test("US-341/AC2 consent yes but DOI not confirmed: 409 doi_pending; confirmed: enabled", async () => {
+  // @relation(US-341-AC2, scope=range_start)
+  test("consent yes but DOI not confirmed: 409 doi_pending; confirmed: enabled", async () => {
     const ws = await h.workspace("Gate");
     await readyToSend(h, ws);
     const l = await capture(ws);
@@ -405,8 +428,10 @@ describe("US-341 REQ-F-050 REQ-F-052 follow-up by answer, only after confirmed c
     await formPost(h, doiLinks(m.text).confirm!, { lang: "en" });
     assert.equal((await send(ws, l.id)).status, 202);
   });
+  // @relation(US-341-AC2, scope=range_end)
 
-  test("US-341 a fresh event without a saved template previews the default template (lead page and event settings agree)", async () => {
+  // @relation(US-341, scope=range_start)
+  test("a fresh event without a saved template previews the default template (lead page and event settings agree)", async () => {
     const ws = await h.workspace("Fresh2");
     const t = (await h.call("GET", `/api/events/${ws.eventId}/follow-up-template`, { token: ws.ownerToken })).json;
     assert.equal(t.template, null);
@@ -420,4 +445,6 @@ describe("US-341 REQ-F-050 REQ-F-052 follow-up by answer, only after confirmed c
     assert.deepEqual([p.defaultTemplate, p.variant, p.language], [true, "default-de", "de"]);
     assert.match(p.subject, /^Danke für Ihren Besuch auf der Fresh2 Messe$/);
   });
+  // @relation(US-341, scope=range_end)
 });
+// @relation(US-341, REQ-F-050, REQ-F-052, scope=range_end)

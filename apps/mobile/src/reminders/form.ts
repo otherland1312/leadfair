@@ -19,17 +19,21 @@ export function fieldsToSave(draft: Fields, live: Fields, dirty: ReadonlySet<str
   return out;
 }
 
-// ---------------------------------------------------------------- US-213/AC2: keyboards match field types
+// @relation(US-213-AC2, scope=range_start)
+// ----------------------------------------------------------------: keyboards match field types
 type ContactKey =
   "firstName" | "lastName" | "company" | "email" | "jobTitle" | "phone" | "mobile" | "website" | "city" | "country";
+// @relation(US-213-AC2, scope=range_end)
 export type FieldDef = { key: ContactKey; keyboard?: "email-address" | "phone-pad" | "url"; caps?: "none" | "words" };
-/** US-213: name, company and e-mail first; the rest folded under "More fields". */
+// @relation(US-213, scope=range_start)
+/** name, company and e-mail first; the rest folded under "More fields". */
 export const MAIN_FIELDS: FieldDef[] = [
   { key: "firstName", caps: "words" },
   { key: "lastName", caps: "words" },
   { key: "company", caps: "words" },
   { key: "email", keyboard: "email-address", caps: "none" },
 ];
+// @relation(US-213, scope=range_end)
 export const MORE_FIELDS: FieldDef[] = [
   { key: "jobTitle" },
   { key: "phone", keyboard: "phone-pad" },

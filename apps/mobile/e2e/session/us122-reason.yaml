@@ -1,8 +1,8 @@
-# US-122/AC2: after a sign-out, a new sign-in completes or names a reason within 10 s (the old 45 s hang).
+# @relation(US-122-AC2, scope=file)
+# After a sign-out, a new sign-in completes or names a reason within 10 s (the old 45 s hang).
 appId: app.leadfair.capture
-name: "US-122/AC2 sign-out then sign-in completes within 10 s"
+name: "sign-out then sign-in completes within 10 s"
 tags:
-  - US-122/AC2
   - e2e-device
 ---
 - launchApp

@@ -1,4 +1,5 @@
-// The offline top-account cache (D36, US-210/AC2, AC6), kept by the root host (HandoverHost): downloaded over REST
+// @relation(US-210-AC2, scope=file)
+// The offline top-account cache (D36, AC6), kept by the root host (HandoverHost): downloaded over REST
 // (GET /api/accounts/top?event=) when there is none for the event or it is older than 12 h (so the phone holds a
 // fresh copy the evening before each event day), and on demand from Settings; deleted when the event has ended
 // (validUntil), at sign-out and after a remote wipe (the session leaves "ready"). Stored in local_kv, never synced.

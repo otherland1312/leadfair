@@ -1,4 +1,5 @@
-// REQ-F-022 generic decoder (MVP subset): vCard 2.1/3.0/4.0 and MeCard. Runs without network.
+// @relation(REQ-F-022, scope=file)
+// Generic decoder (MVP subset): vCard 2.1/3.0/4.0 and MeCard. Runs without network.
 import type { ContactFields } from "@leadfair/domain";
 
 function unfold(text: string): string[] {
@@ -95,6 +96,8 @@ export function parseQr(text: string): QrResult {
   const t = text.trim();
   if (/^BEGIN:VCARD/i.test(t)) return { kind: "vcard", fields: parseVCard(t) };
   if (/^MECARD:/i.test(t)) return { kind: "mecard", fields: parseMeCard(t) };
-  // Badge IDs / URLs need a provider adapter (REQ-F-023, pretix first), not decoded here.
+  // @relation(REQ-F-023, scope=range_start)
+  // Badge IDs / URLs need a provider adapter (pretix first), not decoded here.
   return { kind: "unknown", raw: t };
+  // @relation(REQ-F-023, scope=range_end)
 }

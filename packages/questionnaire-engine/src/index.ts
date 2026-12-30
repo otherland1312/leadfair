@@ -15,8 +15,9 @@ function isAnswered(v: AnswerValue | undefined): boolean {
   return true;
 }
 
+// @relation(REQ-F-011, scope=range_start)
 /**
- * REQ-F-011: a question is visible when all its conditions hold AND every question it
+ * A question is visible when all its conditions hold AND every question it
  * depends on is itself visible. That gives arbitrary nesting depth.
  */
 export function visibleQuestions(q: Questionnaire, answers: Answers): Question[] {
@@ -37,6 +38,7 @@ export function visibleQuestions(q: Questionnaire, answers: Answers): Question[]
   };
   return q.questions.filter((x) => visit(x.id, new Set()));
 }
+// @relation(REQ-F-011, scope=range_end)
 
 export interface Validation {
   missingRequired: string[]; // blocks completion and export
@@ -44,13 +46,15 @@ export interface Validation {
   canComplete: boolean;
 }
 
-/** REQ-F-012: required blocks completion; important only warns. Hidden questions never block. */
+// @relation(REQ-F-012, scope=range_start)
+/** Required blocks completion; important only warns. Hidden questions never block. */
 export function validate(q: Questionnaire, answers: Answers): Validation {
   const visible = visibleQuestions(q, answers);
   const missingRequired = visible.filter((x) => x.required && !isAnswered(answers[x.id])).map((x) => x.id);
   const missingImportant = visible.filter((x) => x.important && !isAnswered(answers[x.id])).map((x) => x.id);
   return { missingRequired, missingImportant, canComplete: missingRequired.length === 0 };
 }
+// @relation(REQ-F-012, scope=range_end)
 
 /** Answers to hidden questions are dropped so stale branches never reach the CRM. */
 export function effectiveAnswers(q: Questionnaire, answers: Answers): Answers {
@@ -58,7 +62,8 @@ export function effectiveAnswers(q: Questionnaire, answers: Answers): Answers {
   return Object.fromEntries(Object.entries(answers).filter(([k]) => visible.has(k)));
 }
 
-/** REQ-F-040: rule-based score, clamped to 0..100. REQ-F-043: a human override wins. */
+// @relation(REQ-F-040, REQ-F-043, scope=range_start)
+/** rule-based score, clamped to 0..100. a human override wins. */
 export function score(
   q: Questionnaire,
   lead: Pick<Lead, "answers" | "scoreOverride">,
@@ -73,6 +78,7 @@ export function score(
   if (lead.scoreOverride) return { score: lead.scoreOverride.score, computed, overridden: true };
   return { score: computed, computed, overridden: false };
 }
+// @relation(REQ-F-040, REQ-F-043, scope=range_end)
 
 /** Human-readable summary of answers, used for the CRM note. */
 export function answerSummary(q: Questionnaire, answers: Answers): string {
@@ -87,6 +93,8 @@ export function answerSummary(q: Questionnaire, answers: Answers): string {
     .join("\n");
 }
 
-// US-112: the builder's rule model and the shared conformance suite
+// @relation(US-112, scope=range_start)
+// The builder's rule model and the shared conformance suite
 export * from "./rules.ts";
+// @relation(US-112, scope=range_end)
 export * from "./conformance.ts";

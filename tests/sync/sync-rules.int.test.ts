@@ -1,4 +1,5 @@
-// TST-073 (REQ-NF-046): the PowerSync sync rules are a subset of RLS + policy. For a role x event
+// @relation(TST-073, REQ-NF-046, scope=file)
+// The PowerSync sync rules are a subset of RLS + policy. For a role x event
 // matrix, the rows a device would receive (sync-rule queries evaluated for the API-issued token,
 // run as the PowerSync source role on the sync database, which reads every row via its policy) are compared with what the same
 // login may read through the API (RLS + policy). 0 extra rows; managers get the full set.
@@ -88,7 +89,8 @@ after(async () => {
   await h?.stop();
 });
 
-describe("TST-073 REQ-NF-046 sync rules are a subset of RLS + policy", () => {
+// @relation(TST-073, REQ-NF-046, scope=range_start)
+describe("sync rules are a subset of RLS + policy", () => {
   test("the rules use only token-derived parameters (no client-chosen buckets)", () => {
     for (const [name, def] of Object.entries(loadRules())) {
       assert.match(def.parameters, /request\.jwt\(\) ->> 'tid' AS tenant_id/, `${name} is not tenant-keyed`);
@@ -165,3 +167,4 @@ describe("TST-073 REQ-NF-046 sync rules are a subset of RLS + policy", () => {
     assert.equal((await syncedRows(syncDb, viewer)).get("leads")?.size ?? 0, 0);
   });
 });
+// @relation(TST-073, REQ-NF-046, scope=range_end)

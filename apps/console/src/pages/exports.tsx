@@ -1,4 +1,5 @@
-// Exports (REQ-F-066, US-335): CSV / Excel / vCard per event on every plan, through an authenticated download.
+// @relation(REQ-F-066, US-335, scope=file)
+// Exports: CSV / Excel / vCard per event on every plan, through an authenticated download.
 // The files carry rating, contact type, topic, owner and the note log; the page says the file is the
 // customer's copy (erasure requests do not reach it). The organiser export import starts here too.
 import { useState } from "react";

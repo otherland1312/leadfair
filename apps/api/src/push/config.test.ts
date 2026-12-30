@@ -1,4 +1,5 @@
-// US-249/AC2: the push provider configuration: mock by default in dev/CI, refused in production; FCM for Android and
+// @relation(US-249-AC2, scope=file)
+// The push provider configuration: mock by default in dev/CI, refused in production; FCM for Android and
 // APNs for iOS behind PUSH_PROVIDER=fcm-apns; a platform without configuration fails visibly.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -17,7 +18,8 @@ const m = (platform: "android" | "ios"): PushMessage => ({
   ttlSeconds: 60,
 });
 
-test("US-249/AC2 provider from env: mock in dev/CI (shared instance), off in production, mock refused in production", async () => {
+// @relation(US-249-AC2, scope=range_start)
+test("provider from env: mock in dev/CI (shared instance), off in production, mock refused in production", async () => {
   assert.equal(pushProviderFromEnv({}), devMockPush);
   assert.equal(pushProviderFromEnv({ PUSH_PROVIDER: "mock" }).name, "mock");
   const off = pushProviderFromEnv({ NODE_ENV: "production" });
@@ -27,8 +29,10 @@ test("US-249/AC2 provider from env: mock in dev/CI (shared instance), off in pro
   assert.throws(() => pushProviderFromEnv({ PUSH_PROVIDER: "carrier-pigeon" }), /PUSH_PROVIDER/);
   assert.throws(() => pushProviderFromEnv({ PUSH_PROVIDER: "fcm-apns" }), /needs/);
 });
+// @relation(US-249-AC2, scope=range_end)
 
-test("US-249/AC2 fcm-apns reads the key files; the router sends Android to FCM and iOS to APNs", () => {
+// @relation(US-249-AC2, scope=range_start)
+test("fcm-apns reads the key files; the router sends Android to FCM and iOS to APNs", () => {
   const rsa = generateKeyPairSync("rsa", { modulusLength: 2048 })
     .privateKey.export({ type: "pkcs8", format: "pem" })
     .toString();
@@ -69,8 +73,10 @@ test("US-249/AC2 fcm-apns reads the key files; the router sends Android to FCM a
     /client_email/,
   );
 });
+// @relation(US-249-AC2, scope=range_end)
 
-test("US-249/AC2 router: by platform; a platform without a provider fails with push_platform_not_configured", async () => {
+// @relation(US-249-AC2, scope=range_start)
+test("router: by platform; a platform without a provider fails with push_platform_not_configured", async () => {
   const a = new MockPushProvider();
   const i = new MockPushProvider();
   const r = new PlatformRouter({ fcm: a, apns: i });
@@ -82,8 +88,10 @@ test("US-249/AC2 router: by platform; a platform without a provider fails with p
     error: "push_platform_not_configured",
   });
 });
+// @relation(US-249-AC2, scope=range_end)
 
-test("US-249/AC4 mock provider: records, scripted results, invalid tokens, thrown errors", async () => {
+// @relation(US-249-AC4, scope=range_start)
+test("mock provider: records, scripted results, invalid tokens, thrown errors", async () => {
   const p = new MockPushProvider();
   p.invalidTokens.add("dead");
   p.script.push({ status: "retry", error: "x" }, new TypeError("boom"));
@@ -98,3 +106,4 @@ test("US-249/AC4 mock provider: records, scripted results, invalid tokens, throw
   p.clear();
   assert.equal(p.sent.length, 0);
 });
+// @relation(US-249-AC4, scope=range_end)

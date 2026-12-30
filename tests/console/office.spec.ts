@@ -1,8 +1,9 @@
-// Console office (Playwright, e2e-web): the grid and the A-list (US-301/AC1, AC2; US-219/AC5), inline edit
-// (US-312/AC1), Review → Low confidence with the card (US-302/AC1) and Same person? (US-311/AC1, AC3), CRM error
-// groups (US-332/AC2, AC3), the CRM card (US-334/AC1, US-336/AC2), AI provenance (US-405/AC1), delete
-// (US-315/AC1), Needs owner (US-344/AC2), webhook replay (US-421/AC2), the console gate (US-416/AC2) and the
-// incident banner (US-337). Fixtures that need states the mock LLM cannot produce are written with the owner role.
+// @relation(US-301-AC1, US-219-AC5, US-312-AC1, US-302-AC1, US-311-AC1, US-332-AC2, US-334-AC1, US-336-AC2, US-405-AC1, US-315-AC1, US-344-AC2, US-421-AC2, US-416-AC2, US-337, scope=file)
+// Console office (Playwright, e2e-web): the grid and the A-list (AC2), inline edit
+// , Review → Low confidence with the card and Same person? (AC3), CRM error
+// groups (AC3), the CRM card, AI provenance, delete
+// , Needs owner, webhook replay, the console gate and the
+// incident banner. Fixtures that need states the mock LLM cannot produce are written with the owner role.
 import { randomUUID } from "node:crypto";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { axe, call, lead, login, putLead, shot, signIn, uid, until, watchConsole, workspace } from "./helpers.ts";
@@ -27,7 +28,8 @@ async function memberToken(request: APIRequestContext, ws: Ws, email: string, ro
   return { userId: m.json.userId as string, token: await login(request, email) };
 }
 
-test("US-301/AC1 US-219/AC5 after the event the grid opens on the A-list: rating A, customers + prospects, sorted by rating then time; the score is a hint beside the rating", async ({
+// @relation(US-301-AC1, US-219-AC5, scope=range_start)
+test("after the event the grid opens on the A-list: rating A, customers + prospects, sorted by rating then time; the score is a hint beside the rating", async ({
   page,
   request,
 }) => {
@@ -79,7 +81,7 @@ test("US-301/AC1 US-219/AC5 after the event the grid opens on the A-list: rating
   await expect(rows.nth(1)).toContainText("Anton Messe");
   await expect(rows.nth(0)).toContainText("Prospect");
   await expect(rows.nth(1)).toContainText("Customer");
-  // US-219/AC5: the computed score is a muted hint beside the letter, never instead of it
+  // The computed score is a muted hint beside the letter, never instead of it
   await expect(rows.nth(0).getByLabel("Rating Hot")).toBeVisible(); // a stored A is the first level of the default scale
   await expect(rows.nth(0).getByText(/^score \d+$/)).toBeVisible();
   await axe(page, "office-grid-alist");
@@ -95,8 +97,10 @@ test("US-301/AC1 US-219/AC5 after the event the grid opens on the A-list: rating
   void newer;
   expect(problems).toEqual([]);
 });
+// @relation(US-301-AC1, US-219-AC5, scope=range_end)
 
-test("US-301/AC2 a conversation in the CRM shows captured-by as the person's name (never a key or e-mail), answers, notes and the card image", async ({
+// @relation(US-301-AC2, scope=range_start)
+test("a conversation in the CRM shows captured-by as the person's name (never a key or e-mail), answers, notes and the card image", async ({
   page,
   request,
 }) => {
@@ -119,7 +123,7 @@ test("US-301/AC2 a conversation in the CRM shows captured-by as the person's nam
     "insert into note_entry (tenant_id, id, lead_id, author_principal, author_label, body, created_at, hlc, visibility) values ($1, $2, $3, $4, 'Jonas Weber', 'Wants a quote for 40 drives', now(), $5, 'team')",
     [ws.tenantId, randomUUID(), id, `user:${jonas.userId}`, `${String(Date.now()).padStart(15, "0")}.000001.e2e`],
   );
-  // the morning after, the conversation is in the CRM; its card photo is still there
+  // The morning after, the conversation is in the CRM; its card photo is still there
   await synced(request, ws, id);
   await signIn(page, ws.ownerEmail);
   await expect(page.getByRole("link", { name: "Leads", exact: true })).toBeVisible();
@@ -135,8 +139,10 @@ test("US-301/AC2 a conversation in the CRM shows captured-by as the person's nam
   await axe(page, "office-lead-detail");
   await shot(page, "office-02-lead-detail");
 });
+// @relation(US-301-AC2, scope=range_end)
 
-test("US-312/AC1 inline edit: saved on blur, audited, on the owner's phone, and corrected in the CRM (US-205b rule)", async ({
+// @relation(US-312-AC1, US-205b, scope=range_start)
+test("inline edit: saved on blur, audited, on the owner's phone, and corrected in the CRM (rule)", async ({
   page,
   request,
 }) => {
@@ -160,21 +166,23 @@ test("US-312/AC1 inline edit: saved on blur, audited, on the owner's phone, and 
   const audit = await q1(ws, "select diff from audit_log where entity_id = $1 and action = 'lead.updated'", [l.id]);
   expect(audit.length).toBe(1);
   expect(audit[0].diff.fields).toEqual(["contact.company"]);
-  // the phone gets it: the sync projection carries the new value with a field clock
+  // The phone gets it: the sync projection carries the new value with a field clock
   await until(async () => {
     const v = (
       await q1(ws, "select company, field_hlc ? 'contact.company' as clock from sync.lead_v where id = $1", [l.id])
     )[0];
     return v?.company === "Edit Antriebe GmbH" && v.clock;
   });
-  // the CRM: leadfair wrote "Edit GmbH", so the correction overwrites it (guarded, US-205b)
+  // The CRM: leadfair wrote "Edit GmbH", so the correction overwrites it (guarded)
   await until(async () => {
     const crm = (await call(request, "GET", "/api/crm", { token: ws.token })).json;
     return Object.values(crm.contacts ?? {}).some((c: any) => c.company === "Edit Antriebe GmbH");
   }, 30_000);
 });
+// @relation(US-312-AC1, US-205b, scope=range_end)
 
-test("US-312/AC1 two fields fixed in one pass are both saved; a colleague's change of another field never throws the typed value away", async ({
+// @relation(US-312-AC1, scope=range_start)
+test("two fields fixed in one pass are both saved; a colleague's change of another field never throws the typed value away", async ({
   page,
   request,
 }) => {
@@ -236,11 +244,10 @@ test("US-312/AC1 two fields fixed in one pass are both saved; a colleague's chan
   await until(async () => (await v1lead()).city === "Langenhagen");
   expect((await v1lead()).website).toBe("https://quick.example");
 });
+// @relation(US-312-AC1, scope=range_end)
 
-test("US-334/AC1 US-336/AC2 the CRM card: deep link, 'in CRM after n s' and the history in sentences", async ({
-  page,
-  request,
-}) => {
+// @relation(US-334-AC1, US-336-AC2, scope=range_start)
+test("the CRM card: deep link, 'in CRM after n s' and the history in sentences", async ({ page, request }) => {
   const ws = await workspace(request);
   const l = await putLead(
     request,
@@ -269,8 +276,10 @@ test("US-334/AC1 US-336/AC2 the CRM card: deep link, 'in CRM after n s' and the 
   );
   await expect(page.getByTestId("crm-history")).not.toContainText(/fake-c\d/);
 });
+// @relation(US-334-AC1, US-336-AC2, scope=range_end)
 
-test("US-405/AC1 an AI-filled value shows model, provider, region, prompt version and confidence on the lead page", async ({
+// @relation(US-405-AC1, scope=range_start)
+test("an AI-filled value shows model, provider, region, prompt version and confidence on the lead page", async ({
   page,
   request,
 }) => {
@@ -325,6 +334,7 @@ test("US-405/AC1 an AI-filled value shows model, provider, region, prompt versio
   for (const s of ["Model", "Provider", "Region", "Prompt version", "Confidence"])
     await expect(jt.getByText(s, { exact: true })).toBeVisible();
 });
+// @relation(US-405-AC1, scope=range_end)
 
 /** a lead held for a check of AI-read fields (what a backfill run with unsure fields leaves) */
 async function heldLead(request: APIRequestContext, ws: Ws, first: string, conf: number) {
@@ -374,7 +384,8 @@ async function heldLead(request: APIRequestContext, ws: Ws, first: string, conf:
   return id;
 }
 
-test("US-302/AC1 Review → Low confidence: field, value, confidence and the card; keyboard approve and discard are audited", async ({
+// @relation(US-302-AC1, scope=range_start)
+test("Review → Low confidence: field, value, confidence and the card; keyboard approve and discard are audited", async ({
   page,
   request,
 }) => {
@@ -414,8 +425,10 @@ test("US-302/AC1 Review → Low confidence: field, value, confidence and the car
   expect(audit[0].diff.corrected).toContain("jobTitle");
   await synced(request, ws, a);
 });
+// @relation(US-302-AC1, scope=range_end)
 
-test("US-311/AC1 US-311/AC3 Same person?: both records field by field with the reason in words; one suggestion per pair", async ({
+// @relation(US-311-AC1, US-311-AC3, scope=range_start)
+test("Same person?: both records field by field with the reason in words; one suggestion per pair", async ({
   page,
   request,
 }) => {
@@ -440,7 +453,7 @@ test("US-311/AC1 US-311/AC3 Same person?: both records field by field with the r
       ),
     30_000,
   );
-  // the leadfair and the CRM suggestion for this pair are one card
+  // The leadfair and the CRM suggestion for this pair are one card
   const items = (await call(request, "GET", "/api/office/review/same-person", { token: ws.token })).json.items;
   expect(items.filter((s: any) => s.leadId === second.id)).toHaveLength(1);
   await signIn(page, ws.ownerEmail);
@@ -461,6 +474,7 @@ test("US-311/AC1 US-311/AC3 Same person?: both records field by field with the r
   await expect(page.getByText(/Linked\. Both conversations stay/)).toBeVisible();
   await synced(request, ws, second.id);
 });
+// @relation(US-311-AC1, US-311-AC3, scope=range_end)
 
 /** three leads rejected by the CRM with the same picklist value (the state a restricted picklist leaves) */
 async function picklistErrors(request: APIRequestContext, ws: Ws) {
@@ -518,7 +532,8 @@ async function picklistErrors(request: APIRequestContext, ws: Ws) {
   return ids;
 }
 
-test("US-332/AC2 US-332/AC3 CRM errors grouped by cause: 'Fix all 3 leads' fixes the batch, the counter drops; the code only under Details", async ({
+// @relation(US-332-AC2, US-332-AC3, scope=range_start)
+test("CRM errors grouped by cause: 'Fix all 3 leads' fixes the batch, the counter drops; the code only under Details", async ({
   page,
   request,
 }) => {
@@ -529,7 +544,7 @@ test("US-332/AC2 US-332/AC3 CRM errors grouped by cause: 'Fix all 3 leads' fixes
   await expect(page.getByRole("heading", { name: "CRM review" })).toBeVisible();
   const group = page.locator(".fix-group");
   await expect(group.getByRole("heading", { name: /Mechanical Engineering.*\(3 leads\)/ })).toBeVisible();
-  // the group names the CRM's label of the field, not its API name
+  // The group names the CRM's label of the field, not its API name
   await expect(group.getByRole("heading", { name: /^Industry: "Mechanical Engineering"/ })).toBeVisible();
   await expect(group.getByTestId("suggested-value")).toHaveText("Mechanical engineering");
   await expect(page.getByTestId("counter-error")).toContainText("3");
@@ -550,11 +565,10 @@ test("US-332/AC2 US-332/AC3 CRM errors grouped by cause: 'Fix all 3 leads' fixes
     ["industry", "Mechanical engineering", 3],
   ]);
 });
+// @relation(US-332-AC2, US-332-AC3, scope=range_end)
 
-test("US-315/AC1 delete selected conversations: gone from the grid, the phones and the analytics", async ({
-  page,
-  request,
-}) => {
+// @relation(US-315-AC1, scope=range_start)
+test("delete selected conversations: gone from the grid, the phones and the analytics", async ({ page, request }) => {
   const ws = await workspace(request);
   const keep = await putLead(
     request,
@@ -594,7 +608,7 @@ test("US-315/AC1 delete selected conversations: gone from the grid, the phones a
   await page.getByRole("button", { name: "Delete selected" }).click();
   const dialog = page.getByRole("dialog", { name: "Delete 2 leads?" });
   await expect(dialog).toBeVisible();
-  // the dialog names exactly what goes
+  // The dialog names exactly what goes
   const names = dialog.getByTestId("delete-names").locator("li");
   await expect(names).toHaveCount(2);
   await expect(dialog.getByTestId("delete-names")).toContainText("Test Eins");
@@ -618,8 +632,10 @@ test("US-315/AC1 delete selected conversations: gone from the grid, the phones a
     0,
   );
 });
+// @relation(US-315-AC1, scope=range_end)
 
-test("US-344/AC2 unmatched conversations wait in 'Needs owner' with one-click assignment; rules read as sentences", async ({
+// @relation(US-344-AC2, scope=range_start)
+test("unmatched conversations wait in 'Needs owner' with one-click assignment; rules read as sentences", async ({
   page,
   request,
 }) => {
@@ -672,7 +688,7 @@ test("US-344/AC2 unmatched conversations wait in 'Needs owner' with one-click as
   await expect(page.getByTestId("rule-sentences")).toContainText("Postcode 30000–31999 → Mia Schulz");
   await expect(page.getByTestId("rule-sentences")).toContainText("Nobody matched → needs owner");
   const queue = page.getByTestId("needs-owner");
-  // the A lead first although it is older; nobody is pre-picked
+  // The A lead first although it is older; nobody is pre-picked
   await expect(queue.locator("li").first()).toContainText("Udo Ungeroutet");
   await expect(queue.locator("li").nth(1)).toContainText("Carla Cold");
   await expect(queue.getByLabel("Assign Udo Ungeroutet to")).toHaveValue("");
@@ -689,7 +705,7 @@ test("US-344/AC2 unmatched conversations wait in 'Needs owner' with one-click as
   await expect(queue.locator("li")).toHaveCount(1);
   const row = (await q1(ws, "select owner_user_id, owner_source from lead where id = $1", [unmatched.id]))[0];
   expect(row).toEqual({ owner_user_id: mia.userId, owner_source: "manual" });
-  // the grid uses the same definition: Carla (unrouted) has the pill
+  // The grid uses the same definition: Carla (unrouted) has the pill
   await page.getByRole("link", { name: "Leads", exact: true }).click();
   const carla = page.getByTestId("grid-row").filter({ hasText: "Carla Cold" });
   await expect(carla.getByText("Needs owner")).toBeVisible();
@@ -706,8 +722,10 @@ test("US-344/AC2 unmatched conversations wait in 'Needs owner' with one-click as
   await expect(page.getByText(/^Saved\./)).toBeVisible();
   await expect(page.getByTestId("rule-sentences")).toContainText("Country AT, CH → Mia Schulz");
 });
+// @relation(US-344-AC2, scope=range_end)
 
-test("US-344/AC2 the rule editor's switch 'Capturer owns unmatched leads': off by default, the fallback sentence follows it, saved per event", async ({
+// @relation(US-344-AC2, scope=range_start)
+test("the rule editor's switch 'Capturer owns unmatched leads': off by default, the fallback sentence follows it, saved per event", async ({
   page,
   request,
 }) => {
@@ -738,8 +756,10 @@ test("US-344/AC2 the rule editor's switch 'Capturer owns unmatched leads': off b
   await expect(page.getByLabel("Capturer owns unmatched leads")).toBeChecked();
   await axe(page, "wpz2-owners-capturer");
 });
+// @relation(US-344-AC2, scope=range_end)
 
-test("US-421/AC2 replay from the console: the event is delivered again, signed, with the same webhook id", async ({
+// @relation(US-421-AC2, scope=range_start)
+test("replay from the console: the event is delivered again, signed, with the same webhook id", async ({
   page,
   request,
 }) => {
@@ -783,8 +803,10 @@ test("US-421/AC2 replay from the console: the event is delivered again, signed, 
     await rx.down();
   }
 });
+// @relation(US-421-AC2, scope=range_end)
 
-test("US-416/AC2 booth staff cannot open the console", async ({ page, request }) => {
+// @relation(US-416-AC2, scope=range_start)
+test("booth staff cannot open the console", async ({ page, request }) => {
   const ws = await workspace(request);
   const email = `booth.${uid()}@kessler.test`;
   await memberToken(request, ws, email, "booth_staff");
@@ -795,8 +817,10 @@ test("US-416/AC2 booth staff cannot open the console", async ({ page, request })
   await page.goto("/console/leads");
   await expect(page.getByTestId("no-console")).toBeVisible();
 });
+// @relation(US-416-AC2, scope=range_end)
 
-test("US-337 the console shows one incident banner with cause and start time; after recovery 'n leads sent after the outage'", async ({
+// @relation(US-337, scope=range_start)
+test("the console shows one incident banner with cause and start time; after recovery 'n leads sent after the outage'", async ({
   page,
   request,
 }) => {
@@ -820,3 +844,4 @@ test("US-337 the console shows one incident banner with cause and start time; af
   await page.reload();
   await expect(page.getByTestId("incident-banner")).toContainText("38 leads sent after the outage.");
 });
+// @relation(US-337, scope=range_end)

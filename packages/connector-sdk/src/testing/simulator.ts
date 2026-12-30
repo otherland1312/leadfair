@@ -1,6 +1,7 @@
+// @relation(REQ-F-062, scope=file)
 // Base for in-process CRM simulators (HubSpot, Salesforce). They speak the vendor's HTTP API shapes
 // closely enough for the connectors, and add what sandboxes cannot: injected faults, latency,
-// search-index lag, and responses lost after the write was applied (chaos, REQ-F-062).
+// search-index lag, and responses lost after the write was applied (chaos).
 // They also produce the synthetic contract fixtures until real sandbox recordings exist.
 import type { Fetch } from "../http.ts";
 import type { SimulatorControl } from "./contract.ts";

@@ -1,4 +1,5 @@
-// Namensraum "photos" (US-125, Profilfotos). Gleiche Schlüssel wie photos.en.ts.
+// @relation(US-125, scope=file)
+// Namensraum "photos" (Profilfotos). Gleiche Schlüssel wie photos.en.ts.
 import type { photosEn } from "./photos.en.ts";
 
 export const photosDe: Record<keyof typeof photosEn, string> = {

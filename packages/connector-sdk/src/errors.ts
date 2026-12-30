@@ -19,8 +19,10 @@ export interface DuplicateHint {
 
 export interface ConnectorErrorOptions {
   code?: string;
-  /** 429 / quota: the CRM asked us to slow down. Time spent here is excluded from REQ-NF-003. */
+  // @relation(REQ-NF-003, scope=range_start)
+  /** 429 / quota: the CRM asked us to slow down. Time spent here is excluded. */
   rateLimited?: boolean;
+  // @relation(REQ-NF-003, scope=range_end)
   retryAfterMs?: number;
   /** the request may have been processed (timeout or connection loss after sending a write) */
   ambiguous?: boolean;

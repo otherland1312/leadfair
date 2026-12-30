@@ -196,7 +196,8 @@ export async function signIn(page: Page, email: string, opts: { tenantId?: strin
   }
 }
 
-/** TST-063 REQ-NF-022: axe-core on the current page, WCAG 2.x A/AA rules; 0 critical and 0 serious. */
+// @relation(TST-063, REQ-NF-022, scope=range_start)
+/** axe-core on the current page, WCAG 2.x A/AA rules; 0 critical and 0 serious. */
 export async function axe(page: Page, label: string) {
   await page.evaluate(AXE);
   const res = await page.evaluate(async () => {
@@ -223,6 +224,7 @@ export async function axe(page: Page, label: string) {
   writeFileSync(AXE_FILE, JSON.stringify([...prev, axeLog[axeLog.length - 1]], null, 2) + "\n");
   expect(bad, `${label}: ${JSON.stringify(bad, null, 1)}`).toEqual([]);
 }
+// @relation(TST-063, REQ-NF-022, scope=range_end)
 export const AXE_FILE = join(ROOT, "test-results/console-axe.json");
 export const axeLog: { screen: string; violations: number; criticalOrSerious: number; ids: string[] }[] = [];
 

@@ -1,22 +1,23 @@
-// The remote-push signal channel (US-249; contract: packages/domain/src/signal.ts).
+// @relation(US-249, US-249-AC5, US-249-AC4, US-123, US-249-AC1, US-249-AC3, scope=file)
+// The remote-push signal channel (contract: packages/domain/src/signal.ts).
 // One delivery = one signal for its recipients (member user ids): for each recipient with the kind switched on, each
 // registered device of an active membership gets one push through the PushProvider.
 //   - idempotent per (signal, device) (push_send): all devices are claimed first (a claim is 'sending' with a
 //     lease; a device another delivery claimed less than CLAIM_LEASE_S ago is left alone and the delivery retries),
 //     then pushed in parallel (POOL at a time, each provider call with its own timeout); a device already pushed (or
 //     whose token was found invalid) is never pushed again when the dispatcher repeats the delivery;
-//   - a help request answered or expired before the send is not pushed (US-249/AC5);
+//   - a help request answered or expired before the send is not pushed;
 //   - an invalid token (FCM UNREGISTERED / APNs 410) is deleted; a configuration error (FCM SENDER_ID_MISMATCH,
 //     APNs DeviceTokenNotForTopic) never deletes a token (dead letter + operator alarm in the log), and an APNs
 //     BadDeviceToken deletes it only when another token of that platform was accepted in the last 24 h (otherwise it
 //     is the sandbox / production mix-up of a misconfigured deploy);
 //   - 5xx / 429 make the whole delivery retry (sent devices are skipped then); a permanent failure of every device
-//     makes it a dead letter (US-249/AC4);
+//     makes it a dead letter;
 //   - at most RECIPIENT_CAP pushes of one kind per recipient per minute (a flooding phone cannot ring the
 //     whole team's lock screens); the rest is skipped ("rate_capped") and stays visible in the app's inbox;
-//   - tokens of an ended membership (temporary staff after the event, US-123) or of a dead session (signed out, expired)
-//     are deleted here as well as by the maintenance sweep (US-249/AC1).
-// Payload: pointer only (US-249/AC3): title/body with the company and the colleague's first name; data with kind,
+//   - tokens of an ended membership (temporary staff after the event) or of a dead session (signed out, expired)
+//     are deleted here as well as by the maintenance sweep.
+// Payload: pointer only: title/body with the company and the colleague's first name; data with kind,
 // conversation id, signal id, source id, collapse key and the tap target. Text in the token's app language.
 // a key-account push carries the signal id as its source / collapse key, never the CRM account id.
 import type { Db } from "@leadfair/db";
@@ -101,7 +102,8 @@ export class PushChannel implements SignalChannel {
     const kind = s.kind as (typeof PUSH_CHANNEL_KINDS)[number];
     if (!s.recipients.length) return { status: "skipped", reason: "no_recipient" };
     const ctx = await db.read(t, async (q) => {
-      // US-249/AC5: a closed or expired help request is not pushed
+      // @relation(US-249-AC5, scope=range_start)
+      // A closed or expired help request is not pushed
       const help =
         kind === "help"
           ? (
@@ -111,6 +113,7 @@ export class PushChannel implements SignalChannel {
               )
             ).rows[0]
           : null;
+      // @relation(US-249-AC5, scope=range_end)
       const off = (
         await q.query<{ user_id: string }>(
           "select user_id from push_pref where tenant_id = $1 and user_id = any($2::uuid[]) and $3 = any(kinds_off)",
@@ -166,8 +169,10 @@ export class PushChannel implements SignalChannel {
       return { status: "skipped", reason: ctx.help.answered ? "help_answered" : "help_expired" };
     if (kind === "help" && !ctx.help) return { status: "skipped", reason: "help_gone" };
 
-    // ended memberships and dead sessions lose their tokens (US-249/AC1)
+    // @relation(US-249-AC1, scope=range_start)
+    // ended memberships and dead sessions lose their tokens
     const stale = ctx.tokens.filter((x) => !x.active || (x.session_id && ctx.dead.has(x.session_id)));
+    // @relation(US-249-AC1, scope=range_end)
     if (stale.length)
       await db.command(sys(t), (tx) =>
         tx.q("delete from push_token where tenant_id = $1 and device_id = any($2)", [t, stale.map((x) => x.device_id)]),
@@ -320,7 +325,8 @@ export class PushChannel implements SignalChannel {
         "update push_send set status = $4, provider_id = $5, last_error = $6, updated_at = now() where tenant_id = $1 and signal_id = $2 and device_id = $3",
         [t, s.id, x.device_id, status, res.status === "sent" ? ((res.id ?? null)?.slice(0, 200) ?? null) : null, err],
       );
-      // US-249/AC4: a token the push service reports invalid is deleted (only if it is still the same token)
+      // @relation(US-249-AC4, scope=range_start)
+      // A token the push service reports invalid is deleted (only if it is still the same token)
       if (res.status === "invalid_token") {
         await tx.q("delete from push_token where tenant_id = $1 and device_id = $2 and token = $3", [
           t,
@@ -329,6 +335,7 @@ export class PushChannel implements SignalChannel {
         ]);
         log("info", "push token invalid; deleted", { tenantId: t, deviceId: x.device_id, signalId: s.id });
       }
+      // @relation(US-249-AC4, scope=range_end)
       return res;
     });
   }

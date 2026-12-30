@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# @relation(US-205, US-206, US-207, US-211, US-213, US-218, US-219, US-222, US-303, US-331, scope=file)
 # Booth-day device tests: the lead list, type-in, no-scan, ratings, the unfinished sheet, the CRM verdict and the
-# reminders (US-205, US-206, US-207, US-211, US-213, US-218, US-219, US-222, US-303, US-331) on an emulator with the
+# reminders on an emulator with the
 # fixture build. The two reminder flows run last with a controlled emulator clock (us303-reminder.sh).
 #   run.sh [flow ...]    default: all flows in flows/ (not _*.yaml); JUnit -> results/
 # Needs the device backend (e2e/lib/backend.sh) and the fixture build against it (e2e/lib/build-android.sh en1).
@@ -42,7 +43,7 @@ all=0; [ ${#flows[@]} -eq 0 ] && all=1 && flows=("$HERE/flows/us331-verdict.yaml
 status=0
 for f in "${flows[@]}"; do
   name=$(basename "$f" .yaml)
-  # a flow that clears the app (the US-219 rating flows) re-syncs the day and checks its own row in the list: without a
+  # a flow that clears the app (the rating flows) re-syncs the day and checks its own row in the list: without a
   # clean day the rows the flows before it left push that row below the fold
   if grep -q "clearState: true" "$f"; then fresh_day; fi
   push_fixtures

@@ -33,8 +33,9 @@ export const ASSOC = {
   dealToCompany: 341,
 } as const;
 
+// @relation(US-114-AC2, scope=range_start)
 /**
- * US-114/AC2: conversation properties on the contact. ensureConversationProperties creates
+ * Conversation properties on the contact. ensureConversationProperties creates
  * them when the schema-write scope is granted; the app adds HUBSPOT_CONVERSATION_FIELDS to the default
  * mapping when the described schema has them (the activity always carries every conversation's values).
  */
@@ -56,13 +57,15 @@ export const CONVERSATION_PROPERTIES = [
   },
   { name: "leadfair_intention", label: "leadfair intention", type: "string", fieldType: "text" },
 ] as const;
+// @relation(US-114-AC2, scope=range_end)
 export const HUBSPOT_CONVERSATION_FIELDS: NonNullable<MappingDocInput["objects"][number]["fields"]> = [
   { target: "leadfair_rating", source: "lead.rating" },
   { target: "leadfair_contact_type", source: "lead.contactType" },
   { target: "leadfair_intention", source: "lead.intention", transforms: [{ op: "truncate", max: 500 }] },
 ];
 
-/** REQ-F-003 default mapping: Contact + Company. */
+// @relation(REQ-F-003, scope=range_start)
+/** Default mapping: Contact + Company. */
 export const HUBSPOT_TEMPLATE: MappingDocInput = {
   schemaVersion: 1,
   crm: "hubspot",
@@ -112,6 +115,7 @@ export const HUBSPOT_TEMPLATE: MappingDocInput = {
     fields: [{ target: "hubspot_owner_id", source: "lead.ownerCrmId" }],
   },
 };
+// @relation(REQ-F-003, scope=range_end)
 export const HUBSPOT_TEMPLATES: Record<string, MappingDocInput> = { contact_company: HUBSPOT_TEMPLATE };
 
 /** HubSpot limits (2025): OAuth apps 110 / 10 s per account; private apps 100 (Free/Starter) to 190 / 10 s; search 5 / s. */

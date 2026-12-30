@@ -1,10 +1,10 @@
-# US-249/AC7 (D36): Settings has a "Notifications" section with one switch per kind (hand-overs, mentions, help, key
+# @relation(US-249-AC7, scope=file)
+# D36: Settings has a "Notifications" section with one switch per kind (hand-overs, mentions, help, key
 # accounts; all on by default), kept on the server (a switched-off kind is not pushed: tests/push/push.int.test.ts),
 # and the OS permission state: allowed, or not allowed with a way to fix it.
 appId: app.leadfair.capture
-name: "US-249/AC7 Settings show one switch per kind (all on by default) and the OS permission state with a way to fix it"
+name: "Settings show one switch per kind (all on by default) and the OS permission state with a way to fix it"
 tags:
-  - US-249/AC7
   - e2e-device
 ---
 - runFlow: _dev.yaml

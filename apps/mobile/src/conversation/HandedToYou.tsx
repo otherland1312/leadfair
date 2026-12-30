@@ -1,4 +1,5 @@
-// D30: the list's "Handed to you" section: conversations colleagues handed to me (phone US-241 or console US-417),
+// @relation(US-241, US-417, scope=file)
+// D30: the list's "Handed to you" section: conversations colleagues handed to me (phone or console),
 // until I open them. One row per conversation (person, company, from whom); a tap opens the conversation.
 import { Text, View } from "react-native";
 import { router } from "expo-router";
@@ -16,10 +17,11 @@ export function HandedToYou() {
   const c = t.color;
   const { t: tr } = useI18n();
   if (!rows.length && !mentions.length) return null;
+  // @relation(US-246, scope=range_start)
   return (
     <>
       {mentions.length ? (
-        // US-246: "Mentioned you" until the conversation is opened
+        // "Mentioned you" until the conversation is opened
         <View
           testID="mentions"
           style={{ paddingHorizontal: t.rhythm.insetScreen, paddingBottom: t.space[2], gap: t.space[1] }}
@@ -136,4 +138,5 @@ export function HandedToYou() {
       ) : null}
     </>
   );
+  // @relation(US-246, scope=range_end)
 }

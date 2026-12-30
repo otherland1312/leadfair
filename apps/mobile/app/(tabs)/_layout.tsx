@@ -1,5 +1,6 @@
+// @relation(US-303, scope=file)
 // Tab bar: Leads | a large scan button in the centre, within thumb reach (two equal slots centre it, model/tabbar.ts) |
-// Settings. The Leads tab shows the count of today's unfinished conversations (US-303).
+// Settings. The Leads tab shows the count of today's unfinished conversations.
 // Team = `(tabs)/team.tsx`. Screens end above the bar, so their toasts (ToastHost) never sit under it.
 import { Text, View } from "react-native";
 import { Tabs, router } from "expo-router";

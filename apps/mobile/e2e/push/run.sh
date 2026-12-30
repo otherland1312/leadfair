@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Push device tests (US-249/AC6-7, US-210/AC2, US-229/AC4) on an emulator. Needs the device backend
+# @relation(US-249-AC6, US-249-AC7, US-210-AC2, US-229-AC4, US-249, US-210, US-229, scope=file)
+# Push device tests on an emulator. Needs the device backend
 # (e2e/lib/backend.sh) and the dev client with Metro (EXPO_PUBLIC_API_URL=http://10.0.2.2:$API_PORT): the push
 # injection link exists in dev builds only. Per flow: a fresh seed (seed-push.mjs), a cleared app, notifications allowed.
 #   run.sh [flow.yaml ...]      JUnit -> results/

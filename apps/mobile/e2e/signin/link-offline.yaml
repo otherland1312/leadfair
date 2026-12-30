@@ -1,9 +1,9 @@
+# @relation(US-122-AC6, scope=file)
 # "Send me a new link" while the server cannot be reached says "No connection to the
 # server — try again" and never "sent"; with the connection back the same button says "Sent".
 appId: app.leadfair.capture
-name: "US-122/AC6 a sign-in link request without a connection to the server is not reported as sent"
+name: "a sign-in link request without a connection to the server is not reported as sent"
 tags:
-  - US-122/AC6
   - e2e-device
 ---
 - launchApp:

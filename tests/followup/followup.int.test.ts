@@ -1,5 +1,6 @@
-// Follow-up e-mail (SPEC-23 MVP): TST-026 / REQ-F-050 variant + conditional attachment by answer and
-// language; TST-028 / REQ-F-052 no consent -> blocked (preview) and 409 (API); consent re-checked at send
+// @relation(TST-026, REQ-F-050, TST-028, REQ-F-052, scope=file)
+// Follow-up e-mail (SPEC-23 MVP): variant + conditional attachment by answer and
+// language; no consent -> blocked (preview) and 409 (API); consent re-checked at send
 // time; idempotent sends; provider outage retried; attachment validation; ownership rules; delivery
 // through SMTP into Mailpit when MAILPIT_URL is set (docker compose --profile mail).
 import { after, before, describe, test } from "node:test";
@@ -95,7 +96,8 @@ const capture = async (ws: Ws, over: Record<string, unknown>) => {
 const messages = async (ws: Ws, id: string) =>
   (await h.call("GET", `/api/leads/${id}/follow-up`, { token: ws.ownerToken })).json as any[];
 
-describe("TST-026 REQ-F-050 variant and attachment chosen by answer and language", () => {
+// @relation(TST-026, REQ-F-050, scope=range_start)
+describe("variant and attachment chosen by answer and language", () => {
   test("interest 'Drives' preselects the drives variant with the brochure; German visitors get the German variant", async () => {
     const ws = await h.workspace("Follow");
     const { assetId } = await setup(ws);
@@ -186,9 +188,12 @@ describe("TST-026 REQ-F-050 variant and attachment chosen by answer and language
     );
   });
 });
+// @relation(TST-026, REQ-F-050, scope=range_end)
 
-describe("TST-028 REQ-F-052 no consent -> no follow-up", () => {
-  test("US-232/AC1 without consent the preview says blocked and the API answers 409; nothing is queued", async () => {
+// @relation(TST-028, REQ-F-052, scope=range_start)
+describe("no consent -> no follow-up", () => {
+  // @relation(US-232-AC1, scope=range_start)
+  test("without consent the preview says blocked and the API answers 409; nothing is queued", async () => {
     const ws = await h.workspace("NoConsent");
     await setup(ws);
     const l = await capture(ws, {
@@ -228,6 +233,7 @@ describe("TST-028 REQ-F-052 no consent -> no follow-up", () => {
     );
     assert.deepEqual(await messages(ws, l.id), []);
   });
+  // @relation(US-232-AC1, scope=range_end)
 
   test("consent withdrawn after queueing: the job re-checks and does not send", async () => {
     const ws = await h.workspace("Withdrawn");
@@ -349,6 +355,7 @@ describe("TST-028 REQ-F-052 no consent -> no follow-up", () => {
     assert.equal((await t([{ key: "a", language: "en", subject: "s2", body: "b" }])).status, 409, "stale version");
   });
 });
+// @relation(TST-028, REQ-F-052, scope=range_end)
 
 describe("SPEC-23 delivery through SMTP (Mailpit)", () => {
   const api = process.env.MAILPIT_URL;

@@ -1,9 +1,9 @@
+// @relation(REQ-F-021, REQ-F-035, REQ-F-037, REQ-F-071, REQ-NF-067, REQ-NF-001, scope=file)
 // Integration of offline capture + sync (HLC field clocks) with extraction (SPEC-08,
 // review hold): an offline card-image lead uploaded through POST /api/sync/mutations is extracted
 // by the real CardPipeline (scripted LLM) in the backfill job exactly once, device edits made
 // while the model runs survive, flagged cards are held in needs_review, and the extraction result
 // merges through the field clocks without clobbering later device edits.
-// REQ-F-021 REQ-F-035 REQ-F-037 REQ-F-071 REQ-NF-067 REQ-NF-001.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { CardPipeline } from "@leadfair/extraction";
@@ -96,7 +96,8 @@ function cardLead(d: TestDevice, eventId: string) {
 }
 
 describe("offline card lead through the extraction pipeline", () => {
-  test("REQ-F-021 REQ-F-037 extracted exactly once; an e-mail typed during extraction survives; later edits do not re-extract", async () => {
+  // @relation(REQ-F-021, REQ-F-037, scope=range_start)
+  test("extracted exactly once; an e-mail typed during extraction survives; later edits do not re-extract", async () => {
     const w = await h.workspace("OfflineExtract");
     const g = gate(() => modelCardJson(good));
     const d = new TestDevice();
@@ -138,8 +139,10 @@ describe("offline card lead through the extraction pipeline", () => {
     assert.equal((await row(w, m.id)).status, "synced");
     assert.equal(crm.contacts.size, 1, "same CRM contact, no duplicate");
   });
+  // @relation(REQ-F-021, REQ-F-037, scope=range_end)
 
-  test("REQ-NF-067 REQ-F-071 an injection-flagged card synced offline is held in needs_review; device edits while held stay; approval releases once", async () => {
+  // @relation(REQ-NF-067, REQ-F-071, scope=range_start)
+  test("an injection-flagged card synced offline is held in needs_review; device edits while held stay; approval releases once", async () => {
     const w = await h.workspace("OfflineHold");
     const g = gate(() => modelCardJson({ ...good, suspicious: true }));
     const d = new TestDevice();
@@ -189,8 +192,10 @@ describe("offline card lead through the extraction pipeline", () => {
     );
     assert.equal((await row(w, m.id)).status, "synced");
   });
+  // @relation(REQ-NF-067, REQ-F-071, scope=range_end)
 
-  test("REQ-NF-001 an unreadable offline card ends in needs_review after one extraction (no loop)", async () => {
+  // @relation(REQ-NF-001, scope=range_start)
+  test("an unreadable offline card ends in needs_review after one extraction (no loop)", async () => {
     const w = await h.workspace("OfflineUnreadable");
     llm.seen = [];
     llm.script = () => modelCardJson({ legible: false });
@@ -203,10 +208,12 @@ describe("offline card lead through the extraction pipeline", () => {
     assert.ok(llm.seen.length <= 2, `at most fast + slow (${llm.seen.length})`);
     assert.ok((await row(w, m.id)).review_reasons.includes("not_legible"));
   });
+  // @relation(REQ-NF-001, scope=range_end)
 });
 
 describe("extraction result merges through the HLC field clocks", () => {
-  test("REQ-F-037 ADR-003 a device edit queued offline before the extraction finished, uploaded after it, beats the extracted value", async () => {
+  // @relation(REQ-F-037, scope=range_start)
+  test("ADR-003 a device edit queued offline before the extraction finished, uploaded after it, beats the extracted value", async () => {
     const w = await h.workspace("HlcMerge");
     const g = gate(() => modelCardJson(good));
     const d = new TestDevice();
@@ -241,6 +248,7 @@ describe("extraction result merges through the HLC field clocks", () => {
       20_000,
     );
   });
+  // @relation(REQ-F-037, scope=range_end)
 
   test("ADR-003 authoritative re-run replaces only unchanged AI values, and a later offline device edit still wins", async () => {
     const w = await h.workspace("HlcRerun");

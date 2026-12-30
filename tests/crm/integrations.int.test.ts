@@ -1,7 +1,7 @@
+// @relation(REQ-F-002, TST-002, TST-003, REQ-F-003, TST-004, REQ-F-004, TST-005, REQ-F-060, TST-029, REQ-F-062, REQ-F-063, scope=file)
 // CRM connections end to end against simulated HubSpot portals and Salesforce orgs (SPEC-12):
 // OAuth connect, discovery, encrypted token storage, central refresh, test round trip, the
 // mapping API (templates, dry-run, activation), automatic push on completion, backfill on connect.
-// REQ-F-002 TST-002 TST-003; REQ-F-003 TST-004; REQ-F-004 TST-005; REQ-F-060 TST-029; REQ-F-062; REQ-F-063.
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { harness, type Harness } from "../helpers/harness.ts";
@@ -27,7 +27,8 @@ describe("HubSpot (OAuth app)", () => {
     conn = await h.connectHubSpot(ws, { externalIdProperty: false });
   });
 
-  test("TST-002 REQ-F-002 OAuth connect: authorize URL, code exchange, discovery within 30 s, default mapping active", async () => {
+  // @relation(TST-002, REQ-F-002, scope=range_start)
+  test("OAuth connect: authorize URL, code exchange, discovery within 30 s, default mapping active", async () => {
     const u = new URL(conn.start.authorizeUrl);
     assert.equal(u.host, "app.hubspot.com");
     assert.equal(u.searchParams.get("state"), conn.start.state);
@@ -47,8 +48,10 @@ describe("HubSpot (OAuth app)", () => {
       schema.json.objects.find((o: any) => o.name === "contacts").fields.some((f: any) => f.name === "leadfair_id"),
     );
   });
+  // @relation(TST-002, REQ-F-002, scope=range_end)
 
-  test("REQ-F-002 tokens are encrypted at rest with the tenant key and bound to their row", async () => {
+  // @relation(REQ-F-002, scope=range_start)
+  test("tokens are encrypted at rest with the tenant key and bound to their row", async () => {
     const row = (
       await h.db.read(ws.tenantId, (q) => q.query("select secret from integration where id = $1", [conn.integrationId]))
     ).rows[0];
@@ -74,16 +77,20 @@ describe("HubSpot (OAuth app)", () => {
     const list = await h.call("GET", "/api/integrations", { token: ws.ownerToken });
     assert.ok(!list.text.includes(set.accessToken) && !list.text.includes(set.refreshToken));
   });
+  // @relation(REQ-F-002, scope=range_end)
 
-  test("TST-003 REQ-F-002 connection test writes a record, reads it back and removes it", async () => {
+  // @relation(TST-003, REQ-F-002, scope=range_start)
+  test("connection test writes a record, reads it back and removes it", async () => {
     const r = await h.call("POST", `/api/integrations/${conn.integrationId}/test`, { token: ws.ownerToken });
     assert.equal(r.status, 200, r.text);
     assert.equal(r.json.ok, true);
     assert.equal(r.json.roundTrip.readBack, true);
     assert.equal(conn.sim.list("contacts").length, 0, "the test record was archived");
   });
+  // @relation(TST-003, REQ-F-002, scope=range_end)
 
-  test("TST-029 REQ-F-060 a completed lead is pushed: contact + company + association + note; latency recorded", async () => {
+  // @relation(TST-029, REQ-F-060, REQ-F-062, scope=range_start)
+  test("a completed lead is pushed: contact + company + association + note; latency recorded", async () => {
     const lead = h.lead(ws.eventId, {
       contact: {
         firstName: "Erika",
@@ -105,7 +112,7 @@ describe("HubSpot (OAuth app)", () => {
         q.query("select contact_id, organization_id from lead_entity where lead_id = $1", [lead.id]),
       )
     ).rows[0];
-    assert.equal(contact!.properties.leadfair_id, ent.contact_id, "REQ-F-062 external id = local contact id");
+    assert.equal(contact!.properties.leadfair_id, ent.contact_id, "external id = local contact id");
     assert.equal(company!.properties.leadfair_id, ent.organization_id, "and local organization id");
     assert.equal(company!.properties.domain, "hubco.test");
     assert.ok(conn.sim.assoc.get(`contacts:${contact!.id}`)?.has(`companies:${company!.id}`));
@@ -123,8 +130,10 @@ describe("HubSpot (OAuth app)", () => {
     assert.equal(lat.integration_key, conn.integrationId);
     assert.ok(lat.calls > 0);
   });
+  // @relation(TST-029, REQ-F-060, REQ-F-062, scope=range_end)
 
-  test("REQ-F-061 REQ-F-063 the same person at a second event: local auto-link, known CRM link, complement only", async () => {
+  // @relation(REQ-F-061, REQ-F-063, scope=range_start)
+  test("the same person at a second event: local auto-link, known CRM link, complement only", async () => {
     const ev2 = await h.call("POST", "/api/events", {
       token: ws.ownerToken,
       body: {
@@ -156,8 +165,10 @@ describe("HubSpot (OAuth app)", () => {
     );
     assert.equal(ents.rows[0].n, 1, "both reports belong to one local contact");
   });
+  // @relation(REQ-F-061, REQ-F-063, scope=range_end)
 
-  test("REQ-F-002 an expired access token is refreshed centrally once; the push continues", async () => {
+  // @relation(REQ-F-002, scope=range_start)
+  test("an expired access token is refreshed centrally once; the push continues", async () => {
     conn.sim.expireToken();
     const lead = h.lead(ws.eventId, {
       contact: { firstName: "Max", lastName: "Refresh", email: "max@hubco.test", company: "Hubco GmbH" },
@@ -169,10 +180,12 @@ describe("HubSpot (OAuth app)", () => {
     ).json as any[];
     assert.ok(audit.some((a) => a.action === "integration.token_refreshed"));
   });
+  // @relation(REQ-F-002, scope=range_end)
 
-  // US-337: a revoked token is an outage signal, not a lead error. The lead
+  // @relation(REQ-F-064, US-337, scope=range_start)
+  // A revoked token is an outage signal, not a lead error. The lead
   // waits quietly (no red row); after 2 min one incident opens (tests/crm/outage.int.test.ts).
-  test("REQ-F-064 US-337 a revoked app: refresh fails, the integration is marked, the lead waits outside the error queue", async () => {
+  test("a revoked app: refresh fails, the integration is marked, the lead waits outside the error queue", async () => {
     conn.sim.revokeAll();
     const lead = h.lead(ws.eventId, {
       contact: { firstName: "Rita", lastName: "Revoked", email: "rita@hubco.test", company: "Hubco GmbH" },
@@ -199,10 +212,12 @@ describe("HubSpot (OAuth app)", () => {
       "no red row",
     );
   });
+  // @relation(REQ-F-064, US-337, scope=range_end)
 });
 
 describe("Salesforce (web-server flow with PKCE)", () => {
-  test("TST-002 TST-003 REQ-F-002 Lead mode: connect, push creates Lead + Task in one Composite call", async () => {
+  // @relation(TST-002, TST-003, REQ-F-002, scope=range_start)
+  test("Lead mode: connect, push creates Lead + Task in one Composite call", async () => {
     const ws = await h.workspace("Sfco");
     const conn = await h.connectSalesforce(ws);
     const u = new URL(conn.start.authorizeUrl);
@@ -228,8 +243,10 @@ describe("Salesforce (web-server flow with PKCE)", () => {
     const t = await h.call("POST", `/api/integrations/${conn.integrationId}/test`, { token: ws.ownerToken });
     assert.equal(t.json.ok, true, t.text);
   });
+  // @relation(TST-002, TST-003, REQ-F-002, scope=range_end)
 
-  test("REQ-F-060 Contact + Account mode, org without the external-id field: matching keeps it duplicate-free", async () => {
+  // @relation(REQ-F-060, scope=range_start)
+  test("Contact + Account mode, org without the external-id field: matching keeps it duplicate-free", async () => {
     const ws = await h.workspace("Acctco");
     const conn = await h.connectSalesforce(ws, { mode: "contact_account", externalIdField: null });
     assert.equal(conn.done.mapping.active, true, JSON.stringify(conn.done.mapping.issues));
@@ -253,8 +270,10 @@ describe("Salesforce (web-server flow with PKCE)", () => {
       [conn.sim.list("Account")[0]!.Id, conn.sim.list("Account")[0]!.Id],
     );
   });
+  // @relation(REQ-F-060, scope=range_end)
 
-  test("TST-004 TST-005 REQ-F-003 REQ-F-004 mapping API: templates, compatible targets, dry-run blocks activation, preview shows the payload", async () => {
+  // @relation(TST-004, TST-005, REQ-F-003, REQ-F-004, scope=range_start)
+  test("mapping API: templates, compatible targets, dry-run blocks activation, preview shows the payload", async () => {
     const ws = await h.workspace("Mapco");
     const conn = await h.connectSalesforce(ws);
     const id = conn.integrationId;
@@ -358,8 +377,10 @@ describe("Salesforce (web-server flow with PKCE)", () => {
     const audit = (await h.call("GET", "/api/audit?entity=lead&limit=50", { token: ws.ownerToken })).json as any[];
     assert.equal(audit.find((a) => a.action === "lead.synced").diff.mappingVersion, v);
   });
+  // @relation(TST-004, TST-005, REQ-F-003, REQ-F-004, scope=range_end)
 
-  test("REQ-F-002 OAuth: a reused or foreign state is refused; another user cannot complete my flow", async () => {
+  // @relation(REQ-F-002, scope=range_start)
+  test("OAuth: a reused or foreign state is refused; another user cannot complete my flow", async () => {
     const ws = await h.workspace("Stateco");
     const start = await h.call("POST", "/api/integrations", {
       token: ws.ownerToken,
@@ -405,9 +426,11 @@ describe("Salesforce (web-server flow with PKCE)", () => {
       "device keys cannot connect CRMs",
     );
   });
+  // @relation(REQ-F-002, scope=range_end)
 });
 
-test("REQ-F-060 leads captured before the CRM is connected wait, then go out in one batch on connect", async () => {
+// @relation(REQ-F-060, scope=range_start)
+test("leads captured before the CRM is connected wait, then go out in one batch on connect", async () => {
   const h2 = await harness({ crmFallback: "none" });
   try {
     const ws = await h2.workspace("Later");
@@ -457,3 +480,4 @@ test("REQ-F-060 leads captured before the CRM is connected wait, then go out in 
     await h2.stop();
   }
 });
+// @relation(REQ-F-060, scope=range_end)

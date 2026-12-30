@@ -1,4 +1,5 @@
-// Sign-out guard (US-242/AC1, XG-TR-1): one plain warning when this person still has unsent leads, with
+// @relation(US-242-AC1, scope=file)
+// Sign-out guard (XG-TR-1): one plain warning when this person still has unsent leads, with
 // "Send now" (progress in place) and "Sign out anyway (they stay on this phone and upload as yours)".
 // Settings wires it with one call in settings.tsx:
 //   const signOut = useSignOutGuard();  onPress={async () => { if (await signOut()) router.replace("/login"); }}

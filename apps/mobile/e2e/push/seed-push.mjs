@@ -1,4 +1,5 @@
-// Push and key-account device-test fixture (US-249/AC6-7, US-210/AC2, US-229/AC4): a fresh event at booth B3 with the phone's login
+// @relation(US-249-AC6, US-249-AC7, US-210-AC2, US-229-AC4, scope=file)
+// Push and key-account device-test fixture: a fresh event at booth B3 with the phone's login
 // booth@demo.test and the colleague jonas.weber@demo.test; the demo CRM's accounts (Petra Kunde AG owned by Petra
 // Schulz outside leadfair, Müller Hydraulik GmbH owned by Jonas Weber); the phone's own conversations of today from
 // another phone of the same login (Karl Kunde of Petra Kunde AG: a key account, so the owner is e-mailed and the
@@ -128,8 +129,10 @@ const pconv = await mine.repo.create({
   contact: { firstName: "Paul", lastName: "Name", company: "Weber Pumpen AG" },
 });
 await mine.uploader.drain();
-// US-248: Nadine's own number (the owner card calls it)
+// @relation(US-248, scope=range_start)
+// Nadine's own number (the owner card calls it)
 await call("PUT", "/api/me/profile", { token: boothToken, body: { phone: "+491705550123" } }).catch(() => {});
+// @relation(US-248, scope=range_end)
 const jonas = await phone(jonasToken, -30 * 60_000);
 const jconv = await jonas.repo.create({
   eventId: event.id,

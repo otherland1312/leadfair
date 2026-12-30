@@ -1,4 +1,5 @@
-// CRM mapping documents (SPEC-12, REQ-F-003/004): the API contract of the mapping UI and the
+// @relation(REQ-F-003, REQ-F-004, scope=file)
+// CRM mapping documents (SPEC-12): the API contract of the mapping UI and the
 // input of the connector-sdk mapping engine. A mapping is a versioned, per-integration document:
 // canonical lead -> one person object (+ optionally one organization object) + one activity.
 // ADR-012 names JSONata; this package uses a typed transform pipeline instead.
@@ -66,8 +67,10 @@ export const Transform = z.discriminatedUnion("op", [
 ]);
 export type Transform = z.infer<typeof Transform>;
 
-/** REQ-F-063: fill_empty (default) = complement only. overwrite: our value wins. never: create only. */
+// @relation(REQ-F-063, scope=range_start)
+/** fill_empty (default) = complement only. overwrite: our value wins. never: create only. */
 export const FieldPolicy = z.enum(["fill_empty", "overwrite", "never"]);
+// @relation(REQ-F-063, scope=range_end)
 export type FieldPolicy = z.infer<typeof FieldPolicy>;
 
 export const FieldMap = z.object({
@@ -105,8 +108,10 @@ export const ObjectMapping = z.object({
   role: z.enum(["person", "organization"]),
   object: CrmObjectName,
   fields: z.array(FieldMap).max(200),
-  /** Remote field that holds our external id (REQ-F-062), when the CRM has one. */
+  // @relation(REQ-F-062, scope=range_start)
+  /** Remote field that holds our external id, when the CRM has one. */
   externalIdField: z.string().max(100).optional(),
+  // @relation(REQ-F-062, scope=range_end)
   /** Other objects searched for duplicates and linked but never written (e.g. Contact in Lead mode). */
   alsoMatch: z
     .array(z.object({ object: CrmObjectName, matchFields: MatchFieldMap }))

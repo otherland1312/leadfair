@@ -1,4 +1,5 @@
-// Customer branding on the phone (US-124): the event's effective logo (synced, contract 1.5) downloaded once per
+// @relation(US-124, scope=file)
+// Customer branding on the phone: the event's effective logo (synced, contract 1.5) downloaded once per
 // version into the app's storage and shown from there (offline too); the accent colour applied in the current theme
 // only where it passes the token contrast pairs (@leadfair/design-tokens/accent, the same gate as API and console).
 // Without a logo, or before its file is on the phone, the leadfair logo stays. Mounted once under the PowerSync

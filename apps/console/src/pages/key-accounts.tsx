@@ -1,5 +1,5 @@
-// Key accounts: the event manager's page for US-229/AC2 and the console side of US-210/AC7, US-229/AC6,
-// US-249/AC4:
+// @relation(US-229-AC2, US-210-AC7, US-229-AC6, US-249-AC4, scope=file)
+// Key accounts: the event manager's page for and the console side:
 //   - "Customer recognition on" / "off: CRM not connected / scope missing / CRM not reachable" (GET /api/accounts/status)
 //   - the key-account rule of the selected event as one choice: every customer account with an owner (default), a CRM
 //     field condition, or an uploaded list; and the alert switch for the event (PUT /api/key-accounts/rule).

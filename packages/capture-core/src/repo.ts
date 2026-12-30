@@ -1,9 +1,10 @@
+// @relation(REQ-F-035, scope=file)
 // Lead repository of the capture app (SPEC-01). Every change is a local SQLite transaction that
 //   1. writes the new values into the `leads` row (the UI reads it at once, offline),
 //   2. stamps each changed field with an HLC and records the HLC it last saw (`edit_meta`),
 //   3. persists the HLC state.
 // The write lands in the upload queue (PowerSync CRUD); the uploader turns it into per-field patches.
-// Nothing here needs a network (REQ-F-035).
+// Nothing here needs a network.
 import type {
   Answers,
   AnswerValue,
@@ -161,34 +162,42 @@ export class LeadRepo {
     });
   }
 
-  /** Attach the card image (data URL) after the capture: off the capture path (US-202). Refused for a discarded lead. */
+  // @relation(US-202, scope=range_start)
+  /** Attach the card image (data URL) after the capture: off the capture path. Refused for a discarded lead. */
   async setCardImage(id: string, dataUrl: string | null): Promise<void> {
     await this.writeWith(id, (row) => {
       if (row.deleted_at) throw new LeadDiscarded(id);
       return { card_image: dataUrl };
     });
   }
+  // @relation(US-202, scope=range_end)
 
-  /** Bring back a lead discarded a moment ago (restore after an undo, US-204). */
+  // @relation(US-204, scope=range_start)
+  /** Bring back a lead discarded a moment ago (restore after an undo). */
   async restoreDiscarded(id: string): Promise<void> {
     await this.write(id, { deleted_at: null });
   }
+  // @relation(US-204, scope=range_end)
 
-  /** One-tap A/B/C gut rating (US-219); null clears it. Not on a discarded lead. */
+  // @relation(US-219, scope=range_start)
+  /** One-tap A/B/C gut rating; null clears it. Not on a discarded lead. */
   async setRating(id: string, rating: Rating | null): Promise<void> {
     await this.writeWith(id, (row) => {
       if (row.deleted_at) throw new LeadDiscarded(id);
       return { rating };
     });
   }
+  // @relation(US-219, scope=range_end)
 
-  /** Contact type (US-218); null = prospect. Not on a discarded lead. */
+  // @relation(US-218, scope=range_start)
+  /** Contact type; null = prospect. Not on a discarded lead. */
   async setContactType(id: string, contactType: ContactType | null): Promise<void> {
     await this.writeWith(id, (row) => {
       if (row.deleted_at) throw new LeadDiscarded(id);
       return { contact_type: contactType };
     });
   }
+  // @relation(US-218, scope=range_end)
 
   /** The visitor's language (lead.visitor_language, LWW path); not on a discarded lead. */
   async setVisitorLanguage(id: string, lang: string): Promise<void> {
@@ -206,7 +215,8 @@ export class LeadRepo {
     await this.write(id, { consent });
   }
 
-  /** Complete the lead if no required answer is missing (REQ-F-012). Hidden questions never block. */
+  // @relation(REQ-F-012, scope=range_start)
+  /** Complete the lead if no required answer is missing. Hidden questions never block. */
   async complete(id: string, q: Questionnaire): Promise<Validation> {
     const row = await this.get(id);
     if (!row) throw new LeadNotFound(id);
@@ -214,6 +224,7 @@ export class LeadRepo {
     if (v.canComplete) await this.write(id, { completed_at: row.completed_at ?? this.nowIso() });
     return v;
   }
+  // @relation(REQ-F-012, scope=range_end)
 
   /** Undo / delete: a tombstone with an HLC (ADR-003), so it orders like any other edit. */
   async discard(id: string): Promise<void> {
@@ -337,8 +348,10 @@ export class LeadRepo {
   }
 }
 
-/** Score shown on the device: the server's value once synced, else the same engine offline (REQ-F-040). */
+// @relation(REQ-F-040, scope=range_start)
+/** Score shown on the device: the server's value once synced, else the same engine offline. */
 export function displayScore(q: Questionnaire, r: LeadRow, pending: boolean): number {
   if (!pending && r.score !== null && r.score !== undefined) return r.score;
   return ruleScore(q, { answers: answersOf(r) }).score;
 }
+// @relation(REQ-F-040, scope=range_end)

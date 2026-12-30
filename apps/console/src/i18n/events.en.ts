@@ -29,8 +29,10 @@ export const eventsEn = {
   "es.importSub":
     "Badges with an ID only? Import the organiser's export after the fair: names fill in, new visitors are added without duplicates.",
   "es.importGo": "Import the organiser's export",
-  // US-219/AC6: the rating per event
+  // @relation(US-219-AC6, scope=range_start)
+  // The rating per event
   "rs.title": "Rating",
+  // @relation(US-219-AC6, scope=range_end)
   "rs.sub":
     "Booth staff rate each conversation with one tap at its end. Sales sees the top level first the next morning; the CRM gets each level's CRM value.",
   "rs.enabled": "Rate conversations on the phone",

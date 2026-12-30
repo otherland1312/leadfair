@@ -114,14 +114,16 @@ export const RATING_A11Y: Record<Lang, { label: string; selected: string; group:
   de: { label: "Bewertung {r}", selected: "ausgewählt", group: "Bewertung" },
 };
 
-// ---------------------------------------------------------------- rating scale per event (US-219)
+// ---------------------------------------------------------------- rating scale per event
 // The manual rating is optional and defined per event: on/off and a scale (preset Hot / Warm / Cold = the
 // default and Salesforce's Lead Rating, A / B / C, or 2-5 custom levels), ordered best -> worst. A lead stores
 // the level KEY (`lead.rating`); legacy values (A / B / C) map onto the event's scale by position
 // (A = first level, B = second, C = third, clamped to the last level). The same resolution runs in SQL
 // (`lc_rating_index` / `lc_rating_level`, migration 0797) and is checked against this one in the int tests.
 
+// @relation(US-219, scope=range_start)
 export type RatingScaleKind = "hot_warm_cold" | "abc" | "custom";
+// @relation(US-219, scope=range_end)
 /** colour role of a level: the phone stays neutral (XG-TR-5); the console may weigh the badge by it */
 export type RatingTone = "strong" | "normal" | "quiet";
 export const RATING_TONES: readonly RatingTone[] = ["strong", "normal", "quiet"];

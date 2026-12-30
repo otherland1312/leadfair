@@ -1,4 +1,5 @@
-// FCM HTTP v1 provider (US-249, Android). Auth: OAuth2 JWT-bearer grant with the service account (RS256, scope
+// @relation(US-249, scope=file)
+// FCM HTTP v1 provider (Android). Auth: OAuth2 JWT-bearer grant with the service account (RS256, scope
 // firebase.messaging), access token cached until 60 s before it expires; a 401 on send drops it and retries once.
 // Send: POST {base}/v1/projects/{projectId}/messages:send, one token per request. Error mapping (FCM v1 docs):
 //   404 / errorCode UNREGISTERED, 400 INVALID_ARGUMENT about the registration token                    -> invalid_token

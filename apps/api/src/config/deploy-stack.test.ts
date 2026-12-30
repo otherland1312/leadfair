@@ -1,8 +1,9 @@
-// ARCH-OPS-DEPLOY uses ARCH-SYNC-READ: the self-hosting stack (deploy/docker-compose.yml, deploy/Caddyfile) wires the
+// @relation(ARCH-OPS-DEPLOY, ARCH-SYNC-READ, REQ-NF-046, scope=file)
+// uses: the self-hosting stack (deploy/docker-compose.yml, deploy/Caddyfile) wires the
 // API and the PowerSync service together. A sync token the API issues with the stack's settings must pass PowerSync's
 // client_auth (infra/powersync/powersync.yaml), PowerSync must read the sync database as the source role, and Caddy
-// must route the sync domain the app is given to the PowerSync port. REQ-NF-046.
-// The live run of this stack is not tested here (see TEST_GAPS of ARCH-OPS-DEPLOY in docs/requirements/architecture.sdoc).
+// must route the sync domain the app is given to the PowerSync port.
+// The live run of this stack is not tested here (see TEST_GAPS of in docs/requirements/architecture.sdoc).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -57,7 +58,8 @@ const psConfig = parseDocument(read("infra/powersync/powersync.yaml"), {
   sync_rules: { path: string };
 };
 
-test("ARCH-OPS-DEPLOY ARCH-SYNC-READ REQ-NF-046 a sync token the API issues in the stack passes PowerSync's client_auth", async () => {
+// @relation(ARCH-OPS-DEPLOY, ARCH-SYNC-READ, REQ-NF-046, scope=range_start)
+test("a sync token the API issues in the stack passes PowerSync's client_auth", async () => {
   // the API reads deploy/.env (env_file) plus the shared server environment
   const api = compose.services.api!;
   assert.equal(api.env_file, ".env");
@@ -84,19 +86,24 @@ test("ARCH-OPS-DEPLOY ARCH-SYNC-READ REQ-NF-046 a sync token the API issues in t
   assert.equal(payload.tid, p.tenantId);
   assert.equal(endpoint, `https://${dotenv.SYNC_DOMAIN}`, "the app is sent to the sync domain");
 });
+// @relation(ARCH-OPS-DEPLOY, ARCH-SYNC-READ, REQ-NF-046, scope=range_end)
 
-test("ARCH-OPS-DEPLOY ARCH-SYNC-READ REQ-NF-046 PowerSync replicates from the sync database as the source role, with the repository's sync rules", () => {
+// @relation(ARCH-OPS-DEPLOY, ARCH-SYNC-READ, REQ-NF-046, scope=range_start)
+test("PowerSync replicates from the sync database as the source role, with the repository's sync rules", () => {
   const uri = new URL(psConfig.replication.connections[0]!.uri);
   assert.equal(uri.username, ROLE_SYNC);
   assert.equal(uri.pathname, `/${syncDbName(serviceEnv("api").LEADFAIR_DB!)}`, "never the main database");
   assert.ok(compose.services.powersync!.volumes!.includes("../infra/powersync:/config:ro"));
   assert.equal(psConfig.sync_rules.path, "sync-rules.yaml");
 });
+// @relation(ARCH-OPS-DEPLOY, ARCH-SYNC-READ, REQ-NF-046, scope=range_end)
 
-test("ARCH-OPS-DEPLOY ARCH-SYNC-READ Caddy routes the sync domain to the PowerSync port", () => {
+// @relation(ARCH-OPS-DEPLOY, ARCH-SYNC-READ, scope=range_start)
+test("Caddy routes the sync domain to the PowerSync port", () => {
   const caddy = read("deploy/Caddyfile");
   const block = /\{\$SYNC_DOMAIN\}\s*\{([^}]*)\}/.exec(caddy);
   assert.ok(block, "a site block for SYNC_DOMAIN");
   assert.match(block[1]!, new RegExp(`reverse_proxy\\s+powersync:${psConfig.port}\\b`));
   assert.equal(serviceEnv("proxy").SYNC_DOMAIN, dotenv.SYNC_DOMAIN);
 });
+// @relation(ARCH-OPS-DEPLOY, ARCH-SYNC-READ, scope=range_end)

@@ -1,12 +1,11 @@
-# US-125: booth@demo.test picks a profile photo from the gallery (the system square crop), sees the preview and
+# @relation(US-125, US-125-AC1, US-125-AC2, scope=file)
+# booth@demo.test picks a profile photo from the gallery (the system square crop), sees the preview and
 # uses it; the team strip then shows the own photo and the colleague Jonas's photo (set from his phone through the
 # API by run.sh). Offline after a restart (airplane mode), both photos still show from the phone's cache. Removing the
 # photo brings back the fallback (the person icon for me).
 appId: app.leadfair.capture
-name: "US-125/AC1 US-125/AC2 pick a profile photo (square crop, preview, use); own and colleague's photos in the team strip, cached offline after a restart; remove brings the fallback back"
+name: "pick a profile photo (square crop, preview, use); own and colleague's photos in the team strip, cached offline after a restart; remove brings the fallback back"
 tags:
-  - US-125/AC1
-  - US-125/AC2
   - e2e-device
 ---
 - runFlow: ../conversation/flows/_login.yaml

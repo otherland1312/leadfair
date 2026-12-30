@@ -737,12 +737,19 @@
    "reqs": [
     "REQ-F-001"
    ],
+   "criteria": [
+    "US-110-AC1",
+    "US-110-AC2"
+   ],
    "level": "e2e",
    "case": "sign-up creates EU workspace usable <=2 min, no staff ticket"
   },
   "TST-002": {
    "reqs": [
     "REQ-F-002"
+   ],
+   "criteria": [
+    "US-113-AC1"
    ],
    "level": "contract",
    "case": "OAuth connect + object/field discovery <=30 s vs HubSpot and Salesforce sandboxes"
@@ -751,12 +758,18 @@
    "reqs": [
     "REQ-F-002"
    ],
+   "criteria": [
+    "US-118-AC1"
+   ],
    "level": "e2e",
    "case": "test lead round-trips to each CRM"
   },
   "TST-004": {
    "reqs": [
     "REQ-F-003"
+   ],
+   "criteria": [
+    "US-114-AC2"
    ],
    "level": "unit",
    "case": "default mapping preset covers all standard contact fields per CRM; questionnaire field maps to compatible type"
@@ -765,12 +778,18 @@
    "reqs": [
     "REQ-F-004"
    ],
+   "criteria": [
+    "US-114-AC1"
+   ],
    "level": "contract",
    "case": "dry-run reports every invalid mapping per field (type, picklist, required)"
   },
   "TST-006": {
    "reqs": [
     "REQ-F-005"
+   ],
+   "criteria": [
+    "US-111-AC1"
    ],
    "level": "unit",
    "case": "clone copies questionnaire/badge/templates/staff, each optional; time zone set"
@@ -779,12 +798,16 @@
    "reqs": [
     "REQ-F-006"
    ],
+   "criteria": [],
    "level": "usability",
    "case": "moderated study: first-time admin completes checklist <=60 min (n=5)"
   },
   "TST-008": {
    "reqs": [
     "REQ-F-010"
+   ],
+   "criteria": [
+    "US-221b-AC3"
    ],
    "level": "unit",
    "case": "each MVP field type (text, choice, signature, photo) validates and maps to CRM field"
@@ -793,12 +816,18 @@
    "reqs": [
     "REQ-F-010"
    ],
+   "criteria": [],
    "level": "e2e",
    "case": "renders on iOS, Android device matrix"
   },
   "TST-010": {
    "reqs": [
     "REQ-F-011"
+   ],
+   "criteria": [
+    "US-112-AC1",
+    "US-112-AC2",
+    "US-221-AC1"
    ],
    "level": "unit",
    "case": "rule-engine conformance suite incl. nested show/hide/required-if; property tests"
@@ -807,6 +836,11 @@
    "reqs": [
     "REQ-F-012"
    ],
+   "criteria": [
+    "US-112-AC4",
+    "US-211-AC2",
+    "US-221-AC2"
+   ],
    "level": "unit",
    "case": "required blocks completion/export, important warns only"
   },
@@ -814,12 +848,16 @@
    "reqs": [
     "REQ-F-020"
    ],
+   "criteria": [],
    "level": "e2e",
    "case": "..07 flows complete in single app, no second app"
   },
   "TST-013": {
    "reqs": [
     "REQ-F-021"
+   ],
+   "criteria": [
+    "US-222-AC1"
    ],
    "level": "eval",
    "case": "per-field confidence emitted; low-confidence highlighted at threshold"
@@ -828,12 +866,18 @@
    "reqs": [
     "REQ-F-021"
    ],
+   "criteria": [
+    "US-202b-AC1"
+   ],
    "level": "e2e",
    "case": "front+back scan produces one report"
   },
   "TST-015": {
    "reqs": [
     "REQ-F-022"
+   ],
+   "criteria": [
+    "US-116-AC1"
    ],
    "level": "unit",
    "case": "decoder conformance set: vCard, MeCard, URL, provider ID"
@@ -842,12 +886,17 @@
    "reqs": [
     "REQ-F-022"
    ],
+   "criteria": [],
    "level": "e2e",
    "case": "admin configures pattern source <=30 min, no code"
   },
   "TST-017": {
    "reqs": [
     "REQ-F-023"
+   ],
+   "criteria": [
+    "US-116-AC3",
+    "US-201-AC2"
    ],
    "level": "contract",
    "case": "adapter contract suite for the MVP adapter; failed lookup queued and re-resolved without rescan"
@@ -856,12 +905,20 @@
    "reqs": [
     "REQ-F-024"
    ],
+   "criteria": [
+    "US-201-AC5",
+    "US-212-AC2"
+   ],
    "level": "e2e",
    "case": "quick scan >=20 scans/min sustained on reference mid-range phone"
   },
   "TST-019": {
    "reqs": [
     "REQ-F-026"
+   ],
+   "criteria": [
+    "US-207-AC1",
+    "US-213-AC1"
    ],
    "level": "e2e",
    "case": "manual entry creates report with source=manual, offline too"
@@ -870,12 +927,18 @@
    "reqs": [
     "REQ-F-035"
    ],
+   "criteria": [
+    "US-207-AC1"
+   ],
    "level": "e2e",
    "case": "airplane-mode run of /06 decode/07/22(typed); data survives app kill"
   },
   "TST-021": {
    "reqs": [
     "REQ-F-037"
+   ],
+   "criteria": [
+    "US-207-AC1"
    ],
    "level": "chaos",
    "case": "per-report status transitions; 1,000-report offline soak, 0 lost"
@@ -884,6 +947,9 @@
    "reqs": [
     "REQ-F-039"
    ],
+   "criteria": [
+    "US-411-AC2"
+   ],
    "level": "e2e",
    "case": "remote wipe empties local store after reconnect"
   },
@@ -891,6 +957,7 @@
    "reqs": [
     "REQ-F-039"
    ],
+   "criteria": [],
    "level": "sec",
    "case": "local store encrypted with keystore-backed key (inspection of device storage)"
   },
@@ -898,12 +965,16 @@
    "reqs": [
     "REQ-F-040"
    ],
+   "criteria": [],
    "level": "unit",
    "case": "deterministic score identical on device and server for fixture set"
   },
   "TST-025": {
    "reqs": [
     "REQ-F-043"
+   ],
+   "criteria": [
+    "US-314-AC1"
    ],
    "level": "unit",
    "case": "override stores original, override, user, reason; audit entry exists"
@@ -912,12 +983,18 @@
    "reqs": [
     "REQ-F-050"
    ],
+   "criteria": [
+    "US-341-AC1"
+   ],
    "level": "unit",
    "case": "variant and conditional attachment chosen by answer and language"
   },
   "TST-027": {
    "reqs": [
     "REQ-F-051"
+   ],
+   "criteria": [
+    "US-119-AC3"
    ],
    "level": "e2e",
    "case": "mail from customer domain passes SPF/DKIM/DMARC check; sent copy linked"
@@ -926,6 +1003,10 @@
    "reqs": [
     "REQ-F-052"
    ],
+   "criteria": [
+    "US-232-AC1",
+    "US-341-AC2"
+   ],
    "level": "unit",
    "case": "no consent -> send disabled and API 409"
   },
@@ -933,12 +1014,17 @@
    "reqs": [
     "REQ-F-060"
    ],
+   "criteria": [],
    "level": "e2e",
    "case": "auto-export on complete; latency asserted via REQ-NF-003 test"
   },
   "TST-030": {
    "reqs": [
     "REQ-F-061"
+   ],
+   "criteria": [
+    "US-210-AC4",
+    "US-311-AC1"
    ],
    "level": "eval",
    "case": "labelled dedupe set: precision>=0.95, recall>=0.90, reasons present on every match"
@@ -947,12 +1033,20 @@
    "reqs": [
     "REQ-F-062"
    ],
+   "criteria": [
+    "US-208b-AC2",
+    "US-337-AC3"
+   ],
    "level": "chaos",
    "case": "3x retries + network cuts over 10,000 runs: 0 duplicate CRM records"
   },
   "TST-032": {
    "reqs": [
     "REQ-F-062"
+   ],
+   "criteria": [
+    "US-208b-AC2",
+    "US-332-AC1"
    ],
    "level": "contract",
    "case": "idempotency key honoured by each connector"
@@ -961,12 +1055,18 @@
    "reqs": [
     "REQ-F-063"
    ],
+   "criteria": [
+    "US-317-AC5"
+   ],
    "level": "contract",
    "case": "complement-only leaves non-empty CRM fields unchanged"
   },
   "TST-034": {
    "reqs": [
     "REQ-F-064"
+   ],
+   "criteria": [
+    "US-332-AC1"
    ],
    "level": "e2e",
    "case": "failed write visible in error queue <=60 s with CRM error text; retry works"
@@ -975,12 +1075,20 @@
    "reqs": [
     "REQ-F-066"
    ],
+   "criteria": [
+    "US-335-AC1"
+   ],
    "level": "unit",
    "case": "CSV and vCard export for every report on free tier"
   },
   "TST-036": {
    "reqs": [
     "REQ-F-070"
+   ],
+   "criteria": [
+    "US-301-AC1",
+    "US-312-AC1",
+    "US-313-AC1"
    ],
    "level": "e2e",
    "case": "filter/sort/inline edit/bulk action"
@@ -989,12 +1097,17 @@
    "reqs": [
     "REQ-F-070"
    ],
+   "criteria": [],
    "level": "load",
    "case": "grid at MVP volume per REQ-NF-010"
   },
   "TST-038": {
    "reqs": [
     "REQ-F-071"
+   ],
+   "criteria": [
+    "US-222-AC2",
+    "US-302-AC1"
    ],
    "level": "e2e",
    "case": "low-confidence and duplicate items reach queue; approve/reject audited"
@@ -1003,12 +1116,18 @@
    "reqs": [
     "REQ-F-072"
    ],
+   "criteria": [
+    "US-351-AC1"
+   ],
    "level": "e2e",
    "case": "basic live counters update <=60 s after sync"
   },
   "TST-040": {
    "reqs": [
     "REQ-F-080"
+   ],
+   "criteria": [
+    "US-421-AC3"
    ],
    "level": "contract",
    "case": "OpenAPI route inventory vs UI write inventory: diff empty"
@@ -1017,6 +1136,10 @@
    "reqs": [
     "REQ-F-081"
    ],
+   "criteria": [
+    "US-421-AC1",
+    "US-421-AC2"
+   ],
    "level": "contract",
    "case": "HMAC signature verifies; at-least-once with dedupe key; replay from console"
   },
@@ -1024,12 +1147,16 @@
    "reqs": [
     "REQ-F-090"
    ],
+   "criteria": [],
    "level": "inspection",
    "case": "plan matrix has no add-on SKU for listed features"
   },
   "TST-043": {
    "reqs": [
     "REQ-F-091"
+   ],
+   "criteria": [
+    "US-101-AC1"
    ],
    "level": "e2e",
    "case": "checkout to usable event pass <=5 min; expires at end+grace"
@@ -1038,12 +1165,20 @@
    "reqs": [
     "REQ-F-092"
    ],
+   "criteria": [
+    "US-102-AC1",
+    "US-102-AC3"
+   ],
    "level": "unit",
    "case": "seat reassignment immediate and unlimited"
   },
   "TST-045": {
    "reqs": [
     "REQ-F-097"
+   ],
+   "criteria": [
+    "US-210a-AC6",
+    "US-416-AC1"
    ],
    "level": "sec",
    "case": "permission matrix: each role x each action, generated from policy"
@@ -1052,12 +1187,19 @@
    "reqs": [
     "REQ-F-100"
    ],
+   "criteria": [
+    "US-230-AC2",
+    "US-235-AC2"
+   ],
    "level": "e2e",
    "case": "CRM record carries consent text ID + timestamp"
   },
   "TST-047": {
    "reqs": [
     "REQ-F-102"
+   ],
+   "criteria": [
+    "US-401-AC1"
    ],
    "level": "e2e",
    "case": "erasure removes local data <=24 h; CRM propagation result logged per connector"
@@ -1066,12 +1208,18 @@
    "reqs": [
     "REQ-F-103"
    ],
+   "criteria": [
+    "US-403-AC1"
+   ],
    "level": "unit",
    "case": "purge job removes items older than N days; audit entry"
   },
   "TST-049": {
    "reqs": [
     "REQ-NF-001"
+   ],
+   "criteria": [
+    "US-207-AC1"
    ],
    "level": "chaos",
    "case": "2,000 reports offline >=5 days (simulated clock), 0 loss, app start <=2 s"
@@ -1080,12 +1228,16 @@
    "reqs": [
     "REQ-NF-002"
    ],
+   "criteria": [],
    "level": "load",
    "case": "500 queued reports sync <=2 min at 10 Mbit/s"
   },
   "TST-051": {
    "reqs": [
     "REQ-NF-003"
+   ],
+   "criteria": [
+    "US-336-AC1"
    ],
    "level": "load",
    "case": "report complete -> CRM write p95<=60 s, p50<=15 s under show-day load"
@@ -1094,6 +1246,9 @@
    "reqs": [
     "REQ-NF-004"
    ],
+   "criteria": [
+    "US-203-AC1"
+   ],
    "level": "eval",
    "case": "200 benchmark scans: first-usable p95<=3.0 s, authoritative p95<=8.0 s; burst profile authoritative p95<=30 s"
   },
@@ -1101,12 +1256,16 @@
    "reqs": [
     "REQ-NF-005"
    ],
+   "criteria": [],
    "level": "eval",
    "case": "500-card benchmark micro-F1>=0.97 online (provisional 0.95 until set built)"
   },
   "TST-054": {
    "reqs": [
     "REQ-NF-006"
+   ],
+   "criteria": [
+    "US-116-AC1"
    ],
    "level": "unit",
    "case": "100% decode on conformance set"
@@ -1115,6 +1274,9 @@
    "reqs": [
     "REQ-NF-006"
    ],
+   "criteria": [
+    "US-116-AC3"
+   ],
    "level": "contract",
    "case": "lookup success>=99% against provider fake/sandbox"
   },
@@ -1122,6 +1284,7 @@
    "reqs": [
     "REQ-NF-010"
    ],
+   "criteria": [],
    "level": "load",
    "case": "10k reports (MVP) filter/sort p95<=1 s; long-task <=200 ms"
   },
@@ -1129,6 +1292,7 @@
    "reqs": [
     "REQ-NF-011"
    ],
+   "criteria": [],
    "level": "analysis",
    "case": "monthly availability from monitoring in pilot; synthetic probes"
   },
@@ -1136,6 +1300,7 @@
    "reqs": [
     "REQ-NF-012"
    ],
+   "criteria": [],
    "level": "load",
    "case": "1,500 concurrent users, 100 scans/s burst, reconnect storm, p95 targets hold"
   },
@@ -1143,6 +1308,7 @@
    "reqs": [
     "REQ-NF-014"
    ],
+   "criteria": [],
    "level": "analysis",
    "case": "restore drill meets RPO<=5 min, RTO<=4 h"
   },
@@ -1150,6 +1316,7 @@
    "reqs": [
     "REQ-NF-015"
    ],
+   "criteria": [],
    "level": "load",
    "case": "no 429 cascade; per-CRM throughput documented"
   },
@@ -1157,6 +1324,7 @@
    "reqs": [
     "REQ-NF-020"
    ],
+   "criteria": [],
    "level": "usability",
    "case": "5 of 5 admins complete setup <=60 min, 0 vendor contacts"
   },
@@ -1164,6 +1332,7 @@
    "reqs": [
     "REQ-NF-021"
    ],
+   "criteria": [],
    "level": "usability",
    "case": "9 of 10 novices complete lead <=3 min"
   },
@@ -1171,6 +1340,7 @@
    "reqs": [
     "REQ-NF-022"
    ],
+   "criteria": [],
    "level": "e2e",
    "case": "axe scan 0 critical on web + app screens"
   },
@@ -1178,6 +1348,7 @@
    "reqs": [
     "REQ-NF-023"
    ],
+   "criteria": [],
    "level": "unit",
    "case": "pseudo-locale test; no-hardcoded-strings lint"
   },
@@ -1185,12 +1356,16 @@
    "reqs": [
     "REQ-NF-031"
    ],
+   "criteria": [],
    "level": "analysis",
    "case": "COGS/lead (excl. agentic enrichment) from metered pipeline <=EUR 0.05"
   },
   "TST-066": {
    "reqs": [
     "REQ-NF-040"
+   ],
+   "criteria": [
+    "US-104-AC1"
    ],
    "level": "inspection",
    "case": "DPA, RoPA, TOMs, sub-processor page published"
@@ -1199,6 +1374,7 @@
    "reqs": [
     "REQ-NF-041"
    ],
+   "criteria": [],
    "level": "inspection",
    "case": "data-flow inventory EU-only"
   },
@@ -1206,6 +1382,7 @@
    "reqs": [
     "REQ-NF-041"
    ],
+   "criteria": [],
    "level": "sec",
    "case": "egress test: AI calls only to EU endpoints"
   },
@@ -1213,6 +1390,7 @@
    "reqs": [
     "REQ-NF-042"
    ],
+   "criteria": [],
    "level": "sec",
    "case": "TLS scan; at-rest encryption config check"
   },
@@ -1220,6 +1398,7 @@
    "reqs": [
     "REQ-NF-043"
    ],
+   "criteria": [],
    "level": "sec",
    "case": "isolation test on every API route; RLS negative tests"
   },
@@ -1227,12 +1406,16 @@
    "reqs": [
     "REQ-NF-043"
    ],
+   "criteria": [],
    "level": "sec",
    "case": "external pen test before pilot"
   },
   "TST-072": {
    "reqs": [
     "REQ-NF-045"
+   ],
+   "criteria": [
+    "US-412-AC1"
    ],
    "level": "sec",
    "case": "MFA enforced for admin roles"
@@ -1241,12 +1424,22 @@
    "reqs": [
     "REQ-NF-046"
    ],
+   "criteria": [
+    "US-117-AC1",
+    "US-216-AC1",
+    "US-216-AC2",
+    "US-216-AC3",
+    "US-414-AC1"
+   ],
    "level": "sec",
    "case": "sync result equals RLS-permitted set for role/event matrix: 0 extra rows"
   },
   "TST-074": {
    "reqs": [
     "REQ-NF-047"
+   ],
+   "criteria": [
+    "US-205b-AC3"
    ],
    "level": "chaos",
    "case": "two devices +5/-5 min skew edit same field offline: ordering follows HLC"
@@ -1255,6 +1448,7 @@
    "reqs": [
     "REQ-NF-050"
    ],
+   "criteria": [],
    "level": "unit",
    "case": "hash chain verifies; tamper detected"
   },
@@ -1262,12 +1456,17 @@
    "reqs": [
     "REQ-NF-050"
    ],
+   "criteria": [],
    "level": "e2e",
    "case": "log query p95<=2 s"
   },
   "TST-077": {
    "reqs": [
     "REQ-NF-060"
+   ],
+   "criteria": [
+    "US-405-AC1",
+    "US-405-AC2"
    ],
    "level": "unit",
    "case": "provenance fields on each AI-filled value in UI and API"
@@ -1276,6 +1475,9 @@
    "reqs": [
     "REQ-NF-061"
    ],
+   "criteria": [
+    "US-302-AC2"
+   ],
    "level": "e2e",
    "case": "default config: no AI-derived CRM write before approval; enabling auto-apply audited"
   },
@@ -1283,6 +1485,7 @@
    "reqs": [
     "REQ-NF-062"
    ],
+   "criteria": [],
    "level": "inspection",
    "case": "provider contract/DPA: zero retention, no training"
   },
@@ -1290,6 +1493,7 @@
    "reqs": [
     "REQ-NF-063"
    ],
+   "criteria": [],
    "level": "inspection",
    "case": "AI Act classification record per AI feature"
   },
@@ -1297,6 +1501,7 @@
    "reqs": [
     "REQ-NF-064"
    ],
+   "criteria": [],
    "level": "inspection",
    "case": "DPIA states no Art. 22 effect; override test (REQ-F-043)"
   },
@@ -1304,6 +1509,7 @@
    "reqs": [
     "REQ-NF-065"
    ],
+   "criteria": [],
    "level": "eval",
    "case": "release gate fails when metric drops >1 pt vs baseline (self-test of the gate)"
   },
@@ -1311,6 +1517,7 @@
    "reqs": [
     "REQ-NF-066"
    ],
+   "criteria": [],
    "level": "inspection",
    "case": "every /eval dataset has datasheet with 5 fields (source, legal basis, count, licence, date); CI check for file presence"
   },
@@ -1318,6 +1525,7 @@
    "reqs": [
     "REQ-NF-067"
    ],
+   "criteria": [],
    "level": "eval",
    "case": "injection set >=100 cases (card text, imprint, signatures): 0 unrequested tool call/exfiltration/CRM write"
   },
@@ -1325,6 +1533,7 @@
    "reqs": [
     "REQ-NF-070"
    ],
+   "criteria": [],
    "level": "e2e",
    "case": "every report has trace ID visible in support view"
   },
@@ -1332,12 +1541,16 @@
    "reqs": [
     "REQ-NF-072"
    ],
+   "criteria": [],
    "level": "e2e",
    "case": "device-lab matrix iOS 17+/Android 10+"
   },
   "TST-087": {
    "reqs": [
     "REQ-NF-074"
+   ],
+   "criteria": [
+    "US-421-AC1"
    ],
    "level": "contract",
    "case": "subscriber down 2 h: first attempt p95<=10 s, delivery after recovery, >24 h to dead letter"

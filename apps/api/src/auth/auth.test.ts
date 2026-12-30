@@ -27,7 +27,8 @@ async function setup() {
   return { provider, sign };
 }
 
-test("TST-072 REQ-NF-045 OIDC: valid token maps to identity; MFA read from amr", async () => {
+// @relation(TST-072, REQ-NF-045, scope=range_start)
+test("OIDC: valid token maps to identity; MFA read from amr", async () => {
   const { provider, sign } = await setup();
   assert.deepEqual(await provider.verify(await sign({ email: "a@x.eu", amr: ["pwd", "mfa", "otp"] })), {
     issuer: ISS,
@@ -39,6 +40,7 @@ test("TST-072 REQ-NF-045 OIDC: valid token maps to identity; MFA read from amr",
   assert.equal((await provider.verify(await sign({})))!.mfa, false, "no amr = no MFA");
   assert.equal(amrHasMfa(["user"]), true, "passkey (Zitadel amr user) counts as MFA");
 });
+// @relation(TST-072, REQ-NF-045, scope=range_end)
 
 test("SPEC-20 OIDC rejects wrong issuer, wrong audience, expired, tampered, alg confusion", async () => {
   const { provider, sign } = await setup();

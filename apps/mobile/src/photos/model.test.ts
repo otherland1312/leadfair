@@ -1,4 +1,5 @@
-// US-125/AC2 unit: the phone's photo index (by user id, login label, unique display name), the download URL,
+// @relation(US-125-AC2, scope=file)
+// unit: the phone's photo index (by user id, login label, unique display name), the download URL,
 // and which cached files go when a colleague's photo was replaced or removed.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -7,7 +8,8 @@ import { PhotoIndex, photoDownloadUrl, photoFileName, replacedShas } from "./mod
 const sha = (c: string) => c.repeat(64);
 const ph = (c: string) => ({ url: `/photo/m/t/u.${sha(c)}.jpg?e=1&s=x`, sha: sha(c) });
 
-test("US-125/AC2 the index finds a colleague's photo by user id, by login label and by a unique display name; malformed refs are no photo", () => {
+// @relation(US-125-AC2, scope=range_start)
+test("the index finds a colleague's photo by user id, by login label and by a unique display name; malformed refs are no photo", () => {
   const ix = new PhotoIndex([
     { userId: "u1", displayName: "Jonas Weber", label: "Jonas@Kessler.de", photo: ph("a") },
     { userId: "u2", displayName: "Mia Klein", label: "mia@kessler.de", photo: null },
@@ -29,14 +31,18 @@ test("US-125/AC2 the index finds a colleague's photo by user id, by login label 
   assert.equal(ix.get({ userId: "u5" }), null, "a foreign URL is refused");
   assert.equal(ix.get({ userId: "nobody", label: "x@y.z" }), null);
 });
+// @relation(US-125-AC2, scope=range_end)
 
-test("US-125/AC2 offline cache: one file per sha; the download URL resolves the signed path against the API base", () => {
+// @relation(US-125-AC2, scope=range_start)
+test("offline cache: one file per sha; the download URL resolves the signed path against the API base", () => {
   assert.equal(photoFileName(sha("a")), `${sha("a")}.jpg`);
   assert.equal(photoDownloadUrl("http://10.0.2.2:8901/", ph("a")), `http://10.0.2.2:8901${ph("a").url}`);
   assert.equal(photoDownloadUrl("http://x", { url: "file:///etc/passwd", sha: sha("a") }), null);
 });
+// @relation(US-125-AC2, scope=range_end)
 
-test("US-125/AC4 a replaced or removed photo is deleted from the phone at the next refresh; unchanged and shared files stay", () => {
+// @relation(US-125-AC4, scope=range_start)
+test("a replaced or removed photo is deleted from the phone at the next refresh; unchanged and shared files stay", () => {
   const prev = new Map([
     ["u1", sha("a")],
     ["u2", sha("b")],
@@ -53,3 +59,4 @@ test("US-125/AC4 a replaced or removed photo is deleted from the phone at the ne
   // a member missing from this event's list keeps their file (another event's strip may show them)
   assert.deepEqual(replacedShas(new Map([["u9", sha("a")]]), new Map()), []);
 });
+// @relation(US-125-AC4, scope=range_end)

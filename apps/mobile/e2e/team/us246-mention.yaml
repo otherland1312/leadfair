@@ -1,10 +1,10 @@
-# US-246/AC1: typing "@" in a conversation's notes opens the event team picker; the note carries the mention
+# @relation(US-246-AC1, scope=file)
+# Typing "@" in a conversation's notes opens the event team picker; the note carries the mention
 # (checked through the API). The other way: Jonas mentions the phone's login; the phone shows "Mentioned you" (and a
 # local notification, checked by the runner); a tap opens the conversation.
 appId: app.leadfair.capture
-name: "US-246/AC1 @mention picker from the event team while typing; a mention of me shows 'Mentioned you' (and a notification) and opens the conversation"
+name: "@mention picker from the event team while typing; a mention of me shows 'Mentioned you' (and a notification) and opens the conversation"
 tags:
-  - US-246/AC1
   - e2e-device
 ---
 - runFlow: _login.yaml

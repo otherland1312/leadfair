@@ -1,4 +1,5 @@
-// Namensraum "keyacc" (US-210, Bestandskunde und Key-Account-Hinweis). Gleiche Schlüssel wie keyacc.en.ts.
+// @relation(US-210, scope=file)
+// Namensraum "keyacc" (Bestandskunde und Key-Account-Hinweis). Gleiche Schlüssel wie keyacc.en.ts.
 import type { keyaccEn } from "./keyacc.en.ts";
 
 export const keyaccDe: Record<keyof typeof keyaccEn, string> = {

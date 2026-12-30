@@ -9,8 +9,8 @@ def create_config():
             "TRACEABILITY_SCREEN",
             "DEEP_TRACEABILITY_SCREEN",
             "PROJECT_STATISTICS_SCREEN",
-            # The acceptance criteria link to the lines of the tests that cite them. render.sh copies the cited
-            # test files with "@relation(..., scope=line)" markers (tools/trace/criteria-tests.ts).
+            # Requirements, test cases, criteria and architecture elements link to the code and the tests through
+            # the "@relation" markers in the sources (docs/development.md). render.sh copies the files with markers.
             "REQUIREMENT_TO_SOURCE_TRACEABILITY",
         ],
         include_doc_paths=["docs/requirements/**"],

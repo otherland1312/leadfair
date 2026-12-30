@@ -1,5 +1,6 @@
+// @relation(REQ-F-080, TST-040, REQ-NF-075, scope=file)
 // Public API units (SPEC-17): complement-semantics merge, cursors, token buckets, problem details,
-// OpenAPI document integrity and drift against docs/api. REQ-F-080 TST-040, REQ-NF-075.
+// OpenAPI document integrity and drift against docs/api.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -26,7 +27,8 @@ const base: Lead = {
 const fields = fc.constantFrom("firstName", "lastName", "email", "company", "city");
 const val = fc.option(fc.string({ minLength: 0, maxLength: 5 }), { nil: null });
 
-describe("TST-040 REQ-F-080 lead update semantics", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("lead update semantics", () => {
   test("fill_empty never changes a non-empty value; overwrite sets exactly what was sent (property)", () => {
     fc.assert(
       fc.property(fc.dictionary(fields, val), fc.dictionary(fields, fc.string({ maxLength: 4 })), (patch, start) => {
@@ -72,8 +74,10 @@ describe("TST-040 REQ-F-080 lead update semantics", () => {
     assert.equal(LeadPatch.safeParse({ complete: false }).success, false);
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-describe("TST-040 REQ-F-080 cursors and problems", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("cursors and problems", () => {
   test("cursor round trip; tampered, foreign-scope and garbage cursors are refused", () => {
     const c = encodeCursor(
       "leads:-capturedAt",
@@ -112,8 +116,10 @@ describe("TST-040 REQ-F-080 cursors and problems", () => {
     );
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-describe("REQ-NF-075 token buckets", () => {
+// @relation(REQ-NF-075, scope=range_start)
+describe("token buckets", () => {
   test("never more than capacity + rate x elapsed requests (property)", () => {
     fc.assert(
       fc.property(
@@ -140,8 +146,10 @@ describe("REQ-NF-075 token buckets", () => {
     assert.deepEqual([r.allowed, r.retryAfterSec, b.take("b", p).allowed], [false, 1, true]);
   });
 });
+// @relation(REQ-NF-075, scope=range_end)
 
-describe("TST-040 REQ-F-080 OpenAPI document", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("OpenAPI document", () => {
   const spec = offlineSpec() as any;
   test("3.1, every $ref resolves, every operation has an id, a tag, a 2xx and a 500; secured ops declare a scope", () => {
     assert.equal(spec.openapi, "3.1.0");
@@ -200,8 +208,10 @@ describe("TST-040 REQ-F-080 OpenAPI document", () => {
     assert.equal(readFileSync(join(dir, "index.html"), "utf8"), renderDocs(spec));
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)
 
-describe("TST-040 REQ-F-080 input primitives match the documented schema (Schemathesis findings)", () => {
+// @relation(TST-040, REQ-F-080, scope=range_start)
+describe("input primitives match the documented schema (Schemathesis findings)", () => {
   test("timestamps: any RFC 3339 offset is normalised to UTC; blank, garbage and pre-1970 years are refused", () => {
     assert.equal(
       LeadListQuery.parse({ capturedTo: "2000-01-01T00:00:00+16:00" }).capturedTo,
@@ -247,3 +257,4 @@ describe("TST-040 REQ-F-080 input primitives match the documented schema (Schema
         if (op.requestBody && path !== "/v1/oauth/token") assert.ok(op.responses["422"], `${m} ${path} documents 422`);
   });
 });
+// @relation(TST-040, REQ-F-080, scope=range_end)

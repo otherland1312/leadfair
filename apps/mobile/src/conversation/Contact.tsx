@@ -1,5 +1,6 @@
-// US-248: call, WhatsApp or Teams a colleague (from the Team tab strip or a conversation), and note the call.
-// D36 (US-248 AC5-6): Teams buttons use the member's Teams address from GET /api/sync/team-members: Teams call + Teams chat.
+// @relation(US-248, US-248-AC5, US-248-AC6, scope=file)
+// call, WhatsApp or Teams a colleague (from the Team tab strip or a conversation), and note the call.
+// D36: Teams buttons use the member's Teams address from GET /api/sync/team-members: Teams call + Teams chat.
 //   ContactButtons  the buttons for one colleague (contact.ts rules: workspace choice, own profile data, installed apps)
 //   ContactSheet    from a conversation: pick a colleague, then a button; the contact is remembered for the call note
 //   CallNoteHost    mounted at the root: back in the app after a contact from a conversation -> "Note about the call
@@ -68,9 +69,11 @@ export function ContactButtons(p: {
     teams: "call-outline",
     teams_chat: "chatbubbles-outline",
   };
-  // D36 / US-248 AC6: "Teams call" and "Teams chat" side by side (both open the Teams app, otherwise the browser)
+  // @relation(US-248-AC6, scope=range_start)
+  // D36: "Teams call" and "Teams chat" side by side (both open the Teams app, otherwise the browser)
   const label = (k: ContactKind) =>
     k === "teams" ? tr("teams.call") : k === "teams_chat" ? tr("teams.chat") : tr(`contact.${k}` as "contact.phone");
+  // @relation(US-248-AC6, scope=range_end)
   if (!links.length)
     return (
       <View style={{ gap: t.space[1] }}>
@@ -196,13 +199,15 @@ export function CallNoteHost() {
       haptic("noteSent");
       const leadId = ask.p.leadId;
       close();
-      // US-248/AC3: promises in the note are proposed (online only); nothing is created without a tap
+      // @relation(US-248-AC3, scope=range_start)
+      // Promises in the note are proposed (online only); nothing is created without a tap
       if (s.api && isOnline()) {
         const r = await s.api
           .post<{ proposals: Proposal[] }>("/api/notes/promises", { leadId, text: body, lang })
           .catch(() => null);
         if (r?.proposals.length) setProposals({ leadId, noteId, items: r.proposals, added: new Set() });
       }
+      // @relation(US-248-AC3, scope=range_end)
     } finally {
       setBusy(false);
     }

@@ -1,4 +1,5 @@
-// US-210 on the HubSpot simulator: account recognition reads companies by domain and name token,
+// @relation(US-210, scope=file)
+// On the HubSpot simulator: account recognition reads companies by domain and name token,
 // lists the top accounts for the phone's offline cache (owner filter or a key-account field, most recent activity
 // first, paged) and resolves owners (CRM users) to display name + e-mail.
 import { test } from "node:test";
@@ -23,7 +24,8 @@ function setup() {
   return { sim, connector };
 }
 
-test("US-210/AC4 HubSpot findAccounts: domain hit, name-token hit, no hit, extra fields, owner and last activity", async () => {
+// @relation(US-210-AC4, scope=range_start)
+test("HubSpot findAccounts: domain hit, name-token hit, no hit, extra fields, owner and last activity", async () => {
   const { sim, connector } = setup();
   const a = sim.seed("companies", {
     name: "Müller Hydraulik GmbH",
@@ -70,8 +72,10 @@ test("US-210/AC4 HubSpot findAccounts: domain hit, name-token hit, no hit, extra
   );
   assert.deepEqual([um.find((x) => x.id === m)!.city, um.find((x) => x.id === m)!.postcode], ["Hannover", "30159"]);
 });
+// @relation(US-210-AC4, scope=range_end)
 
-test("US-210/AC4 HubSpot getOwners: names and e-mails by id; unknown ids left out; missing owners scope is a 403", async () => {
+// @relation(US-210-AC4, scope=range_start)
+test("HubSpot getOwners: names and e-mails by id; unknown ids left out; missing owners scope is a 403", async () => {
   const { sim, connector } = setup();
   for (let i = 0; i < 600; i++)
     sim.owners.push({ id: String(10_000 + i), email: `u${i}@vendor.test`, firstName: "U", lastName: String(i) });
@@ -95,8 +99,10 @@ test("US-210/AC4 HubSpot getOwners: names and e-mails by id; unknown ids left ou
     (e: unknown) => e instanceof ConnectorError && e.status === 403,
   );
 });
+// @relation(US-210-AC4, scope=range_end)
 
-test("US-210/AC6 HubSpot listAccounts: owned accounts, most recent activity first, paged beyond 100; key-account field filter", async () => {
+// @relation(US-210-AC6, scope=range_start)
+test("HubSpot listAccounts: owned accounts, most recent activity first, paged beyond 100; key-account field filter", async () => {
   const { sim, connector } = setup();
   for (let i = 0; i < 150; i++) {
     const day = String(1 + (i % 28)).padStart(2, "0");
@@ -132,3 +138,4 @@ test("US-210/AC6 HubSpot listAccounts: owned accounts, most recent activity firs
   assert.equal(keys.length, 22);
   assert.ok(keys.every((x) => x.fields.type === "KEY_ACCOUNT"));
 });
+// @relation(US-210-AC6, scope=range_end)

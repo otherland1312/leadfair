@@ -13,7 +13,8 @@ const reply = (status: number, body: string): R => ({
   text: async () => body,
 });
 
-test("US-122 a sign-in link request against an unreachable server is not reported as sent", async () => {
+// @relation(US-122, scope=range_start)
+test("a sign-in link request against an unreachable server is not reported as sent", async () => {
   const down = sessionApi("http://10.0.2.2:1", null, {
     fetch: async () => Promise.reject(new TypeError("Network request failed")),
   });
@@ -32,8 +33,10 @@ test("US-122 a sign-in link request against an unreachable server is not reporte
   const gateway = sessionApi("http://x", null, { fetch: async () => reply(502, "") });
   assert.equal(await requestSignInLink(gateway, "a@b.de", "en"), "noConnection");
 });
+// @relation(US-122, scope=range_end)
 
-test("US-122 the API's 202 {sent:true} is 'sent'; a throttle says wait", async () => {
+// @relation(US-122, scope=range_start)
+test("the API's 202 {sent:true} is 'sent'; a throttle says wait", async () => {
   let body: unknown = null;
   const ok = sessionApi("http://x", null, {
     fetch: async (_u, i) => (
@@ -48,3 +51,4 @@ test("US-122 the API's 202 {sent:true} is 'sent'; a throttle says wait", async (
   });
   assert.equal(await requestSignInLink(busy, "a@b.de", "de"), "busy");
 });
+// @relation(US-122, scope=range_end)

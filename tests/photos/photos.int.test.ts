@@ -1,4 +1,5 @@
-// US-125 int: member profile photos. Upload by the person (PNG in, 256 px JPEG without metadata out), replace,
+// @relation(US-125, scope=file)
+// int: member profile photos. Upload by the person (PNG in, 256 px JPEG without metadata out), replace,
 // remove; an admin removes or sets one (confirming the person agreed) and the member sees who set it; nobody else may;
 // photos are served only through short-lived signed URLs handed to members of the same workspace (cross-tenant
 // probe, tampered and missing signatures); the photo goes with the membership; the connector import (fake source).
@@ -64,8 +65,10 @@ before(async () => {
 });
 after(() => h?.stop());
 
-describe("member photos (US-125)", () => {
-  test("US-125/AC1 US-125/AC4 the person sets, replaces and removes their own photo; stored small without metadata; the file needs a valid signature", async () => {
+// @relation(US-125, scope=range_start)
+describe("member photos", () => {
+  // @relation(US-125-AC1, US-125-AC4, scope=range_start)
+  test("the person sets, replaces and removes their own photo; stored small without metadata; the file needs a valid signature", async () => {
     const anna = await member(h, A.ownerToken, "booth_staff", [A.eventId], "anna");
     assert.equal((await h.call("GET", "/api/me/photo", { token: anna.token })).json.photo, null, "no photo: initials");
     const r = await h.call("PUT", "/api/me/photo", { token: anna.token, body: body() });
@@ -154,8 +157,10 @@ describe("member photos (US-125)", () => {
     );
     for (const a of audit) assert.doesNotMatch(a.d, /dataBase64|\/photo\/m\/|iVBOR/);
   });
+  // @relation(US-125-AC1, US-125-AC4, scope=range_end)
 
-  test("US-125/AC4 only the person or a workspace admin: colleagues, event managers and API keys cannot; an owner's photo only by an owner", async () => {
+  // @relation(US-125-AC4, scope=range_start)
+  test("only the person or a workspace admin: colleagues, event managers and API keys cannot; an owner's photo only by an owner", async () => {
     const ben = await member(h, A.ownerToken, "booth_staff", [A.eventId], "ben");
     const cara = await member(h, A.ownerToken, "booth_staff", [A.eventId], "cara");
     const mgr = await member(h, A.ownerToken, "event_manager", [A.eventId], "mgr");
@@ -193,8 +198,10 @@ describe("member photos (US-125)", () => {
       404,
     );
   });
+  // @relation(US-125-AC4, scope=range_end)
 
-  test("US-125/AC3 US-125/AC4 an admin removes, or sets with the person's agreement; the member sees who set it and replaces or removes it", async () => {
+  // @relation(US-125-AC3, US-125-AC4, scope=range_start)
+  test("an admin removes, or sets with the person's agreement; the member sees who set it and replaces or removes it", async () => {
     const dana = await member(h, A.ownerToken, "booth_staff", [A.eventId], "dana");
     const adm = await admin(A, "photoadmin");
     const target = `/api/members/${userIdOf(dana)}/photo`;
@@ -234,8 +241,10 @@ describe("member photos (US-125)", () => {
       ],
     );
   });
+  // @relation(US-125-AC3, US-125-AC4, scope=range_end)
 
-  test("US-125/AC4 visible only to members of the same workspace: team strip and member lists carry signed URLs; another workspace gets nothing", async () => {
+  // @relation(US-125-AC4, scope=range_start)
+  test("visible only to members of the same workspace: team strip and member lists carry signed URLs; another workspace gets nothing", async () => {
     const eva = await member(h, A.ownerToken, "booth_staff", [A.eventId], "eva");
     const finn = await member(h, A.ownerToken, "expert", null, "finn");
     const put = await h.call("PUT", "/api/me/photo", { token: eva.token, body: body() });
@@ -299,8 +308,10 @@ describe("member photos (US-125)", () => {
       "A's photo untouched",
     );
   });
+  // @relation(US-125-AC4, scope=range_end)
 
-  test("US-125/AC4 the photo goes with the membership: member removal deletes it, and any membership delete cascades (backstop)", async () => {
+  // @relation(US-125-AC4, scope=range_start)
+  test("the photo goes with the membership: member removal deletes it, and any membership delete cascades (backstop)", async () => {
     const gus = await member(h, A.ownerToken, "booth_staff", [A.eventId], "gus");
     const url = (await h.call("PUT", "/api/me/photo", { token: gus.token, body: body() })).json.photo.url;
     assert.equal((await h.call("DELETE", `/api/members/${userIdOf(gus)}`, { token: A.ownerToken })).status, 200);
@@ -324,8 +335,10 @@ describe("member photos (US-125)", () => {
     });
     assert.equal((await rows(A.tenantId)).filter((x) => x.user_id === userIdOf(hal)).length, 0);
   });
+  // @relation(US-125-AC4, scope=range_end)
 
-  test("US-125/AC5 connector photo source: an admin imports a photo for a member without one, per member, with the agreement; logged; the member can replace or remove it", async () => {
+  // @relation(US-125-AC5, scope=range_start)
+  test("connector photo source: an admin imports a photo for a member without one, per member, with the agreement; logged; the member can replace or remove it", async () => {
     const ida = await member(h, A.ownerToken, "booth_staff", [A.eventId], "ida");
     const jan = await member(h, A.ownerToken, "booth_staff", [A.eventId], "jan");
     const nobody = await member(h, A.ownerToken, "booth_staff", [A.eventId], "nobody");
@@ -380,4 +393,6 @@ describe("member photos (US-125)", () => {
     assert.deepEqual([mine.source, mine.sourceRef, mine.setBy.userId], ["import", "fake-directory", userIdOf(adm)]);
     assert.equal((await h.call("DELETE", "/api/me/photo", { token: ida.token })).status, 200);
   });
+  // @relation(US-125-AC5, scope=range_end)
 });
+// @relation(US-125, scope=range_end)

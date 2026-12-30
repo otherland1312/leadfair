@@ -239,8 +239,9 @@ cannot use the AGPL. Billing with Stripe, seats and event passes are only active
 Unit tests run without any setup (`pnpm test:unit`). Integration tests run the real API against Postgres with
 row-level security. There are also chaos runs of the CRM connectors, a live PowerSync check, a Schemathesis fuzz of
 `/v1`, Playwright tests of the console with axe, and Maestro flows on an Android emulator.
-Tests name the requirement (`REQ-F-002`) or story and acceptance criterion (`US-208/AC2`) they prove. Two gates in CI
-check that every cited id exists and that every acceptance criterion of a current story has a passing test at the right
+Tests link to the requirement (`REQ-F-002`) or the acceptance criterion (`US-208-AC2`) they prove with StrictDoc
+markers, so the requirement pages show the tests and the code of each node. Gates in CI check that every linked id
+exists and that every acceptance criterion of a current story has a passing test at the right
 level. Commands and what each suite needs: [docs/development.md](docs/development.md).
 
 ## Limits

@@ -1,4 +1,5 @@
-// US-219: the rating per event. The API stores the full setting (a preset with its levels), so SQL
+// @relation(US-219, scope=file)
+// The rating per event. The API stores the full setting (a preset with its levels), so SQL
 // (lc_rating_index / lc_rating_level, migration 0797), the phones (sync contract 1.4) and the CRM push read one
 // shape. Stored lead values are level keys; A / B / C stored before per-event scales map onto the scale by position.
 import type { Queryable } from "@leadfair/db";

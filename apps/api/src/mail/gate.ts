@@ -1,14 +1,19 @@
-// Anti-abuse gate for every mail the platform sends for a tenant (US-343, US-119): DOI,
+// @relation(US-343, US-119, scope=file)
+// Anti-abuse gate for every mail the platform sends for a tenant: DOI,
 // reminder, Art. 14 notice and follow-up. A tenant sends only with a paid licence, after its first
 // days, from its verified domain, within the daily cap, and never to a suppressed address.
 import type { Queryable } from "@leadfair/db";
 
 export interface MailLimits {
-  /** all mails of a tenant per 24 h (US-343 AC1, default 200) */
+  // @relation(US-343-AC1, scope=range_start)
+  /** all mails of a tenant per 24 h (default 200) */
   dailyCapPerTenant: number;
+  // @relation(US-343-AC1, scope=range_end)
   perRecipientPer24h: number;
-  /** a workspace younger than this sends nothing (US-343 AC2) */
+  // @relation(US-343-AC2, scope=range_start)
+  /** a workspace younger than this sends nothing */
   newWorkspaceDays: number;
+  // @relation(US-343-AC2, scope=range_end)
   /**
    * hosted edition: a tenant sends only for events with a paid licence (no free workspace sends
    * marketing mail through the shared platform). The self-hosted edition has no licences.
