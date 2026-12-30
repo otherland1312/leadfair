@@ -262,8 +262,7 @@ level. Commands and what each suite needs: [docs/development.md](docs/developmen
 
 Coding agents (Claude) wrote the requirements and the architecture, built the packages in parallel, and reviewed each
 other's work for correctness, security and usability before a merge. One person set goals, took the product decisions,
-tested the app on a real phone and approved merges, in about ten days. The code was reviewed by agents, not line by line
-by a person, so treat it like any young project and read what you deploy. The full story, with cost and every incident:
+tested the app on a real phone and approved merges, in about ten days. The full story, with cost and every incident:
 [docs/how-it-was-built.md](docs/how-it-was-built.md). This repository starts with one commit: the private history of
 about 400 commits was squashed for publication, because it held internal names, paths and test hosts.
 
