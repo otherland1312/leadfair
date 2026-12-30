@@ -1297,7 +1297,7 @@ export const IntegrationCreateBody = z.object({
   auth: z.enum(["oauth", "private_app"]),
   token: z.string().min(10).max(500).optional(),
   mode: z.string().max(40).optional(),
-  name: z.string().trim().min(1).max(100).optional(),
+  name: z.string().max(100).trim().min(1).optional(),
   /** Salesforce: login host (sandbox: https://test.salesforce.com, or the org's My Domain) */
   loginUrl: z.url().optional(),
 });
@@ -1315,7 +1315,7 @@ export const ReviewItemDecisionBody = z.object({
   candidateId: z.string().min(1).max(64).optional(),
   /** merge: fields where the captured value wins (remote field names for CRM items, contact fields locally) */
   fieldChoices: z.array(z.string().min(1).max(100)).max(50).optional(),
-  reason: z.string().trim().max(500).optional(),
+  reason: z.string().max(500).trim().optional(),
 });
 /** POST /api/sync-errors/:leadId/retry */
 export const SyncErrorRetryBody = z.object({ contact: ContactFields.partial().optional() });

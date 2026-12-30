@@ -431,7 +431,7 @@ export function registerPrivacyRoutes(app: App, d: PrivacyDeps, h: RouteHelpers)
 export const Lookup = z.union([
   z.object({ email: EmailAddress() }).strict(),
   z.object({ phone: z.string().regex(/^[+0-9 ()/.-]{5,40}$/) }).strict(),
-  z.object({ name: z.string().trim().min(2).max(120) }).strict(),
+  z.object({ name: z.string().max(120).trim().min(2) }).strict(),
 ]);
 // Request bodies, named so the public API (/v1) validates and documents the same schema
 /** POST /api/consent-notices */
@@ -443,7 +443,7 @@ export const ConsentNoticeBody = z
       .string()
       .regex(/^[A-Za-z0-9._-]{1,32}$/)
       .refine((v) => v !== DEFAULT_NOTICE_VERSION, "reserved"),
-    body: z.string().trim().min(1).max(20_000),
+    body: z.string().max(20_000).trim().min(1),
     validFrom: z.iso.datetime().optional(),
   })
   .strict();
@@ -461,7 +461,7 @@ export const DsarBody = z
     verification: z
       .object({
         method: z.enum(["email_reply", "id_document", "in_person", "signed_letter", "account", "other"]),
-        reference: z.string().trim().min(3).max(200),
+        reference: z.string().max(200).trim().min(3),
       })
       .strict(),
   })

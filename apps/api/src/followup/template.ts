@@ -26,8 +26,8 @@ export const Variant = z
     language: z.enum(LANGS),
     /** all must hold; empty / absent = the fallback variant for its language */
     when: z.array(Condition).max(10).optional(),
-    subject: z.string().trim().min(1).max(200).refine(noCrLf, "no line breaks in a subject"),
-    body: z.string().trim().min(1).max(20_000),
+    subject: z.string().max(200).trim().min(1).refine(noCrLf, "no line breaks in a subject"),
+    body: z.string().max(20_000).trim().min(1),
   })
   .strict();
 

@@ -29,7 +29,7 @@ const csv = <T extends string>(values: readonly [T, ...T[]]) =>
 
 export const GridQuery = z.object({
   event: z.uuid().optional(),
-  q: z.string().trim().max(100).optional(),
+  q: z.string().max(100).trim().optional(),
   /** level keys of the event's scale ("hot,warm"; a legacy A / B / C matches by position), "top" = the best level,
    *  "none" = not rated */
   rating: z

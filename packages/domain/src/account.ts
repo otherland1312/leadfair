@@ -104,9 +104,9 @@ export const KeyAccountRuleInput = z
       .regex(/^[A-Za-z][A-Za-z0-9_.]{0,79}$/)
       .nullable()
       .default(null),
-    fieldValue: z.string().trim().min(1).max(200).nullable().default(null),
+    fieldValue: z.string().max(200).trim().min(1).nullable().default(null),
     /** uploaded list: one company per line, "name" or "name;domain" or a bare domain */
-    list: z.array(z.string().trim().min(1).max(300)).max(5000).default([]),
+    list: z.array(z.string().max(300).trim().min(1)).max(5000).default([]),
     alertsEnabled: z.boolean().default(true),
   })
   .strict()

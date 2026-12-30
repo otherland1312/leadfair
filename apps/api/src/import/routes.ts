@@ -41,7 +41,7 @@ const MappingBody = z
   .refine((m) => new Set(Object.values(m)).size === Object.values(m).length, "a column can feed one field only");
 export const RunBody = z
   .object({
-    organiser: z.string().trim().min(1).max(80),
+    organiser: z.string().max(80).trim().min(1),
     mapping: MappingBody,
     // off by default: only visitors our team scanned unless the CRM admin decides otherwise (Art. 25)
     options: z
@@ -548,10 +548,10 @@ export async function purgeImports(tx: {
 /** POST /api/events/:id/imports */
 export const ImportCreateBody = z
   .object({
-    fileName: z.string().trim().min(1).max(200),
+    fileName: z.string().max(200).trim().min(1),
     bytes: z.number().int().min(1).max(LIMITS.fileBytes),
     parts: z.number().int().min(1).max(64),
-    organiser: z.string().trim().min(1).max(80).optional(),
+    organiser: z.string().max(80).trim().min(1).optional(),
   })
   .strict();
 /** PUT /api/imports/:id/parts/:n */

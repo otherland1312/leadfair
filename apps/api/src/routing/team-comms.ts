@@ -55,13 +55,13 @@ export const ContactButtonsBody = z.object({ buttons: z.array(z.enum(CONTACT_BUT
 export const PromisesBody = z
   .object({
     leadId: z.string().uuid(),
-    text: z.string().trim().min(1).max(5000),
+    text: z.string().max(5000).trim().min(1),
     lang: z.enum(["de", "en"]).optional(),
   })
   .strict();
 export const LeadTaskBody = z
   .object({
-    text: z.string().trim().min(1).max(300),
+    text: z.string().max(300).trim().min(1),
     dueOn: z
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/)

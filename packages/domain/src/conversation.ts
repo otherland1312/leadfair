@@ -18,9 +18,9 @@ export type Rating = z.infer<typeof Rating>;
 export const RatingLevelSetting = z
   .object({
     key: Rating,
-    label_de: z.string().trim().min(1).max(40),
-    label_en: z.string().trim().min(1).max(40),
-    crm_value: z.string().trim().min(1).max(255),
+    label_de: z.string().max(40).trim().min(1),
+    label_en: z.string().max(40).trim().min(1),
+    crm_value: z.string().max(255).trim().min(1),
     tone: z.enum(["strong", "normal", "quiet"]).default("normal"),
   })
   .strict();

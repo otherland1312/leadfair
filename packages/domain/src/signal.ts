@@ -41,7 +41,7 @@ export const SignalInput = z
     /** the colleague who caused it (hand-over giver, mention author, help requester, capturer); null = system */
     actorUserId: Uuid.nullable().default(null),
     /** the colleague's first name as shown to others (never a visitor name) */
-    actorLabel: z.string().trim().max(100).nullable().default(null),
+    actorLabel: z.string().max(100).trim().nullable().default(null),
     /** after this instant nothing is delivered any more (help: request expiry; key_account: end of the event day) */
     expiresAt: z.string().datetime({ offset: true }).nullable().default(null),
   })

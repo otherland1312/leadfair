@@ -140,7 +140,7 @@ export function registerSyncRoutes(app: App, h: SyncRouteHelpers, o: { buckets?:
     const p = need(c, "event.read");
     // sync contract 1.3: the fresh capture's name, so the server can say whether the person behind the
     // key has a compatible name (`nameChecked`): the phone may show a colleague's conversation it has not synced yet
-    const Name = z.string().trim().max(200).nullable().optional();
+    const Name = z.string().max(200).trim().nullable().optional();
     const b = await body(
       c,
       z

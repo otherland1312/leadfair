@@ -371,7 +371,7 @@ export function registerIdentityRoutes(app: App, d: IdentityDeps, h: IdentityHel
     throttle(c, "join");
     const b = await h.body(
       c,
-      z.object({ token: z.string().max(200), device: DeviceId, name: z.string().trim().min(2).max(80) }).strict(),
+      z.object({ token: z.string().max(200), device: DeviceId, name: z.string().max(80).trim().min(2) }).strict(),
     );
     const k = parseToken("lfj", b.token);
     const tenantId = k

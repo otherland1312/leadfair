@@ -47,9 +47,9 @@ const FlowOwner = z
   .nullable();
 export const TeamsChannelBody = z
   .object({
-    name: z.string().trim().min(1).max(80),
+    name: z.string().max(80).trim().min(1),
     eventId: z.string().uuid().nullable(),
-    url: z.string().trim().min(1).max(2048),
+    url: z.string().max(2048).trim().min(1),
     cardTypes: CardTypes,
     language: z.enum(["de", "en"]),
     mentions: z.boolean().optional(),
@@ -60,7 +60,7 @@ export const TeamsChannelBody = z
   .strict();
 export const TeamsChannelPatch = z
   .object({
-    name: z.string().trim().min(1).max(80).optional(),
+    name: z.string().max(80).trim().min(1).optional(),
     cardTypes: CardTypes.optional(),
     language: z.enum(["de", "en"]).optional(),
     mentions: z.boolean().optional(),
@@ -70,7 +70,7 @@ export const TeamsChannelPatch = z
     version: z.number().int().positive().optional(),
   })
   .strict();
-export const TeamsUrlBody = z.object({ url: z.string().trim().min(1).max(2048) }).strict();
+export const TeamsUrlBody = z.object({ url: z.string().max(2048).trim().min(1) }).strict();
 export const TeamsConfirmBody = z.object({ visible: z.literal(true), mentionWorks: z.boolean().optional() }).strict();
 
 const out = (r: any) => ({

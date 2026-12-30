@@ -525,7 +525,7 @@ export const BadgeSetupBody = z
   .strict();
 /** PUT /api/events/:id/badge-setup/pretix */
 export const PretixSetupBody = PretixConfig.omit({ provider: true, tokenRef: true })
-  .extend({ token: z.string().trim().min(8).max(512).optional() })
+  .extend({ token: z.string().max(512).trim().min(8).optional() })
   .strict();
 /** POST /api/integrations/:id/mappings/:version/fix */
 export const MappingFixBody = z

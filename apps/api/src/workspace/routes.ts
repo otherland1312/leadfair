@@ -204,7 +204,7 @@ export function registerWorkspaceRoutes(app: App, d: WorkspaceRouteDeps, h: Rout
     const b = await body(
       c,
       z.object({
-        name: z.string().trim().min(1).max(100),
+        name: z.string().max(100).trim().min(1),
         scopes: z.array(z.enum(API_KEY_SCOPES as unknown as [Action, ...Action[]])).min(1),
         eventScopes: z.array(z.uuid()).nullable().optional(),
         expiresInDays: z.number().int().min(1).max(365).default(90),
@@ -282,7 +282,7 @@ export function registerWorkspaceRoutes(app: App, d: WorkspaceRouteDeps, h: Rout
       c,
       z.object({
         slug: z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}$/),
-        name: z.string().trim().min(1).max(200),
+        name: z.string().max(200).trim().min(1),
         startsOn: z.iso.date().optional(),
         endsOn: z.iso.date().optional(),
         questionnaire: Questionnaire,

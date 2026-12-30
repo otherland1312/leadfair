@@ -175,5 +175,5 @@ export async function exportView<T extends { lead: { id: string } }>(
 // Request bodies, named so the public API (/v1) validates and documents the same schema
 /** PUT /api/privacy/analytics-setting */
 export const AnalyticsSettingBody = z
-  .object({ perPerson: z.boolean(), note: z.string().trim().max(500).optional() })
+  .object({ perPerson: z.boolean(), note: z.string().max(500).trim().optional() })
   .strict();

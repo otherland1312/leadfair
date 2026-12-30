@@ -64,7 +64,7 @@ export function registerDashboardRoutes(app: App, d: DashboardDeps, h: RouteHelp
     status: z.enum(["draft", "captured", "enriched", "reviewed", "synced", "discarded", "needs_review"]).optional(),
     sync: z.enum(["pending", "synced", "error", "review"]).optional(),
     source: z.enum(["card", "qr", "manual", "badge"]).optional(),
-    q: z.string().trim().max(100).optional(),
+    q: z.string().max(100).trim().optional(),
     scoreMin: z.coerce.number().int().min(0).max(100).optional(),
     scoreMax: z.coerce.number().int().min(0).max(100).optional(),
     sort: z.enum(["capturedAt", "score", "name", "company"]).default("capturedAt"),
@@ -836,11 +836,11 @@ export const SetupSkipCrmBody = z.object({ skipped: z.boolean() }).strict();
 /** PATCH /api/events/:id */
 export const EventPatchBody = z
   .object({
-    name: z.string().trim().min(1).max(200),
+    name: z.string().max(200).trim().min(1),
     startsOn: z.iso.date().nullable(),
     endsOn: z.iso.date().nullable(),
-    venue: z.string().trim().max(200).nullable(),
-    booth: z.string().trim().max(100).nullable(),
+    venue: z.string().max(200).trim().nullable(),
+    booth: z.string().max(100).trim().nullable(),
     languages: z
       .array(z.enum(["en", "de"]))
       .min(1)
@@ -855,7 +855,7 @@ export const EventPatchBody = z
      *  (replaces the list) */
     materials: z.array(z.string().max(MATERIAL_NAME_MAX)).max(MATERIALS_MAX),
     /** support/admin change of fields a bought pass locked, with a reason (audited) */
-    override: z.object({ reason: z.string().trim().min(10).max(500) }).strict(),
+    override: z.object({ reason: z.string().max(500).trim().min(10) }).strict(),
   })
   .partial()
   .strict()
@@ -866,7 +866,7 @@ export const QuestionnairePutBody = z.object({ questionnaire: Questionnaire }).s
 export const EventCloneBody = z
   .object({
     slug: z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}$/),
-    name: z.string().trim().min(1).max(200),
+    name: z.string().max(200).trim().min(1),
     startsOn: z.iso.date().optional(),
     endsOn: z.iso.date().optional(),
     copy: z

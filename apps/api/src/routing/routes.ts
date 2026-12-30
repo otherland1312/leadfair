@@ -17,13 +17,13 @@ import type { App, Ctx } from "../http/index.ts";
 export const RuleInput = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("key_account"),
-    names: z.array(z.string().trim().min(1).max(200)).max(500).default([]),
-    domains: z.array(z.string().trim().min(3).max(200)).max(500).default([]),
+    names: z.array(z.string().max(200).trim().min(1)).max(500).default([]),
+    domains: z.array(z.string().max(200).trim().min(3)).max(500).default([]),
     ownerUserId: z.string().uuid(),
   }),
   z.object({
     kind: z.literal("postcode"),
-    country: z.string().trim().min(2).max(60).nullable().default(null),
+    country: z.string().max(60).trim().min(2).nullable().default(null),
     from: z
       .string()
       .trim()
@@ -36,7 +36,7 @@ export const RuleInput = z.discriminatedUnion("kind", [
   }),
   z.object({
     kind: z.literal("country"),
-    countries: z.array(z.string().trim().min(2).max(60)).min(1).max(250),
+    countries: z.array(z.string().max(60).trim().min(2)).min(1).max(250),
     ownerUserId: z.string().uuid(),
   }),
 ]);
